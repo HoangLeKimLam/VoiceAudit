@@ -1,11 +1,11 @@
 # P2 — Tóm tắt tiến độ (cập nhật 29/11/2026)
 
-Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`.
+Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`.
 
 ## Tóm tắt
 
-- **Đã có:** bộ âm cứng v1 (82 tệp), kho phân vị tệp thật ngoài đời v1 (2 260 tệp, đủ mọi hàng «01 phủ những gì»), bộ lành tính ghép cặp (1 860 tệp, 31 điều kiện), bộ ghi âm thật tiếng Việt mới `p2x_caovi` (219 tệp, 28 nhóm kênh mới). Mọi bộ đều qua `kiem_bo --moi` và `lockbox check`.
-- **Ghi âm thật tiếng Việt:** từ 8 lên **36 nhóm kênh** (đích ≥ 30). Lô tải 29/11 có thêm 5 kênh dùng được, chưa đưa vào bộ.
+- **Đã có:** bộ âm cứng v1 (82 tệp), kho phân vị tệp thật ngoài đời v1 (2 260 tệp, đủ mọi hàng «01 phủ những gì»), bộ lành tính ghép cặp (1 860 tệp, 31 điều kiện), bộ ghi âm thật tiếng Việt mới `p2x_caovi` (273 tệp, 37 nhóm kênh mới). Mọi bộ đều qua `kiem_bo --moi` và `lockbox check`.
+- **Ghi âm thật tiếng Việt:** từ 8 lên **45 nhóm kênh** (đích ≥ 30). Đã tải hết các kênh đã chọn.
 - **Hiểu được vu oan tới đâu:** vu oan trên ghi âm thật chủ yếu thuộc về chính bản ghi gốc, không do biến đổi lành tính. Nó tập trung ở các nguồn mô hình chưa thấy (VSS trong natvi, ghi âm cào). Bốn cách xử lý sau khi các kênh đã chấm điểm đều đổi vu oan lấy phát hiện với tỷ giá xấu. Hai cách có lợi là cho mô hình học thêm tệp thật ngoài đời, và đặt ngưỡng kênh đoạn có tính cả tệp thật ngoài đời.
 - **Chưa đạt:** Req 4 ≤ 3 % và vu oan ngoài đời ≤ 8 % mỗi cơ chế. Cổng 01 chưa nộp, AUC thăm dò 0,78 / 0,89 so với đích 0,98.
 - **Chưa có gói nào được P0 ghép vào sản phẩm.** Ba đề xuất đang chờ P0 trả lời.
@@ -15,11 +15,11 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 | Đích (`lanes/P2/CLAUDE.md` mục 2) | Hiện tại | Trạng thái |
 |---|---|---|
 | Req 4 ≤ 3 % trên natvi / naten (ngân sách 3 %) | vi 7,0 % · en 3,8 % (baseline tái tạo khớp tài liệu); bỏ nguồn VSS thì vi 4,9 % | chưa đạt |
-| Vu oan ghi âm thật ngoài đời, mỗi cơ chế ≤ 8 % | bộ cào cũ 13,2 % (GPU fp32); 36 nhóm tiếng Việt gộp 9,9 % (khoảng 95 %: 5,9–13,8) | chưa đạt |
+| Vu oan ghi âm thật ngoài đời, mỗi cơ chế ≤ 8 % | bộ cào cũ 13,2 % (GPU fp32); 45 nhóm tiếng Việt gộp 9,1 % (khoảng 95 %: 5,4–13,0) | chưa đạt |
 | Cổng 01: AUC ≥ 0,98, ≤ 10 % tệp thật bị báo, Req 2 tụt ≤ 5 điểm | thăm dò tốt nhất AUC 0,784 (vi) / 0,889 (en); tệp thật bị báo vi 20 %; Req 2 vi tụt 7,5 điểm | chưa đạt, chưa nộp |
 | Kho phân vị tệp thật thay kho VIVOS, mỗi hàng ≥ 10 tệp, ≥ 5 người nói | `experts/P2/kho_that_v1/`: mọi hàng đạt ở cả hai ngôn ngữ | đạt về số lượng; chưa gắn vào sản phẩm (cần chấm lại bằng int8) |
 | Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v1/`: 82 tệp, 23 nhóm kênh (P3 75, P4 8, P5 0) | đã dựng; chưa gửi âm thanh |
-| Ghi âm thật tiếng Việt ≥ 30 nhóm kênh | 36 nhóm trong bộ; thêm 5 kênh dùng được, chờ dựng lại bộ | đạt |
+| Ghi âm thật tiếng Việt ≥ 30 nhóm kênh | 45 nhóm (8 trong `scrapevi` + 37 trong `p2x_caovi`) | đạt |
 
 ## 2. Các đợt đã làm
 
@@ -46,21 +46,19 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 - **Phát hiện cho P0:** tính lại ngưỡng kênh khử ồn đoạn từ manifest hiện tại thì ra 1,0 (kênh coi như tắt), trong khi sản phẩm đang dùng 0,42 / 0,55.
 - Đã gửi P0 `lanes/DE_XUAT/2711_P2_mau-am-that-va-kho-phan-vi.md` (3 việc, chạm P3 và P1).
 
-### 27–29/11 — Cào thêm kênh tiếng Việt, bộ `p2x_caovi` (`BAO_CAO_2811.md`)
+### 27–29/11 — Cào thêm kênh tiếng Việt, bộ `p2x_caovi` (`BAO_CAO_2811.md`, `BAO_CAO_2911.md`)
 - Chạy đúng chuỗi cào `v6/scrape` của nhóm, không sửa mã chuỗi. Các lớp bọc ở `lanes/P2/cao/` giới hạn mỗi bước vào đúng các kênh mới; bộ `scrapevi` và host của nhóm không bị đụng tới.
-- **Phễu:** 1 223 kênh tìm được → bỏ 144 kênh thuộc tập khoá → chọn tay 81 kênh không chuyên dưới 10 nghìn đăng ký → tải 160 tệp / 72 kênh → **42 tệp / 33 kênh qua lọc nội dung**. Bộ lọc chỉ cho qua khoảng 30 % tệp, chủ yếu loại vì «quá nhiều vết cắt».
-- **Bộ `p2x_caovi`** (dựng 28/11, trước lô 29/11): 219 tệp bản gốc, 0,75 giờ, 28 nhóm kênh mới, giấy phép CC BY; fold 1–4 (fold 0 là tập khoá).
+- **Phễu:** 1 223 kênh tìm được → bỏ 144 kênh thuộc tập khoá → chọn tay 81 kênh không chuyên dưới 10 nghìn đăng ký → tải 189 tệp / 74 kênh → **46 tệp / 37 kênh qua lọc nội dung**. Bộ lọc chỉ cho qua khoảng 25 % tệp, chủ yếu loại vì «quá nhiều vết cắt». YouTube chặn hai lần ở lượt đầu (27–28/11); hai lô bổ sung 29/11 ở 1 MB/s không bị chặn.
+- **Bộ `p2x_caovi`** (dựng lại 29/11; bản 28/11 đã chuyển sang `_quarantine`): 273 tệp bản gốc, 0,93 giờ, 37 nhóm kênh mới, 46 video, giấy phép CC BY; fold 1–4 (fold 0 là tập khoá).
 - **Vu oan** (v9F, điểm F, GPU fp32):
 
 | Bộ | Nhóm kênh | Vu oan (02 / 03) | 04 vùng xám |
 |---|---|---|---|
 | `scrapevi` bản gốc (cũ) | 8 | 12,6 % (7,4–19,1) | 14,4 % |
-| `p2x_caovi` (mới) | 28 | 6,4 % (2,6–11,0) | 11,9 % |
-| Gộp | 36 | 9,9 % (5,9–13,8) | 13,3 % |
+| `p2x_caovi` bản 29/11 | 37 | 5,5 % (2,1–9,6) | 13,2 % |
+| Gộp | 45 | 9,1 % (5,4–13,0) | 13,8 % |
 
   Mọi ca vu oan trên bộ mới đều bị gán 02, từ các đầu khử ồn và đổi giọng; không ca nào bị gán 03. Hai khoảng tin cậy chồng nhau, nên chưa kết luận được là kênh mới ít bị vu oan hơn.
-- **Lô tải 29/11:** tải được 32 / 61 tệp còn lại, không bị chặn. 5 tệp qua lọc, cả 5 thuộc 5 kênh mới. Đã chạy cắt đoạn, nhận dạng lời, nhận dạng ngôn ngữ và gom giọng: thêm 123 đoạn chuẩn và 13 đoạn dài; 41 kênh tiếng Việt, không cặp kênh nào bị gộp.
-- **Còn lại:** 29 tệp chưa tải. Lô hẹn chạy sau 3 giờ đã không chạy vì phiên làm việc kết thúc trước giờ đó.
 
 ## 3. Đang chờ nhóm trưởng (P0)
 
@@ -73,8 +71,8 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 
 ## 4. Bước tiếp
 
-1. **Tải nốt 29 tệp:** `P2_CHI_KENH=lanes/P2/cao/kenh_thieu_2811.txt RATE=1M RETRY=1 TAG=d_ VONG=4 bash lanes/P2/cao/tai.sh 4 5 10800`, rồi `bash lanes/P2/cao/sau_tai.sh`. Không dùng cookie; nếu YouTube đòi xác minh thì dừng và chờ vài giờ.
-2. **Dựng lại `p2x_caovi`** với khoảng 33 kênh trở lên. Bộ dựng không ghi đè bộ cũ, nên phải chuyển bộ hiện tại sang `_quarantine` trước; việc này cần Nhật đồng ý. Sau đó chấm lại vu oan (`lanes/P2/cao/vu_oan_caovi.py`).
+1. **Muốn thêm kênh tiếng Việt nữa** thì phải tìm và chọn kênh mới: 81 kênh đã chọn đã khai thác hết. Theo tỉ lệ hiện tại, chọn khoảng 3 kênh mới được 1 kênh dùng được.
+2. **Dựng lại `p2x_caovi` lần sau:** chuyển bộ hiện tại sang `_quarantine` trước (bộ dựng không ghi đè; cần Nhật đồng ý), rồi `lanes/P2/cao/dung_bo.py trung_lap`, `host`, `bo`, `the_bo.py`, và chấm lại bằng tag mới.
 3. **Nghe kiểm:** 5 % host mới, và 10 tệp bị loại vì «quá nhiều vết cắt».
 4. **Bộ âm cứng v2:** thêm tệp sát ngưỡng, tệp dài, các nhóm kênh tiếng Việt mới; kèm vector gộp và fold để P3 dùng ngay; kiểm lại bằng int8.
 5. **Dựng bản sửa 02 / 03 từ host mới** để đo Req 2 trên nhóm kênh chưa thấy.

@@ -121,7 +121,7 @@ def main() -> int:
     ver = sorted({str(r.get("downloader")) for r in tai})
     L = [
         "# p2x_caovi — ghi âm thật tiếng Việt cào thêm (chỉ bản gốc, nhãn 01 «có khả năng»)", "",
-        f"**Ai làm:** P2 (Nhật) · **Ngày:** 27–28/11/2026 · **Số tệp:** {tk['so_tep']} · **Nhóm kênh (người nói):** {tk['so_nhom']} · "
+        f"**Ai làm:** P2 (Nhật) · **Ngày:** 27–29/11/2026 · **Số tệp:** {tk['so_tep']} · **Nhóm kênh (người nói):** {tk['so_nhom']} · "
         f"**Video:** {tk['so_video']} · **Thời lượng:** {tk['gio']} giờ", "",
         "## Dùng để làm gì", "",
         "Mở rộng phần ghi âm thật tiếng Việt ngoài đời (bộ `scrapevi` chỉ có 8 nhóm kênh) để đo vu oan trên bản ghi thật, làm kho phân vị "
@@ -141,7 +141,9 @@ def main() -> int:
         "| Bước | Lệnh | Ghi chú |", "|---|---|---|",
         "| Tìm kênh | `discover search` (16 truy vấn CC) → `lanes/P2/cao/goi_y_kenh.py` | lý do chọn từng kênh: `lanes/P2/cao/kenh_chon_2711a.tsv`, `kenh_chon_2711b.tsv` |",
         "| Khám phá | `lanes/P2/cao/kham_pha.sh 6` | tối đa 6 video / kênh, ưu tiên video đã thấy trong tìm kiếm CC |",
-        f"| Tải | `lanes/P2/cao/tai.sh 2 3 10800` | tối đa 2 video / kênh, mỗi video ≤ 3 giờ; {len(tai)} tệp; {', '.join(ver)} |",
+        f"| Tải | `lanes/P2/cao/tai.sh 2 3 10800`; lượt bổ sung 29/11 cho kênh chưa có tệp qua lọc: "
+        f"`P2_CHI_KENH=lanes/P2/cao/kenh_thieu_2811.txt RATE=1M RETRY=1 tai.sh 4 5 10800` | tối đa 2 video / kênh (lượt bổ sung 4), "
+        f"mỗi video ≤ 3 giờ; {len(tai)} tệp; {', '.join(ver)} |",
         "| Kiểm định dạng, lọc nội dung | `v6.scrape.probe`, `v6.scrape.filter` | lời nói, băng thông, nhạc, số người nói, vết cắt |",
         "| Cắt đoạn | `v6.scrape.segment --max-std 30 --max-long 3` | đoạn 5–20 giây và 30–120 giây |",
         "| Nhận dạng lời, ngôn ngữ | `v6.scrape.align`, `v6.scrape.lid` (GPU, fp32) | wav2vec2 tiếng Việt; Whisper-small, ngưỡng 0,9 |",
