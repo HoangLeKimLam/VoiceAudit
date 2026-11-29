@@ -1,0 +1,5555 @@
+[
+ {
+  "id": "p2x_amcung_0000",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0016",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0000.wav",
+  "meta": {
+   "host_file": "yt_q2MEe8PIREs_s010",
+   "speaker": "yt:UCGFYoAZldHxBUpInc-XuVUA",
+   "person": "yt:UCGFYoAZldHxBUpInc-XuVUA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCGFYoAZldHxBUpInc-XuVUA:q2MEe8PIREs",
+   "group": "yt:UCGFYoAZldHxBUpInc-XuVUA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=q2MEe8PIREs",
+    "channel_id": "UCGFYoAZldHxBUpInc-XuVUA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 138.6,
+    "orig_file": "raw/yt/UCGFYoAZldHxBUpInc-XuVUA/q2MEe8PIREs.f251.webm",
+    "video_id": "q2MEe8PIREs",
+    "start": 384.65,
+    "end": 399.85,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "ở trong nàì emácsĩ ầncá thái thì chon n ì an chỉ thấy m sẽ cómt ái ra thìẻ ch tr làêu cầu",
+   "expected_text": "ở trong nàì emácsĩ ầncá thái thì chon n ì an chỉ thấy m sẽ cómt ái ra thìẻ ch tr làêu cầu",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0016",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9361275887189093,
+      "nguong": 0.9049344062805176,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0001",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0050",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0001.wav",
+  "meta": {
+   "host_file": "yt_yZxeLY8evU8_s011",
+   "speaker": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "person": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg:yZxeLY8evU8",
+   "group": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=yZxeLY8evU8",
+    "channel_id": "UCXeQ5kUBh0ST3ttwvoDdVqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 119.5,
+    "orig_file": "raw/yt/UCXeQ5kUBh0ST3ttwvoDdVqg/yZxeLY8evU8.f251.webm",
+    "video_id": "yZxeLY8evU8",
+    "start": 2825.35,
+    "end": 2836.3,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "dấu hiệu dấu hiệu là khi các bạn cảm thấy rằng các bạn hùn hơi các bạn không nắm được thông tin của thị trường không biết lở khách hàng như thế nào không biết đối thủ như thế nào hoặc làm ít của chúng ta cũng biết làm gì đồi",
+   "expected_text": "dấu hiệu dấu hiệu là khi các bạn cảm thấy rằng các bạn hùn hơi các bạn không nắm được thông tin của thị trường không biết lở khách hàng như thế nào không biết đối thủ như thế nào hoặc làm ít của chúng ta cũng biết làm gì đồi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0050",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9195475667670938,
+      "nguong": 0.9019896388053894,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0002",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0068",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0002.wav",
+  "meta": {
+   "host_file": "yt_74bQ9TfNeLE_s019",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:74bQ9TfNeLE",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=74bQ9TfNeLE",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 118.0,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/74bQ9TfNeLE.f251-1.webm",
+    "video_id": "74bQ9TfNeLE",
+    "start": 278.85,
+    "end": 290.35,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "à phân tích cấu trúc đa nhốm là mu tri gờ rúp a a lát em gờ a mờ ga a đánh dô đánh giá chỉ số guy mình phương mô hình kết quả về mô hình nghiên nhân",
+   "expected_text": "à phân tích cấu trúc đa nhốm là mu tri gờ rúp a a lát em gờ a mờ ga a đánh dô đánh giá chỉ số guy mình phương mô hình kết quả về mô hình nghiên nhân",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0068",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 4.6,
+      "end": 5.04,
+      "diem": 0.8336672782897949,
+      "nguong": 0.5705944468686522,
+      "muc_do": "đáng ngờ"
+     },
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.1,
+      "end": 6.56,
+      "diem": 0.9022674560546875,
+      "nguong": 0.5705944468686522,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0003",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0087",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0003.wav",
+  "meta": {
+   "host_file": "yt_XmFhUMhaeNI_s030",
+   "speaker": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "person": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXvJu0l6eQlA0mlnY6smEIA:XmFhUMhaeNI",
+   "group": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=XmFhUMhaeNI",
+    "channel_id": "UCXvJu0l6eQlA0mlnY6smEIA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 90.0,
+    "orig_file": "raw/yt/UCXvJu0l6eQlA0mlnY6smEIA/XmFhUMhaeNI.f251-1.webm",
+    "video_id": "XmFhUMhaeNI",
+    "start": 3050.85,
+    "end": 3059.85,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "với thắm ung nời nó đến tất cả á ki tếc nhưng song này xong lại được tự được thấy tựi không được nhưng mà nó vẫn được",
+   "expected_text": "với thắm ung nời nó đến tất cả á ki tếc nhưng song này xong lại được tự được thấy tựi không được nhưng mà nó vẫn được",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0087",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9124258507649079,
+      "nguong": 0.9049344062805176,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0004",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0102",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0004.wav",
+  "meta": {
+   "host_file": "yt_WjHXiIYgfh4_s000",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:WjHXiIYgfh4",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=WjHXiIYgfh4",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 106.0,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/WjHXiIYgfh4.f251.webm",
+    "video_id": "WjHXiIYgfh4",
+    "start": 77.1,
+    "end": 82.85,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 1,
+   "orig_text": "nó bản nhà nó vẫn có trường hợp là không có ý nghĩa chứ làm sao mà nó có ý nghĩa được",
+   "expected_text": "nó bản nhà nó vẫn có trường hợp là không có ý nghĩa chứ làm sao mà nó có ý nghĩa được",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0102",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "ghep",
+      "lane": "P4",
+      "level2": "03_ghep_giong_that",
+      "pham_vi": "doan",
+      "start": 4.02,
+      "end": 4.52,
+      "diem": 0.9917574524879456,
+      "nguong": 0.9776570327025964,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0005",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0138",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0005.wav",
+  "meta": {
+   "host_file": "yt_yZxeLY8evU8_s003",
+   "speaker": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "person": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg:yZxeLY8evU8",
+   "group": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=yZxeLY8evU8",
+    "channel_id": "UCXeQ5kUBh0ST3ttwvoDdVqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 119.5,
+    "orig_file": "raw/yt/UCXeQ5kUBh0ST3ttwvoDdVqg/yZxeLY8evU8.f251.webm",
+    "video_id": "yZxeLY8evU8",
+    "start": 1757.9,
+    "end": 1776.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "án định ra những cái công việc cần phải làm rồi anh đện ra những cái bức tranh tổng thể là ở tầm nhìn của à tĩnh hải liệu trong những năm tới đây sẽ như thế nàn và các bước từ nay đến lúc đó chúng ta phải làm ra làm sao bắt đầu từ những cái gì thì phải nói là có cả nng cái khó khăn đếy là câu chuyệnđấy ban lãnh hạo",
+   "expected_text": "án định ra những cái công việc cần phải làm rồi anh đện ra những cái bức tranh tổng thể là ở tầm nhìn của à tĩnh hải liệu trong những năm tới đây sẽ như thế nàn và các bước từ nay đến lúc đó chúng ta phải làm ra làm sao bắt đầu từ những cái gì thì phải nói là có cả nng cái khó khăn đếy là câu chuyệnđấy ban lãnh hạo",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0138",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9074962978093244,
+      "nguong": 0.9019896388053894,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0006",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0144",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0006.wav",
+  "meta": {
+   "host_file": "yt_nj5Ejm92WW4_s025",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:nj5Ejm92WW4",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=nj5Ejm92WW4",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 116.9,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/nj5Ejm92WW4.f251.webm",
+    "video_id": "nj5Ejm92WW4",
+    "start": 814.05,
+    "end": 819.65,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "đúng hông nhưng mà bây giờ mình vô làại nèmình chọn cái hàng dưới này các bạn",
+   "expected_text": "đúng hông nhưng mà bây giờ mình vô làại nèmình chọn cái hàng dưới này các bạn",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0144",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.26,
+      "end": 4.3,
+      "diem": 0.8661077618598938,
+      "nguong": 0.2644295575040478,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0007",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0159",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0007.wav",
+  "meta": {
+   "host_file": "yt_yGusOtLjcmk_s035",
+   "speaker": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "person": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg:yGusOtLjcmk",
+   "group": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=yGusOtLjcmk",
+    "channel_id": "UCXeQ5kUBh0ST3ttwvoDdVqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "aac",
+    "bitrate": 128.1,
+    "orig_file": "raw/yt/UCXeQ5kUBh0ST3ttwvoDdVqg/yGusOtLjcmk.f140.m4a",
+    "video_id": "yGusOtLjcmk",
+    "start": 2768.15,
+    "end": 2785.4,
+    "kenh": "yt_aac140",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "à cái gì thứ ba tíc luận của cái bái đã chuyên quanh dương thì nói là chúng ta làm thương hiệu tức là phải kéo ểu còn giứt đơn vái hàng hay không thì chính là trẻ đ gện hàng làm cho ruên những cán hàng trên ở đây ới thì bác sĩ náy đùa coi",
+   "expected_text": "à cái gì thứ ba tíc luận của cái bái đã chuyên quanh dương thì nói là chúng ta làm thương hiệu tức là phải kéo ểu còn giứt đơn vái hàng hay không thì chính là trẻ đ gện hàng làm cho ruên những cán hàng trên ở đây ới thì bác sĩ náy đùa coi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0159",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9085431241382832,
+      "nguong": 0.9019896388053894,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0008",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0190",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0008.wav",
+  "meta": {
+   "host_file": "yt_JZYfB4koN58_s035",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:JZYfB4koN58",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=JZYfB4koN58",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 119.2,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/JZYfB4koN58.f251.webm",
+    "video_id": "JZYfB4koN58",
+    "start": 931.65,
+    "end": 949.4,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "thì các bạn thấy đây là cái ma trạm tôi muan giống như lại bình tìm nèy đúng không nhưng mà mình có thêm cái bê bê liu từ cái kết quả rì sờn này nữa đây mình run nó thì cái hệ số bê bê liu đó là không phẩy bốn sáu một một năm bảy năm đổ ra phần trăm là bốn mươi sáu phết mười một phần trăm lớn hơn năm phần trăm",
+   "expected_text": "thì các bạn thấy đây là cái ma trạm tôi muan giống như lại bình tìm nèy đúng không nhưng mà mình có thêm cái bê bê liu từ cái kết quả rì sờn này nữa đây mình run nó thì cái hệ số bê bê liu đó là không phẩy bốn sáu một một năm bảy năm đổ ra phần trăm là bốn mươi sáu phết mười một phần trăm lớn hơn năm phần trăm",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0190",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 4.44,
+      "end": 4.94,
+      "diem": 0.9066637754440308,
+      "nguong": 0.7583403588506789,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0009",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0204",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0009.wav",
+  "meta": {
+   "host_file": "yt_h8LdrloIf-k_s028",
+   "speaker": "yt:UCkzqlROtkF0dzYKnOYlwN7w",
+   "person": "yt:UCkzqlROtkF0dzYKnOYlwN7w",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCkzqlROtkF0dzYKnOYlwN7w:h8LdrloIf-k",
+   "group": "yt:UCkzqlROtkF0dzYKnOYlwN7w",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=h8LdrloIf-k",
+    "channel_id": "UCkzqlROtkF0dzYKnOYlwN7w",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 121.0,
+    "orig_file": "raw/yt/UCkzqlROtkF0dzYKnOYlwN7w/h8LdrloIf-k.f251.webm",
+    "video_id": "h8LdrloIf-k",
+    "start": 2672.95,
+    "end": 2690.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 3,
+   "orig_text": "ừ bảo bảo tôi chơi phát bác sĩ hxuống em i sơ ri ông thử nmà ông rôi tình chơi ran an mi sơ ri rồi nhưng mà hình như là phin bạn khác luôn hình như là cái lúc mà ba đường xuất hiện rồi đó kể từ ba đường xuất hiện ó tôi chơi xíu xong rồi tôi mộ luôn",
+   "expected_text": "ừ bảo bảo tôi chơi phát bác sĩ hxuống em i sơ ri ông thử nmà ông rôi tình chơi ran an mi sơ ri rồi nhưng mà hình như là phin bạn khác luôn hình như là cái lúc mà ba đường xuất hiện rồi đó kể từ ba đường xuất hiện ó tôi chơi xíu xong rồi tôi mộ luôn",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0204",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 1.52,
+      "end": 3.76,
+      "diem": 0.9974170923233032,
+      "nguong": 0.9113607831615583,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0010",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0220",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0010.wav",
+  "meta": {
+   "host_file": "yt_BOzJ9h2S350_s018",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:BOzJ9h2S350",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=BOzJ9h2S350",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 111.4,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/BOzJ9h2S350.f251-1.webm",
+    "video_id": "BOzJ9h2S350",
+    "start": 783.7,
+    "end": 796.65,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "ứng dụng của nó như thế nào thì tiìn pòng mục đích của các bạn trong cái lĩnh vực nghiên cứu của các bạn à chúc các bạn học tốt với phần mềm này rồi sêu đ à và đưừng quen hãy sấp rai đăng kí kênh của mình và chia sẻ vi đô này các bạn nhá chào các bạn",
+   "expected_text": "ứng dụng của nó như thế nào thì tiìn pòng mục đích của các bạn trong cái lĩnh vực nghiên cứu của các bạn à chúc các bạn học tốt với phần mềm này rồi sêu đ à và đưừng quen hãy sấp rai đăng kí kênh của mình và chia sẻ vi đô này các bạn nhá chào các bạn",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0220",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9075346029763762,
+      "nguong": 0.9049344062805176,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0011",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0221",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0011.wav",
+  "meta": {
+   "host_file": "yt_w0dDT4e0Rvw_s003",
+   "speaker": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "person": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXvJu0l6eQlA0mlnY6smEIA:w0dDT4e0Rvw",
+   "group": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=w0dDT4e0Rvw",
+    "channel_id": "UCXvJu0l6eQlA0mlnY6smEIA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 88.6,
+    "orig_file": "raw/yt/UCXvJu0l6eQlA0mlnY6smEIA/w0dDT4e0Rvw.f251.webm",
+    "video_id": "w0dDT4e0Rvw",
+    "start": 1046.15,
+    "end": 1059.6,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor",
+     "trim_speech_dense"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "khi đó thì ta nhận thấy rằng thế nếu mà ta có một cái cấu hình một một ba và ta có một cấu hình là một ba một thì hai cấu hình này đều được quy về chung một ấu hình là mtcấu hình một một ba",
+   "expected_text": "khi đó thì ta nhận thấy rằng thế nếu mà ta có một cái cấu hình một một ba và ta có một cấu hình là một ba một thì hai cấu hình này đều được quy về chung một ấu hình là mtcấu hình một một ba",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0221",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "nen",
+      "lane": "P3",
+      "level2": "02_nen_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9663856800915809,
+      "nguong": 0.932011604309082,
+      "muc_do": "vô hại"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0012",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0234",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0012.wav",
+  "meta": {
+   "host_file": "yt_ryKhGJfcb3c_s002",
+   "speaker": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "person": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXvJu0l6eQlA0mlnY6smEIA:ryKhGJfcb3c",
+   "group": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=ryKhGJfcb3c",
+    "channel_id": "UCXvJu0l6eQlA0mlnY6smEIA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 124.0,
+    "orig_file": "raw/yt/UCXvJu0l6eQlA0mlnY6smEIA/ryKhGJfcb3c.f251-1.webm",
+    "video_id": "ryKhGJfcb3c",
+    "start": 647.2,
+    "end": 659.35,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "tài thặt hoàn toàn được nốp lên sơ bơ nhá làm theo cách khác thì độ lên sơ bơ",
+   "expected_text": "tài thặt hoàn toàn được nốp lên sơ bơ nhá làm theo cách khác thì độ lên sơ bơ",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0234",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.62,
+      "end": 4.82,
+      "diem": 0.994226336479187,
+      "nguong": 0.8827517480599654,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0013",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0246",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0013.wav",
+  "meta": {
+   "host_file": "yt_ryKhGJfcb3c_s000",
+   "speaker": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "person": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXvJu0l6eQlA0mlnY6smEIA:ryKhGJfcb3c",
+   "group": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=ryKhGJfcb3c",
+    "channel_id": "UCXvJu0l6eQlA0mlnY6smEIA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 124.0,
+    "orig_file": "raw/yt/UCXvJu0l6eQlA0mlnY6smEIA/ryKhGJfcb3c.f251-1.webm",
+    "video_id": "ryKhGJfcb3c",
+    "start": 615.0,
+    "end": 629.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "thời gian chờ được không về nhà gồi tự cại lại không sao chép cốp cổtứ bàn rồi",
+   "expected_text": "thời gian chờ được không về nhà gồi tự cại lại không sao chép cốp cổtứ bàn rồi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0246",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.34,
+      "end": 4.22,
+      "diem": 0.9911494255065918,
+      "nguong": 0.9154448362803276,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0014",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0260",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0014.wav",
+  "meta": {
+   "host_file": "yt_8xmgkFnoSPY_s005",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:8xmgkFnoSPY",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=8xmgkFnoSPY",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 111.4,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/8xmgkFnoSPY.f251.webm",
+    "video_id": "8xmgkFnoSPY",
+    "start": 182.95,
+    "end": 196.2,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "vấn rồi ở đây mình sẽ sử dụng cái câu lịnh win sờ nếu như mà các bạn chưa cài đặt thì các bạn phải cài đặt nó ha ờ win ờ win sờ hai đối với những cái biến của mình luôn ờ",
+   "expected_text": "vấn rồi ở đây mình sẽ sử dụng cái câu lịnh win sờ nếu như mà các bạn chưa cài đặt thì các bạn phải cài đặt nó ha ờ win ờ win sờ hai đối với những cái biến của mình luôn ờ",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0260",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.96,
+      "end": 4.36,
+      "diem": 0.7852320671081543,
+      "nguong": 0.636132204611085,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0015",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0271",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0015.wav",
+  "meta": {
+   "host_file": "yt_q2MEe8PIREs_s008",
+   "speaker": "yt:UCGFYoAZldHxBUpInc-XuVUA",
+   "person": "yt:UCGFYoAZldHxBUpInc-XuVUA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCGFYoAZldHxBUpInc-XuVUA:q2MEe8PIREs",
+   "group": "yt:UCGFYoAZldHxBUpInc-XuVUA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=q2MEe8PIREs",
+    "channel_id": "UCGFYoAZldHxBUpInc-XuVUA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 138.6,
+    "orig_file": "raw/yt/UCGFYoAZldHxBUpInc-XuVUA/q2MEe8PIREs.f251.webm",
+    "video_id": "q2MEe8PIREs",
+    "start": 363.85,
+    "end": 374.6,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "c thế thì n nnchnhàn có thể gây ra tì ả sácn khác thì sẽây g ì phụ",
+   "expected_text": "c thế thì n nnchnhàn có thể gây ra tì ả sácn khác thì sẽây g ì phụ",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0271",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.972863981683838,
+      "nguong": 0.9049344062805176,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0016",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0278",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0016.wav",
+  "meta": {
+   "host_file": "yt_JE0g0UzIZVU_s002",
+   "speaker": "yt:UCkzqlROtkF0dzYKnOYlwN7w",
+   "person": "yt:UCkzqlROtkF0dzYKnOYlwN7w",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCkzqlROtkF0dzYKnOYlwN7w:JE0g0UzIZVU",
+   "group": "yt:UCkzqlROtkF0dzYKnOYlwN7w",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=JE0g0UzIZVU",
+    "channel_id": "UCkzqlROtkF0dzYKnOYlwN7w",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 123.1,
+    "orig_file": "raw/yt/UCkzqlROtkF0dzYKnOYlwN7w/JE0g0UzIZVU.f251.webm",
+    "video_id": "JE0g0UzIZVU",
+    "start": 556.95,
+    "end": 569.0,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "em lắp cái đầy vòng mày đèn hin quan đấy cgì đì mẹ sáng páy luôn p đì nhưncái đồu bùi đi cớp vậy ạchô pải cóc đêm vớ những cái đồi buùi cớp thề rôi nó kẹt đi",
+   "expected_text": "em lắp cái đầy vòng mày đèn hin quan đấy cgì đì mẹ sáng páy luôn p đì nhưncái đồu bùi đi cớp vậy ạchô pải cóc đêm vớ những cái đồi buùi cớp thề rôi nó kẹt đi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0278",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 9.86,
+      "end": 10.6,
+      "diem": 0.8992358446121216,
+      "nguong": 0.5645522016079452,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0017",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nen_toan_cuc_0129",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0017.wav",
+  "meta": {
+   "host_file": "yt_nj5Ejm92WW4_s033",
+   "speaker": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "person": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCCo3QfNjXnHSjBJVM70OgAQ:nj5Ejm92WW4",
+   "group": "yt:UCCo3QfNjXnHSjBJVM70OgAQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=nj5Ejm92WW4",
+    "channel_id": "UCCo3QfNjXnHSjBJVM70OgAQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 116.9,
+    "orig_file": "raw/yt/UCCo3QfNjXnHSjBJVM70OgAQ/nj5Ejm92WW4.f251.webm",
+    "video_id": "nj5Ejm92WW4",
+    "start": 967.85,
+    "end": 975.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "à không vhết một phần trăm bữa vì chỗ này là không vết không không một đổ ram phần trăm là không phếtmột phần trăm bên ni là không phần trăm không phần trăm mà không phần trăm luôn",
+   "expected_text": "à không vhết một phần trăm bữa vì chỗ này là không vết không không một đổ ram phần trăm là không phếtmột phần trăm bên ni là không phần trăm không phần trăm mà không phần trăm luôn",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nen_toan_cuc_0129",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nen_toan_cuc",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "nen",
+      "lane": "P3",
+      "level2": "02_nen_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9568633572692268,
+      "nguong": 0.932011604309082,
+      "muc_do": "vô hại"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   },
+   "kenh_meta": {
+    "khu_on_ung_dung": "WebRTC NS muc <= 2 ca tep (gia lap, quyet dinh 4 / 18: nhan 01)"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0018",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0285",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0018.wav",
+  "meta": {
+   "host_file": "yt_CYtfWqohGC0_s003",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:CYtfWqohGC0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=CYtfWqohGC0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 120.0,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/CYtfWqohGC0.f251.webm",
+    "video_id": "CYtfWqohGC0",
+    "start": 238.1,
+    "end": 247.2,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "là chức day ày này t âm tờ rồi thì sau nhót thời giansáu tháng hà hà đâu đâu đâu đithì hết hết nối",
+   "expected_text": "là chức day ày này t âm tờ rồi thì sau nhót thời giansáu tháng hà hà đâu đâu đâu đithì hết hết nối",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0285",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9573647345447163,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0019",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0287",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0019.wav",
+  "meta": {
+   "host_file": "yt_SbOhtU59gUo_s005",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:SbOhtU59gUo",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=SbOhtU59gUo",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 101.1,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/SbOhtU59gUo.f251.webm",
+    "video_id": "SbOhtU59gUo",
+    "start": 717.2,
+    "end": 730.3,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "thói quen ăn uống và chúng ta thấy là nó cũng giống như đồng thuận đông nam á tuy nhiên cấp một cái điểm khá là lý thú là họ thấy là ngoài tìđầu cao thì tư thấy nằm nghiên trái đầu cao và nghiên trái thì nó sẽ tốt hơn cho bệnh nhân cóc triệu chứng về đêm",
+   "expected_text": "thói quen ăn uống và chúng ta thấy là nó cũng giống như đồng thuận đông nam á tuy nhiên cấp một cái điểm khá là lý thú là họ thấy là ngoài tìđầu cao thì tư thấy nằm nghiên trái đầu cao và nghiên trái thì nó sẽ tốt hơn cho bệnh nhân cóc triệu chứng về đêm",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0287",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.86,
+      "end": 8.34,
+      "diem": 0.9897944927215576,
+      "nguong": 0.6034058715478765,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0020",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0296",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0020.wav",
+  "meta": {
+   "host_file": "yt_G7QA6jIEOUc_s009",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:G7QA6jIEOUc",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=G7QA6jIEOUc",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 119.7,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/G7QA6jIEOUc.f251.webm",
+    "video_id": "G7QA6jIEOUc",
+    "start": 261.65,
+    "end": 275.95,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": [
+     "trim_speech_dense"
+    ]
+   },
+   "fold": 0,
+   "orig_text": "cụ dương van quốc chín mươi chín tuổi hai dương tị bể chín mươi sáu tuổi ba cộ dương văn tự chín mươi tuổi bốn cộ dương thị tư",
+   "expected_text": "cụ dương van quốc chín mươi chín tuổi hai dương tị bể chín mươi sáu tuổi ba cộ dương văn tự chín mươi tuổi bốn cộ dương thị tư",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0296",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9056187189117857,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0021",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0299",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0021.wav",
+  "meta": {
+   "host_file": "yt_CYtfWqohGC0_s007",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:CYtfWqohGC0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=CYtfWqohGC0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 120.0,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/CYtfWqohGC0.f251.webm",
+    "video_id": "CYtfWqohGC0",
+    "start": 278.15,
+    "end": 286.3,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "tai máy ki con ccáu áu hỏi mọi người ời là lương lương n thần bếm đến thừ nhi quyết binhình",
+   "expected_text": "tai máy ki con ccáu áu hỏi mọi người ời là lương lương n thần bếm đến thừ nhi quyết binhình",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0299",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9171911481067911,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0022",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0314",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0022.wav",
+  "meta": {
+   "host_file": "yt_CYtfWqohGC0_s015",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:CYtfWqohGC0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=CYtfWqohGC0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 120.0,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/CYtfWqohGC0.f251.webm",
+    "video_id": "CYtfWqohGC0",
+    "start": 489.3,
+    "end": 500.65,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "đã có thể thấy nia là trong cái tổ chức ti tối với báo táo họ dươn ương thành phố vê vn ivì ý thời gian ội nghị nghị có nuồi cá mắt có những",
+   "expected_text": "đã có thể thấy nia là trong cái tổ chức ti tối với báo táo họ dươn ương thành phố vê vn ivì ý thời gian ội nghị nghị có nuồi cá mắt có những",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0314",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9282813927520048,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0023",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0322",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0023.wav",
+  "meta": {
+   "host_file": "yt_zS83R20n3Ko_s019",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:zS83R20n3Ko",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=zS83R20n3Ko",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 112.4,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/zS83R20n3Ko.f251-1.webm",
+    "video_id": "zS83R20n3Ko",
+    "start": 3246.05,
+    "end": 3254.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "bỏ được phân được là bệnh nhân dô các nhóm nguy cơ nào rồi thì chúng ta cứ áp vô cái bản này chúng ta chúng ta xử trí theo cái khuyến cáo ha",
+   "expected_text": "bỏ được phân được là bệnh nhân dô các nhóm nguy cơ nào rồi thì chúng ta cứ áp vô cái bản này chúng ta chúng ta xử trí theo cái khuyến cáo ha",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0322",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 0.96,
+      "end": 2.8,
+      "diem": 0.9979054927825928,
+      "nguong": 0.7030184370824208,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0024",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0326",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0024.wav",
+  "meta": {
+   "host_file": "yt_CYtfWqohGC0_s021",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:CYtfWqohGC0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=CYtfWqohGC0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 120.0,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/CYtfWqohGC0.f251.webm",
+    "video_id": "CYtfWqohGC0",
+    "start": 864.25,
+    "end": 871.5,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "nhưng rất don ađó là vai trà cquyết rên trên đến việc đ bổchúc hội nghịà trết t trn t ợpxinh han mạn sau nay hai hai hi",
+   "expected_text": "nhưng rất don ađó là vai trà cquyết rên trên đến việc đ bổchúc hội nghịà trết t trn t ợpxinh han mạn sau nay hai hai hi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0326",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9267079484316314,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0025",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0331",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0025.wav",
+  "meta": {
+   "host_file": "yt_kOzViqasOaA_s009",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:kOzViqasOaA",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=kOzViqasOaA",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 122.5,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/kOzViqasOaA.f251.webm",
+    "video_id": "kOzViqasOaA",
+    "start": 565.0,
+    "end": 576.55,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "tron đó hay họp với nhau do dịc sử dụẽ là i kêu đa gia cthống nhất nhất vi ay việc hiệt sức t hiện nay an thống nhất ất theo hai gá các cổi hợp đá để thhiện",
+   "expected_text": "tron đó hay họp với nhau do dịc sử dụẽ là i kêu đa gia cthống nhất nhất vi ay việc hiệt sức t hiện nay an thống nhất ất theo hai gá các cổi hợp đá để thhiện",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0331",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9046797279464014,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0026",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0338",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0026.wav",
+  "meta": {
+   "host_file": "yt_vZUwiwLof2A_s022",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:vZUwiwLof2A",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=vZUwiwLof2A",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 108.7,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/vZUwiwLof2A.f251.webm",
+    "video_id": "vZUwiwLof2A",
+    "start": 5445.1,
+    "end": 5462.35,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "thì vẫn sài in tê ca vê được nhưng mà ăn tê ca via sài đơn thuần cũng rất là nguy cơ dễ bị khán cho nên thường là nếu mà tê nô đã là hông vựn thì chúng ta phối hạp khai vươi hai anh lày với nhau là an toàn gả bịc nhân nhất tức là phát đồn mà an toàn đối với xi vi bê bây giờ là tê nô phu vi và ăn tê ca vi",
+   "expected_text": "thì vẫn sài in tê ca vê được nhưng mà ăn tê ca via sài đơn thuần cũng rất là nguy cơ dễ bị khán cho nên thường là nếu mà tê nô đã là hông vựn thì chúng ta phối hạp khai vươi hai anh lày với nhau là an toàn gả bịc nhân nhất tức là phát đồn mà an toàn đối với xi vi bê bây giờ là tê nô phu vi và ăn tê ca vi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0338",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 7.32,
+      "end": 8.56,
+      "diem": 0.9979427456855774,
+      "nguong": 0.9108857611732822,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 10.72,
+      "end": 12.9,
+      "diem": 0.9998011589050293,
+      "nguong": 0.9108857611732822,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0027",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0356",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0027.wav",
+  "meta": {
+   "host_file": "yt_X6Uzr1F83S0_s025",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:X6Uzr1F83S0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=X6Uzr1F83S0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 123.1,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/X6Uzr1F83S0.f251.webm",
+    "video_id": "X6Uzr1F83S0",
+    "start": 1445.4,
+    "end": 1454.65,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "nhưng mà tu ảy ả by thì trong trăm tám hai a a a ì đấy ấy y chúng ta côn an tà àhaii ưi mốt ốt t",
+   "expected_text": "nhưng mà tu ảy ả by thì trong trăm tám hai a a a ì đấy ấy y chúng ta côn an tà àhaii ưi mốt ốt t",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0356",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.905238046898792,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0028",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0366",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0028.wav",
+  "meta": {
+   "host_file": "yt_X6Uzr1F83S0_s021",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:X6Uzr1F83S0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=X6Uzr1F83S0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 123.1,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/X6Uzr1F83S0.f251.webm",
+    "video_id": "X6Uzr1F83S0",
+    "start": 1311.3,
+    "end": 1318.7,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "trong nhó đó ai tiêu t tt tẹo to đó là hô ô trou naimi tánhững những vị vị đao",
+   "expected_text": "trong nhó đó ai tiêu t tt tẹo to đó là hô ô trou naimi tánhững những vị vị đao",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0366",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9049335092883971,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0029",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0368",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0029.wav",
+  "meta": {
+   "host_file": "yt_CYtfWqohGC0_s006",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:CYtfWqohGC0",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=CYtfWqohGC0",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 120.0,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/CYtfWqohGC0.f251.webm",
+    "video_id": "CYtfWqohGC0",
+    "start": 266.05,
+    "end": 278.15,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "đọc an an hai hai này này nay tính đcác ác đi iểu iểu kinh thừa á khách hách hách tính t tôi tất tất cả à oô um và",
+   "expected_text": "đọc an an hai hai này này nay tính đcác ác đi iểu iểu kinh thừa á khách hách hách tính t tôi tất tất cả à oô um và",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0368",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9253121510506548,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0030",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0371",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0030.wav",
+  "meta": {
+   "host_file": "yt_w8PhSmMayI4_s022",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:w8PhSmMayI4",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=w8PhSmMayI4",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 109.3,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/w8PhSmMayI4.f251.webm",
+    "video_id": "w8PhSmMayI4",
+    "start": 5363.85,
+    "end": 5377.35,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "còn cái nhóm tên nô phô via thì kiểu nào cũng phải là ăn mo mái uống và cái chuyện sâu ăn này rất là quan trọng bởi vì nó ảnh hưởng tới khả năng hắt thu hút khrất là chiệu cái đồng nghiệp mình nhớ chứ đừng có coi thường cái chuyện mà uống núc ăn no nhan nhất là đi với nhóm tên nô phô viên",
+   "expected_text": "còn cái nhóm tên nô phô via thì kiểu nào cũng phải là ăn mo mái uống và cái chuyện sâu ăn này rất là quan trọng bởi vì nó ảnh hưởng tới khả năng hắt thu hút khrất là chiệu cái đồng nghiệp mình nhớ chứ đừng có coi thường cái chuyện mà uống núc ăn no nhan nhất là đi với nhóm tên nô phô viên",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0371",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.34,
+      "end": 2.98,
+      "diem": 0.9829943776130676,
+      "nguong": 0.862075049317783,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 7.64,
+      "end": 9.02,
+      "diem": 0.9936090707778931,
+      "nguong": 0.862075049317783,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0031",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0372",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0031.wav",
+  "meta": {
+   "host_file": "yt_w8PhSmMayI4_s026",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:w8PhSmMayI4",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=w8PhSmMayI4",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 109.3,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/w8PhSmMayI4.f251.webm",
+    "video_id": "w8PhSmMayI4",
+    "start": 6261.5,
+    "end": 6267.7,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "rồi bây giờ còn một chuyện nữa là uống mãi đã đời rồi thì bệnh nhân cũng như bác sĩ cũng phải",
+   "expected_text": "rồi bây giờ còn một chuyện nữa là uống mãi đã đời rồi thì bệnh nhân cũng như bác sĩ cũng phải",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0372",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.927054077516213,
+      "nguong": 0.9019896388053894,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0032",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0374",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0032.wav",
+  "meta": {
+   "host_file": "yt_vZUwiwLof2A_s026",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:vZUwiwLof2A",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=vZUwiwLof2A",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 108.7,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/vZUwiwLof2A.f251.webm",
+    "video_id": "vZUwiwLof2A",
+    "start": 5860.75,
+    "end": 5869.9,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "và hai cái này là cán nguyên kháng thể cho nên phải tiêm bấc ở vị trí xa nhau đó là nguyên tắc rồi ha nhưng chắt quý đồng nghiệp cũng biết ở việt nam mình thì người trưởng thành làm gì có hát bê i rê đâu mà chích",
+   "expected_text": "và hai cái này là cán nguyên kháng thể cho nên phải tiêm bấc ở vị trí xa nhau đó là nguyên tắc rồi ha nhưng chắt quý đồng nghiệp cũng biết ở việt nam mình thì người trưởng thành làm gì có hát bê i rê đâu mà chích",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0374",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.72,
+      "end": 7.3,
+      "diem": 0.9783391356468201,
+      "nguong": 0.7449505089245247,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0033",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0375",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0033.wav",
+  "meta": {
+   "host_file": "yt_kOzViqasOaA_s022",
+   "speaker": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "person": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCW1dR990N24-wbq2yrM4dqg:kOzViqasOaA",
+   "group": "yt:UCW1dR990N24-wbq2yrM4dqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=kOzViqasOaA",
+    "channel_id": "UCW1dR990N24-wbq2yrM4dqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 122.5,
+    "orig_file": "raw/yt/UCW1dR990N24-wbq2yrM4dqg/kOzViqasOaA.f251.webm",
+    "video_id": "kOzViqasOaA",
+    "start": 961.65,
+    "end": 975.95,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "hai ppó qà tịch tch h và bà hn tủ viêa iên n văn hẳn cúc hội nghì dự dự iến yến răng đắn tác tác các thường trựctrực hội đồng ài vương hành thành mố trong lãi tộc gần tân nhất nhất",
+   "expected_text": "hai ppó qà tịch tch h và bà hn tủ viêa iên n văn hẳn cúc hội nghì dự dự iến yến răng đắn tác tác các thường trựctrực hội đồng ài vương hành thành mố trong lãi tộc gần tân nhất nhất",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0375",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9062531722667749,
+      "nguong": 0.9033665657043457,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0034",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0393",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0034.wav",
+  "meta": {
+   "host_file": "yt_9SQMvJCqjYM_s037",
+   "speaker": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "person": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXvJu0l6eQlA0mlnY6smEIA:9SQMvJCqjYM",
+   "group": "yt:UCXvJu0l6eQlA0mlnY6smEIA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=9SQMvJCqjYM",
+    "channel_id": "UCXvJu0l6eQlA0mlnY6smEIA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 86.7,
+    "orig_file": "raw/yt/UCXvJu0l6eQlA0mlnY6smEIA/9SQMvJCqjYM.f251.webm",
+    "video_id": "9SQMvJCqjYM",
+    "start": 5441.3,
+    "end": 5453.45,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor",
+     "trim_speech_dense"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "đấynhư thầy hay chiêu các bạn à khi đi học đó là ànó rất vừa sức với chuyên gia của ữ là do phải phải xóa đi",
+   "expected_text": "đấynhư thầy hay chiêu các bạn à khi đi học đó là ànó rất vừa sức với chuyên gia của ữ là do phải phải xóa đi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0393",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9199188261005308,
+      "nguong": 0.9049344062805176,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0035",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0403",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0035.wav",
+  "meta": {
+   "host_file": "yt_zS83R20n3Ko_s033",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:zS83R20n3Ko",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=zS83R20n3Ko",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 112.4,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/zS83R20n3Ko.f251-1.webm",
+    "video_id": "zS83R20n3Ko",
+    "start": 4905.5,
+    "end": 4915.95,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "tức là nó là tét nhanh cho nên đương nhiên rồi rẻ tiền hơn rẻ thì ìn như là theo mình biết là khoảng trăm hay bao nhiêu đó tức là nó cũng xin xêm với cái tiền xét nghiệm một cái mẫu e li xe thôi",
+   "expected_text": "tức là nó là tét nhanh cho nên đương nhiên rồi rẻ tiền hơn rẻ thì ìn như là theo mình biết là khoảng trăm hay bao nhiêu đó tức là nó cũng xin xêm với cái tiền xét nghiệm một cái mẫu e li xe thôi",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0403",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.24,
+      "end": 4.84,
+      "diem": 0.9992533922195435,
+      "nguong": 0.7906815531014998,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0036",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nguyen_ban_0406",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0036.wav",
+  "meta": {
+   "host_file": "yt_iMgprwJunZk_s035",
+   "speaker": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "person": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCz7HiR3m06mO8r8hiAjfqYQ:iMgprwJunZk",
+   "group": "yt:UCz7HiR3m06mO8r8hiAjfqYQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=iMgprwJunZk",
+    "channel_id": "UCz7HiR3m06mO8r8hiAjfqYQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 99.6,
+    "orig_file": "raw/yt/UCz7HiR3m06mO8r8hiAjfqYQ/iMgprwJunZk.f251.webm",
+    "video_id": "iMgprwJunZk",
+    "start": 8663.35,
+    "end": 8678.35,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "thì nó sẽ có cái tác dụng ức chế cái con này là tại vì khi nó ức chế cái man chuyển á tức tai tại vì chúng ta nghĩ là khi nức chế cái man chuyển thì cái thụ thể cái man chuyển đó nó nó tự do nó tự do thành thử ra cái con này nó dvô nhiều hơn nhưng mà người ta thấy thấy thấy khổng phải",
+   "expected_text": "thì nó sẽ có cái tác dụng ức chế cái con này là tại vì khi nó ức chế cái man chuyển á tức tai tại vì chúng ta nghĩ là khi nức chế cái man chuyển thì cái thụ thể cái man chuyển đó nó nó tự do nó tự do thành thử ra cái con này nó dvô nhiều hơn nhưng mà người ta thấy thấy thấy khổng phải",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nguyen_ban_0406",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 11.78,
+      "end": 12.32,
+      "diem": 0.9927535653114319,
+      "nguong": 0.6645563947116584,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0037",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nen_toan_cuc_0164",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0037.wav",
+  "meta": {
+   "host_file": "yt_b2xne3kP14o_s010",
+   "speaker": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "person": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg:b2xne3kP14o",
+   "group": "yt:UCXeQ5kUBh0ST3ttwvoDdVqg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=b2xne3kP14o",
+    "channel_id": "UCXeQ5kUBh0ST3ttwvoDdVqg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 105.5,
+    "orig_file": "raw/yt/UCXeQ5kUBh0ST3ttwvoDdVqg/b2xne3kP14o.f251.webm",
+    "video_id": "b2xne3kP14o",
+    "start": 1988.25,
+    "end": 2003.65,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 0,
+   "orig_text": "gọi là không được đào tạo nguồn nhân lực không có kinh nghiệm mà phải là nguồn nhân lực chất lượng cao và có những cái cách để chúng ta phát huy tối đa sức mạnh của nguồn nhân lực chúng ta cứ nghĩ rằng là người lao động người ta chỉ có năng lực rừng đó và chúng ta chỉ có năng lực từng đó nhưng trên thực tế thì không phải vậy",
+   "expected_text": "gọi là không được đào tạo nguồn nhân lực không có kinh nghiệm mà phải là nguồn nhân lực chất lượng cao và có những cái cách để chúng ta phát huy tối đa sức mạnh của nguồn nhân lực chúng ta cứ nghĩ rằng là người lao động người ta chỉ có năng lực rừng đó và chúng ta chỉ có năng lực từng đó nhưng trên thực tế thì không phải vậy",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nen_toan_cuc_0164",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nen_toan_cuc",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 4.82,
+      "end": 8.66,
+      "diem": 0.985366940498352,
+      "nguong": 0.6760393113261032,
+      "muc_do": "đáng ngờ"
+     },
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 8.8,
+      "end": 9.3,
+      "diem": 0.9456455707550049,
+      "nguong": 0.6760393113261032,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   },
+   "kenh_meta": {
+    "khu_on_ung_dung": "WebRTC NS muc <= 2 ca tep (gia lap, quyet dinh 4 / 18: nhan 01)"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0038",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapevi_nen_toan_cuc_0186",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0038.wav",
+  "meta": {
+   "host_file": "yt_G106p5A_0nE_s025",
+   "speaker": "yt:UCAd__HpYO1As5vHX5XhZSCg",
+   "person": "yt:UCAd__HpYO1As5vHX5XhZSCg",
+   "source": "yt",
+   "lang": "vi",
+   "recording": "yt:UCAd__HpYO1As5vHX5XhZSCg:G106p5A_0nE",
+   "group": "yt:UCAd__HpYO1As5vHX5XhZSCg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=G106p5A_0nE",
+    "channel_id": "UCAd__HpYO1As5vHX5XhZSCg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 98.7,
+    "orig_file": "raw/yt/UCAd__HpYO1As5vHX5XhZSCg/G106p5A_0nE.f251.webm",
+    "video_id": "G106p5A_0nE",
+    "start": 2812.25,
+    "end": 2825.45,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 0,
+   "orig_text": "thiết kế kên tố đừng mà lớp trên chín thắm năm lớp dưới mười hai chấm năm mà con đợp bếấdạ có thể ltrên chín trắm năm dưới vị trín hằng trên mười hai chấm năm dưới mười chín n con chín chắm nă mơi hai mn tấm năm sẽ được hập lý ấm độ",
+   "expected_text": "thiết kế kên tố đừng mà lớp trên chín thắm năm lớp dưới mười hai chấm năm mà con đợp bếấdạ có thể ltrên chín trắm năm dưới vị trín hằng trên mười hai chấm năm dưới mười chín n con chín chắm nă mơi hai mn tấm năm sẽ được hập lý ấm độ",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapevi_nen_toan_cuc_0186",
+    "bo_goc": "scrapevi",
+    "kieu_goc": "nen_toan_cuc",
+    "fold": 4,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "ghep",
+      "lane": "P4",
+      "level2": "03_ghep_giong_that",
+      "pham_vi": "doan",
+      "start": 6.36,
+      "end": 6.86,
+      "diem": 0.9936705231666565,
+      "nguong": 0.9934799412056672,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   },
+   "kenh_meta": {
+    "khu_on_ung_dung": "WebRTC NS muc <= 2 ca tep (gia lap, quyet dinh 4 / 18: nhan 01)"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0039",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0005",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0039.wav",
+  "meta": {
+   "host_file": "yt_WqvQvCTG3BI_s006",
+   "speaker": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "person": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ:WqvQvCTG3BI",
+   "group": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=WqvQvCTG3BI",
+    "channel_id": "UC7_X0WkMtkWzaVUKF-PRBNQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 92.6,
+    "orig_file": "raw/yt/UC7_X0WkMtkWzaVUKF-PRBNQ/WqvQvCTG3BI.f251-20.webm",
+    "video_id": "WqvQvCTG3BI",
+    "start": 771.85,
+    "end": 788.45,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 4,
+   "orig_text": "any like this is going to be a long term if you're loking to get porting done the next few months i don't think we should do spend time on this right now oh as you and i have chatted before disguss that i think a",
+   "expected_text": "any like this is going to be a long term if you're loking to get porting done the next few months i don't think we should do spend time on this right now oh as you and i have chatted before disguss that i think a",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0005",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "ghep",
+      "lane": "P4",
+      "level2": "03_ghep_giong_that",
+      "pham_vi": "doan",
+      "start": 6.55,
+      "end": 9.85,
+      "diem": 0.9950270056724548,
+      "nguong": 0.9680867072316691,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0040",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0038",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0040.wav",
+  "meta": {
+   "host_file": "fosdem_2024_ub5230_fosdem-2024-1793-k8gb-meets-cluster-api_s015",
+   "speaker": "fosdem:fosdem:2024/ub5230",
+   "person": "fosdem:fosdem:2024/ub5230",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/ub5230:fosdem:2024/ub5230/fosdem-2024-1793-k8gb-meets-cluster-api",
+   "group": "fosdem:fosdem:2024/ub5230",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/ub5230/fosdem-2024-1793-k8gb-meets-cluster-api.av1.webm",
+    "channel_id": "fosdem:2024/ub5230",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 58.8,
+    "orig_file": "raw/fosdem/fosdem_2024_ub5230/fosdem_2024_ub5230_fosdem_2024_1793_k8gb_meets_cluster_api.webm",
+    "video_id": "fosdem:2024/ub5230/fosdem-2024-1793-k8gb-meets-cluster-api",
+    "start": 464.35,
+    "end": 480.7,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 0,
+   "orig_text": "existing clusters so how it is it works it has that is i said at least four four controrrs these are the complances ar controors and i'm in free of them are almost the same the corp whoch trubin conso plain will be",
+   "expected_text": "existing clusters so how it is it works it has that is i said at least four four controrrs these are the complances ar controors and i'm in free of them are almost the same the corp whoch trubin conso plain will be",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0038",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 13.98,
+      "end": 14.72,
+      "diem": 0.9926089644432068,
+      "nguong": 0.8190128352831099,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0041",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0071",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0041.wav",
+  "meta": {
+   "host_file": "yt_0qqt9Fx3kZY_s037",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:0qqt9Fx3kZY",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=0qqt9Fx3kZY",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 100.9,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/0qqt9Fx3kZY.f251.webm",
+    "video_id": "0qqt9Fx3kZY",
+    "start": 865.4,
+    "end": 878.65,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "there ar some cans will bat out for them so they have an unasion hand and an we put that together in pastyure as we can disee e mlossitogate that bold process put together eter alex imay now them have that hard ganst meim i mean",
+   "expected_text": "there ar some cans will bat out for them so they have an unasion hand and an we put that together in pastyure as we can disee e mlossitogate that bold process put together eter alex imay now them have that hard ganst meim i mean",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0071",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 10.56,
+      "end": 11.38,
+      "diem": 0.9383575320243835,
+      "nguong": 0.3927933897166599,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 11.44,
+      "end": 12.64,
+      "diem": 0.9592074155807495,
+      "nguong": 0.3927933897166599,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0042",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0084",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0042.wav",
+  "meta": {
+   "host_file": "yt_coWtNXHc_fQ_s016",
+   "speaker": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "person": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC5JBtmoz7ePk-33ZHimGiDQ:coWtNXHc_fQ",
+   "group": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=coWtNXHc_fQ",
+    "channel_id": "UC5JBtmoz7ePk-33ZHimGiDQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 105.4,
+    "orig_file": "raw/yt/UC5JBtmoz7ePk-33ZHimGiDQ/coWtNXHc_fQ.f251-12.webm",
+    "video_id": "coWtNXHc_fQ",
+    "start": 686.15,
+    "end": 703.95,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 1,
+   "orig_text": "offer it as an option that administroduce can enable and and i've been running with content security policy enabled now and finding it very positive so great great result defend against a dire class of security bal nobilities",
+   "expected_text": "offer it as an option that administroduce can enable and and i've been running with content security policy enabled now and finding it very positive so great great result defend against a dire class of security bal nobilities",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0084",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 9.22,
+      "end": 11.3,
+      "diem": 0.9743444919586182,
+      "nguong": 0.36831329837217214,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0043",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0086",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0043.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h2213_fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-th_s027",
+   "speaker": "fosdem:fosdem:2024/h2213",
+   "person": "fosdem:fosdem:2024/h2213",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h2213:fosdem:2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all",
+   "group": "fosdem:fosdem:2024/h2213",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all.av1.webm",
+    "channel_id": "fosdem:2024/h2213",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.4,
+    "orig_file": "raw/fosdem/fosdem_2024_h2213/fosdem_2024_h2213_fosdem_2024_1831_cristal_a_new_wiki_ui_to_rule_them_all.webm",
+    "video_id": "fosdem:2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all",
+    "start": 1195.95,
+    "end": 1201.4,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "of compenence like a supporting react or angulor set rust real interesting work",
+   "expected_text": "of compenence like a supporting react or angulor set rust real interesting work",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0086",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.54,
+      "end": 4.26,
+      "diem": 0.9181424975395203,
+      "nguong": 0.4247616328603138,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0044",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0094",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0044.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1301_fosdem-2024-1683-who-s-testing-the-tests-mutation_s032",
+   "speaker": "fosdem:fosdem:2024/h1301",
+   "person": "fosdem:fosdem:2024/h1301",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1301:fosdem:2024/h1301/fosdem-2024-1683-who-s-testing-the-tests-mutation-testing-with-strykerjs",
+   "group": "fosdem:fosdem:2024/h1301",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1301/fosdem-2024-1683-who-s-testing-the-tests-mutation-testing-with-strykerjs.av1.webm",
+    "channel_id": "fosdem:2024/h1301",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 59.5,
+    "orig_file": "raw/fosdem/fosdem_2024_h1301/fosdem_2024_h1301_fosdem_2024_1683_who_s_testing_the_tests_mutation_testing_with.webm",
+    "video_id": "fosdem:2024/h1301/fosdem-2024-1683-who-s-testing-the-tests-mutation-testing-with-strykerjs",
+    "start": 1378.05,
+    "end": 1395.4,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "person i ye youn you yuras onbus ye and inow wor oor so tspecific uestion about teu do we stop numberous not yet actually and thetheres something that we want to look in as well",
+   "expected_text": "person i ye youn you yuras onbus ye and inow wor oor so tspecific uestion about teu do we stop numberous not yet actually and thetheres something that we want to look in as well",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0094",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 0.58,
+      "end": 5.38,
+      "diem": 0.9998999834060669,
+      "nguong": 0.3641880558211927,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.56,
+      "end": 9.08,
+      "diem": 0.99489426612854,
+      "nguong": 0.3641880558211927,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0045",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0101",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0045.wav",
+  "meta": {
+   "host_file": "fosdem_2024_ub2147_fosdem-2024-1747-openstack-cluster-installer-aka_s034",
+   "speaker": "fosdem:fosdem:2024/ub2147",
+   "person": "fosdem:fosdem:2024/ub2147",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/ub2147:fosdem:2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments",
+   "group": "fosdem:fosdem:2024/ub2147",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments.av1.webm",
+    "channel_id": "fosdem:2024/ub2147",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.8,
+    "orig_file": "raw/fosdem/fosdem_2024_ub2147/fosdem_2024_ub2147_fosdem_2024_1747_openstack_cluster_installer_aka_oci_the_debi.webm",
+    "video_id": "fosdem:2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments",
+    "start": 1165.1,
+    "end": 1180.05,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "a halfiter abit a fral where ispoon thirty eight ms just four open stack and nine more where i have if yet twelve speech environment so that you can reproduce at home",
+   "expected_text": "a halfiter abit a fral where ispoon thirty eight ms just four open stack and nine more where i have if yet twelve speech environment so that you can reproduce at home",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0101",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9240157279272838,
+      "nguong": 0.8578969240188599,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0046",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0126",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0046.wav",
+  "meta": {
+   "host_file": "yt_GTzQQMoZhaA_s037",
+   "speaker": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "person": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCORqXk1ZV44MOwpCorAROyQ:GTzQQMoZhaA",
+   "group": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=GTzQQMoZhaA",
+    "channel_id": "UCORqXk1ZV44MOwpCorAROyQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 111.3,
+    "orig_file": "raw/yt/UCORqXk1ZV44MOwpCorAROyQ/GTzQQMoZhaA.f251.webm",
+    "video_id": "GTzQQMoZhaA",
+    "start": 2589.6,
+    "end": 2598.6,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "all righ akate it is alv in the share thank you so much fait thatas adasitated um",
+   "expected_text": "all righ akate it is alv in the share thank you so much fait thatas adasitated um",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0126",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.14,
+      "end": 8.7,
+      "diem": 0.9944308400154114,
+      "nguong": 0.5370456346284901,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0047",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0140",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0047.wav",
+  "meta": {
+   "host_file": "fosdem_2024_ua2118_fosdem-2024-1761-how-the-kubernetes-community-is_s015",
+   "speaker": "fosdem:fosdem:2024/ua2118",
+   "person": "fosdem:fosdem:2024/ua2118",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/ua2118:fosdem:2024/ua2118/fosdem-2024-1761-how-the-kubernetes-community-is-improving-kubernetes-for-hpc-ai-ml-workloads",
+   "group": "fosdem:fosdem:2024/ua2118",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/ua2118/fosdem-2024-1761-how-the-kubernetes-community-is-improving-kubernetes-for-hpc-ai-ml-workloads.av1.webm",
+    "channel_id": "fosdem:2024/ua2118",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 66.8,
+    "orig_file": "raw/fosdem/fosdem_2024_ua2118/fosdem_2024_ua2118_fosdem_2024_1761_how_the_kubernetes_community_is_improving_ku.webm",
+    "video_id": "fosdem:2024/ua2118/fosdem-2024-1761-how-the-kubernetes-community-is-improving-kubernetes-for-hpc-ai-ml-workloads",
+    "start": 361.6,
+    "end": 377.55,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "generally i don't recommend peopling learning stuff that people like a unicorn is actually it's more popular in spart community it's trying to bring the yarn scheduler to a cubernettis in it by replacing or by adding a separate scheduler",
+   "expected_text": "generally i don't recommend peopling learning stuff that people like a unicorn is actually it's more popular in spart community it's trying to bring the yarn scheduler to a cubernettis in it by replacing or by adding a separate scheduler",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0140",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "ghep",
+      "lane": "P4",
+      "level2": "03_ghep_giong_that",
+      "pham_vi": "doan",
+      "start": 1.76,
+      "end": 2.26,
+      "diem": 0.99663245677948,
+      "nguong": 0.9657629316745262,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0048",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0161",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0048.wav",
+  "meta": {
+   "host_file": "yt_pC2aklReQZU_s010",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:pC2aklReQZU",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=pC2aklReQZU",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 104.8,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/pC2aklReQZU.f251.webm",
+    "video_id": "pC2aklReQZU",
+    "start": 259.1,
+    "end": 275.4,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "is there a second i cant cergun ah like to take a vote on to to accept those all in favor say i a ay a are there any naes",
+   "expected_text": "is there a second i cant cergun ah like to take a vote on to to accept those all in favor say i a ay a are there any naes",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0161",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "ghep",
+      "lane": "P4",
+      "level2": "03_ghep_giong_that",
+      "pham_vi": "doan",
+      "start": 4.74,
+      "end": 5.24,
+      "diem": 0.9909505248069763,
+      "nguong": 0.9670386044436423,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 13.12,
+      "end": 14.76,
+      "diem": 0.9844465255737305,
+      "nguong": 0.4723581907168252,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3",
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0049",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0166",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0049.wav",
+  "meta": {
+   "host_file": "yt_zlqzoyNWASI_s015",
+   "speaker": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "person": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCEfG-y0cHtoAV6RVe9vntSA:zlqzoyNWASI",
+   "group": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=zlqzoyNWASI",
+    "channel_id": "UCEfG-y0cHtoAV6RVe9vntSA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 98.6,
+    "orig_file": "raw/yt/UCEfG-y0cHtoAV6RVe9vntSA/zlqzoyNWASI.f251.webm",
+    "video_id": "zlqzoyNWASI",
+    "start": 982.85,
+    "end": 998.45,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "say o tats yet wellem as it yould be asked y brababout oh i'll make a most rule pruf the purchase of six harwine teams were whole of six hundred sixty ollars",
+   "expected_text": "say o tats yet wellem as it yould be asked y brababout oh i'll make a most rule pruf the purchase of six harwine teams were whole of six hundred sixty ollars",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0166",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 0.34,
+      "end": 1.42,
+      "diem": 0.9970547556877136,
+      "nguong": 0.49154207052927545,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0050",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0195",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0050.wav",
+  "meta": {
+   "host_file": "yt_Uw4Mb5R6aqM_s035",
+   "speaker": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "person": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCEfG-y0cHtoAV6RVe9vntSA:Uw4Mb5R6aqM",
+   "group": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=Uw4Mb5R6aqM",
+    "channel_id": "UCEfG-y0cHtoAV6RVe9vntSA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 133.3,
+    "orig_file": "raw/yt/UCEfG-y0cHtoAV6RVe9vntSA/Uw4Mb5R6aqM.f251.webm",
+    "video_id": "Uw4Mb5R6aqM",
+    "start": 3595.65,
+    "end": 3603.1,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "searchwor an application with delopolv district justice who granted that and then we than served",
+   "expected_text": "searchwor an application with delopolv district justice who granted that and then we than served",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0195",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "nen",
+      "lane": "P3",
+      "level2": "02_nen_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9613184905274983,
+      "nguong": 0.9153830409049988,
+      "muc_do": "vô hại"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0051",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0201",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0051.wav",
+  "meta": {
+   "host_file": "yt_AEXpMd9gOgs_s008",
+   "speaker": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "person": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCEfG-y0cHtoAV6RVe9vntSA:AEXpMd9gOgs",
+   "group": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=AEXpMd9gOgs",
+    "channel_id": "UCEfG-y0cHtoAV6RVe9vntSA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 127.9,
+    "orig_file": "raw/yt/UCEfG-y0cHtoAV6RVe9vntSA/AEXpMd9gOgs.f251.webm",
+    "video_id": "AEXpMd9gOgs",
+    "start": 2596.4,
+    "end": 2607.45,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "on i offers closures amonday may twenty twithmen mor ter they closed as well as june first through the fifth of drumpication printers",
+   "expected_text": "on i offers closures amonday may twenty twithmen mor ter they closed as well as june first through the fifth of drumpication printers",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0201",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 9.86,
+      "end": 10.75,
+      "diem": 0.9958042502403259,
+      "nguong": 0.3596669542018528,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0052",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0202",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0052.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1302_fosdem-2024-2419-17-year-journey-of-the-mozilla-s_s001",
+   "speaker": "fosdem:fosdem:2024/h1302",
+   "person": "fosdem:fosdem:2024/h1302",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1302:fosdem:2024/h1302/fosdem-2024-2419-17-year-journey-of-the-mozilla-support-platform-its-community",
+   "group": "fosdem:fosdem:2024/h1302",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1302/fosdem-2024-2419-17-year-journey-of-the-mozilla-support-platform-its-community.av1.webm",
+    "channel_id": "fosdem:2024/h1302",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 62.3,
+    "orig_file": "raw/fosdem/fosdem_2024_h1302/fosdem_2024_h1302_fosdem_2024_2419_17_year_journey_of_the_mozilla_support_platfo.webm",
+    "video_id": "fosdem:2024/h1302/fosdem-2024-2419-17-year-journey-of-the-mozilla-support-platform-its-community",
+    "start": 70.4,
+    "end": 84.5,
+    "kenh": "fosdem_opus",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "about how it came about but i needther dig into our aircive like our bluck aircive to a cut off like fint out not exactly the start of the mosila siport lap form it that time ah but before",
+   "expected_text": "about how it came about but i needther dig into our aircive like our bluck aircive to a cut off like fint out not exactly the start of the mosila siport lap form it that time ah but before",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0202",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.7,
+      "end": 7.3,
+      "diem": 0.9429291486740112,
+      "nguong": 0.45178184773909336,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0053",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0204",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0053.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1302_fosdem-2024-3061-packaging-bazel-and-bazel-based-_s031",
+   "speaker": "fosdem:fosdem:2024/h1302",
+   "person": "fosdem:fosdem:2024/h1302",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1302:fosdem:2024/h1302/fosdem-2024-3061-packaging-bazel-and-bazel-based-packages",
+   "group": "fosdem:fosdem:2024/h1302",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1302/fosdem-2024-3061-packaging-bazel-and-bazel-based-packages.av1.webm",
+    "channel_id": "fosdem:2024/h1302",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 59.5,
+    "orig_file": "raw/fosdem/fosdem_2024_h1302/fosdem_2024_h1302_fosdem_2024_3061_packaging_bazel_and_bazel_based_packages.webm",
+    "video_id": "fosdem:2024/h1302/fosdem-2024-3061-packaging-bazel-and-bazel-based-packages",
+    "start": 1011.6,
+    "end": 1023.75,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "and that creates a fulder that basil can use to bead curricly with a different version he a",
+   "expected_text": "and that creates a fulder that basil can use to bead curricly with a different version he a",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0204",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 7.64,
+      "end": 8.88,
+      "diem": 0.7588385939598083,
+      "nguong": 0.3946460753586665,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 9.14,
+      "end": 11.36,
+      "diem": 0.9957612156867981,
+      "nguong": 0.3946460753586665,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0054",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0208",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0054.wav",
+  "meta": {
+   "host_file": "yt_NWVc_9NJoh8_s029",
+   "speaker": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "person": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ:NWVc_9NJoh8",
+   "group": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=NWVc_9NJoh8",
+    "channel_id": "UC7_X0WkMtkWzaVUKF-PRBNQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 95.2,
+    "orig_file": "raw/yt/UC7_X0WkMtkWzaVUKF-PRBNQ/NWVc_9NJoh8.f251-20.webm",
+    "video_id": "NWVc_9NJoh8",
+    "start": 2193.45,
+    "end": 2207.95,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "e m ambrana project ah i think that essentially amean what re ye ah what we have in in different projects just s ther t c just as er has a common don that",
+   "expected_text": "e m ambrana project ah i think that essentially amean what re ye ah what we have in in different projects just s ther t c just as er has a common don that",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0208",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9076907066292018,
+      "nguong": 0.8949756622314453,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0055",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0209",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0055.wav",
+  "meta": {
+   "host_file": "yt_7Q7eBxmuEsQ_s029",
+   "speaker": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "person": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCORqXk1ZV44MOwpCorAROyQ:7Q7eBxmuEsQ",
+   "group": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=7Q7eBxmuEsQ",
+    "channel_id": "UCORqXk1ZV44MOwpCorAROyQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 114.6,
+    "orig_file": "raw/yt/UCORqXk1ZV44MOwpCorAROyQ/7Q7eBxmuEsQ.f251.webm",
+    "video_id": "7Q7eBxmuEsQ",
+    "start": 778.05,
+    "end": 795.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "and i was a given given to look at and think about but being able to just have the whole topic a in front of me led me to delve into what i was personally interested in and made me one to discover more about it",
+   "expected_text": "and i was a given given to look at and think about but being able to just have the whole topic a in front of me led me to delve into what i was personally interested in and made me one to discover more about it",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0209",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "xoa",
+      "lane": "P4",
+      "level2": "03_xoa_loi",
+      "pham_vi": "doan",
+      "start": 3.7,
+      "end": 4.2,
+      "diem": 0.971124529838562,
+      "nguong": 0.9473882685290336,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0056",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0229",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0056.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h2213_fosdem-2024-2534--protocols-unicode-in-email-rcpt_s030",
+   "speaker": "fosdem:fosdem:2024/h2213",
+   "person": "fosdem:fosdem:2024/h2213",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h2213:fosdem:2024/h2213/fosdem-2024-2534--protocols-unicode-in-email-rcpt-to-gr-gr-org-",
+   "group": "fosdem:fosdem:2024/h2213",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h2213/fosdem-2024-2534--protocols-unicode-in-email-rcpt-to-gr-gr-org-.av1.webm",
+    "channel_id": "fosdem:2024/h2213",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 59.8,
+    "orig_file": "raw/fosdem/fosdem_2024_h2213/fosdem_2024_h2213_fosdem_2024_2534_protocols_unicode_in_email_rcpt_to_gr_gr_org.webm",
+    "video_id": "fosdem:2024/h2213/fosdem-2024-2534--protocols-unicode-in-email-rcpt-to-gr-gr-org-",
+    "start": 1029.65,
+    "end": 1039.85,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "very often the programme that my emaldress is invalid for many wepsides because there's this accident character and is just the i'm just i'm just the easy part i'm just doing the aen part",
+   "expected_text": "very often the programme that my emaldress is invalid for many wepsides because there's this accident character and is just the i'm just i'm just the easy part i'm just doing the aen part",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0229",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "xoa",
+      "lane": "P4",
+      "level2": "03_xoa_loi",
+      "pham_vi": "doan",
+      "start": 8.92,
+      "end": 9.42,
+      "diem": 0.8904000520706177,
+      "nguong": 0.8714863413194265,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0057",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0241",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0057.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h2213_fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-th_s017",
+   "speaker": "fosdem:fosdem:2024/h2213",
+   "person": "fosdem:fosdem:2024/h2213",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h2213:fosdem:2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all",
+   "group": "fosdem:fosdem:2024/h2213",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all.av1.webm",
+    "channel_id": "fosdem:2024/h2213",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.4,
+    "orig_file": "raw/fosdem/fosdem_2024_h2213/fosdem_2024_h2213_fosdem_2024_1831_cristal_a_new_wiki_ui_to_rule_them_all.webm",
+    "video_id": "fosdem:2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all",
+    "start": 754.4,
+    "end": 771.9,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "for the atrol er vesulisatian on without a much a cold to say oca lo te the review you aim to make it a easy for th deropers to switch from one disansistem to to another",
+   "expected_text": "for the atrol er vesulisatian on without a much a cold to say oca lo te the review you aim to make it a easy for th deropers to switch from one disansistem to to another",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0241",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 8.64,
+      "end": 10.24,
+      "diem": 0.9748520851135254,
+      "nguong": 0.5003327555045799,
+      "muc_do": "sai lệch"
+     },
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 11.46,
+      "end": 11.96,
+      "diem": 0.9336194396018982,
+      "nguong": 0.5003327555045799,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0058",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0246",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0058.wav",
+  "meta": {
+   "host_file": "yt_tSnxVaFqjDQ_s038",
+   "speaker": "yt:UCUp6Pd9fx8_UX7S38Ih_JqA",
+   "person": "yt:UCUp6Pd9fx8_UX7S38Ih_JqA",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCUp6Pd9fx8_UX7S38Ih_JqA:tSnxVaFqjDQ",
+   "group": "yt:UCUp6Pd9fx8_UX7S38Ih_JqA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=tSnxVaFqjDQ",
+    "channel_id": "UCUp6Pd9fx8_UX7S38Ih_JqA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 105.4,
+    "orig_file": "raw/yt/UCUp6Pd9fx8_UX7S38Ih_JqA/tSnxVaFqjDQ.f251.webm",
+    "video_id": "tSnxVaFqjDQ",
+    "start": 3065.75,
+    "end": 3075.9,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 3,
+   "orig_text": "a tractable set that we can then look at functionally and that's what we have done a in the early experiments we serta very laboriously take",
+   "expected_text": "a tractable set that we can then look at functionally and that's what we have done a in the early experiments we serta very laboriously take",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0246",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.88,
+      "end": 3.34,
+      "diem": 0.8258922100067139,
+      "nguong": 0.2994857889421376,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0059",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0267",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0059.wav",
+  "meta": {
+   "host_file": "yt_coWtNXHc_fQ_s006",
+   "speaker": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "person": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC5JBtmoz7ePk-33ZHimGiDQ:coWtNXHc_fQ",
+   "group": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=coWtNXHc_fQ",
+    "channel_id": "UC5JBtmoz7ePk-33ZHimGiDQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 105.4,
+    "orig_file": "raw/yt/UC5JBtmoz7ePk-33ZHimGiDQ/coWtNXHc_fQ.f251-12.webm",
+    "video_id": "coWtNXHc_fQ",
+    "start": 250.15,
+    "end": 262.95,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 1,
+   "orig_text": "will he hel these gos anyway a thanks marked for explaining all that i was allrogt ah now let's go with jalla twenty five because that's tha future no that's not the future that hour",
+   "expected_text": "will he hel these gos anyway a thanks marked for explaining all that i was allrogt ah now let's go with jalla twenty five because that's tha future no that's not the future that hour",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0267",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 1.46,
+      "end": 1.98,
+      "diem": 0.9860219359397888,
+      "nguong": 0.7061336277855068,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0060",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0284",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0060.wav",
+  "meta": {
+   "host_file": "yt_zlqzoyNWASI_s000",
+   "speaker": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "person": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCEfG-y0cHtoAV6RVe9vntSA:zlqzoyNWASI",
+   "group": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=zlqzoyNWASI",
+    "channel_id": "UCEfG-y0cHtoAV6RVe9vntSA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 98.6,
+    "orig_file": "raw/yt/UCEfG-y0cHtoAV6RVe9vntSA/zlqzoyNWASI.f251.webm",
+    "video_id": "zlqzoyNWASI",
+    "start": 35.45,
+    "end": 48.45,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "aays the nee ont wonder anked the nutber yes silence yoursalt ols to ye u m i hant ot ater an nas ars old ell mm renim ethim at his ears",
+   "expected_text": "aays the nee ont wonder anked the nutber yes silence yoursalt ols to ye u m i hant ot ater an nas ars old ell mm renim ethim at his ears",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0284",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.46,
+      "end": 4.92,
+      "diem": 0.9887937307357788,
+      "nguong": 0.66246870201527,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0061",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0302",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0061.wav",
+  "meta": {
+   "host_file": "yt_nxSvJcTBG84_s006",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:nxSvJcTBG84",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=nxSvJcTBG84",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 102.2,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/nxSvJcTBG84.f251.webm",
+    "video_id": "nxSvJcTBG84",
+    "start": 124.6,
+    "end": 140.9,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "somebody we need information from is out or on vacation so but i dealieve we want to conduct the investigation in a tightly manner obviously get back to the individual and let them know how we will be proceeding the thought of the information we",
+   "expected_text": "somebody we need information from is out or on vacation so but i dealieve we want to conduct the investigation in a tightly manner obviously get back to the individual and let them know how we will be proceeding the thought of the information we",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0302",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9110752421157189,
+      "nguong": 0.8764469027519226,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0062",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0332",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0062.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h2213_fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-th_s018",
+   "speaker": "fosdem:fosdem:2024/h2213",
+   "person": "fosdem:fosdem:2024/h2213",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h2213:fosdem:2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all",
+   "group": "fosdem:fosdem:2024/h2213",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all.av1.webm",
+    "channel_id": "fosdem:2024/h2213",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.4,
+    "orig_file": "raw/fosdem/fosdem_2024_h2213/fosdem_2024_h2213_fosdem_2024_1831_cristal_a_new_wiki_ui_to_rule_them_all.webm",
+    "video_id": "fosdem:2024/h2213/fosdem-2024-1831-cristal-a-new-wiki-ui-to-rule-them-all",
+    "start": 780.35,
+    "end": 790.8,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "the french government a its tribusi by extension to define aa new a concrete a disinsistem on to use it for their ownlits for instance",
+   "expected_text": "the french government a its tribusi by extension to define aa new a concrete a disinsistem on to use it for their ownlits for instance",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0332",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.36,
+      "end": 2.92,
+      "diem": 0.9642170071601868,
+      "nguong": 0.6837374657341267,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0063",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0341",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0063.wav",
+  "meta": {
+   "host_file": "yt_pC2aklReQZU_s019",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:pC2aklReQZU",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=pC2aklReQZU",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 104.8,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/pC2aklReQZU.f251.webm",
+    "video_id": "pC2aklReQZU",
+    "start": 387.95,
+    "end": 397.3,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "the eight point six is what's now updated in your tiffplan today the second and that's the only other change we made is to the cost benefited analysis",
+   "expected_text": "the eight point six is what's now updated in your tiffplan today the second and that's the only other change we made is to the cost benefited analysis",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0341",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 1.88,
+      "end": 3.32,
+      "diem": 0.9961303472518921,
+      "nguong": 0.6427814062767812,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0064",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0354",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0064.wav",
+  "meta": {
+   "host_file": "yt_coWtNXHc_fQ_s011",
+   "speaker": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "person": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC5JBtmoz7ePk-33ZHimGiDQ:coWtNXHc_fQ",
+   "group": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=coWtNXHc_fQ",
+    "channel_id": "UC5JBtmoz7ePk-33ZHimGiDQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 105.4,
+    "orig_file": "raw/yt/UC5JBtmoz7ePk-33ZHimGiDQ/coWtNXHc_fQ.f251-12.webm",
+    "video_id": "coWtNXHc_fQ",
+    "start": 411.35,
+    "end": 428.2,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 1,
+   "orig_text": "to insurd you to get twenty five works that's not what it is that what we call to get a project i know that it is that is my first attempt t o get a project and i have ie i've seen if you look if you look in project you'll see someone who's using projects better than i am",
+   "expected_text": "to insurd you to get twenty five works that's not what it is that what we call to get a project i know that it is that is my first attempt t o get a project and i have ie i've seen if you look if you look in project you'll see someone who's using projects better than i am",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0354",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "03",
+    "dong": [
+     {
+      "chuyen_gia": "ghep",
+      "lane": "P4",
+      "level2": "03_ghep_giong_that",
+      "pham_vi": "doan",
+      "start": 5.16,
+      "end": 5.66,
+      "diem": 0.8908646106719971,
+      "nguong": 0.868010305982186,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P4"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0065",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0366",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0065.wav",
+  "meta": {
+   "host_file": "yt_6vEZqZB_G98_s010",
+   "speaker": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "person": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ:6vEZqZB_G98",
+   "group": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=6vEZqZB_G98",
+    "channel_id": "UC7_X0WkMtkWzaVUKF-PRBNQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 89.9,
+    "orig_file": "raw/yt/UC7_X0WkMtkWzaVUKF-PRBNQ/6vEZqZB_G98.f251-20.webm",
+    "video_id": "6vEZqZB_G98",
+    "start": 336.45,
+    "end": 354.25,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": []
+   },
+   "fold": 4,
+   "orig_text": "moke te mi think we are fostime inflecting mumur miss rituso by the fastin veli yes she's wait busy now i am ne nnono i i don't know am i or deberat no",
+   "expected_text": "moke te mi think we are fostime inflecting mumur miss rituso by the fastin veli yes she's wait busy now i am ne nnono i i don't know am i or deberat no",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0366",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 8.62,
+      "end": 10.58,
+      "diem": 0.9898581504821777,
+      "nguong": 0.37332226717267936,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0066",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0382",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0066.wav",
+  "meta": {
+   "host_file": "fosdem_2024_ub2147_fosdem-2024-1747-openstack-cluster-installer-aka_s017",
+   "speaker": "fosdem:fosdem:2024/ub2147",
+   "person": "fosdem:fosdem:2024/ub2147",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/ub2147:fosdem:2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments",
+   "group": "fosdem:fosdem:2024/ub2147",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments.av1.webm",
+    "channel_id": "fosdem:2024/ub2147",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.8,
+    "orig_file": "raw/fosdem/fosdem_2024_ub2147/fosdem_2024_ub2147_fosdem_2024_1747_openstack_cluster_installer_aka_oci_the_debi.webm",
+    "video_id": "fosdem:2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments",
+    "start": 487.5,
+    "end": 497.05,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "so in it's probably a little bits more but o what you can see in this in this is",
+   "expected_text": "so in it's probably a little bits more but o what you can see in this in this is",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0382",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9293264566205383,
+      "nguong": 0.8578969240188599,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0067",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0383",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0067.wav",
+  "meta": {
+   "host_file": "yt_bgA-b_4bnK8_s011",
+   "speaker": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "person": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ:bgA-b_4bnK8",
+   "group": "yt:UC7_X0WkMtkWzaVUKF-PRBNQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=bgA-b_4bnK8",
+    "channel_id": "UC7_X0WkMtkWzaVUKF-PRBNQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 95.8,
+    "orig_file": "raw/yt/UC7_X0WkMtkWzaVUKF-PRBNQ/bgA-b_4bnK8.f251-11.webm",
+    "video_id": "bgA-b_4bnK8",
+    "start": 872.55,
+    "end": 882.85,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": []
+   },
+   "fold": 4,
+   "orig_text": "mo that's thet's the design that i have i think at thes an ledgeris only indirectly telling us what on chain rontimonds ritus on",
+   "expected_text": "mo that's thet's the design that i have i think at thes an ledgeris only indirectly telling us what on chain rontimonds ritus on",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0383",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 7.92,
+      "end": 8.72,
+      "diem": 0.6168075203895569,
+      "nguong": 0.2060540744670998,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0068",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0408",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0068.wav",
+  "meta": {
+   "host_file": "yt_BsJXuVic4eY_s007",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:BsJXuVic4eY",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=BsJXuVic4eY",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 110.3,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/BsJXuVic4eY.f251-6.webm",
+    "video_id": "BsJXuVic4eY",
+    "start": 248.55,
+    "end": 268.1,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "o will et o will et o will e ainally sent her a surdful operating revenues came in and to point three for sand the penalties cont fuling that as a purcit of er actual closet for the year full ofteree expensive down it was on see and bin drivers there was the same with water caut wautry",
+   "expected_text": "o will et o will et o will e ainally sent her a surdful operating revenues came in and to point three for sand the penalties cont fuling that as a purcit of er actual closet for the year full ofteree expensive down it was on see and bin drivers there was the same with water caut wautry",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0408",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9109014154457413,
+      "nguong": 0.8764469027519226,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0069",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0415",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0069.wav",
+  "meta": {
+   "host_file": "yt_pC2aklReQZU_s017",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:pC2aklReQZU",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=pC2aklReQZU",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 104.8,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/pC2aklReQZU.f251.webm",
+    "video_id": "pC2aklReQZU",
+    "start": 363.3,
+    "end": 375.5,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": []
+   },
+   "fold": 2,
+   "orig_text": "and again as i described you last time all the numbers we presented to you at the beginning of this hearing when we were together are the same now cause we already knew we were going to have to not ask for that additional sea ide in",
+   "expected_text": "and again as i described you last time all the numbers we presented to you at the beginning of this hearing when we were together are the same now cause we already knew we were going to have to not ask for that additional sea ide in",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0415",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 5.4,
+      "end": 5.88,
+      "diem": 0.9308930039405823,
+      "nguong": 0.7362384110587615,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0070",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0417",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0070.wav",
+  "meta": {
+   "host_file": "yt_E3gbZvY2rC0_s037",
+   "speaker": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "person": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCORqXk1ZV44MOwpCorAROyQ:E3gbZvY2rC0",
+   "group": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=E3gbZvY2rC0",
+    "channel_id": "UCORqXk1ZV44MOwpCorAROyQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 102.2,
+    "orig_file": "raw/yt/UCORqXk1ZV44MOwpCorAROyQ/E3gbZvY2rC0.f251.webm",
+    "video_id": "E3gbZvY2rC0",
+    "start": 2802.2,
+    "end": 2815.4,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "a useless a learning stradegie to come up with a model that will simply identify at every time instant which note",
+   "expected_text": "a useless a learning stradegie to come up with a model that will simply identify at every time instant which note",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0417",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.5,
+      "end": 3.08,
+      "diem": 0.8549707531929016,
+      "nguong": 0.4261876782054786,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0071",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0420",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0071.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1301_fosdem-2024-1863-coderdojo_s031",
+   "speaker": "fosdem:fosdem:2024/h1301",
+   "person": "fosdem:fosdem:2024/h1301",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1301:fosdem:2024/h1301/fosdem-2024-1863-coderdojo",
+   "group": "fosdem:fosdem:2024/h1301",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1301/fosdem-2024-1863-coderdojo.av1.webm",
+    "channel_id": "fosdem:2024/h1301",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 64.6,
+    "orig_file": "raw/fosdem/fosdem_2024_h1301/fosdem_2024_h1301_fosdem_2024_1863_coderdojo.webm",
+    "video_id": "fosdem:2024/h1301/fosdem-2024-1863-coderdojo",
+    "start": 2614.15,
+    "end": 2627.45,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "un yea eaa sometimes it's less about needing a menter and just having a space where they feel comfortable and be able to do what they're interested in doing",
+   "expected_text": "un yea eaa sometimes it's less about needing a menter and just having a space where they feel comfortable and be able to do what they're interested in doing",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0420",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 0.84,
+      "end": 3.0,
+      "diem": 0.9916489124298096,
+      "nguong": 0.27636134134198614,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0072",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0451",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0072.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1301_fosdem-2024-2617-calc-with-calculang-a-language-f_s011",
+   "speaker": "fosdem:fosdem:2024/h1301",
+   "person": "fosdem:fosdem:2024/h1301",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1301:fosdem:2024/h1301/fosdem-2024-2617-calc-with-calculang-a-language-for-calculations",
+   "group": "fosdem:fosdem:2024/h1301",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1301/fosdem-2024-2617-calc-with-calculang-a-language-for-calculations.av1.webm",
+    "channel_id": "fosdem:2024/h1301",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 59.8,
+    "orig_file": "raw/fosdem/fosdem_2024_h1301/fosdem_2024_h1301_fosdem_2024_2617_calc_with_calculang_a_language_for_calculatio.webm",
+    "video_id": "fosdem:2024/h1301/fosdem-2024-2617-calc-with-calculang-a-language-for-calculations",
+    "start": 207.5,
+    "end": 222.8,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "their implement the formulas and impots are both implemented as gavelscript functions so we call them we call interestrt like its function fortly",
+   "expected_text": "their implement the formulas and impots are both implemented as gavelscript functions so we call them we call interestrt like its function fortly",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0451",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.9,
+      "end": 3.5,
+      "diem": 0.9747623205184937,
+      "nguong": 0.6610167858560322,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0073",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0462",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0073.wav",
+  "meta": {
+   "host_file": "ccc_60e6f41c-ee8d-4196-88fd-e6a988947aee_s001",
+   "speaker": "ccc:ccc:37c3",
+   "person": "ccc:ccc:37c3",
+   "source": "ccc",
+   "lang": "en",
+   "recording": "ccc:ccc:37c3:ccc:60e6f41c-ee8d-4196-88fd-e6a988947aee",
+   "group": "ccc:ccc:37c3",
+   "scrape": {
+    "url": "https://cdn.media.ccc.de/congress/2023/opus/37c3-11996-eng-Tech_no_fixes_beware_opus.opus",
+    "channel_id": "ccc:37c3",
+    "license": "CC BY 4.0 (media.ccc.de default, check per-file credits)",
+    "codec": "opus",
+    "bitrate": 85.6,
+    "orig_file": "raw/ccc/ccc_37c3/ccc_60e6f41c_ee8d_4196_88fd_e6a988947aee.opus",
+    "video_id": "ccc:60e6f41c-ee8d-4196-88fd-e6a988947aee",
+    "start": 170.25,
+    "end": 179.25,
+    "kenh": "ccc_opus",
+    "pool": "wide_qa_meeting",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 0,
+   "orig_text": "erm and conclude with a little mental tool for spotting teghnofixus o k sir what is the problem we are trying to fix",
+   "expected_text": "erm and conclude with a little mental tool for spotting teghnofixus o k sir what is the problem we are trying to fix",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0462",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 3.06,
+      "end": 3.52,
+      "diem": 0.7857265472412109,
+      "nguong": 0.19043797355196135,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0074",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0471",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0074.wav",
+  "meta": {
+   "host_file": "yt_SwDhfICJTXw_s012",
+   "speaker": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "person": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC5JBtmoz7ePk-33ZHimGiDQ:SwDhfICJTXw",
+   "group": "yt:UC5JBtmoz7ePk-33ZHimGiDQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=SwDhfICJTXw",
+    "channel_id": "UC5JBtmoz7ePk-33ZHimGiDQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 101.5,
+    "orig_file": "raw/yt/UC5JBtmoz7ePk-33ZHimGiDQ/SwDhfICJTXw.f251-17.webm",
+    "video_id": "SwDhfICJTXw",
+    "start": 428.05,
+    "end": 443.3,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 1,
+   "orig_text": "we are two hiplicate pecarimagin swiden becaus fosis an in this new secrition sir vemfamini ui u contiusing ar not ta verebol",
+   "expected_text": "we are two hiplicate pecarimagin swiden becaus fosis an in this new secrition sir vemfamini ui u contiusing ar not ta verebol",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0471",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 4,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 10.78,
+      "end": 11.36,
+      "diem": 0.8418086171150208,
+      "nguong": 0.32185555701075247,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0075",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0478",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0075.wav",
+  "meta": {
+   "host_file": "yt_b3KYYN5oKj0_s007",
+   "speaker": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "person": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCORqXk1ZV44MOwpCorAROyQ:b3KYYN5oKj0",
+   "group": "yt:UCORqXk1ZV44MOwpCorAROyQ",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=b3KYYN5oKj0",
+    "channel_id": "UCORqXk1ZV44MOwpCorAROyQ",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 89.9,
+    "orig_file": "raw/yt/UCORqXk1ZV44MOwpCorAROyQ/b3KYYN5oKj0.f251.webm",
+    "video_id": "b3KYYN5oKj0",
+    "start": 548.0,
+    "end": 560.9,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "and somepens tenter stand one to a partial informition they can also be nice informition i so you may not always get atyuted ter for example dipious",
+   "expected_text": "and somepens tenter stand one to a partial informition they can also be nice informition i so you may not always get atyuted ter for example dipious",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0478",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 1.58,
+      "end": 2.64,
+      "diem": 0.9554685354232788,
+      "nguong": 0.417361096757322,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0076",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0484",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0076.wav",
+  "meta": {
+   "host_file": "fosdem_2024_ub2147_fosdem-2024-1747-openstack-cluster-installer-aka_s039",
+   "speaker": "fosdem:fosdem:2024/ub2147",
+   "person": "fosdem:fosdem:2024/ub2147",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/ub2147:fosdem:2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments",
+   "group": "fosdem:fosdem:2024/ub2147",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments.av1.webm",
+    "channel_id": "fosdem:2024/ub2147",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.8,
+    "orig_file": "raw/fosdem/fosdem_2024_ub2147/fosdem_2024_ub2147_fosdem_2024_1747_openstack_cluster_installer_aka_oci_the_debi.webm",
+    "video_id": "fosdem:2024/ub2147/fosdem-2024-1747-openstack-cluster-installer-aka-oci-the-debian-way-to-manage-your-openstack-deployments",
+    "start": 1313.95,
+    "end": 1324.1,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "and then ah ye it just weps so a i've tested wi tem best",
+   "expected_text": "and then ah ye it just weps so a i've tested wi tem best",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0484",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9050707246080785,
+      "nguong": 0.8578969240188599,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0077",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0536",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0077.wav",
+  "meta": {
+   "host_file": "yt_nxSvJcTBG84_s021",
+   "speaker": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "person": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UC95egG4Say-HvNrlJT_yCXg:nxSvJcTBG84",
+   "group": "yt:UC95egG4Say-HvNrlJT_yCXg",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=nxSvJcTBG84",
+    "channel_id": "UC95egG4Say-HvNrlJT_yCXg",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 102.2,
+    "orig_file": "raw/yt/UC95egG4Say-HvNrlJT_yCXg/nxSvJcTBG84.f251.webm",
+    "video_id": "nxSvJcTBG84",
+    "start": 464.25,
+    "end": 479.75,
+    "kenh": "yt_opus251",
+    "pool": "wide_lecture",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "um i an tolect if someone plakes plac if i called in miht wetl there w'ld be a picture of me would pap up ri and we would have access to speak obviously not everyone's coan have access to speak so that when we do avot umh",
+   "expected_text": "um i an tolect if someone plakes plac if i called in miht wetl there w'ld be a picture of me would pap up ri and we would have access to speak obviously not everyone's coan have access to speak so that when we do avot umh",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0536",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 1,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9094611373230692,
+      "nguong": 0.8764469027519226,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0078",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0565",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0078.wav",
+  "meta": {
+   "host_file": "yt_CeJCJjW1_eQ_s013",
+   "speaker": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "person": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "source": "yt",
+   "lang": "en",
+   "recording": "yt:UCEfG-y0cHtoAV6RVe9vntSA:CeJCJjW1_eQ",
+   "group": "yt:UCEfG-y0cHtoAV6RVe9vntSA",
+   "scrape": {
+    "url": "https://www.youtube.com/watch?v=CeJCJjW1_eQ",
+    "channel_id": "UCEfG-y0cHtoAV6RVe9vntSA",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "codec": "opus",
+    "bitrate": 128.4,
+    "orig_file": "raw/yt/UCEfG-y0cHtoAV6RVe9vntSA/CeJCJjW1_eQ.f251.webm",
+    "video_id": "CeJCJjW1_eQ",
+    "start": 3322.75,
+    "end": 3335.0,
+    "kenh": "yt_opus251",
+    "pool": "wide_qa_meeting",
+    "conf_call": true,
+    "flags": [
+     "gated_floor"
+    ]
+   },
+   "fold": 3,
+   "orig_text": "ye wded but flags down main street you now somethin and i'll do something litl fer you know the town ship i mean i don't knowin anybody's spots fur on",
+   "expected_text": "ye wded but flags down main street you now somethin and i'll do something litl fer you know the town ship i mean i don't knowin anybody's spots fur on",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0565",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "giong",
+      "lane": "P3",
+      "level2": "02_giong_toan_cuc",
+      "pham_vi": "ca_tep",
+      "start": null,
+      "end": null,
+      "diem": 0.9089771740795588,
+      "nguong": 0.8578969240188599,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0079",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nguyen_ban_0591",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0079.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1302_fosdem-2024-2204-fortifying-the-foundations-eleva_s037",
+   "speaker": "fosdem:fosdem:2024/h1302",
+   "person": "fosdem:fosdem:2024/h1302",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1302:fosdem:2024/h1302/fosdem-2024-2204-fortifying-the-foundations-elevating-security-in-nix-and-nixos",
+   "group": "fosdem:fosdem:2024/h1302",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1302/fosdem-2024-2204-fortifying-the-foundations-elevating-security-in-nix-and-nixos.av1.webm",
+    "channel_id": "fosdem:2024/h1302",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 62.3,
+    "orig_file": "raw/fosdem/fosdem_2024_h1302/fosdem_2024_h1302_fosdem_2024_2204_fortifying_the_foundations_elevating_security.webm",
+    "video_id": "fosdem:2024/h1302/fosdem-2024-2204-fortifying-the-foundations-elevating-security-in-nix-and-nixos",
+    "start": 1093.75,
+    "end": 1100.95,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 4,
+   "orig_text": "us in bout when durin de inde buttinit verified configration and betrayed it just as simple as that",
+   "expected_text": "us in bout when durin de inde buttinit verified configration and betrayed it just as simple as that",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nguyen_ban_0591",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nguyen_ban",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "voi",
+      "lane": "P3",
+      "level2": "02_giong_cuc_bo",
+      "pham_vi": "doan",
+      "start": 2.78,
+      "end": 3.68,
+      "diem": 0.9411202073097229,
+      "nguong": 0.22353619069829042,
+      "muc_do": "sai lệch"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0080",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nen_toan_cuc_0089",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0080.wav",
+  "meta": {
+   "host_file": "fosdem_2024_h1308_fosdem-2024-1691-wasm-101-porting-a-sega-game-gea_s022",
+   "speaker": "fosdem:fosdem:2024/h1308",
+   "person": "fosdem:fosdem:2024/h1308",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/h1308:fosdem:2024/h1308/fosdem-2024-1691-wasm-101-porting-a-sega-game-gear-emulator-to-the-browser",
+   "group": "fosdem:fosdem:2024/h1308",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/h1308/fosdem-2024-1691-wasm-101-porting-a-sega-game-gear-emulator-to-the-browser.av1.webm",
+    "channel_id": "fosdem:2024/h1308",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.1,
+    "orig_file": "raw/fosdem/fosdem_2024_h1308/fosdem_2024_h1308_fosdem_2024_1691_wasm_101_porting_a_sega_game_gear_emulator_to.webm",
+    "video_id": "fosdem:2024/h1308/fosdem-2024-1691-wasm-101-porting-a-sega-game-gear-emulator-to-the-browser",
+    "start": 785.0,
+    "end": 793.25,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 2,
+   "orig_text": "and in order to enable to be able to access tho epias a which they are considered unfible",
+   "expected_text": "and in order to enable to be able to access tho epias a which they are considered unfible",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nen_toan_cuc_0089",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nen_toan_cuc",
+    "fold": 3,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 6.36,
+      "end": 7.66,
+      "diem": 0.9776827692985535,
+      "nguong": 0.5060335291843986,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   },
+   "kenh_meta": {
+    "khu_on_ung_dung": "WebRTC NS muc <= 2 ca tep (gia lap, quyet dinh 4 / 18: nhan 01)"
+   }
+  }
+ },
+ {
+  "id": "p2x_amcung_0081",
+  "kind": "nguyen_ban",
+  "cfg": "goc",
+  "src": "v6scrapeen_nen_toan_cuc_0148",
+  "wav": "../v6/p2xamcung/nguyen_ban/p2x_amcung_0081.wav",
+  "meta": {
+   "host_file": "fosdem_2024_ub2252a_fosdem-2024-2909-a-principled-component-analysi_s023",
+   "speaker": "fosdem:fosdem:2024/ub2252a",
+   "person": "fosdem:fosdem:2024/ub2252a",
+   "source": "fosdem",
+   "lang": "en",
+   "recording": "fosdem:fosdem:2024/ub2252a:fosdem:2024/ub2252a/fosdem-2024-2909-a-principled-component-analysis-of-open-source-artificial-intelligence",
+   "group": "fosdem:fosdem:2024/ub2252a",
+   "scrape": {
+    "url": "https://video.fosdem.org/2024/ub2252a/fosdem-2024-2909-a-principled-component-analysis-of-open-source-artificial-intelligence.av1.webm",
+    "channel_id": "fosdem:2024/ub2252a",
+    "license": "CC BY 2.0 BE (FOSDEM site-wide)",
+    "codec": "opus",
+    "bitrate": 60.7,
+    "orig_file": "raw/fosdem/fosdem_2024_ub2252a/fosdem_2024_ub2252a_fosdem_2024_2909_a_principled_component_analysis_of_open_sou.webm",
+    "video_id": "fosdem:2024/ub2252a/fosdem-2024-2909-a-principled-component-analysis-of-open-source-artificial-intelligence",
+    "start": 880.45,
+    "end": 897.85,
+    "kenh": "fosdem_opus",
+    "pool": "wide_lecture",
+    "conf_call": false,
+    "flags": [
+     "license_site_default"
+    ]
+   },
+   "fold": 0,
+   "orig_text": "i i feel like i'm kind of splittin too on that on the one hand i do think that having full access too the training data am validation data test et cetera",
+   "expected_text": "i i feel like i'm kind of splittin too on that on the one hand i do think that having full access too the training data am validation data test et cetera",
+   "level1": [
+    "01_nguyen_ban"
+   ],
+   "level2": [],
+   "edits": [],
+   "kenh": "goc",
+   "am_cung": {
+    "phien_ban": "v1",
+    "goc": "v6scrapeen_nen_toan_cuc_0148",
+    "bo_goc": "scrapeen",
+    "kieu_goc": "nen_toan_cuc",
+    "fold": 2,
+    "nhan_he_thong": "02",
+    "dong": [
+     {
+      "chuyen_gia": "den",
+      "lane": "P3",
+      "level2": "02_nen_cuc_bo",
+      "pham_vi": "doan",
+      "start": 8.32,
+      "end": 8.78,
+      "diem": 0.9865812063217163,
+      "nguong": 0.7068486438091709,
+      "muc_do": "đáng ngờ"
+     }
+    ],
+    "lane": [
+     "P3"
+    ],
+    "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU"
+   },
+   "kenh_meta": {
+    "khu_on_ung_dung": "WebRTC NS muc <= 2 ca tep (gia lap, quyet dinh 4 / 18: nhan 01)"
+   }
+  }
+ }
+]

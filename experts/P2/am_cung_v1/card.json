@@ -1,0 +1,46 @@
+{
+ "ten": "am_cung_v1",
+ "lane": "P2",
+ "ngay": "2026-11-26",
+ "bo_du_lieu": "data_labels/v6/p2xamcung/manifest.json",
+ "nguon": "tệp thật (nhãn 01) của scrapevi / scrapeen — bản cào kênh không chuyên, giấy phép mở; chỉ là «01 có khả năng»",
+ "e2e_tag": "e2e_v9F_p2_scrape_gpu",
+ "cau_hinh_cham": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py), khác cấu hình phát hành int8 trên CPU",
+ "n_ban_ghi": 82,
+ "n_tep_that_da_cham": {
+  "vi": 305,
+  "en": 317
+ },
+ "theo_ngon_ngu": {
+  "vi": 39,
+  "en": 43
+ },
+ "theo_chuyen_gia": {
+  "giong": 27,
+  "den": 21,
+  "ghep": 6,
+  "voi": 32,
+  "nen": 3,
+  "xoa": 2
+ },
+ "theo_lane": {
+  "P3": 75,
+  "P4": 8
+ },
+ "theo_nhan_he_thong": {
+  "02": 74,
+  "03": 8
+ },
+ "theo_fold": {
+  "en_f1": 14,
+  "en_f2": 8,
+  "en_f3": 16,
+  "en_f4": 5,
+  "vi_f2": 14,
+  "vi_f3": 14,
+  "vi_f4": 11
+ },
+ "n_nhom_kenh": 23,
+ "fold": "detect.person_fold = crc32(meta.person) % 5, meta.person = nhom kenh",
+ "luat_dung": "mo hinh fold k chi hoc ban ghi am_cung.fold != k; so tren scrape* sau do phai cham bang dinh tuyen fold"
+}
