@@ -18,7 +18,12 @@
 - T1.x P1 2 743 → 2 764; T1.x nhóm 2 226 → 2 235; chặn oan tệp thật không đổi;
 - e2e Req 9 13/752, trùng 26/11; Req 12 / Req 14 100 %; test sản phẩm đạt.
 
-Vì không có V4, hàng 15 giữ số goc (136/144). B4 (hàng 9) chưa qua luật chọn, đang chờ bộ chọn mới `k1axes/p1_b4chon_v1`.
+Vì không có V4, hàng 15 giữ số goc (136/144).
+
+**B4 (hàng 9), cài 29/11:**
+- qua luật chọn trên bộ chọn mới `k1axes/p1_b4chon_v1`: 206 → 210/210, 0 đúng → sai (theo cách đếm B, bỏ gốc bị cờ: hoà 177/177);
+- mã thật khớp bản vá: lệch 0 ở 4 thước; test sản phẩm đạt;
+- e2e: trùng lượt F0 cùng chế độ (Req 9 14/752, Req 12 494/494, Req 14 911/911), xem lỗi không tất định trong `BAO_LOI_SAN_PHAM_KHONG_TAT_DINH_2911.md`.
 
 ---
 
@@ -38,7 +43,7 @@ Số «tệp đúng» lấy trên T1.x của P1 (2 856 tệp theo ONLY; Dung lư
 | 7 | Độ dài | 3 s – 10 phút | 04 | ffprobe + độ dài giải mã | 176/180 | – | **đạt** |
 | 8 | Số kênh / Hai kênh | 1–2 kênh; luật bỏ / gộp / tách theo tương quan | 04 | `_channels` | 357/360 (3 cảnh báo lạ) | 298/300: 1 sai quyết định (`kenh2_2.1s` ra 04), 1 lệch số kênh (`gan_giong_0.998`) | **đạt trên T1.x P1**; T1.x nhóm còn 2 lỗi, cần xem lại |
 | **TÍN HIỆU** | | | | | | | |
-| 9 | Dải tần thực | năng lượng tới ≥ 6 kHz | 04 «băng hẹp» | LTAS dải 250 Hz + độ động khung | 201 → **208**/216; còn 6 sai quyết định (G.711 / AMR-NB có ồn −60 / −80 dBFS, `rong_on_-60dBFS`) | 179/180 (`bangtan_5.5k` sát ngưỡng) | **còn sai** |
+| 9 | Dải tần thực | năng lượng tới ≥ 6 kHz | 04 «băng hẹp» | LTAS dải 250 Hz + độ động khung | 201 → 208 (F0) → **214**/216 (F0 + B4, cài 29/11); còn lại 2 tệp đều là cảnh báo lạ của hàng khác («nhiều người nói», «kiểu nói ngoài phạm vi») | 179/180: 1 sai quyết định sát ngưỡng (`bangtan_5.5k` `v6naten_0005`: K1 6 250 Hz, `band_ratio_db` −58,48 so với biên vùng đệm −58) | **đạt trên T1.x P1** (cài B4 29/11); thước nhóm còn 1 lỗi sát ngưỡng |
 | 10 | Âm lượng | mức lời ≥ −40 dBFS | 04 «quá nhỏ» | năng lượng khung lời | 95/96 (1 cảnh báo lạ) | 79/80 (cảnh báo lạ) | **đạt** |
 | 11 | Cắt đỉnh | ≤ 1 % mẫu chạm trần; 1–5 % cảnh báo; > 5 % 04 | 04 / cảnh báo | bình nguyên; tệp nén: đuôi biên độ | 482 → **496**/504; F′: **0 sai quyết định**, chỉ 8 cảnh báo lạ | 408/420, chỉ 12 cảnh báo lạ («nhiều người nói», gốc `0031`) | **đạt** (F0 đã cài 29/11) |
 | 12 | Mất tín hiệu | không có đoạn số 0 > 0,1 s giữa lời | cảnh báo + mốc | chuỗi \|y\| < 1e-7 (nén < 3e-5) | 168/192 (opus 24k 6/24; mp3 / aac 21/24) | 129/160 | **còn sai** |
@@ -58,7 +63,7 @@ Số «tệp đúng» lấy trên T1.x của P1 (2 856 tệp theo ONLY; Dung lư
 | 23 | Cách ghi | một lần, một thiết bị, micro ≤ 2 m | tuyên bố giới hạn | – | chưa đo hệ quả (chỗ dừng / đổi thiết bị → báo nhầm 03) | – | **chỉ có tuyên bố** |
 | 24 | Tốc độ phát | lệch ≤ ± 5 % | tuyên bố giới hạn | – | mốc 5–12 % / > 12 % là «suy ra từ thiết kế, chưa kiểm chứng» | – | **chỉ có tuyên bố** |
 
-**Tổng:** đạt 11/24 trên K1 goc (số tệp, dung lượng, định dạng, độ sâu, tốc độ bit, tần số, độ dài, số kênh, âm lượng, ngôn ngữ, đầu cuối). **K1 F0 đã cài (29/11): 12/24** (thêm Cắt đỉnh).
+**Tổng:** đạt 11/24 trên K1 goc (số tệp, dung lượng, định dạng, độ sâu, tốc độ bit, tần số, độ dài, số kênh, âm lượng, ngôn ngữ, đầu cuối). **K1 F0 đã cài (29/11): 12/24** (thêm Cắt đỉnh). **Thêm B4 (cài 29/11, đủ kiểm): 13/24** (thêm Dải tần, cùng cách tính với hàng 8: đạt trên T1.x P1, thước nhóm còn 1 lỗi sát ngưỡng).
 
 Hai lưu ý trung thực:
 - Hàng 8 (Số kênh) đạt trên T1.x P1 nhưng trên T1.x nhóm còn 2 lỗi.

@@ -327,7 +327,8 @@ def readme() -> None:
                "`experts/P1/coverage/bo_chon_2911.py b4 build` (seed 2911) gọi `v6.coverage.k1_axes.build` với 7 ca của `k1_axes_edge`. Gốc đã có mẫu "
                "|x| ≥ 0,999 giữ nguyên (`dinh_tu_nhien`), gốc khác chuẩn hoá đỉnh về đúng 1,0 (`_nguon/`, `dinh_chuan_hoa`).",
                "đáp án theo cách dựng (G.711 / AMR-NB → luôn 04 «băng hẹp»; đối chứng: `rong_on` nhận, `bangtan_7k` theo `band_ratio_db` đo độc lập). "
-               "Kiểm độc lập: `_kiem/do_doc_lap.jsonl` (tỉ số dải 4,2–7,8 / 0,3–3,4 kHz; mức ồn đo; số mẫu chạm toàn thang).",
+               "Kiểm độc lập: `_kiem/do_doc_lap.jsonl` (`k1_axes.band_ratio_db` 6–7 / 1–3 kHz, xác nhận khi < −58 dB; mức ồn đo; "
+               "số mẫu chạm toàn thang). Gốc dùng 20 s đầu (`CUT_S`).",
                "chạm toàn thang phần lớn do chuẩn hoá đỉnh (một bước xử lý hay gặp), không phải tự nhiên; ồn trắng phẳng, không phải ồn thật; "
                "chưa nghe tay.", [f"| {ca} | {da.get(ca, '–')} | {k} |" for ca, k in sorted(n.items())])
     if os.path.exists(os.path.join(OUT_NC, "manifest.json")):
@@ -339,7 +340,7 @@ def readme() -> None:
                "tỉ lệ nói chồng là **số đo** trên từng nguồn trước khi trộn (`k1.speech_mask`, khác phương pháp với pyannote), "
                "`do_lai.noi_chong_pct_do`. Đo ≤ 7 % → không được cảnh báo · ≥ 15 % → phải cảnh báo · giữa → ca biên. ΔF0 ghi ở `tham_so`; "
                "**không gán nhãn giới tính**.",
-               "lời nói tự nhiên nhưng hai người không thật sự hội thoại (trộn nhân tạo); nền hai bản ghi cộng lại; gốc ngắn 3–16 s; chưa nghe tay.",
+               "lời nói tự nhiên nhưng hai người không thật sự hội thoại (trộn nhân tạo); nền hai bản ghi cộng lại; mỗi nguồn là đoạn giữa ≤ 12 s của gốc (`_nguon/`); chưa nghe tay.",
                [f"| {ca} | {md} | {k} |" for (ca, md), k in sorted(n.items())])
     print("README xong")
 

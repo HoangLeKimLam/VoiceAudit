@@ -169,13 +169,14 @@ def clip_mask(y) -> np.ndarray:
     return m
 
 
-def bandwidth_hz(y):
+def bandwidth_hz(y, full=CLIP_FULL):
     """Dai tan nhu _bandwidth_ltas nhung BO khung 1 024 mau co mau cat dinh (sua 28/11, P1 B2, NHAT_KY_P1 2.42 / 2.47): cat dinh sau nang mau
-    rai nhieu phang -42 dB len 4,5-8 kHz -> G.711 / AMR-NB nang 16 kHz bi do 'rong'. Con < 4 khung sach -> do nhu cu."""
+    rai nhieu phang -42 dB len 4,5-8 kHz -> G.711 / AMR-NB nang 16 kHz bi do 'rong'. Con < 4 khung sach -> do nhu cu.
+    full (B4, 29/11, NHAT_KY_P1 2.49): nguong 'cham toan thang' DOI THEO dinh goc - check() chuan dinh > 1 ve 0,999 nen mau cat rot duoi 0,999."""
     n = 1024
     k = len(y) // n
     if k >= 4:
-        cm = clip_mask(y)
+        cm = clip_mask(y) | (np.abs(np.asarray(y)) >= full - 1e-6)
         if cm.any():
             sach = ~cm[:k * n].reshape(k, n).any(1)
             if sach.sum() >= 4:
@@ -369,7 +370,7 @@ def dropouts(y, sp, lossy: bool, win=0.03) -> list:
     return runs
 
 
-def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False, opus=False):
+def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False, opus=False, full=CLIP_FULL):
     """So do + canh bao + ly do 04 cua MOT kenh mono 16 kHz. Dong 'qua it tieng noi' xet o check() (tep hai kenh: kenh nhieu tieng noi hon).
     extended=True: them ngon ngu + noi chong (vaudit/k1x.py); events=True: loai am thanh + kieu noi (vaudit/events.py). clip: ti le cat dinh
     do o tan so goc (tep khong nen); None -> do tren song 16 kHz."""
@@ -380,7 +381,7 @@ def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False
     k = min(len(sp_e), len(sp_a))
     sp = np.zeros(len(db), bool)
     sp[:k] = sp_e[:k] & sp_a[:k]           # tieng noi = du to VA mo hinh ASR nhan ra chu
-    bw = bandwidth_hz(y)
+    bw = bandwidth_hz(y, full)
     m["bang_thong_hz"] = None if not np.isfinite(bw) else round(bw)
     if narrowband(bw):
         r.append(reason("bang_hep", "dải tần thực < 6 kHz"))
@@ -536,7 +537,8 @@ def check(path, extended=False, events=None):
         x = np.where(bad, 0.0, x).astype(np.float32)
     x = np.clip(x, -1e4, 1e4)
     pk = float(np.max(np.abs(x))) if x.size else 0.0
-    if pk > 1.0:                                            # WAV float vuot [-1, 1]: chuan ve dinh 0,999 truoc khi do (resemblyzer / VAD
+    full = CLIP_FULL * (min(1.0, 0.999 / pk) if pk > 0 else 1.0)  # B4: nguong 'cham toan thang' theo bien do goc (bandwidth_hz)
+    if pk > 1.0:                                           # WAV float vuot [-1, 1]: chuan ve dinh 0,999 truoc khi do (resemblyzer / VAD
         M["bien_do_dinh_goc"] = round(pk, 3)                # nhay bien do tuyet doi: x1000 -> 'nhieu nguoi noi' sai); cat dinh do tuong doi
         x = (x * (0.999 / pk)).astype(np.float32)
     dc = x.mean(0)                                          # lech DC (khong thuoc Constraint) lam hong VAD nang luong -> bo truoc khi do
@@ -557,7 +559,7 @@ def check(path, extended=False, events=None):
         return _finish(out, W, "04")
     per = []
     for y, i in zip(chans, ci):
-        m, w, r = analyse_channel(np.asarray(y, np.float32), dur, extended, events, None if nclip is None else nclip[i], lossy, codec == "opus")
+        m, w, r = analyse_channel(np.asarray(y, np.float32), dur, extended, events, None if nclip is None else nclip[i], lossy, codec == "opus", full)
         m["kenh_goc"] = i
         per.append(m); W.extend(w); R.extend(r)
     M["kenh"] = per

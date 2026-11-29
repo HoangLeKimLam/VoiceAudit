@@ -64,7 +64,7 @@ def b4(k1):
             _PK["v"] = float(np.nanmax(np.abs(np.clip(np.nan_to_num(x), -1e4, 1e4))))
         return x
 
-    def bandwidth_hz(y):
+    def bandwidth_hz(y, full=None):                    # full: tham số của bản đã cài (29/11); bản vá tự tính từ _PK
         n, k = 1024, len(y) // 1024
         if k >= 4:
             s = min(1.0, 0.999 / _PK["v"]) if _PK["v"] > 0 else 1.0
@@ -151,6 +151,8 @@ def selftest() -> None:
     _PK["v"] = float(np.max(np.abs(x)))
     assert (np.abs(yn) >= k1.CLIP_FULL).sum() <= 1                    # lỗi tái hiện: ngưỡng tuyệt đối chỉ còn bắt mẫu đỉnh, sót 7/8 mẫu cắt
     assert k1.narrowband(b4(k1)[1](yn)), b4(k1)[1](yn)
+    full = k1.CLIP_FULL * min(1.0, 0.999 / _PK["v"])                  # B4 đã cài vào k1.py: cùng công thức với check()
+    assert k1.narrowband(k1.bandwidth_hz(yn, full)) and k1.bandwidth_hz(yn, full) == b4(k1)[1](yn), (k1.bandwidth_hz(yn, full), b4(k1)[1](yn))
     go = ap("V4b+S1b", k1)
     assert k1.analyse_channel.__module__ == __name__
     go()
