@@ -1,0 +1,15 @@
+(i) 7a vi: NG 0.8031 vs FTBE 0.8031 (Δ +0.0000, can >= -0.005) -> QUA
+(i) 7b vi: NG 0.4552 vs FTBE 0.4541 (Δ +0.0011, can >= -0.01) -> QUA
+(i) 7b en: NG 0.6112 vs FTBE 0.6267 (Δ -0.0155, can >= -0.01) -> TRUOT
+(i) vu oan ghep vi: 10 vs 10 (can <= +1) -> QUA
+(ii-a) suatay_claude vi TB thay/chen/xoa: 31.9 vs 31.9 % (Δ +0.0 diem %)
+(ii-a) suatay_claude en TB thay/chen/xoa: 53.8 vs 53.8 % (Δ +0.0 diem %)
+(ii-a) can >= +5 diem % o vi hoac en -> TRUOT
+(ii-b) gop 4 bo sua tay vi thay: 38/142 vs 38/142 (Δ +0.0 diem %, can >= -2) -> QUA
+(ii-b) gop 4 bo sua tay vi chen: 47/150 vs 47/150 (Δ +0.0 diem %, can >= -2) -> QUA
+(ii-b) gop 4 bo sua tay vi xoa: 13/117 vs 13/117 (Δ +0.0 diem %, can >= -2) -> QUA
+(ii-b) gop 4 bo sua tay en thay: 83/298 vs 83/298 (Δ +0.0 diem %, can >= -2) -> QUA
+(ii-b) gop 4 bo sua tay en chen: 94/313 vs 94/313 (Δ +0.0 diem %, can >= -2) -> QUA
+(ii-b) gop 4 bo sua tay en xoa: 40/206 vs 35/206 (Δ +2.4 diem %, can >= -2) -> QUA
+(ii-c) vu oan p4_that_ngoai_* tong: 7 vs 4 (can khong tang) -> TRUOT
+KET QUA: TRUOT

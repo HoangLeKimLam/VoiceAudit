@@ -1,0 +1,11 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9w3_51_kv.job
+# H3 SAL: CONG NHAN (luat 18/11 21:55: chi seed 0) = cong sang loc natvi (CONG_sang.json) + thuc te seed 0 (CONG_tt.json) -> experts/P4/dem/N1118_H3_TC.md (= N1118_H3_SANG.md + ket luan), cache/n1118_h3/XN_QUA|XN_TRUOT
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; H=experts/P4/n1118/h3_sal/h3_sal.py; D=experts/P4/dem; CK=experts/P4/cache/n1118_h3; X=experts/P4/dem/hang/xong
+test -f $CK/TRUOT && { echo "bo: cong sang loc TRUOT ($(cat $CK/TRUOT))"; exit 0; }
+export CUDA_VISIBLE_DEVICES=
+cp $D/N1118_H3_SANG.md $D/N1118_H3_TC.md || exit 1
+$PY $H xn --md $D/N1118_H3_TC.md

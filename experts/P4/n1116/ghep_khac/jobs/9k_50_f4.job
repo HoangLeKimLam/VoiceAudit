@@ -1,0 +1,8 @@
+# ETA: 75
+# GPU: 2900
+# DEP: test -f experts/P4/dem/hang/xong/9k_50_f3.job
+# ghep_khac KB xac nhan 3 seed (chi khi QUA1): Zipformer KB seed 1, 2 fold 4 + suy 3 seed bang H32
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for s in 1 2; do HN_XC=experts/P4/cache/n1116_ghep_khac/xc HN_D=experts/P4/cache/n1116_ghep_khac/zc ZC_SEEDS=$s .venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/ghep_khac/zc_kb.py hoc --fold 4 --seed $s || exit 1; done
+HN_XC=experts/P4/cache/n1116_ghep_khac/xc HN_D=experts/P4/cache/n1116_ghep_khac/zc ZC_SEEDS=0,1,2 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/ghep_khac/zc_kb.py suy --fold 4

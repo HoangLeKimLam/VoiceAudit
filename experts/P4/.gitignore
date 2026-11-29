@@ -1,0 +1,35 @@
+# Lane P4 (29/11/2026): git chi giu MA + TAI LIEU / BAO CAO van ban. Du lieu, mo hinh, OOF, cache, nhat ky di theo goi du lieu rieng (.gitignore goc).
+# Thu muc / tep CAM (luat nghe mu VSS, CONTEXT P4): khong bao gio dua len
+nghe_vss*/
+nghe_vss*
+bo_nghe_vss.py
+**/_quarantine/
+# cache, hang doi, nhat ky, ket qua trung gian
+cache/
+oof/
+cuoi/
+dem/hang/
+**/jobs/*.log
+*.log
+*.rc
+*.hong_quota*
+*.tmp
+# thu vien chep kem (bo cao / tach nguoi), mo hinh nhi phan, anh
+cao_1113/**/_pkg/
+cao_1113/**/pydeps/
+cao_1113/**/sb_ecapa/
+*.so
+*.so.*
+*.ckpt
+*.bin
+*.png
+*.jpg
+*.jpeg
+*.tar
+*.tar.gz
+*.zip
+nohup*
+*.xong
+*.pid
+*.out
+*.nohup

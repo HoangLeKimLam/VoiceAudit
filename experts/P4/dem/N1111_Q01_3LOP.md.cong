@@ -1,0 +1,5 @@
+# N1111 q01 — đầu 3 lớp: cổng A-0 (12/11 01:35, job tự ghi)
+wh fold 0: hoc 12591, du doan 13648; 2.0 phut; VRAM dinh 1948 MiB; AUC ghep vi 0.872; AUC ghep-vs-xoa (ung vien gan moc, vi) 0.733 (n 2777)
+zf fold 0: hoc 12591, du doan 13648; 10.5 phut; VRAM dinh 2522 MiB; AUC ghep vi 0.877; AUC ghep-vs-xoa (ung vien gan moc, vi) 0.640 (n 2777)
+| wh fold 0 | AUC ghép vi 0.872 (≥ 0.84) | AUC ghép-vs-xoá gần mốc 0.733 (≥ 0.75; n 2777) | BẠI |
+| zf fold 0 | AUC ghép vi 0.877 (≥ 0.84) | AUC ghép-vs-xoá gần mốc 0.640 (≥ 0.75; n 2777) | BẠI |

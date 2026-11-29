@@ -1,0 +1,17 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_50_f4.job
+# ghep_khac KB 3 seed: bag 3 -> day / en -> ghep_thu -> tc (so TR3, FTBE) -> CONG natvi so TR3
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; K=experts/P4/n1116/ghep_khac/kb.py
+HN_XC=experts/P4/cache/n1116_ghep_khac/xc HN_D=experts/P4/cache/n1116_ghep_khac/zc ZC_SEEDS=0,1,2 $PY experts/P4/n1113/zip_cao/zc.py bag || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  M01_CD=experts/P4/cache/n1116_ghep_khac/zc/h32_bag3 $PY -m experts.P4.n1111.q06_i8_day.day day --nen ${s}h_kb --ra h32kb3_$s --g 0.1 || exit 1
+  $PY $K en --nen ${s}h --tu h32kb3_$s --ra h32kbe3_$s --zd experts/P4/cache/n1116_ghep_khac/zc --tags ",_s1,_s2" --g 0.1 || exit 1
+  $RS $PY -m v6.product.ghep_thu --name p4_kb3_${s}_ns005 --col ghep=$O/h32kb3_$s.pkl:0 --col xoa=$O/h6i8f_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+  $RS $PY -m v6.product.ghep_thu --name p4_kbe3_${s}_ns005 --col ghep=$O/h32kbe3_$s.pkl:0 --col xoa=$O/h6i8f_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 FTBE=gt_p4_ftbe_{s}_ns005 KB3=gt_p4_kb3_{s}_ns005 KBE3=gt_p4_kbe3_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1116_GHEP_KHAC_TC3.md || exit 1
+grep -h "^fold" experts/P4/dem/hang/log/9k_50_f*.log >> experts/P4/dem/N1116_GHEP_KHAC_TC3.md
+$PY $K ctc --md experts/P4/dem/N1116_GHEP_KHAC_TC3.md --goc TR3 --ban KB3 KBE3:en --cong experts/P4/cache/n1116_ghep_khac/CONG_NAT3.md

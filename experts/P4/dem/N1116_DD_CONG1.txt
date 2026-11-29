@@ -1,0 +1,12 @@
+(i) 7b vi: DD 0.4456 vs FTBE 0.4541 (Δ -0.0085, can >= -0.01) -> QUA
+(i) 7b en: DD 0.6332 vs FTBE 0.6267 (Δ +0.0065, can >= -0.01) -> QUA
+(i) 7a vi: DD 0.8029 vs FTBE 0.8031 (Δ -0.0002, can >= -0.005) -> QUA
+(i) vu oan ghep vi: 10 vs 10 (can <= +1) -> QUA
+(ii-a) tep dai vi xoa: (0, 50) vs (0, 50) (can >= +10 diem %) -> TRUOT
+(ii-c) vu oan tep that ngoai (tong p4_that_ngoai_*): 5 vs 4 (can khong tang) -> TRUOT
+(ii-b) p4_dieukien_kenh:amrwb_12 vi vu oan: 2/43 vs 1/43 (+2.3 diem %) — chi 1 tep, n < 50: GHI, khong truot
+(ii-b) p4_dieukien_kenh:app_goi_ghi_lai vi vu oan: 2/43 vs 1/43 (+2.3 diem %) — chi 1 tep, n < 50: GHI, khong truot
+(ii-b) p4_dieukien_kenh:app_whatsapp_telegram vi xoa: 4/40 vs 5/40 (-2.5 diem %) — chi 1 tep, n < 50: GHI, khong truot
+(ii-b) p4_catlang_B en xoa: 3/40 vs 5/40 (-5.0 diem %) -> TRUOT
+(ii-b) p4_catlang_B en vu oan: 6/31 vs 3/31 (+9.7 diem %) -> TRUOT
+KET QUA: TRUOT

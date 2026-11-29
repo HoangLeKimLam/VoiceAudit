@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# P4 10/11 22:20: HANG DOI CHUNG v4h (23:42, nguoi dung: «giam bot GPU di, con 4 thoi» -> toi da 4 job GPU cung luc (dem pid cua minh tren nvidia-smi + cho dang giu 180 s). Ke thua v4g (23:09, nguoi dung: them 2 job GPU nua + gioi han 700 % CPU -> job GPU toi da MAXP+4 = 9 process, job CPU van toi da 5, CPU <= 700 %, ghim 33-39. Ke thua v4f (23:04, nguoi dung duyet: job GPU duoc them +2 process (toi da 7 neu 2 cai them la job GPU), job CPU van toi da 5; CPU van <= 500 %. Ke thua v4e (23:03, khi co cho trong thi phat job CAN GPU truoc job CPU — nguoi dung bao GPU 0 trong trong khi 5 cho la job CPU. Ke thua v4d (23:08, them le an toan 1200 MiB moi GPU — k02_vang_b_f0 OOM luc eval tren GPU 1 vi nguoi khac chiem them VRAM. Ke thua v4c (22:25, thay 1111b: dem process = so python .venv DANG CHAY; job ngoi cho khoa run_serial khong tinh — truoc do 2 job cho khoa giu 2 cho, GPU trong. Ke thua 1111b: phat nhanh — giu cho VRAM 180 s thay cho ngu 90 s sau moi lan phat). Viec = tep experts/P4/dem/hang/cho/*.job, phat theo THU TU TEN TEP (00_ smoke truoc, 10_ cong, 50_ chay du).
+# Luat nguoi dung 10/11: toi da 5 process VA toi da 500 % CPU — cham 1 trong 2 thi NGUNG PHAT, viec cho tiep. Uu tien GPU 1, het VRAM moi sang GPU 0.
+# Dau tep .job (tuy chon):  # GPU: <MiB can, 0 = khong GPU>   # DEP: <lenh bash, tra 0 khi du phu thuoc>
+# Job chay voi: taskset -c 35-39, OMP=1, CUDA_VISIBLE_DEVICES=<gpu>, bien G=<gpu that>. Log: hang/log/<ten>.log; xong -> hang/xong/, loi -> hang/loi/ (kem .rc).
+# Dung: setsid nohup taskset -c 35-39 bash experts/P4/dem/hang_doi_1111.sh &   ;  tao tep hang/DUNG de dung hang doi (khong dung job).
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"; cd "$ROOT" || exit 1
+H=experts/P4/dem/hang; Q=$H/hang_doi.log; MAXP=5; MAXC=700
+st() { echo "[$(date '+%d/%m %H:%M:%S')] $*" >> $Q; }
+# process = max(so job dang song, so python .venv dang chay) — dem ca job cu (run_ft4v2_*, run_ssoup_all) va thu nghiem tay cua agent
+njob() { pgrep -fc '^bash (experts/P4/dem/(run_ft4v2_fold|run_ft4v2_cham|run_ssoup_all)\.sh|experts/P4/dem/hang/chay/)'; }
+npy() { pgrep -u "$USER" -fc '^\S*\.venv/bin/python'; }
+nproc_() { npy; }   # v4c: chi python dang chay (job cho khoa run_serial chua co python)
+cpu() { LC_ALL=C top -bn2 -d1 -u "$USER" -w 512 | awk '/^top -/{k++} k==2 && $12 ~ /python|ffmpeg|sox/ {s+=$9} END{print int(s+0)}'; }
+declare -A GIU   # giu cho VRAM: "<gpu>:<epoch>" -> MiB, het han sau 180 s (job chua kip cap phat)
+giu() { local g=$1 k s=0 now; now=$(date +%s); for k in "${!GIU[@]}"; do [ $(( now - ${k#*:} )) -gt 180 ] && { unset "GIU[$k]"; continue; }; [ "${k%%:*}" = "$g" ] && s=$(( s + GIU[$k] )); done; echo $s; }
+MAXG=4
+ngpu() { local n m; n=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null | while read p; do [ "$(ps -o user= -p $p 2>/dev/null)" = "$USER" ] && echo $p; done | wc -l); m=$(giu_all); echo $(( n + m )); }
+giu_all() { local k c=0 now; now=$(date +%s); for k in "${!GIU[@]}"; do [ $(( now - ${k#*:} )) -le 180 ] && c=$((c+1)); done; echo $c; }   # job vua phat chua kip len nvidia-smi
+gpu() { local need=$1 g f; for g in 1 0; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $g 2>/dev/null | tr -d ' '); [ $(( ${f:-0} - $(giu $g) - 1200 )) -ge "$need" ] && { echo $g; return; }; done; echo ""; }
+st "BAT DAU v4h (job GPU toi da $MAXG; CPU job toi da $MAXP; tong toi da $((MAXP+4)) process / $MAXC % CPU, uu tien GPU 1)"
+while [ ! -f $H/DUNG ]; do
+  n=$(nproc_); c=$(cpu); phat=""
+  if [ "$n" -lt $(( MAXP + 4 )) ] && [ "$c" -lt $MAXC ]; then   # v4f: cho chung toi da 7, job CPU chi khi n < 5
+    for j in $(for x in $(ls $H/cho/*.job 2>/dev/null | sort); do n_=$(sed -n 's/^# GPU: *\([0-9]*\).*/\1/p' $x | head -1); echo "$([ "${n_:-0}" -gt 0 ] && echo 0 || echo 1) $x"; done | sort -s -k1,1 | cut -d" " -f2); do   # v4e: job GPU truoc
+      ten=$(basename $j .job)
+      dep=$(sed -n 's/^# DEP: //p' $j | head -1); [ -n "$dep" ] && { bash -c "$dep" > /dev/null 2>&1 || continue; }
+      need=$(sed -n 's/^# GPU: *\([0-9]*\).*/\1/p' $j | head -1); need=${need:-0}; g=""
+      [ "$need" -eq 0 ] && [ "$n" -ge $MAXP ] && continue   # v4f: job CPU khong vuot 5
+      if [ "$need" -gt 0 ] && [ "$(ngpu)" -ge $MAXG ]; then continue; fi   # v4h: toi da 4 job GPU
+      if [ "$need" -gt 0 ]; then g=$(gpu $need); [ -z "$g" ] && continue; fi
+      mv $j $H/chay/$ten.job
+      st "PHAT $ten ${g:+GPU $g (can $need MiB)} [process $n, CPU $c %]"
+      setsid nohup taskset -c 33-39 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+        HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf CUDA_VISIBLE_DEVICES=${g:-} G=${g:-} \
+        bash -c "bash $H/chay/$ten.job > $H/log/$ten.log 2>&1; rc=\$?; echo \$rc > $H/log/$ten.rc; if [ \$rc = 0 ]; then mv $H/chay/$ten.job $H/xong/; else mv $H/chay/$ten.job $H/loi/; fi; echo \"[\$(date '+%d/%m %H:%M:%S')] HET $ten rc=\$rc\" >> $Q" < /dev/null > /dev/null 2>&1 &
+      [ -n "$g" ] && GIU["$g:$(date +%s)"]=$need
+      phat=1; sleep 20; break
+    done
+  fi
+  [ -z "$phat" ] && sleep 30
+done
+st "DUNG (co tep DUNG)"

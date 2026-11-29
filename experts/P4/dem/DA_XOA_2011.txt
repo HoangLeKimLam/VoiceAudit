@@ -1,0 +1,111 @@
+# DA_XOA_2011 — Long duyet 20/11 «Xoa A va B di» (experts/P4/dem/QUOTA_2011.md)
+## B — local (20/11 09:25)
+38G	/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/diar/.uvcache
+9,4G	/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/diar/vnemo
+8,8G	/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/diar/vpy
+8,5G	/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/diar/vdz
+7,9G	/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/diar/v3d
+24G	/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/nghe_may
+30G	/data/work/longvnm/local/VoiceAudit_dl/p5_gen
+8,1G	/data/work/longvnm/local/VoiceAudit_dl/.cache/uv
+12G	/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/cache/n1118_h3
+13G	/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/cache/n1116_ssl_ghep/f_w2vbert.npy
+3,9G	/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/cache/n1113_f1_z30
+864M	/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/cache/n1111_m01_nen_vi/smoke
+3,2G	/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/cache/n1111_m01_nen_vi/mel_w40.npy
+1,6G	/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/cache/n1111_m01_nen_vi/mel_w20.npy
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbA_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbD0_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbD1_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbD1_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbD1_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbD_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dbH_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfk0_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfk0_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfk0_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfn0_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfn0_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfn0_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfo0_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfo0_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_dcfo0_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ddbe_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ddbe_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ddbe_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_fbg_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_fbg_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_fbg_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_fta_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_fta_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_fta_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ftbe3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ftbe3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ftbe3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ftbe_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ftbe_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ftbe_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ge_fbgme3xf3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ge_fbgme3xf3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_ge_fbgme3xf3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_h1be_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_h1be_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_h1be_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_h2be3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_h2be3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_h2be3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kbe_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kb_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_fbgm3f3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_fbgm3f3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_fbgm3f3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_fbgmf3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_fbgmf3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_fbgmf3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_mepdf3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_mepdf3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_kh_mepdf3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_mepdf_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_mepdf_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_mepdf_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_mepd_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_mepd_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_mepd_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_nc_x1hn_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sal_m0f3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sal_m0f3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sal_m0f3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sgw_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sgw_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sgw_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sslw2be_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sslw2be_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sslw2be_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sslw2b_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sslw2b_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_sslw2b_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_tr3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_tr3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_tr3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gen002f3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gen002f3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gen002f3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gen0f3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gen0f3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gen0f3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gvi002f3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gvi002f3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gvi002f3_vft4vs2_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gvi0f3_vft4v_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gvi0f3_vft4vs1_ns005.pkl
+tmp	/data/work/longvnm/local/VoiceAudit_longvnm/.tmp_v6/cache/boundary_oof_gt_p4_v18_gvi0f3_vft4vs2_ns005.pkl
+tmp_v6: 85 tep
+[20/11 09:30:11] ## A — NAS: bat dau
+[20/11 09:30:16]    xoa VoiceAudit_longvnm/.cache: 13 tep; con lai: het
+[20/11 09:30:16]    xoa VoiceAudit_longvnm/CAY_PHAN_RA_V2.html: 1 tep; con lai: het
+[20/11 09:30:17]    xoa VoiceAudit_longvnm/CAY_PHAN_RA_V2_VA_PHAN_VIEC_6_NGUOI.md: 1 tep; con lai: het
+[20/11 09:30:17]    GIU VoiceAudit_longvnm/CLAUDE.md
+[20/11 09:30:17]    GIU VoiceAudit_longvnm/CONTEXT.md
+[20/11 10:54:43]    xoa VoiceAudit_longvnm/data: 36586 tep; con lai: het
+[20/11 14:02:59] TAM DUNG tu 12:10 de kiem: N1120_KIEM_GOC 0 loi; N1120_KIEM_TAI_LAP khop bit; doi chieu NAS->local: tep chi co tren NAS = nhom B + 11 tep hang doi NAS cu. CHO Long cho tiep tuc (lenh: kill -CONT -718254).
+[20/11 16:12:20] HUY (Long: «thoi de yen do di, xoa kha rui ro»): da KILL nhom tien trinh xoa NAS. Trang thai NAS: DA XOA VoiceAudit_longvnm/{.cache, CAY_PHAN_RA_V2*, data/} va mot phan data_labels/; CON NGUYEN phan con lai (experts, .tmp_v6, v6, .venv, .hf_cache, gui_*, lanes, CONTEXT, .git, thu muc cam) va toan bo VoiceAudit_dl.

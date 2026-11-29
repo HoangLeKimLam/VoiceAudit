@@ -1,0 +1,380 @@
+{
+ "ten": "verify_v1",
+ "lane": "P4",
+ "ngay": "2026-10-24",
+ "mo_ta": "Kiem chung vien hai tang (H1): he thong (fuse1) de cu <= 8 dinh / kenh / tep (cach >= 0,3 s, cao >= 0,02); HGB cham lai tung dinh bang 44 dac trung hai phia (san nhieu 8 dai, MFCC, F0, gian doan mau, flux, VAD, RMS, khung XLS-R trai / phai, do bat ngo Ridge, diem fuse1 quanh dinh). Diem khung = 0 moi noi, tai dinh = p kiem chung, hai khung ke 0,7 p. Tep > 30 s (dai hon moi tep hoc) co p6: cot xoa = p6 cot 1 qua anh xa phan vi fuse1 -> verify_v1 (weights/xoa_dai.json); cot ghep giu kiem chung vien.",
+ "kenh": {
+  "ghep": 0,
+  "xoa": 1
+ },
+ "hop_dong": "H3: (T, 2) float16 trong oof_verify_v1.pkl; score_file -> {ghep: (T,), xoa: (T,)} float32, 20 ms, T = (len(wav) - 400) // 320 + 1 (= so khung XLS-R)",
+ "ngon_ngu": [
+  "vi",
+  "en"
+ ],
+ "dau_vao": {
+  "wav": "16 kHz mono (khac sr -> librosa.resample)",
+  "ctx.p6": "(T, 6) diem khung he thong fuse1 (cot ghep 0, xoa 1, den 2, voi 3, spl 4, ttsr 5) - BAT BUOC de dung nhu da do OOF",
+  "ctx.z": "(T, 64) khung XLS-R L12 PCA 64 (data_labels/realistic_v4/xlsr_frames) - can cho dac trung trai / phai + do bat ngo; thieu -> 0 (suy giam, chua do)",
+  "ctx.surp": "(T,) tuy chon; mac dinh tu tinh bang weights/surprise_ridge.joblib (K 4, c 4)",
+  "du_phong_khong_p6": "de cu dinh tu trung binh log1p(|diff z| / trung vi) (detect.feats cot j) chuan hoa 0-1, dat vao cot 0 = cot 1; NGOAI PHAN BO HOC (dac trung 1-10 doc tu p6): smoke 1 tep ghep_thay cho xoa max 0,997 trong khi co p6 cho 0,248 -> chi la duong chay duoc, CHUA DO, khong dung de cham",
+  "ctx.lang": "tuy chon 'vi' / 'en': chon anh xa cot xoa cho tep > 30 s; thieu -> anh xa chung (1 618 tep that)"
+ },
+ "du_lieu_hoc": {
+  "bo": "natvi + naten cfg goc CO WAV: 9 010 / 9 010 tep (1 618 tep that) sau khi lay wav tu goi P1/P3/P5 (23/10); nhan duong = dinh cach moc that <= 100 ms",
+  "nguon_dac_trung": "experts/P4/cache/verify_feats.pkl (arm_verify feats, 22/10 01:29); surprise.pkl (arm_surprise K 4 c 4 alpha 10)",
+  "khong_hoc": "tap sua tay, lockbox, ban ghi chinh_sach / tam_loai (D.load_items loc)",
+  "luu_y": "de cu dinh bang OOF fuse1 (mo hinh he thong) -> ro ri gian tiep qua OOF, da ghi o BAO_CAO_2110 §6.1; tep fuse1 khong de cu (max < 0,02) thi verify_v1 = 0 (vd v6nat_xoa_loi_0000)"
+ },
+ "fold": "5 fold theo nguoi noi: v6.boundary.detect.person_fold (crc32 % 5 cua meta.person); OOF: mo hinh fold k hoc tren fold != k; mo hinh cuoi (weights/) hoc tren ca 5 fold",
+ "seed": {
+  "ghep": [
+   0,
+   1,
+   2
+  ],
+  "xoa": [
+   0
+  ],
+  "ghi_chu": "ghep: trung binh logit 3 HGB (seed chi tac dung qua early-stopping tu dong, n >= 10 000); xoa: HGB class_weight balanced, 1 mo hinh (seed khong tac dung), tron logit voi p6 cot 1 (--mix)"
+ },
+ "mo_hinh": {
+  "model_ghep.joblib": "list 3 x HistGradientBoostingClassifier(max_iter 300, lr 0,06) - dung 144 / 170 / 151 vong",
+  "model_xoa.joblib": "HistGradientBoostingClassifier(max_iter 300, lr 0,06, class_weight balanced) - 300 vong",
+  "surprise_ridge.joblib": "Ridge(alpha 10) du doan khung XLS-R ke tiep tu 4 khung truoc, hoc tren 1 618 tep that natvi / naten goc (231 814 khung, lay mau 30 %)",
+  "kich_co_byte": {
+   "model_ghep": 637490,
+   "model_xoa": 489370,
+   "surprise_ridge": 61932,
+   "meta": 556,
+   "xoa_dai": 8493
+  },
+  "mo_hinh_nen": "XLS-R L12 (pretrained, dong bang - cua he thong, khong nam trong goi); dau nho hoc tu dau: HGB + Ridge",
+  "tao_bang": "python -m experts.P4.verify_v1.train_final (87,6 s CPU)",
+  "xoa_dai.json": "nut anh xa phan vi (146 nut) diem max cot xoa fuse1 -> verify_v1 tren tep that natvi / naten goc (vi 939, en 679, all 1 618); python -m experts.P4.tep_dai_du_phong xuat"
+ },
+ "oof": {
+  "tep": "oof_verify_v1.pkl = experts/P4/oof/bcombo_v_vbal.pkl (23/10 19:33): cot ghep = trung binh logit 3 seed bverify, cot xoa = bverify_bal (H1 ⊕ fuse1, can lop); H1 cham DU 9 010 id natvi/naten goc + 540 benign (chi cham, khong hoc)",
+  "phu": "9 550 id; khong con tep giu diem fuse1"
+ },
+ "so_do_ngan_sach": {
+  "ngan_sach": "f03 0,005 / kenh (freg 0,005, fh 0,0025), nguong = phan vi 99,5 % diem max tep that cung ngon ngu, fold khac",
+  "tap_co_wav_5350_nguong_tu_tep_that_co_wav": {
+   "nguon": "experts/P4/dem/LEDGER_WAV.md (dong fuse1, combo_v_vbal) + BOOT_combo_v_vbal.md (bootstrap theo nguoi noi 1 000 lan, ghep cap, CI 95 %)",
+   "vi_co_VSS": {
+    "7a": [
+     0.602,
+     0.66,
+     "+0.059 [+0.036, +0.080]"
+    ],
+    "7b": [
+     0.206,
+     0.266,
+     "+0.060 [+0.038, +0.125]"
+    ],
+    "FA03_tep_that": [
+     "32/786 = 4.1%",
+     "31/786 = 3.9%",
+     "-0.001 [-0.004, +0.006]"
+    ]
+   },
+   "en": {
+    "7a": [
+     0.79,
+     0.825,
+     "+0.035 [+0.021, +0.050]"
+    ],
+    "7b": [
+     0.331,
+     0.342,
+     "+0.010 [-0.022, +0.045]"
+    ],
+    "FA03_tep_that": [
+     "11/586 = 1.9%",
+     "11/586 = 1.9%",
+     "+0.000 [-0.005, +0.005]"
+    ]
+   },
+   "vi_bo_VSS": {
+    "7a": [
+     0.574,
+     0.634,
+     "+0.061 [+0.034, +0.092]"
+    ],
+    "7b": [
+     0.319,
+     0.37,
+     "+0.051 [+0.018, +0.088]"
+    ],
+    "FA03_tep_that": [
+     "8/494 = 1.6%",
+     "6/494 = 1.2%",
+     "-0.004 [-0.011, +0.003]"
+    ]
+   },
+   "thu_tu_gia_tri": "[fuse1 baseline, verify_v1, Delta CI]",
+   "luu_y": "CI chua tinh phuong sai do CHON bien the (~6 bien the H1 tren cung OOF)"
+  },
+  "ghep_thu_chinh_thuc_9010_id": {
+   "nguon": ".tmp_v6/results/ghep_thu_p4_combo_v_vbal.md (22/10; 4 397 id ngoai natvi / naten goc hoac khong wav giu fuse1)",
+   "vi": {
+    "Req1": [
+     0.482,
+     0.503
+    ],
+    "Req2": [
+     0.388,
+     0.427
+    ],
+    "Req4": [
+     "7.0%",
+     "6.4%"
+    ],
+    "7a": [
+     0.598,
+     0.637
+    ],
+    "7b": [
+     0.197,
+     0.223
+    ],
+    "FA_kenh_03": [
+     "4.0%",
+     "3.4%"
+    ]
+   },
+   "en": {
+    "Req1": [
+     0.62,
+     0.623
+    ],
+    "Req2": [
+     0.552,
+     0.567
+    ],
+    "Req4": [
+     "3.8%",
+     "3.9%"
+    ],
+    "7a": [
+     0.784,
+     0.787
+    ],
+    "7b": [
+     0.348,
+     0.356
+    ],
+    "FA_kenh_03": [
+     "1.8%",
+     "2.1%"
+    ]
+   },
+   "tieu_chi_CHUNG_3_3": "CHUA DAT: 2 o en tut > 5 diem (n = 39): da_ghep_nen 0,62 -> 0,56; giong_cuc_bo_ky (P3) 0,87 -> 0,82 (~2 tep moi o); FA en kenh 03 +0,3 diem (+2 / 660 tep)"
+  },
+  "vu_oan_vi": "4 % o ngan sach 0,5 % / kenh la do VSS don vao fold 0 (BAO_CAO_2110 §5 E0, DE_XUAT 2210_P4_vss-mot-fold.md), khong phai loi kenh; bao ca hai cot co / bo VSS",
+  "tap_du_9010_nguong_tu_tep_that": {
+   "nguon": "experts/P4/dem/BOOT_fcombo_v_vbal.md (bootstrap nguoi noi 1 000 lan, ghep cap) + LEDGER_WAV.md + .tmp_v6/results/ghep_thu_p4_fcombo.md",
+   "vi_co_VSS": {
+    "7a": [
+     0.598,
+     0.648,
+     "+0.050 [+0.039, +0.072]"
+    ],
+    "7b": [
+     0.197,
+     0.272,
+     "+0.075 [+0.047, +0.146]"
+    ],
+    "FA03": [
+     "37/924",
+     "33/924",
+     "-0.004 [-0.007, 0.000]"
+    ]
+   },
+   "en": {
+    "7a": [
+     0.784,
+     0.828,
+     "+0.044 [+0.028, +0.060]"
+    ],
+    "7b": [
+     0.348,
+     0.39,
+     "+0.042 [+0.012, +0.071]"
+    ],
+    "FA03": [
+     "12/660",
+     "11/660",
+     "-0.002 [-0.009, +0.005]"
+    ]
+   },
+   "vi_bo_VSS": {
+    "7a": [
+     0.568,
+     0.644,
+     "+0.076"
+    ],
+    "7b": [
+     0.32,
+     0.373,
+     "+0.053"
+    ]
+   },
+   "ghep_thu_chinh_thuc": {
+    "vi": "Req1 0.482->0.510, Req2 0.388->0.428, Req4 7.0->6.6 %",
+    "en": "Req1 0.620->0.657, Req2 0.552->0.606, Req4 3.8->3.6 %",
+    "o_tut": "P5 may_chen vi 0.77->0.69 (n13), may_thay vi 0.78->0.67 (n18)"
+   },
+   "dinh_vi": "Req10 ghep vi 0.429 / en 0.629, xoa vi 0.170 / en 0.247 (Req10 xoa = recall xoa); Req11 IoU ghep vi 0.596 / en 0.652 (DINH_VI_fcombo_v_vbal.md). Giai ma G2 tau 0.15 (de xuat P0, experts/P4/giai_ma_v2.py): IoU ghep vi 0.790 / en 0.791, Req10 ghep 0.473 / 0.679, Req 4 + vu oan 3 dong khong doi",
+   "T4.9": "benign vi 7.0 % (fuse1 6.7), en 1.9 % (1.9); chi-02 vi 2.5 % (2.0), en 1.5 % (1.2)",
+   "T4.5": {
+    "nguon": "experts/P4/dem/DIEU_KIEN_{verify_v1,verify_v1_kenh}.md (120 tep nguon / o, ty le so muc goc, chi tieu >= 0.60)",
+    "muc_goc": "vi thay / chen / xoa 50 / 53 / 14 %, en 77 / 83 / 26 %",
+    "vang_RT60_0.3_0.6_1.0": "x0.00-0.14 (HUT; fuse1 x0.00-0.10: tang de cu fuse1 sap)",
+    "chong_dieu_kien": "x0.00-0.04 (HUT)",
+    "on10": "x0.42-0.78 (hut xoa vi / en, chen vi)",
+    "on25_opus24_mp3_32": "x0.71-1.00 (DAT)",
+    "kenh_ung_dung_v6.phone.channels": {
+     "app_whatsapp_telegram": "x0.78-0.93 DAT",
+     "amrwb_12": "x0.61-0.87 DAT",
+     "app_goi_ghi_lai": "x0.42-0.80 (hut thay vi, xoa vi / en)",
+     "app_volte_ghi_cuoc_goi": "x0.42-0.76 (hut thay vi, xoa vi / en)",
+     "app_zalo_tin_nhan": "x0.26-0.70 (hut thay / chen / xoa vi, xoa en)",
+     "ghi_chu": "so tuyet doi verify_v1 >= fuse1 o moi o; fuse1 hut cung cac o"
+    }
+   },
+   "mo_phong": "nhan MO PHONG (khong thay sua tay that): sua tay thay / chen vi 8 / 16 %, en 13 / 14 % (fuse1 6 / 15, 9 / 11); khac thiet bi vi 4 / 6 %, en 6 / 6 % (fuse1 3 / 4, 4 / 4)",
+   "T4.6_dev": {
+    "nguon": "experts/P4/dem/TEP_DAI_{amilong,p4_tepdai_dev_en}.md; bo dev bo moi kenh longvi / longen (supplement/kenh_tap_cham_long.md), khong lencal",
+    "amilong_80_tep_hop_64s": {
+     "fuse1": "ghep 33 % xoa 25 % vu oan 2/25",
+     "verify_v1_khong_luat_dai": "44 % / 4 % / 7/25",
+     "verify_v1_luat_dai": "44 % / 25 % / 7/25"
+    },
+    "p4_tepdai_dev_en_76_tep": {
+     "fuse1": "21 % / 11 % / 2/19",
+     "verify_v1": "71 % / 11 % / 2/19"
+    },
+    "chinh_thuc_longvi_longen": "CHUA CHAY (P0 chay mot lan cho bien the chot)",
+    "p4_tepdai_dev_vi_204_tep_tu_cao": {
+     "nguon": "52 doan dai 8 kenh CC BY tu cao 24/10 bang chuoi v6/scrape (lane/p2 @ d9b9065), ngoai longvi + tap khoa; BAO_CAO_2410 §7.1",
+     "fuse1": "ghep 8 % xoa 0 % vu oan 0/52",
+     "verify_v1": "13 % / 0 % / 1/52 (luat tep dai hx: nhu nhau)",
+     "AUC_cham_doan": "ghep fuse1 0.65 -> verify_v1 0.74; xoa 0.47 / 0.49 (khong co tin hieu)"
+    }
+   },
+   "T4.1_theo_nguon": "ghep cung ban ghi vi 41 -> 48 %, en 66 -> 76 %; khac ban ghi vi 55 -> 59 %, en 60 -> 63 % (THEO_NGUON_gt_p4_fcombo.md); chua co du lieu ghep khac nguoi"
+  },
+  "ba_dong_vi": {
+   "nguon": "experts/P4/dem/bao_3_dong_{he_thong,p4_fcombo}_{ns3,F}.md (experts/P4/bao_3_dong.py, khop bang muc 8 thu P0)",
+   "thu_tu_gia_tri": "[vu oan 03 tep that, Req 1, Req 2, Req 4, 7a, 7b] nen -> verify_v1",
+   "ns3": {
+    "a_toan_bo": [
+     "37/924 -> 33/924",
+     "0.482 -> 0.510",
+     "0.388 -> 0.428",
+     "0.070 -> 0.066",
+     "0.598 -> 0.648",
+     "0.197 -> 0.272"
+    ],
+    "b_khong_VSS": [
+     "8/570 -> 6/570",
+     "0.509 -> 0.546",
+     "0.411 -> 0.464",
+     "0.058 -> 0.054",
+     "0.568 -> 0.644",
+     "0.320 -> 0.373"
+    ],
+    "c_rieng_VSS_nguong_b": [
+     "33/354 -> 30/354",
+     "0.502 -> 0.528",
+     "0.442 -> 0.487",
+     "0.105 -> 0.096",
+     "0.663 -> 0.702",
+     "0.299 -> 0.328"
+    ]
+   },
+   "F_tham_khao": {
+    "a_toan_bo": [
+     "43/924 -> 54/924",
+     "0.546 -> 0.580",
+     "0.491 -> 0.545",
+     "0.101 -> 0.113",
+     "0.631 -> 0.681",
+     "0.262 -> 0.322"
+    ],
+    "b_khong_VSS": [
+     "12/570 -> 13/570",
+     "0.565 -> 0.607",
+     "0.497 -> 0.559",
+     "0.075 -> 0.079",
+     "0.619 -> 0.686",
+     "0.329 -> 0.401"
+    ],
+    "c_rieng_VSS_nguong_b": [
+     "38/354 -> 49/354",
+     "0.575 -> 0.600",
+     "0.574 -> 0.627",
+     "0.164 -> 0.195",
+     "0.703 -> 0.723",
+     "0.326 -> 0.355"
+    ]
+   },
+   "diem_rang_buoc": "ngansach3 (thu P0 24/10); o F vu oan (a) tang 4.7 -> 5.8 % nen F chi de tham khao"
+  },
+  "Req4_a": {
+   "ns3": "vi 7.0 -> 6.6 %, en 3.8 -> 3.6 % (ghep_thu_p4_fcombo.md)",
+   "F": "vi (a) 0.101 -> 0.113"
+  },
+  "o_P5": "may_chen vi 0.77 -> 0.69 (n 13), may_thay vi 0.78 -> 0.67 (n 18): P0 coi la NHIEU (thu 24/10 muc 5) — ~1-2 tep moi o, kenh P5"
+ },
+ "rtf": {
+  "cach_do": "python -m experts.P4.verify_v1.do_rtf: 60 wav natvi goc noi thanh dung 300 s (p6 fuse1 + khung XLS-R noi theo), 4 luong (OMP / OpenBLAS / MKL), CUDA_VISIBLE_DEVICES rong, da lam nong (import + nap mo hinh); KHONG tinh buoc XLS-R va fuse1 (cua he thong)",
+  "co_p6": {
+   "giay": 0.392,
+   "rtf": 0.00131
+  },
+  "khong_p6": {
+   "giay": 0.321,
+   "rtf": 0.00107
+  },
+  "ghi_chu": "chi phi theo SO DINH (<= 8 / kenh, moi dinh ~0,02 s dac trung) + Ridge tren T khung, gan nhu khong theo do dai; ngan sach lane <= 0,06",
+  "do_lai_2410": "sau luat tep dai: co p6 0.403 s / 300 s -> RTF 0.00134; khong p6 0.358 s -> 0.00119"
+ },
+ "bo_nho": {
+  "weights_byte": 1197841,
+  "dinh_tien_trinh_do_rtf_MB": 574,
+  "ghi_chu": "574 MB gom ca fuse1 (83 MB pickle) + bang tep kho (items_nat) de dung tep do; rieng score_file + mo hinh nho hon nhieu, chua do rieng"
+ },
+ "tep": {
+  "score.py": "score_file(wav_path, ctx) + CLI + selftest",
+  "train_final.py": "hoc mo hinh cuoi tu cache -> weights/ + meta.json",
+  "do_rtf.py": "RTF 300 s",
+  "signs.py": "symlink -> experts/P4/signs.py (7 dau hieu co so + phan vi kho tep that, bank experts/P4/cache/refbank_p4.json)",
+  "tests/test_score.py": "assert thuan tren 1 tep wav + p6 fuse1: so khung, dang, bien, <= 8 dinh, dinh cao nhat cach moc that <= 0,5 s, xac dinh, du phong khong p6, p6 ngan hon wav; ca tep dai 32 s (cot xoa = fuse1 anh xa)",
+  "oof_verify_v1.pkl": "H3 OOF 9 010 id",
+  "ghep_thu_p4_fcombo.md": "bao cao ghep thu chinh thuc (chep tu .tmp_v6/results)",
+  "weights/xoa_dai.json": "anh xa cot xoa cho tep > 30 s"
+ },
+ "gioi_han": [
+  "mo hinh cuoi (weights/) hoc tren ca 5 fold -> KHONG dung de cham OOF; so do o tren la cua OOF 5 fold cung cong thuc",
+  "40 % tep natvi / naten goc khong co wav trong goi -> OOF cua chung = fuse1; can du wav de hoc / cham lai (BAO_CAO_2110 §7 buoc 1)",
+  "de cu dinh phu thuoc fuse1: moc fuse1 bo sot (max < 0,02) thi verify_v1 khong cuu duoc",
+  "duong du phong khong p6 chay duoc nhung chua do, diem khong cung thang voi duong co p6",
+  "chua qua tieu chi ghep CHUNG §3.3 (2 o en, xem so_do_ngan_sach)",
+  "vang (RT60 >= 0,3 s) va chong dieu kien: x0,00-0,14 — tang de cu fuse1 khong con dinh; P4 khong sua duoc o tang kiem chung vien (acombo, LoRA aug deu that bai)",
+  "kenh ghi cuoc goi / VoLTE / Zalo tin nhan: xoa hut (x0,26-0,59)",
+  "tep dai: xoa tren am thanh hop micro xa = fuse1 (21 %, nho luat tep dai); chua co bo dev tep dai tieng Viet hop le; tep dai tieng Viet (bo dev tu cao): ghep 13 %, xoa AUC ~0,5 (khong co tin hieu, ca fuse1)",
+  "Req 10 / 11 chua dat (0,47 / 0,79 vi voi G2 — G2 can P0 dua vao decode_file)"
+ ],
+ "luu_y": [
+  "weights/ hoc lai 23/10 19:40 tren cache 9 010 tep (ghep n 14 667 / duong 4 159; xoa n 7 170 / duong 1 088); test_score DAT",
+  "24/10: them luat tep dai (score.py + weights/xoa_dai.json); OOF / ghep_thu / 3 dong KHONG doi (moi tep natvi / naten <= 28 s); test_score DAT"
+ ],
+ "phu_thuoc": {
+  "de_cu_fuse1": "Goi DUNG TREN DE CU CUA FUSE1 (ctx.p6 = FT-2 LoRA + TCN_reg cua he thong): P0 hoc lai fuse1 thi phai hoc lai goi (python -m experts.P4.verify_v1.train_final, ~88 s CPU) va cham lai OOF (arm_verify)",
+  "nguon_checkpoint": "khung XLS-R L12 PCA64 + fuse1 cho bo moi tu trich bang ma san pham lane/p1 @ 554b7a1 (chi doc, VoiceAudit_dl/he_thong_p1) + checkpoint theo fold tu du_lieu_P1.tar / du_lieu_P2.tar tren HF kimlam1410/VoiceAudit_testD (.tmp_v6/cache/ft_ft2_f0..f4.pt, tcn_tcn_reg_f0..f4.pt, xlsr_frames/_pca64.npz); experts/P4/trich_khung.py kiem 30 tep: z tuong quan 1.0000, |Delta max fuse1| trung vi 0.0002"
+ },
+ "ghep_thu_md": "experts/P4/verify_v1/ghep_thu_p4_fcombo.md (ban chep .tmp_v6/results/ghep_thu_p4_fcombo.md, 23/10 19:07)",
+ "bao_cao": "lanes/P4/BAO_CAO_2410.md"
+}

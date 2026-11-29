@@ -1,0 +1,16 @@
+# ETA: 15
+# GPU: 0
+# H3 SAL: kiem cong cu cot0 + bang — cot0 voi OOF bg seed 0 phai TAI LAP fbgme3_vft4v (max|Δ| < 1e-3); bang FBGME3 vs chinh no (--cong kiem, khong ghi QUA/TRUOT)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; H=experts/P4/n1118/h3_sal/h3_sal.py; D=experts/P4/dem; CK=experts/P4/cache/n1118_h3; X=experts/P4/dem/hang/xong
+export CUDA_VISIBLE_DEVICES=
+mkdir -p $CK; ln -sfn ../n1116_ft_ben/oof_ft_bg.npy $CK/oof_ft_bgkiem.npy
+$PY $H cot0 --tags bgkiem --s vft4v --ra kiem || exit 1
+$PY - <<'PYEOF' || exit 1
+import pickle, numpy as np
+a = pickle.load(open("experts/P4/oof/salmkiem_vft4v.pkl", "rb")); b = pickle.load(open("experts/P4/oof/fbgme3_vft4v.pkl", "rb"))
+d = max(float(np.abs(np.asarray(a[i], np.float32) - np.asarray(b[i], np.float32)).max()) for i in b)
+print(f"kiem tai lap fbgme3_vft4v tu oof_ft_bg: max|Δ| {d:.2e} ->", "DAT" if d < 1e-3 and set(a) == set(b) else "BAI"); assert d < 1e-3 and set(a) == set(b)
+PYEOF
+$PY $H bang --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 KIEM=gt_p4_ge_fbgme3f3_{s}_ns005 --moi KIEM --ref FBGME3_FTBE3 --cong kiem --md $CK/kiem_bang.md

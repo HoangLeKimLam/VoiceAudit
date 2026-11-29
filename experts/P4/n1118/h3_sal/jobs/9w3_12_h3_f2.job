@@ -1,0 +1,9 @@
+# ETA: 120
+# GPU: 3000
+# DEP: test -f experts/P4/dem/hang/xong/9w3_02_am.job
+# (smoke 9w3_00: reserved 2650 MiB + 300; ~1,5 s/buoc uoc tu toc do cache hs[12] cua bg) H3 SAL: LoRA bg + SPL + CSM, fold 2, FT_SEED=0 (than chay truc tuyen moi buoc) -> cache/n1118_h3/m_h3_f2.pt, oof_*_f2.npz
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; H=experts/P4/n1118/h3_sal/h3_sal.py; D=experts/P4/dem; CK=experts/P4/cache/n1118_h3; X=experts/P4/dem/hang/xong
+
+FT_SEED=0 $PY $H hoc --fold 2

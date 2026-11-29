@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: ! ps -eo args | grep -q "^.venv/bin/python.*[m]ep_ghep/orc.py"
+# mep_ghep (n1116): tran 2a bien the d24 (orc2) neu ban chay tay chua xong, roi luat dung 2a (quyet.py -> cache/n1116_mep_ghep/QUYET)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1116_mep_ghep
+grep -q "^OR 0.5:0.5:24 vi" $L/orc2_vft4v.log 2>/dev/null || $PY experts/P4/n1116/mep_ghep/orc.py --bound gt_p4_tr3_vft4v_ns005 --bt 0.5:0.5:24 s0.95:0.3 0.5:0.5:14 > $L/orc2_vft4v.log 2>&1 || exit 1
+$PY experts/P4/n1116/mep_ghep/quyet.py

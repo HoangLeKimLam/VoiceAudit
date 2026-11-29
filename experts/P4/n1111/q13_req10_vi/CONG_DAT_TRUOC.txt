@@ -1,0 +1,18 @@
+q13_req10_vi — cổng nhận ghi 12/11 12:10 (TRƯỚC khi có bất kỳ số đòn bẩy nào; mới chỉ chạy bảng phân rã của nền)
+So ZW(bag2)+X0+W+X (bound gt_p4_q02_zwxx0_bag2_<s>_ns005, giải mã A1 + A2X), CÙNG seed nền vft4v / vft4vs1 / vft4vs2, @ 0,5 %/kênh:
+ 1. Req 10 ghép vi (b) TB Δ ≥ +0,01 và không seed nào Δ < 0.
+ 2. 7a vi (b) TB ≥ bag2 − 0,002.
+ 3. Vu oan (b) dòng ghép, tổng 3 seed ≤ bag2 + 1.
+ 4. 7b vi (b) TB ≥ bag2 − 0,01.
+ 5. Req 10 ghép en TB ≥ bag2 − 0,005.
+Đòn bẩy giải mã / hậu xử lý (0 GPU): đo thẳng bằng cổng trên (không bước 0 riêng). Đòn bẩy cần GPU: chỉ xếp sau khi qua bước 0 CPU ghi riêng cho đòn bẩy đó, trước khi chạy.
+Không chọn tham số sau khi thấy số: mỗi đòn bẩy một cấu hình khoá trước (ghi ở dưới trước khi đo).
+
+--- Bổ sung 12/11 12:13, SAU bảng phân rã nền (out/ana1.txt, ana2.txt), TRƯỚC mọi số của đòn bẩy ---
+Đòn bẩy khoá cấu hình (mỗi cái đo riêng, áp cổng 1–5 ở trên; tổ hợp L1+L2 chỉ báo kèm, KHÔNG dùng để nhận):
+ L1 «X cho vi»: kênh cặp A2 lấy đỉnh trên max(cột 0, cột 1) cho CẢ tệp vi (đúng wx.cap_x, bỏ điều kiện lang == en). Mọi thứ khác như bag2 (A1 + A2, q2 0,1 %, ≤ 20 s).
+   Cơ sở: nhóm «nhầm loại» 21/22/33 thao tác, 16/19/32 có đỉnh max(c0,c1) ≤ 0,5 s ở cả hai mép; X đã nhận cho en (q02).
+ L2 «ngân sách cặp q2 0,2 %»: kênh cặp q2 0,1 % → 0,2 % (kênh đơn đỉnh ghép tệp ≤ 20 s hạ về f03 − 0,2 %), cả hai ngôn ngữ, A2X như bag2.
+   Cơ sở: m05 §4.2 (đo trước, nền cũ: q2 0,2 % vi +0,017/+0,001/+0,011) + q13: ở nhóm «dưới ngưỡng 0,5–1×», cặp tốt nhất của tệp CHÍNH LÀ cặp đúng ở 42/49/63 thao tác nhưng điểm cặp dưới ngưỡng cặp.
+Mô phỏng tín hiệu (không phải đòn bẩy, chỉ để định giá đường GPU): tín hiệu giả độc lập z ~ N(d·y, 1) trên mọi đỉnh cột 0 (a1.dinh) của tệp vi, y = 1 khi đỉnh cách mép ghép thật ≤ 0,1 s;
+   logit' = logit + d·z − d²/2 (như q04 §2), hai khung kề cùng tỉ lệ (wx.ap_dung); d ∈ {0,5; 1; 1,5; 2; 2,5}; ngưỡng tính lại @ 0,5 % trên tệp thật vi (b) fold khác.

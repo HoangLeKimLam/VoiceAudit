@@ -1,0 +1,18 @@
+vft4v: dinh 4974, duong 1405; AUC nen 0.9490, AUC duoi (p>=0,5) 0.8408
+  d 0.5: AUC rieng 0.632  AUC gop 0.9518 (Δ +0.0028)  duoi 0.8535
+  d 1.0: AUC rieng 0.755  AUC gop 0.9594 (Δ +0.0104)  duoi 0.8809
+  d 1.5: AUC rieng 0.852  AUC gop 0.9697 (Δ +0.0207)  duoi 0.9149
+  d 2.0: AUC rieng 0.919  AUC gop 0.9800 (Δ +0.0310)  duoi 0.9467
+  d 2.5: AUC rieng 0.960  AUC gop 0.9884 (Δ +0.0394)  duoi 0.9711
+vft4vs1: dinh 4978, duong 1406; AUC nen 0.9500, AUC duoi (p>=0,5) 0.8398
+  d 0.5: AUC rieng 0.630  AUC gop 0.9539 (Δ +0.0039)  duoi 0.8514
+  d 1.0: AUC rieng 0.754  AUC gop 0.9626 (Δ +0.0126)  duoi 0.8791
+  d 1.5: AUC rieng 0.851  AUC gop 0.9733 (Δ +0.0233)  duoi 0.9134
+  d 2.0: AUC rieng 0.919  AUC gop 0.9833 (Δ +0.0332)  duoi 0.9460
+  d 2.5: AUC rieng 0.960  AUC gop 0.9908 (Δ +0.0408)  duoi 0.9707
+vft4vs2: dinh 4874, duong 1403; AUC nen 0.9503, AUC duoi (p>=0,5) 0.8367
+  d 0.5: AUC rieng 0.630  AUC gop 0.9532 (Δ +0.0029)  duoi 0.8483
+  d 1.0: AUC rieng 0.754  AUC gop 0.9611 (Δ +0.0107)  duoi 0.8767
+  d 1.5: AUC rieng 0.851  AUC gop 0.9713 (Δ +0.0210)  duoi 0.9115
+  d 2.0: AUC rieng 0.919  AUC gop 0.9812 (Δ +0.0308)  duoi 0.9439
+  d 2.5: AUC rieng 0.960  AUC gop 0.9891 (Δ +0.0388)  duoi 0.9692

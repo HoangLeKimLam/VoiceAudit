@@ -1,0 +1,8 @@
+# ETA: 45
+# GPU: 2900
+# DEP: test -f experts/P4/dem/hang/xong/9k_10_f2.job
+# ghep_khac KB sang loc 1 seed: Zipformer ghep hoc them cua so KB (zc.py, cach TR; peak TR do that 2523 MiB), fold 3 + suy bang H32
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+HN_XC=experts/P4/cache/n1116_ghep_khac/xc HN_D=experts/P4/cache/n1116_ghep_khac/zc ZC_SEEDS=0 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/zip_cao/zc.py hoc --fold 3 --seed 0 || exit 1
+HN_XC=experts/P4/cache/n1116_ghep_khac/xc HN_D=experts/P4/cache/n1116_ghep_khac/zc ZC_SEEDS=0 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/zip_cao/zc.py suy --fold 3

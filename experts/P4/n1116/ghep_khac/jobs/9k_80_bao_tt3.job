@@ -1,0 +1,13 @@
+# ETA: 60
+# GPU: 0
+# DEP: for j in 9k_60_bao3 9k_70_tt3 9k_71_tt3 9k_72_tt3 9k_73_tt3; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# ghep_khac KB 3 seed: bang bo thu thuc te (KB3 / KBE3 so TR3, FTBE) + CONG; QUA ca hai -> experts/P4/cache/n1116_ghep_khac/QUA3_<ban>
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1116/ghep_khac/kb.py bao --od tt3 --zip "KB=experts/P4/cache/n1116_ghep_khac/zc:,_s1,_s2" --ban KB3=KB:,_s1,_s2:h32kb3_vft4v KBE3=KB:,_s1,_s2:h32kbe3_vft4v:en --so TR3 FTBE --goc TR3 \
+   --md experts/P4/dem/N1116_GHEP_KHAC_TT3.md --cong experts/P4/cache/n1116_ghep_khac/CONG_TT3.md || exit 1
+for b in KB3 KBE3; do
+  grep -q "^## $b: QUA" experts/P4/cache/n1116_ghep_khac/CONG_NAT3.md && grep -q "^## $b: QUA" experts/P4/cache/n1116_ghep_khac/CONG_TT3.md && { echo "QUA $b $(date)"; date > experts/P4/cache/n1116_ghep_khac/QUA3_$b; } || echo "BAI $b"
+done
+exit 0

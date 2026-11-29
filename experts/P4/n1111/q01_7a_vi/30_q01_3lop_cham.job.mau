@@ -1,0 +1,22 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q01_7a_vi/wh/du.xong -a -f experts/P4/cache/n1111_q01_7a_vi/zf/du.xong
+# q01 de xuat 2 CHAM: khung STACK trong bo nho 3 seed (STACK / W0+Z 2 lop / 3 lop chan / 3 lop khong chan, f03 0,3-0,75 %) + cong §6; DAT -> chinh thuc ghep_thu + kenh_cap_dai (A1 + A2) 3 seed; -> N1111_Q01_3LOP.md + CONTEXT
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts.P4.n1111.q01_7a_vi.lop3; CD=experts/P4/cache/n1111_q01_7a_vi; OUT=experts/P4/dem/N1111_Q01_3LOP.md
+$PY -m $K cham > $CD/cham.log 2>&1 || { echo "cham LOI" >> $OUT; tail -5 $CD/cham.log | $PY experts/P4/dem/ghi_context.py "§35 q01 đầu 3 lớp chấm LỖI (tự ghi)" "xem $CD/cham.log" > /dev/null; exit 1; }
+{ echo; echo "## Huấn luyện"; cat $OUT.cong 2>/dev/null; for tv in wh zf; do for f in 1 2 3 4; do tail -1 $CD/hoc_${tv}_f$f.log; done; done; } >> $OUT
+if grep -q CONG_OK $CD/cong_cham.txt; then
+  $PY -m $K gop --nen vft4v vft4vs1 vft4vs2 > $CD/gop.log 2>&1 && cat $CD/gop.log >> $OUT
+  for n in vft4v vft4vs1 vft4vs2; do
+    g=p4_q01_3lop_${n}_ns005; f=experts/P4/oof/q01_3lop_$n.pkl
+    $RS $PY -m v6.product.ghep_thu --name $g --col ghep=$f:0 --col xoa=$f:1 --f03 0.005 --freg 0.005 --fh 0.0025 > $CD/gt_$g.log 2>&1 || { echo "ghep_thu $n LOI" >> $OUT; exit 1; }
+  done
+  $RS $PY -X utf8 -B -m experts.P4.n1111.m05_req10.kenh_cap_dai bao --seeds q01_3lop_vft4v q01_3lop_vft4vs1 q01_3lop_vft4vs2 --khong-dai --khong-dk --out $CD/chinh_thuc.md > $CD/kcd.log 2>&1 \
+    && { echo; echo "## Chính thức (ghep_thu + kenh_cap_dai, dòng A1+A2≤20s = bản 3 lớp; so STACK ở N1111_M01_A2_CHONG.md)"; grep -E "^\| (vi|en) \| A1\+A2|^\| \(b\)|^\| \(b1\)" $CD/chinh_thuc.md; } >> $OUT \
+    || echo "kenh_cap_dai LOI (xem $CD/kcd.log)" >> $OUT
+fi
+{ echo "q01 đầu 3 lớp (nền / ghép / xoá) whisper + Zipformer, khung STACK (do job tự ghi, Claude chưa đọc lại) — $OUT:"; grep -E "^\*\*CỔNG|^- |@ 0,5 %" $OUT | head -20; } \
+  | $PY experts/P4/dem/ghi_context.py "§35 q01 đầu 3 lớp chấm (tự ghi)" "$(grep -E '^\*\*CỔNG' $OUT | cut -c1-400)" > /dev/null
+echo HET

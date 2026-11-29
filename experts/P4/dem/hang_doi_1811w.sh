@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# P4 19/11 17:40 (1811w = 1811v + CPU <= 500 %: Long «toi da 400-500 % cpu, quet moi 5s»). Truoc: 1811v = 1811u + chu ky DUNG 5 s: Long «phai quet moi 5s»; ngu = 5 s tru thoi gian vong). Goc: P4 18/11 22:15 (Long: «cu queue toan bo job len ca 2 cuda, check lien tuc 5 s, uu tien job chiem nhieu VRAM, dac biet job gan 10 GB»).
+# HANG DOI HOP NHAT thay hang_doi_1811p.sh (cuda0) + hang_doi_1811g1e.sh (cuda1):
+#  - doc CA hang/cho/ va hang/cho1/; job GPU dat len cuda nao du VRAM (dang chay: chay/ = cuda0, chay1/ = cuda1, giu tuong thich voi job cu);
+#  - job GPU san sang (DEP dat) xep theo # GPU GIAM DAN (roi ten); dat theo best-fit (GPU con it VRAM nhat ma van vua -> de lo lon cho job lon);
+#  - job LON NHAT san sang ma khong vua GPU nao -> GIU 1 GPU cho no (GPU ma no co the vua khi job cua minh xong, it VRAM khai cua minh nhat);
+#    job nho hon khong duoc dat len GPU dang giu;
+#  - job CPU (# GPU 0) phat sau job GPU, CUDA_VISIBLE_DEVICES rong.
+# Tran: tong <= 6 job (chay/ + chay1/), CPU <= 500 %, job CPU <= 5, ghim nhan 20-26. VRAM uoc = tong - (cua nguoi khac) - (da khai cua job minh tren GPU do) - 1200.
+# Vong 5 s. DEP da dat duoc nho (file xong/ khong mat). Nhat ky hang/hang_doi_u.log. Dung: tao hang/DUNG_W.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"; cd "$ROOT" || exit 1
+H=experts/P4/dem/hang; Q=$H/hang_doi_u.log; MAXT=6; MAXC=500; MAXP=5; LE=1200
+DIR=("$H/chay" "$H/chay1")
+st() { echo "[$(date '+%d/%m %H:%M:%S')] $*" >> $Q; }
+hdr() { local g; g=$(sed -n 's/^# GPU: *\([0-9]*\).*/\1/p' "$1" | head -1); echo "${g:-0}"; }
+tong() { ls $H/chay/*.job $H/chay1/*.job 2>/dev/null | wc -l; }
+ncpu() { local n=0 x; for x in $H/chay/*.job $H/chay1/*.job; do [ -f "$x" ] || continue; [ "$(hdr $x)" -eq 0 ] && n=$((n+1)); done; echo $n; }
+cpu() { LC_ALL=C top -bn2 -d1 -u "$USER" -w 512 | awk '/^top -/{k++} k==2 && $12 ~ /python|ffmpeg|sox/ {s+=$9} END{print int(s+0)}'; }
+khai() { local s=0 x; for x in ${DIR[$1]}/*.job; do [ -f "$x" ] || continue; s=$(( s + $(hdr $x) )); done; echo $s; }
+TOT=(); UU=()
+for g in 0 1; do TOT[$g]=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits -i $g | tr -d ' '); UU[$g]=$(nvidia-smi -i $g --query-gpu=uuid --format=csv,noheader | tr -d ' '); done
+khac() { nvidia-smi --query-compute-apps=pid,used_memory,gpu_uuid --format=csv,noheader,nounits 2>/dev/null | tr -d ' ' | awk -F, -v u=${UU[$1]} '$3==u {print $1, $2}' | while read p m; do [ "$(ps -o user= -p $p 2>/dev/null)" != "$USER" ] && echo $m; done | awk '{s+=$1} END{print s+0}'; }
+con() { echo $(( TOT[$1] - $(khac $1) - $(khai $1) - LE )); }
+tran() { echo $(( TOT[$1] - $(khac $1) - LE )); }          # VRAM toi da cho job minh tren GPU nay (khi moi job minh xong)
+declare -A OK
+san() { local j=$1 ten dep; ten=$(basename $j .job); [ -n "${OK[$ten]:-}" ] && return 0
+  dep=$(sed -n 's/^# DEP: //p' $j | head -1)
+  if [ -z "$dep" ] || bash -c "$dep" > /dev/null 2>&1; then OK[$ten]=1; return 0; fi; return 1; }
+phat() {   # $1 job, $2 gpu ("" = CPU), $3 ghi chu
+  local j=$1 g=$2 ten d; ten=$(basename $j .job); d=${DIR[${g:-0}]}
+  mv $j $d/$ten.job || return 1
+  st "PHAT $ten ${g:+GPU $g }$3 [tong $(tong)]"
+  setsid nohup taskset -c 20-26 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+    HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf CUDA_VISIBLE_DEVICES=${g:-} G=${g:-} \
+    bash -c "bash $d/$ten.job > $H/log/$ten.log 2>&1; rc=\$?; echo \$rc > $H/log/$ten.rc; if [ \$rc = 0 ]; then mv $d/$ten.job $H/xong/; else mv $d/$ten.job $H/loi/; fi; echo \"[\$(date '+%d/%m %H:%M:%S')] HET $ten rc=\$rc\" >> $Q" < /dev/null > /dev/null 2>&1 &
+}
+st "BAT DAU 1811w (2 cuda hop nhat; uu tien VRAM lon + giu GPU cho job lon nhat; vong 5 s; tong <= $MAXT; CPU <= $MAXC %)"
+GIUCU=""
+while [ ! -f $H/DUNG_W ]; do
+  T0=$(date +%s%N)
+  if [ "$(tong)" -lt $MAXT ] && [ "$(cpu)" -lt $MAXC ]; then
+    giu=""
+    while read -r need ten j; do
+      [ -n "$j" ] || continue
+      [ "$(tong)" -lt $MAXT ] || break
+      best=""; bc=999999
+      for g in 0 1; do
+        [ "$g" = "$giu" ] && continue
+        c=$(con $g); [ "$c" -ge "$need" ] && [ "$c" -lt "$bc" ] && { best=$g; bc=$c; }
+      done
+      if [ -n "$best" ]; then phat $j $best "(can $need MiB, con $bc MiB)"; continue; fi
+      if [ -z "$giu" ]; then                                   # job lon nhat chua vua: giu GPU cho no
+        k0=$(khai 0); k1=$(khai 1)
+        for g in $( [ "$k0" -le "$k1" ] && echo 0 1 || echo 1 0 ); do [ "$(tran $g)" -ge "$need" ] && { giu=$g; break; }; done
+        [ -n "$giu" ] && [ "$giu:$ten" != "$GIUCU" ] && { st "GIU GPU $giu cho $ten (can $need MiB)"; GIUCU="$giu:$ten"; }
+      fi
+    done < <(for j in $H/cho/*.job $H/cho1/*.job; do [ -f "$j" ] || continue; n=$(hdr $j); [ "$n" -gt 0 ] || continue; san $j || continue; echo "$n $(basename $j .job) $j"; done | sort -k1,1nr -k2,2)
+    if [ "$(tong)" -lt $MAXT ] && [ "$(ncpu)" -lt $MAXP ]; then
+      for j in $(for x in $H/cho/*.job $H/cho1/*.job; do [ -f "$x" ] && echo "$(basename $x) $x"; done | sort | cut -d' ' -f2); do
+        [ "$(hdr $j)" -eq 0 ] || continue; san $j || continue
+        phat $j "" "CPU"; break
+      done
+    fi
+  fi
+  dt=$(( ($(date +%s%N) - T0) / 1000000 )); [ $dt -lt 5000 ] && sleep $(awk -v d=$dt "BEGIN{print (5000-d)/1000}")
+done
+st "DUNG (co tep DUNG_W)"

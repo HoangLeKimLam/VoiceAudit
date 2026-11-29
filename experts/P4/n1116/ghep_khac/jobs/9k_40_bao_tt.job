@@ -1,0 +1,17 @@
+# ETA: 60
+# GPU: 0
+# DEP: for j in 9k_20_bao 9k_30_tt 9k_31_tt 9k_32_tt 9k_33_tt; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# ghep_khac KB 1 seed: bang bo thu thuc te (TR1 / KB1 / KBE1 + TR3) + CONG thuc te; QUA ca natvi lan thuc te -> experts/P4/cache/n1116_ghep_khac/QUA1_<ban> (mo chuoi 3 seed)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1116/ghep_khac/kb.py bao --ban TR1=TR::h32tr_vft4v KB1=KB::h32kb_vft4v KBE1=KB::h32kbe_vft4v:en --so TR3 --goc TR1 \
+   --md experts/P4/dem/N1116_GHEP_KHAC_TT1.md --cong experts/P4/cache/n1116_ghep_khac/CONG_TT1.md || exit 1
+for b in KB KBE; do
+  grep -q "^## $b: QUA" experts/P4/cache/n1116_ghep_khac/CONG_NAT1.md && grep -q "^## ${b}1: QUA" experts/P4/cache/n1116_ghep_khac/CONG_TT1.md && { echo "QUA $b $(date)"; date > experts/P4/cache/n1116_ghep_khac/QUA1_$b; } || echo "BAI $b"
+done
+if ! ls experts/P4/cache/n1116_ghep_khac/QUA1_* >/dev/null 2>&1; then   # BAI ca hai: huy chuoi 3 seed (khong de job DEP khong bao gio du nam trong hang)
+  for f in experts/P4/dem/hang/cho1/9k_50_f?.job experts/P4/dem/hang/cho/9k_50_f?.job experts/P4/dem/hang/cho/9k_60_bao3.job experts/P4/dem/hang/cho/9k_7?_tt3.job experts/P4/dem/hang/cho/9k_80_bao_tt3.job; do [ -f "$f" ] && mv "$f" experts/P4/dem/hang/huy/; done
+  echo "ghep_khac $(date): sang loc 1 seed BAI -> huy 9k_50..80" >> experts/P4/dem/hang/huy/GHI_CHU_ghep_khac.txt
+fi
+exit 0

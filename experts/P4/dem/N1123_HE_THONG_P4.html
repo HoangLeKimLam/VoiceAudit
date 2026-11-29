@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceAudit và phần việc P4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* bố cục: một cột đọc ~68 ký tự, bảng và sơ đồ được rộng hơn; màu nhấn xanh mực, trạng thái xanh lá / đỏ / vàng */
+  --bg: #f4f6f8;
+  --paper: #ffffff;
+  --ink: #18212b;
+  --muted: #56616e;
+  --line: #d6dde4;
+  --accent: #1d5c86;
+  --accent-soft: #e3eef6;
+  --ok: #1e7a46;
+  --ok-soft: #e2f3e8;
+  --bad: #b3322b;
+  --bad-soft: #fbe6e4;
+  --warn: #9a6a00;
+  --warn-soft: #fbf0d6;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161c; --paper: #171e26; --ink: #e4e9ee; --muted: #9aa6b3; --line: #2b3642;
+    --accent: #7fb6dc; --accent-soft: #1b2d3c; --ok: #6cc893; --ok-soft: #16301f;
+    --bad: #f08a80; --bad-soft: #3a1c1a; --warn: #e2b54d; --warn-soft: #332810;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161c; --paper: #171e26; --ink: #e4e9ee; --muted: #9aa6b3; --line: #2b3642;
+  --accent: #7fb6dc; --accent-soft: #1b2d3c; --ok: #6cc893; --ok-soft: #16301f;
+  --bad: #f08a80; --bad-soft: #3a1c1a; --warn: #e2b54d; --warn-soft: #332810;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; line-height: 1.62; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 20px 72px; display: grid; gap: 28px; }
+header.top { display: grid; gap: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+.kicker { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 34px; }
+h2 { font-size: 25px; }
+h3 { font-size: 18.5px; font-family: var(--font-body); font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.lead { font-size: 18px; color: var(--muted); max-width: 70ch; }
+section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 26px 26px 28px; display: grid; gap: 16px; }
+section > .num { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+ul, ol { margin: 0; padding-left: 22px; max-width: 70ch; display: grid; gap: 6px; }
+.note { font-size: 14.5px; color: var(--muted); max-width: 72ch; }
+.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; display: grid; gap: 8px; }
+.callout p { max-width: 74ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: none; background: var(--bg); }
+td.n { white-space: nowrap; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 4px; background: var(--paper); }
+.tile b { font-size: 28px; font-family: var(--font-display); }
+.tile.ok { border-top: 4px solid var(--ok); }
+.tile.bad { border-top: 4px solid var(--bad); }
+.tile.warn { border-top: 4px solid var(--warn); }
+.tile span { font-size: 14px; color: var(--muted); }
+figure { margin: 0; display: grid; gap: 8px; }
+figure svg { width: 100%; height: auto; max-width: 100%; color: var(--ink); }
+figcaption { font-size: 14px; color: var(--muted); max-width: 74ch; }
+.lane-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.lane { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 6px; }
+.lane.me { border: 2px solid var(--accent); background: var(--accent-soft); }
+.lane h3 { font-size: 16.5px; }
+.lane p { font-size: 15px; }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.small { font-size: 14px; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 520px) {
+  section { padding: 18px 16px 20px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <div class="kicker">Cập nhật sáng thứ hai 23/11/2026</div>
+  <h1>VoiceAudit: hệ thống kiểm tra một tệp ghi âm có bị sửa hay không, và phần việc P4</h1>
+  <p class="lead">Trang này giải thích sơ qua toàn bộ dự án, rồi đi sâu vào phần P4 (bắt chỗ ghép và chỗ xoá lời nói) và báo tình hình đến sáng nay.</p>
+</header>
+
+<section id="du-an">
+  <div class="num">Phần 1</div>
+  <h2>Dự án làm gì</h2>
+  <p>Đầu vào là một tệp ghi âm lời nói. Câu hỏi gốc: có tin được tệp này không. Hệ thống trả lời bằng một nhãn cho cả tệp, kèm một phiếu liệt kê từng chỗ nghi bị sửa. Mỗi chỗ có loại sửa, giây bắt đầu và kết thúc, mức độ, một ảnh phổ âm thanh và ít nhất hai dấu hiệu có số đo để người đọc tự kiểm.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Nhãn</th><th>Nghĩa</th><th>Các kiểu sửa thuộc nhãn này</th></tr></thead>
+    <tbody>
+      <tr><td class="n"><b>01</b></td><td>Không chỉnh sửa</td><td>Gồm cả tệp chỉ bị nén, gửi qua ứng dụng, hoặc qua bộ lọc ồn sẵn có của điện thoại. Những việc này không tính là sửa.</td></tr>
+      <tr><td class="n"><b>02</b></td><td>Chỉnh sửa hậu kỳ</td><td>Khử ồn cả tệp hoặc một đoạn; đổi giọng cả tệp hoặc một đoạn.</td></tr>
+      <tr><td class="n"><b>03</b></td><td>Ghép hoặc chèn đoạn</td><td>Ghép lời thật vào (thay hoặc chèn một đoạn); xoá một đoạn lời rồi nối hai đầu; chèn giọng máy tạo ra.</td></tr>
+      <tr><td class="n"><b>04</b></td><td>Không đủ cơ sở kết luận</td><td>Tệp quá ngắn, quá ồn, sai định dạng…; hoặc kết quả nằm ở vùng lưng chừng.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Nhãn dựa trên dấu vết kỹ thuật trong âm thanh, không dựa trên nội dung câu nói. Khi một tệp có nhiều kiểu dấu vết, nhãn 03 được ưu tiên trước 02.</p>
+</section>
+
+<section id="he-thong">
+  <div class="num">Phần 2</div>
+  <h2>Hệ thống chạy thế nào</h2>
+  <p>Hệ thống đi qua năm bước. Ở bước giữa, mỗi nhóm có một "kênh dò" riêng: một bộ chấm điểm nhỏ, cứ mỗi 20 mili giây âm thanh lại cho một con số "khả năng có kiểu sửa của tôi ở đây".</p>
+  <figure>
+    <svg viewBox="0 0 940 410" role="img" aria-label="Luồng xử lý: tệp ghi âm qua bước kiểm điều kiện, mô hình nghe dùng chung, các kênh dò của từng nhóm, bước gom điểm thành dòng báo, rồi luật ra nhãn và hồ sơ.">
+      <defs>
+        <marker id="mui" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+      </defs>
+      <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="13" fill="currentColor">
+        <!-- bước 1 -->
+        <rect x="10" y="150" width="120" height="70" rx="8" fill="none" stroke="currentColor"/>
+        <text x="70" y="180" text-anchor="middle" font-weight="600">Tệp ghi âm</text>
+        <text x="70" y="200" text-anchor="middle" opacity=".75">Việt hoặc Anh</text>
+        <line x1="130" y1="185" x2="168" y2="185" stroke="currentColor" marker-end="url(#mui)"/>
+        <!-- bước 2 -->
+        <rect x="170" y="150" width="140" height="70" rx="8" fill="none" stroke="currentColor"/>
+        <text x="240" y="176" text-anchor="middle" font-weight="600">1. Kiểm điều kiện</text>
+        <text x="240" y="194" text-anchor="middle" opacity=".75">đủ dài, đủ rõ?</text>
+        <text x="240" y="211" text-anchor="middle" opacity=".75">nhóm P1</text>
+        <line x1="240" y1="150" x2="240" y2="100" stroke="currentColor" stroke-dasharray="4 3" marker-end="url(#mui)"/>
+        <text x="240" y="90" text-anchor="middle" opacity=".8">không đạt → nhãn 04</text>
+        <line x1="310" y1="185" x2="348" y2="185" stroke="currentColor" marker-end="url(#mui)"/>
+        <!-- bước 3 -->
+        <rect x="350" y="140" width="150" height="90" rx="8" fill="none" stroke="currentColor"/>
+        <text x="425" y="168" text-anchor="middle" font-weight="600">2. Mô hình nghe</text>
+        <text x="425" y="186" text-anchor="middle" font-weight="600">dùng chung</text>
+        <text x="425" y="205" text-anchor="middle" opacity=".75">chia thành khung 20 mili giây</text>
+        <text x="425" y="221" text-anchor="middle" opacity=".75">nhóm P0 giữ</text>
+        <!-- kênh dò -->
+        <line x1="500" y1="165" x2="548" y2="70" stroke="currentColor" marker-end="url(#mui)"/>
+        <line x1="500" y1="185" x2="548" y2="185" stroke="currentColor" marker-end="url(#mui)"/>
+        <line x1="500" y1="205" x2="548" y2="300" stroke="currentColor" marker-end="url(#mui)"/>
+        <rect x="550" y="40" width="170" height="60" rx="8" fill="none" stroke="currentColor"/>
+        <text x="635" y="65" text-anchor="middle" font-weight="600">Kênh khử ồn, đổi giọng</text>
+        <text x="635" y="84" text-anchor="middle" opacity=".75">nhóm P3</text>
+        <rect x="550" y="155" width="170" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="635" y="180" text-anchor="middle" font-weight="700" fill="var(--accent)">Kênh ghép, kênh xoá</text>
+        <text x="635" y="199" text-anchor="middle" fill="var(--accent)">nhóm P4 (Long)</text>
+        <rect x="550" y="270" width="170" height="60" rx="8" fill="none" stroke="currentColor"/>
+        <text x="635" y="295" text-anchor="middle" font-weight="600">Kênh giọng máy</text>
+        <text x="635" y="314" text-anchor="middle" opacity=".75">nhóm P5</text>
+        <text x="635" y="132" text-anchor="middle" opacity=".7" font-size="12">mỗi kênh: một điểm cho mỗi 20 mili giây</text>
+        <!-- gom -->
+        <line x1="720" y1="70" x2="768" y2="165" stroke="currentColor" marker-end="url(#mui)"/>
+        <line x1="720" y1="185" x2="768" y2="185" stroke="currentColor" marker-end="url(#mui)"/>
+        <line x1="720" y1="300" x2="768" y2="205" stroke="currentColor" marker-end="url(#mui)"/>
+        <rect x="770" y="140" width="160" height="90" rx="8" fill="none" stroke="currentColor"/>
+        <text x="850" y="166" text-anchor="middle" font-weight="600">3. Gom điểm</text>
+        <text x="850" y="184" text-anchor="middle" opacity=".75">điểm vượt ngưỡng</text>
+        <text x="850" y="200" text-anchor="middle" opacity=".75">→ một dòng báo</text>
+        <text x="850" y="218" text-anchor="middle" opacity=".75">nhóm P0</text>
+        <line x1="850" y1="230" x2="850" y2="318" stroke="currentColor" marker-end="url(#mui)"/>
+        <rect x="740" y="320" width="190" height="70" rx="8" fill="none" stroke="currentColor"/>
+        <text x="835" y="346" text-anchor="middle" font-weight="600">4. Ra nhãn và hồ sơ</text>
+        <text x="835" y="364" text-anchor="middle" opacity=".75">ảnh, dấu hiệu có số</text>
+        <text x="835" y="380" text-anchor="middle" opacity=".75">nhóm P1</text>
+        <!-- P2 -->
+        <rect x="170" y="300" width="330" height="70" rx="8" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+        <text x="335" y="326" text-anchor="middle" font-weight="600">Nhóm P2: giữ cho tệp thật không bị báo nhầm</text>
+        <text x="335" y="346" text-anchor="middle" opacity=".75">chia cho mỗi kênh một mức báo nhầm tối đa</text>
+        <line x1="500" y1="335" x2="548" y2="310" stroke="currentColor" stroke-dasharray="4 3" marker-end="url(#mui)"/>
+      </g>
+    </svg>
+    <figcaption>Luồng xử lý của một tệp. Ô viền xanh là phần P4 nộp: hai dãy điểm theo thời gian, một dãy cho "có mối ghép ở đây", một dãy cho "có chỗ xoá ở đây". Bước gom điểm và ngưỡng do P0 giữ.</figcaption>
+  </figure>
+  <p>Mô hình nghe dùng chung là một mạng lớn đã được huấn luyện sẵn để nhận ra âm thanh giả mạo. Luật của dự án không cho học lại mô hình lớn từ đầu; mỗi nhóm chỉ được tinh chỉnh nhẹ trên nó hoặc đặt bộ chấm nhỏ lên trên.</p>
+</section>
+
+<section id="sau-nhom">
+  <div class="num">Phần 3</div>
+  <h2>Sáu nhóm việc</h2>
+  <div class="lane-grid">
+    <div class="lane"><h3>P0, trưởng nhóm</h3><p>Giữ mô hình nghe dùng chung, bước gom điểm thành dòng báo, ngưỡng, ghép phần của mọi nhóm lại và chấm lần cuối.</p></div>
+    <div class="lane"><h3>P1</h3><p>Kiểm điều kiện đầu vào (nhãn 04), luật ra nhãn cả tệp, hồ sơ, ảnh và dấu hiệu dễ hiểu.</p></div>
+    <div class="lane"><h3>P2</h3><p>Nhãn 01: tệp thật không bị báo nhầm. Chia "mức báo nhầm được phép" cho từng kênh.</p></div>
+    <div class="lane"><h3>P3</h3><p>Nhãn 02: khử ồn và đổi giọng, cả tệp hoặc một đoạn.</p></div>
+    <div class="lane me"><h3>P4, Long</h3><p>Nhãn 03 phần lời thật: chỗ ghép lời thật (thay hoặc chèn một đoạn) và chỗ xoá lời.</p></div>
+    <div class="lane"><h3>P5</h3><p>Nhãn 03 phần giọng máy: đoạn hoặc cả tệp do máy tạo giọng.</p></div>
+  </div>
+  <p>Dự án có 15 yêu cầu chấm. P4 chịu chính hai yêu cầu (7a, 7b), chịu chung hai yêu cầu về độ chính xác thời gian và vùng khoanh (10, 11) và góp vào yêu cầu số 4 về báo nhầm tệp thật. Các yêu cầu còn lại thuộc nhóm khác; trang này không báo số của các nhóm đó vì tôi không có số mới của họ.</p>
+</section>
+
+<section id="cham">
+  <div class="num">Phần 4</div>
+  <h2>Cách chấm điểm, phần dễ hiểu lầm nhất</h2>
+  <div class="twocol">
+    <div style="display:grid;gap:10px">
+      <h3>Mức báo nhầm được phép</h3>
+      <p>Mỗi kênh dò chỉ được báo nhầm trên tối đa 0,5 % số tệp thật (khoảng 3 tệp trong 570 tệp thật tiếng Việt). Ngưỡng của kênh được đặt đúng ở mức đó. Kênh chỉ "ăn điểm" ở những chỗ sửa mà điểm của nó cao hơn ngưỡng này.</p>
+      <p>Hệ quả: ngưỡng thực chất do khoảng 3 tệp thật có điểm cao nhất quyết định. Chỉ cần vài tệp thật "trông giống bị sửa" là ngưỡng bị đẩy lên và kênh bắt được ít hẳn.</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>Kiểm trên người chưa từng thấy</h3>
+      <p>Người nói được chia làm 5 nhóm. Mô hình học trên 4 nhóm rồi chấm nhóm thứ 5, xoay vòng đủ 5 lần. Nhờ vậy mọi con số đều là số trên giọng người mà mô hình chưa nghe khi học.</p>
+      <p>Bộ dữ liệu chính gồm tệp tiếng Việt và tiếng Anh, có cả tệp thật và tệp đã bị sửa bằng máy theo nhiều cách. Ngoài ra có các bộ kiểm tra riêng gần thực tế hơn: tệp đi qua cuộc gọi, phòng có vang, tệp dài, tệp do người sửa tay. Các bộ này chỉ dùng để chấm, không được học.</p>
+    </div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 900 200" role="img" aria-label="Hai kiểu sửa P4 bắt: ghép thay một đoạn bằng lời từ chỗ khác, xoá một đoạn rồi nối hai đầu. Mốc cần bắt là chỗ nối.">
+      <defs><marker id="mui2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="13" fill="currentColor">
+        <text x="10" y="30" font-weight="600">Ghép lời thật</text>
+        <rect x="150" y="15" width="200" height="26" rx="4" fill="none" stroke="currentColor"/>
+        <rect x="350" y="15" width="130" height="26" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <rect x="480" y="15" width="260" height="26" rx="4" fill="none" stroke="currentColor"/>
+        <text x="250" y="33" text-anchor="middle" opacity=".8">lời gốc</text>
+        <text x="415" y="33" text-anchor="middle" fill="var(--accent)">đoạn lấy chỗ khác</text>
+        <text x="610" y="33" text-anchor="middle" opacity=".8">lời gốc</text>
+        <line x1="350" y1="70" x2="350" y2="46" stroke="currentColor" marker-end="url(#mui2)"/>
+        <line x1="480" y1="70" x2="480" y2="46" stroke="currentColor" marker-end="url(#mui2)"/>
+        <text x="415" y="86" text-anchor="middle" opacity=".85">hai mối nối cần bắt, và vùng ở giữa cần khoanh</text>
+        <text x="10" y="140" font-weight="600">Xoá lời</text>
+        <rect x="150" y="125" width="300" height="26" rx="4" fill="none" stroke="currentColor"/>
+        <rect x="450" y="125" width="290" height="26" rx="4" fill="none" stroke="currentColor"/>
+        <text x="300" y="143" text-anchor="middle" opacity=".8">lời gốc</text>
+        <text x="595" y="143" text-anchor="middle" opacity=".8">lời gốc</text>
+        <line x1="450" y1="180" x2="450" y2="156" stroke="var(--bad)" stroke-width="2" marker-end="url(#mui2)"/>
+        <text x="460" y="192" opacity=".85">một mối nối: một câu hay vài từ đã bị cắt đi ở đây, không còn gì để khoanh</text>
+      </g>
+    </svg>
+    <figcaption>Hai kiểu sửa mà P4 phải bắt. Chỗ xoá khó hơn nhiều: chỉ còn một mối nối, thường rơi vào khoảng lặng, không có đoạn lạ nào để so.</figcaption>
+  </figure>
+</section>
+
+<section id="p4-lam-gi">
+  <div class="num">Phần 5</div>
+  <h2>P4 đã xây gì</h2>
+  <ul>
+    <li><b>Kênh ghép</b> chấm điểm từng 20 mili giây cho "có mối ghép ở đây". Bên trong là vài bộ chấm gộp lại: bộ chấm sẵn có của hệ thống, hai mô hình nghe tinh chỉnh nhẹ trên các mô hình lớn có sẵn, và một bước dời điểm về đúng mép đoạn ghép.</li>
+    <li><b>Kênh xoá</b> chấm điểm "có chỗ xoá ở đây". Phần mạnh nhất là một mô hình nghe tinh chỉnh nhẹ, nhìn mỗi lần một đoạn 6 giây quanh điểm cần chấm. Mô hình này được học ba lần độc lập rồi lấy trung bình để đỡ may rủi.</li>
+    <li><b>Học cả trên mẫu "khó mà không phải sửa"</b>: đoạn tệp thật có khoảng lặng bị rút ngắn tự nhiên, tiếng động đột ngột, đỉnh điểm cao trên tệp thật nguồn khác. Cách này giúp kênh bớt báo nhầm tệp thật nên hạ được ngưỡng.</li>
+    <li><b>Đề xuất cho P0 một cách gom điểm thành dòng báo tốt hơn</b> (nới dòng ghép cho khớp mép). Bước này một mình đã tăng mạnh độ khớp vùng khoanh.</li>
+  </ul>
+  <p class="note">Mọi thay đổi đều đi theo một quy trình: viết trước điều kiện để nhận (trên giấy, trước khi có kết quả), rồi chạy, rồi chỉ nhận khi đạt đủ điều kiện. Thay đổi nào chọn sau khi đã thấy số thì phải kiểm lại trên các bộ gần thực tế.</p>
+</section>
+
+<section id="tinh-hinh">
+  <div class="num">Phần 6</div>
+  <h2>Tình hình hiện tại: yêu cầu nào đạt, yêu cầu nào chưa</h2>
+  <div class="tiles">
+    <div class="tile ok"><b>2</b><span>yêu cầu đạt cả tiếng Việt và tiếng Anh: bắt chỗ ghép (7a), khoanh đúng vùng ghép (11)</span></div>
+    <div class="tile warn"><b>2</b><span>yêu cầu chỉ đạt tiếng Anh: bắt chỗ xoá (7b), mốc thời gian chỗ ghép (10)</span></div>
+    <div class="tile bad"><b>4</b><span>yêu cầu chưa đạt: mốc thời gian chỗ xoá, báo nhầm tệp thật, điều kiện xấu, tệp sửa tay</span></div>
+  </div>
+  <p>Cả hai bản dưới đây được chấm bằng cùng một thước cuối cùng của P0, trên bộ dữ liệu chính. "Bản gốc" là hệ thống có sẵn trong kho mã trước khi P4 bắt đầu (21/10). "Hiện tại" là bản tốt nhất P4 đang có, lấy trung bình qua ba lần dựng hệ thống nền độc lập.</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Yêu cầu</th><th>Ngưỡng phải đạt</th><th>Tiếng Việt: gốc → hiện tại</th><th>Tiếng Anh: gốc → hiện tại</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>7a.</b> Bắt đúng chỗ ghép (điểm cân bằng giữa số chỗ bắt được và số dòng báo sai)</td><td class="n">≥ 0,80</td><td class="n">0,56 → <b>0,82</b> <span class="pill ok">đạt</span></td><td class="n">0,78 → <b>0,86</b> <span class="pill ok">đạt</span></td></tr>
+      <tr><td><b>7b.</b> Bắt đúng chỗ xoá (cùng cách tính)</td><td class="n">≥ 0,65</td><td class="n">0,31 → <b>0,47</b> <span class="pill bad">chưa</span></td><td class="n">0,28 → <b>0,68</b> <span class="pill ok">đạt</span></td></tr>
+      <tr><td><b>10.</b> Mốc thời gian chỗ ghép lệch không quá nửa giây</td><td class="n">≥ 78 % số chỗ</td><td class="n">33 % → <b>71 %</b> <span class="pill bad">chưa</span></td><td class="n">55 % → <b>83 %</b> <span class="pill ok">đạt</span></td></tr>
+      <tr><td><b>10.</b> Mốc thời gian chỗ xoá lệch không quá nửa giây</td><td class="n">≥ 78 % số chỗ</td><td class="n">20 % → <b>34 %</b> <span class="pill bad">chưa</span></td><td class="n">17 % → <b>62 %</b> <span class="pill bad">chưa</span></td></tr>
+      <tr><td><b>11.</b> Vùng khoanh trùng với vùng ghép thật (tính trên các chỗ ghép đã bắt được)</td><td class="n">≥ 0,80</td><td class="n">0,50 → <b>0,81</b> <span class="pill ok">đạt</span></td><td class="n">0,60 → <b>0,85</b> <span class="pill ok">đạt</span></td></tr>
+      <tr><td><b>4.</b> Tệp thật bị cả hệ thống báo là có sửa</td><td class="n">≤ 3 %</td><td class="n">5,6 % → <b>5,6 %</b> <span class="pill bad">chưa</span></td><td class="n">3,2 % → <b>3,03 %</b> <span class="pill bad">chưa, thừa 1 tệp</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p><b>Về yêu cầu 4:</b> đây là số của cả hệ thống, mọi nhóm cộng lại. Phần do kênh ghép và kênh xoá của P4 gây ra chỉ khoảng 1,1 đến 1,2 % ở tiếng Việt. Khoảng một nửa đến từ kênh khử ồn một đoạn của nhóm P3. P4 không làm con số này tăng so với bản gốc. Tiếng Anh đang là 20 trên 660 tệp, vượt mức cho phép đúng 1 tệp.</p>
+  </div>
+
+  <h3>Hai yêu cầu đo trên các bộ kiểm tra gần thực tế</h3>
+  <div class="twocol">
+    <div style="display:grid;gap:8px">
+      <p><b>Điều kiện xấu:</b> một tệp đã sửa, khi đi qua cuộc gọi, phòng có vang…, phải còn bắt được ít nhất 60 % so với chính tệp đó lúc sạch.</p>
+      <ul class="small">
+        <li>Chỗ xoá tiếng Việt qua ứng dụng gọi điện, gọi VoLTE, Zalo: chỉ còn 42 đến 50 % <span class="pill bad">chưa</span></li>
+        <li>Chỗ xoá tiếng Anh qua ứng dụng gọi, Zalo: đúng 60 % <span class="pill warn">sát ngưỡng</span></li>
+        <li>Chỗ xoá tiếng Anh trong phòng có vang: 46 % <span class="pill bad">chưa</span></li>
+        <li>Các bộ khác như tệp bị cắt bớt khoảng lặng, tệp dài, xoá mô phỏng cũng có ô dưới 60 %. Cần P0 nói rõ những bộ nào được tính vào yêu cầu này.</li>
+      </ul>
+      <p class="note">Mỗi ô tiếng Việt chỉ có 40 chỗ xoá, bản sạch bắt được 12, nên lệch 2 đến 3 chỗ đã đổi kết quả.</p>
+    </div>
+    <div style="display:grid;gap:8px">
+      <p><b>Tệp do người thật sửa tay bằng phần mềm:</b> phải bắt được ít nhất 60 %.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>thay đoạn</th><th>chèn đoạn</th><th>xoá</th></tr></thead>
+        <tbody>
+          <tr><td>Tiếng Việt</td><td class="n">58 %</td><td class="n">48 %</td><td class="n">46 %</td></tr>
+          <tr><td>Tiếng Anh</td><td class="n">58 %</td><td class="n">70 % <span class="pill ok">đạt</span></td><td class="n">48 %</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Bộ này chỉ dùng để chấm, không được học, nên chỉ cải thiện được gián tiếp qua kênh ghép và kênh xoá.</p>
+    </div>
+  </div>
+
+  <h3>Các ô đã đạt có chắc không</h3>
+  <p>Tôi lấy ngẫu nhiên lại bộ tệp kiểm tra 1.000 lần và đếm bao nhiêu lần ô đó vẫn đạt. Kết quả: bắt chỗ ghép tiếng Anh, mốc ghép tiếng Anh và vùng khoanh tiếng Anh đạt cả 1.000 lần. Bắt chỗ ghép tiếng Việt đạt 96 %, bắt chỗ xoá tiếng Anh 95 %, vùng khoanh tiếng Việt 88 %. Báo nhầm tệp thật tiếng Anh chỉ 50 %, tức là đang đứng đúng ở ngưỡng.</p>
+  <p class="note">Trên các bộ gần thực tế (qua cuộc gọi, vang, tệp dài), mọi con số đều thấp hơn bộ dữ liệu chính và tệp thật bị báo nhầm nhiều hơn 2 đến 6 lần. Vì vậy các ô "đạt sát ngưỡng" ở trên chưa nên coi là chắc chắn khi đem ra ngoài.</p>
+</section>
+
+<section id="vua-thu">
+  <div class="num">Phần 7</div>
+  <h2>Những gì vừa thử từ 22/11 đến sáng nay</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Đã thử</th><th>Nhắm vào</th><th>Kết quả</th></tr></thead>
+    <tbody>
+      <tr><td>Lấy trung bình điểm của 3 hoặc 6 mô hình xoá, dùng điểm đó thay cho kênh xoá</td><td>Bắt chỗ xoá</td><td>Tiếng Việt tăng 0,055 đến 0,062 nhưng tiếng Anh giảm; bản chỉ dùng cho tiếng Việt thì báo nhầm thêm tệp thật nguồn khác. <span class="pill bad">không nhận</span></td></tr>
+      <tr><td>Mô hình phân biệt "chỗ xoá" với "mép đoạn ghép", dùng để hạ các dòng báo xoá nằm trên mép ghép</td><td>Bắt chỗ xoá</td><td>Phân biệt tốt hơn hẳn mô hình cũ, nhưng khi dùng thì dập luôn cả chỗ xoá thật; bắt chỗ xoá tiếng Việt giảm 0,04. <span class="pill bad">không nhận</span></td></tr>
+      <tr><td>Mô hình nghe đoạn 6 giây cho kênh ghép</td><td>Mốc ghép tiếng Việt</td><td>Mốc ghép tiếng Việt tăng 0,025, bắt ghép tăng 0,0125, nhưng báo nhầm thêm khoảng 2 tệp thật mỗi lần dựng. <span class="pill bad">không nhận</span></td></tr>
+      <tr><td>Học kênh xoá trên tệp đã đi qua cuộc gọi, vang, nén giả lập</td><td>Điều kiện xấu</td><td>Không giúp được tệp qua cuộc gọi, còn làm tiếng Anh giảm. <span class="pill bad">không nhận</span></td></tr>
+      <tr><td>Xem ảnh phổ của 13 tệp thật đang quyết định ngưỡng</td><td>Nhiều yêu cầu</td><td>6 tệp có dấu vết cắt rõ (cắt cứng, lặng hẳn 60 mili giây, nền đổi đột ngột). Nếu bỏ 6 tệp này: bắt chỗ xoá tiếng Việt lên 0,51, mốc ghép tiếng Việt lên 0,73. Bỏ rộng hơn (5 tệp cao nhất của mỗi kênh): 0,52 và 0,76. Vẫn dưới ngưỡng. <span class="pill warn">cần người nghe</span></td></tr>
+      <tr><td>Mô hình nghe 6 giây cho kênh ghép, học thêm trên đúng những chỗ nó từng báo nhầm ở tệp thật</td><td>Mốc ghép tiếng Việt</td><td>Đang học. <span class="pill warn">đang chạy</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p><b>Nhận định thẳng:</b> bắt chỗ xoá tiếng Việt đang ở 0,47, cần 0,65. Cộng lạc quan mọi thứ đã thấy có lãi thì chỉ khoảng 0,57. Muốn đạt phải bắt thêm khoảng 100 chỗ xoá trong 502 chỗ mà không báo nhầm thêm. Tôi chưa thấy hướng nào trong phạm vi P4 làm được điều đó, nên đã soạn sẵn một bản nháp báo P0 (chưa gửi).</p>
+  </div>
+</section>
+
+<section id="tiep-theo">
+  <div class="num">Phần 8</div>
+  <h2>Đang chạy và cần quyết</h2>
+  <div class="twocol">
+    <div style="display:grid;gap:8px">
+      <h3>Đang chạy trên máy</h3>
+      <ul>
+        <li>Mô hình ghép mới (dòng cuối bảng trên): 2 trên 5 phần đã học xong, phần thứ 3 đang học. Hai phần cuối chờ card đồ hoạ có chỗ trống. Dự kiến có số chiều hoặc tối nay.</li>
+        <li>Đang kiểm một điểm lạ: ở các bộ gần thực tế, mọi ô chỗ xoá tiếng Việt không đổi chút nào giữa các bản. Có thể bước chấm các bộ này chưa dùng mô hình xoá cho tệp tiếng Việt. Nếu đúng, các số xoá tiếng Việt trên bộ gần thực tế trước nay chưa phản ánh đúng.</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:8px">
+      <h3>Cần Long hoặc P0 quyết</h3>
+      <ol>
+        <li>Nghe 6 tệp "thật" có dấu vết cắt rõ. Nếu đúng là đã bị cắt sẵn từ nguồn, đề nghị P0 loại khỏi bộ tệp thật.</li>
+        <li>Những bộ kiểm tra nào được tính vào yêu cầu "điều kiện xấu".</li>
+        <li>140 tệp có tên loại "khử ồn một đoạn, làm kỹ" nhưng đang mang nhãn không sửa; kênh khử ồn một đoạn báo 16 trong 100 tệp tiếng Việt loại này. Nhãn của chúng có đúng không.</li>
+        <li>Có nhận báo cáo "bắt chỗ xoá tiếng Việt không đạt được ở mức báo nhầm 0,5 %" hay không.</li>
+        <li>Lưu mã nguồn của P4 lên kho chung (hiện mới chỉ nằm trên ổ máy chủ).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<p class="note">Nguồn số liệu: bảng so sánh bản gốc và hiện tại trong <code>experts/P4/dem/N1123_BAO_CAO_REQ.md</code>; nhật ký công việc trong <code>CONTEXT.md</code> từ dòng 394 đến 405.</p>
+
+</main>
+</body>
+</html>

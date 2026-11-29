@@ -1,0 +1,18 @@
+# p4_suatay_claude: nen fuse1 vs vft3v (H1, OOF theo fold nguoi noi), ngansach3, nguong tu tep that natvi / naten fold khac
+
+# T4.5 dieu kien sau khi sua — p4_suatay_claude — fuse1 (ngan sach 0.5%/kenh, nguong tu tep that goc fold khac)
+
+| cond | vi thay | vi chen | vi xoa | vi vu oan | en thay | en chen | en xoa | en vu oan |
+|---|---|---|---|---|---|---|---|---|
+| fuse1 | 6/26=23% | 7/21=33% | 1/26=4% | - | 7/26=27% | 13/27=48% | 6/27=22% | - |
+
+×: ti le so muc goc (chi tieu >= 0,60, '!' = hut); vu oan = tep that co dong 03.
+
+# T4.5 dieu kien sau khi sua — p4_suatay_claude — vft3v (ngan sach 0.5%/kenh, nguong tu tep that goc fold khac)
+
+| cond | vi thay | vi chen | vi xoa | vi vu oan | en thay | en chen | en xoa | en vu oan |
+|---|---|---|---|---|---|---|---|---|
+| vft3v | 4/26=15% | 6/21=29% | 2/26=8% | - | 8/26=31% | 16/27=59% | 10/27=37% | - |
+
+×: ti le so muc goc (chi tieu >= 0,60, '!' = hut); vu oan = tep that co dong 03.
+
