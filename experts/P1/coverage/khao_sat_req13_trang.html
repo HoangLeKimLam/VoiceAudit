@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Khảo sát: đọc bằng chứng sửa âm thanh</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1060px;margin:20px auto;padding:0 12px;color:#222}
+img{max-width:100%;border:1px solid #ccc}iframe{width:100%;height:620px;border:1px solid #ccc}
+.o{display:block;margin:4px 0;padding:6px 8px;border:1px solid #ddd;border-radius:6px;cursor:pointer}
+.o:hover{background:#f3f6ff}button{font-size:16px;padding:8px 18px;margin-top:12px}
+.nho{color:#666;font-size:14px}.mau{border:1px solid #ccd;padding:10px;margin:12px 0;border-radius:8px}
+.dan{background:#fff6d6;padding:14px;border-radius:8px;font-size:18px}
+</style></head><body><div id="app"></div>
+<script>
+const DE = /*DE*/null;
+const C1 = [["03","Có: lời nói đã bị thêm, bớt hoặc thay thế"],["02","Không: lời giữ nguyên, chỉ đổi cách nghe"],["04","Hồ sơ chưa đủ cơ sở kết luận"]];
+const KQ = {b1:{}, b2:{}, giay:{}, thu_tu:{}};
+const app = document.getElementById("app");
+const xao = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const radio = (name, opts) => opts.map(([v, t]) => `<label class="o"><input type="radio" name="${name}" value="${esc(v)}"> ${esc(t)}</label>`).join("");
+const chon = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
+function giay(s) {                     // nhận 12.5 · 12,5 · 0:12 · 00:12,50
+  s = (s || "").trim().replace(",", ".");
+  if (!s) return NaN;
+  const p = s.split(":").map(Number);
+  return p.some(isNaN) ? NaN : p.reduce((a, x) => a * 60 + x, 0);
+}
+
+function batDau() {
+  app.innerHTML = `<h2>Khảo sát đọc bằng chứng sửa âm thanh</h2>
+  <p>Hệ thống kiểm tra một bản ghi âm và khoanh chỗ nghi bị sửa. Mỗi ảnh có ba khung chung trục thời gian: <b>trên</b> là dạng sóng (độ to),
+  <b>giữa</b> là ảnh phổ (tần số thấp ở dưới, cao ở trên; càng sáng càng mạnh), <b>dưới</b> là đường mức nghi ngờ của hệ thống (vạch đứt là ngưỡng).
+  <b>Vùng tô màu</b> là chỗ hệ thống khoanh; vùng gạch chéo ở hai đầu là phần hệ thống không xét. Bạn làm độc lập, không trao đổi, không có đáp án đúng sai trong lúc làm.</p>
+  <p>Bước 1: chỉ xem ảnh, đoán loại sửa (khoảng 30 giây mỗi ảnh). Bước 2: xem cả hồ sơ, trả lời 3 câu (khoảng 1 phút mỗi hồ sơ). Nộp bước 1 xong mới mở bước 2, không quay lại được.</p>
+  <p>Mã người tham gia (do người tổ chức đưa): <input id="ma"> &nbsp; Nghề: <input id="nghe"> &nbsp; Tuổi: <select id="tuoi"><option>&lt;20</option><option>20–29</option><option>30–39</option><option>40–49</option><option>≥50</option></select></p>
+  <h3>Ví dụ (không tính điểm)</h3>` + DE.mau.map(m => `<div class="mau"><img src="${m.b1}"><p><b>Loại: ${esc(m.dap)}</b>. ${esc(m.co_che)}</p></div>`).join("") +
+  `<p class="nho">Không có ví dụ cho «giọng máy»; đáp án này vẫn có thể chọn.</p><button onclick="vaoB1()">Bắt đầu bước 1</button>`;
+}
+
+function vaoB1() {
+  KQ.ma = document.getElementById("ma").value.trim(); KQ.nghe = document.getElementById("nghe").value.trim(); KQ.tuoi = document.getElementById("tuoi").value;
+  if (!KQ.ma) return alert("Cần nhập mã người tham gia");
+  const ds = xao(DE.cau.map(c => ({id: c.qid, anh: c.b1})).concat(Object.entries(DE.chu_y.b1).map(([id, v]) => ({id, dan: v}))));
+  KQ.thu_tu.b1 = ds.map(x => x.id);
+  chay(ds, 0, "b1");
+}
+
+function chay(ds, i, b) {
+  if (i === ds.length) return b === "b1" ? vaoB2() : xong();
+  const x = ds[i], t0 = Date.now();
+  let than;
+  if (b === "b1") {
+    than = (x.dan ? `<p class="dan">Câu kiểm tra chú ý: ở câu này hãy chọn «${esc(x.dan)}».</p>` : `<img src="${x.anh}">`) +
+      `<p>Chỉ nhìn ảnh dạng sóng, ảnh phổ và vùng được tô, theo bạn chỗ sửa này thuộc loại nào?</p>` + radio("a", DE.loai.map(l => [l, l]));
+  } else {
+    const nhan = {"04": "Hồ sơ chưa đủ cơ sở kết luận", "03": "Có: lời nói đã bị thêm, bớt hoặc thay thế"}[x.dan];
+    than = (x.dan ? `<p class="dan">Câu kiểm tra chú ý: ở câu 1 hãy chọn «${esc(nhan)}».</p>` : `<iframe src="${x.ho_so}"></iframe>`) +
+      `<p><b>1.</b> Theo hồ sơ này, lời nói trong bản ghi có bị thay đổi nội dung (thêm, bớt hoặc thay lời) hay không?</p>` + radio("c1", C1) +
+      (x.dan ? "" : `<p><b>2.</b> Ở vùng được tô, dấu hiệu bất thường chính được hồ sơ chỉ ra là gì?</p>` + radio("c2", x.c2.map(o => [o.id, o.text])) +
+      `<p><b>3.</b> Muốn tự tua tới nghe lại chỗ bị sửa, bạn cần tua tới khoảng nào? (giây, ví dụ 2,5 hoặc 00:02,50)<br>
+       bắt đầu <input id="c3s" size="8"> &nbsp; kết thúc <input id="c3e" size="8"></p>`);
+  }
+  app.innerHTML = `<p class="nho">Bước ${b === "b1" ? 1 : 2} · câu ${i + 1}/${ds.length}</p>` + than + `<button id="tiep">Tiếp</button>`;
+  document.getElementById("tiep").onclick = () => {
+    if (b === "b1") {
+      const a = chon("a"); if (!a) return alert("Chọn một phương án");
+      KQ.b1[x.id] = a;
+    } else {
+      const c1 = chon("c1"); if (!c1) return alert("Trả lời câu 1");
+      const r = {c1};
+      if (!x.dan) {
+        r.c2 = chon("c2"); r.c3s = giay(document.getElementById("c3s").value); r.c3e = giay(document.getElementById("c3e").value);
+        if (!r.c2 || isNaN(r.c3s) || isNaN(r.c3e)) return alert("Trả lời đủ câu 2 và câu 3 (số giây hợp lệ)");
+      }
+      KQ.b2[x.id] = r;
+    }
+    KQ.giay[b + ":" + x.id] = (Date.now() - t0) / 1000;
+    chay(ds, i + 1, b);
+  };
+}
+
+function vaoB2() {
+  app.innerHTML = `<h2>Đã xong bước 1</h2><p>Bước 2: mỗi câu hiện cả hồ sơ như người dùng nhận. Đọc hồ sơ rồi trả lời 3 câu.</p><button id="b2">Bắt đầu bước 2</button>`;
+  document.getElementById("b2").onclick = () => {
+    const ds = xao(DE.cau.map(c => ({id: c.qid, ho_so: c.b2, c2: c.c2})).concat(Object.entries(DE.chu_y.b2).map(([id, v]) => ({id, dan: v}))));
+    KQ.thu_tu.b2 = ds.map(x => x.id);
+    chay(ds, 0, "b2");
+  };
+}
+
+function xong() {
+  KQ.nop = new Date().toISOString();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(KQ, null, 1)], {type: "application/json"}));
+  app.innerHTML = `<h2>Cảm ơn bạn</h2><p><a id="tai" href="${url}" download="tra_loi_${esc(KQ.ma)}.json">Tải tệp trả lời</a> rồi gửi tệp này cho người tổ chức.</p>`;
+  document.getElementById("tai").click();
+}
+batDau();
+</script></body></html>

@@ -132,6 +132,9 @@ BW_DYN_DB, BW_DYN_Q = 6.0, (99, 20)  # dai 250 Hz phai co do dong khung (p99 - p
 SPK_ZERO_SHARE = 0.02                # cua so dem nguoi co >= 2 % mau |y| < 3e-5 (doan so 0 / mat tin hieu) -> bo
 SPK_UNRELIABLE = 0.5                 # > 50 % cua so du tieng noi bi bo vi so 0 (cong on / mat tin hieu) -> so nguoi noi khong tin cay
 LOSSY_CLIP_FRAC, LOSSY_CLIP_Q, LOSSY_CLIP_BIAS = 0.9, 99.8, 0.004   # cat dinh tep nen: P(|y| >= 0,9 * p99,8) - 0,4 % (xem clip_share_lossy)
+LOSSY_CLIP_FRAC_OPUS = 0.85          # sua 28/11 (P1 C12, NHAT_KY_P1 2.39d / 2.47): Opus vot dinh lon -> 0,9 do thieu
+CLIP_FULL = 0.999                    # mau 'cham toan thang' (clip_mask)
+SPK_CLIP_GATE = 0.01                 # sua 28/11 (P1 S1b, 2.45): mat na cat dinh > 1 % mau (= nguong canh bao 'cat dinh') -> bo cua so co cat dinh khi dem nguoi
 
 
 def speech_mask(db):
@@ -149,7 +152,38 @@ def narrowband(bw: float) -> bool:
     return bool(np.isfinite(bw) and bw <= BW_MIN_HZ)
 
 
+def clip_mask(y) -> np.ndarray:
+    """Mau cat dinh: binh nguyen (cung tieu chi clip_share: >= 0,998 x dinh moi cuc, >= 2 mau lien) HOAC cham toan thang |y| >= 0,999
+    (mau DON bi kep khi nang mau / ghi PCM16: G.711 nang 16 kHz co 28 mau nhu vay, 0 binh nguyen - NHAT_KY_P1 2.42)."""
+    y = np.asarray(y)
+    m = np.abs(y) >= CLIP_FULL
+    if len(y) < 2:
+        return m
+    hi, lo = float(np.max(y)), float(np.min(y))
+    for on, c in ((hi > 0.05, y >= 0.998 * hi), (lo < -0.05, y <= 0.998 * lo)):
+        if on:
+            nb = np.zeros(len(c), bool)
+            nb[1:] |= c[:-1]
+            nb[:-1] |= c[1:]
+            m |= c & nb
+    return m
+
+
 def bandwidth_hz(y):
+    """Dai tan nhu _bandwidth_ltas nhung BO khung 1 024 mau co mau cat dinh (sua 28/11, P1 B2, NHAT_KY_P1 2.42 / 2.47): cat dinh sau nang mau
+    rai nhieu phang -42 dB len 4,5-8 kHz -> G.711 / AMR-NB nang 16 kHz bi do 'rong'. Con < 4 khung sach -> do nhu cu."""
+    n = 1024
+    k = len(y) // n
+    if k >= 4:
+        cm = clip_mask(y)
+        if cm.any():
+            sach = ~cm[:k * n].reshape(k, n).any(1)
+            if sach.sum() >= 4:
+                y = np.asarray(y)[:k * n].reshape(k, n)[sach].ravel()   # ponytail: noi cac khung sach; mep noi lam pho hoi loang, khung 1 024 mau nen anh huong nho
+    return _bandwidth_ltas(y)
+
+
+def _bandwidth_ltas(y):
     """Tan so cao nhat con nang luong: pho trung binh dai han theo dai 250 Hz, dai cao nhat con tren (muc 1-3 kHz) - 55 dB VA co do dong
     khung p99 - p20 >= 6 dB (nang luong thay doi theo tieng noi); tra BIEN TREN cua dai do (xem narrowband). Hieu chinh: tep that 6-7 kHz thap
     hon muc 1-3 kHz 19-33 dB; tep bang hep (8 kHz nang len 16 kHz) thap hon 78 dB. Do dong (sua 12/10 r5, .tmp_v6/results/wp2_diag/clipbw_bw2.txt):
@@ -247,6 +281,15 @@ def count_speakers(y, mask, win=0.03):
         return None
     enc = count_speakers.enc = getattr(count_speakers, "enc", None) or VoiceEncoder("cpu", verbose=False)
     W, H, fn = int(1.6 * SR), int(0.8 * SR), int(win * SR)
+    # sua 28/11 (P1 S1b, NHAT_KY_P1 2.45): cat dinh lam lech vector giong -> cum gia. Mat na cat dinh > 1 % mau -> bo cua so co cat dinh
+    # (gan mat na loi = 0 tren ca cua so, nhu ban da cham). Ban truoc (S1, khong cong 1 %) bo nham cua so cua ban tron chuan hoa dinh 1,0.
+    cm, bo = clip_mask(y), None
+    if cm.mean() > SPK_CLIP_GATE:
+        mask, bo = np.asarray(mask).copy(), 0
+        for s in range(0, max(1, len(y) - W), H):
+            if cm[s:s + W].any():
+                mask[s // fn:(s + W) // fn] = False
+                bo += 1
     embs, n_zero = [], 0
     for s in range(0, max(1, len(y) - W), H):
         fr = mask[s // fn:(s + W) // fn]
@@ -256,6 +299,8 @@ def count_speakers(y, mask, win=0.03):
             else:
                 n_zero += 1
     count_speakers.last = {"cua_so": len(embs) + n_zero, "bo_vi_so_0": n_zero}      # analyse_channel doc (tep cong on: dem khong tin cay)
+    if bo is not None:
+        count_speakers.last["bo_vi_cat_dinh"] = bo
     if len(embs) < 2:
         return 1
     E = np.array(embs)
@@ -284,12 +329,18 @@ def clip_share(y) -> float:
     if not len(y):
         return 0.0
     hi, lo = float(np.max(y)), float(np.min(y))
-    s = _plateau(y >= 0.998 * hi) if hi > 0.05 else 0.0
-    s += _plateau(y <= 0.998 * lo) if lo < -0.05 else 0.0
+    s = 0.0
+    for c in (y >= 0.998 * hi if hi > 0.05 else None, y <= 0.998 * lo if lo < -0.05 else None):
+        if c is None:
+            continue
+        # sua 28/11 (P1 C1, NHAT_KY_P1 2.39d / 2.47): cuc nay da co binh nguyen (>= 1/2 so mau sat dinh thuoc chuoi >= 2) -> dem MOI mau sat dinh;
+        # luat binh nguyen don le bo sot mau cham tran dung le (5,6 % do ra 4,87 %). Khong co binh nguyen (am thuan, xung nhon) -> nhu cu.
+        p, tot = _plateau(c), float(np.mean(c))
+        s += tot if (tot > 0 and p / tot >= 0.5) else p
     return s
 
 
-def clip_share_lossy(y) -> float:
+def clip_share_lossy(y, frac: float = LOSSY_CLIP_FRAC) -> float:
     """Cat dinh trong tep NEN (MP3 / AAC / Opus ...): giai ma lam vo 'binh nguyen' (clip_share = 0 tren 9/9 tep cat 8 %, review 12/10) nhung
     mau bi cat van don sat muc cat -> do 'duoi day': moi cuc, ti le mau >= 0,9 * phan vi 99,8 cua cuc do, cong lai, tru 0,4 % (trung vi tren tep
     khong cat). Hieu chinh (.tmp_v6/results/wp2_diag/clipbw_clip2.txt, 20 tep goc x MP3 64k / AAC 128k / Opus 48k): cat 0,5 % -> <= 0,8;
@@ -298,7 +349,7 @@ def clip_share_lossy(y) -> float:
     s = 0.0
     for v in (y[y > 0], -y[y < 0]):
         if len(v) >= 100 and float(v.max()) > 0.05:
-            s += float(np.count_nonzero(v >= LOSSY_CLIP_FRAC * np.percentile(v, LOSSY_CLIP_Q))) / len(y)
+            s += float(np.count_nonzero(v >= frac * np.percentile(v, LOSSY_CLIP_Q))) / len(y)
     return max(0.0, s - LOSSY_CLIP_BIAS)
 
 
@@ -318,7 +369,7 @@ def dropouts(y, sp, lossy: bool, win=0.03) -> list:
     return runs
 
 
-def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False):
+def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False, opus=False):
     """So do + canh bao + ly do 04 cua MOT kenh mono 16 kHz. Dong 'qua it tieng noi' xet o check() (tep hai kenh: kenh nhieu tieng noi hon).
     extended=True: them ngon ngu + noi chong (vaudit/k1x.py); events=True: loai am thanh + kieu noi (vaudit/events.py). clip: ti le cat dinh
     do o tan so goc (tep khong nen); None -> do tren song 16 kHz."""
@@ -343,7 +394,7 @@ def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False
     c = clip_share(y) if clip is None else clip
     m["cat_dinh_do_o"] = "16 kHz" if clip is None else "tần số gốc"
     if lossy:                                # tep nen: binh nguyen bi vo -> uoc luong theo duoi bien do (sai so ~ +-1 diem %)
-        c = max(c, clip_share_lossy(y))
+        c = max(c, clip_share_lossy(y, LOSSY_CLIP_FRAC_OPUS if opus else LOSSY_CLIP_FRAC))
         m["cat_dinh_do_o"] = "ước lượng đuôi biên độ (tệp nén)"
     m["cat_dinh_pct"] = round(100 * c, 2)
     if c > 0.05:
@@ -506,10 +557,11 @@ def check(path, extended=False, events=None):
         return _finish(out, W, "04")
     per = []
     for y, i in zip(chans, ci):
-        m, w, r = analyse_channel(np.asarray(y, np.float32), dur, extended, events, None if nclip is None else nclip[i], lossy)
+        m, w, r = analyse_channel(np.asarray(y, np.float32), dur, extended, events, None if nclip is None else nclip[i], lossy, codec == "opus")
         m["kenh_goc"] = i
         per.append(m); W.extend(w); R.extend(r)
     M["kenh"] = per
+    _bang_hep_hai_mic(per, R)
     if events and any("su_kien_am_loi" in m for m in per):
         out["not_impl"] = not_impl(extended, False)
     if lossy:
@@ -555,6 +607,19 @@ def _channels(x, M, W, R) -> tuple:
         return [], []
     M["hai_kenh"] = "hai micro cùng ghi một cảnh — phân tích từng kênh"
     return [x[:, 0], x[:, 1]], [0, 1]
+
+
+def _bang_hep_hai_mic(per: list, R: list) -> None:
+    """Sua 28/11 (P1 B3, NHAT_KY_P1 2.42 / 2.47): hai micro cung canh -> chi 04 'bang hep' khi dai tan TOT NHAT cua hai kenh van hep
+    (truoc: mot kenh micro kem do 6 000 Hz la ca tep bi chan). Sua R tai cho (danh sach ly do cua check)."""
+    bw = [m.get("bang_thong_hz") for m in per]
+    if len(per) != 2 or None in bw or narrowband(max(bw)):
+        return
+    if any(REASON["bang_hep"] in x for x in R):
+        R[:] = [x for x in R if REASON["bang_hep"] not in x]
+        for m in per:
+            if narrowband(m["bang_thong_hz"]):
+                m["bang_hep_bo_qua"] = f"kênh kia đạt {max(bw):.0f} Hz"
 
 
 def _finish(out: dict, W: list, decision: str | None) -> dict:

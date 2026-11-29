@@ -9,6 +9,7 @@ Chạy bằng D:\\venv_brouhaha (cờ -I: không thêm thư mục script vào sy
 """
 from __future__ import annotations
 
+import ast
 import json
 import os
 import sys
@@ -57,23 +58,48 @@ def ds(bo: str = "p1_tunhien_v2") -> list:
     return out
 
 
+def ds_e2e(tag: str) -> list:
+    """Tệp K1 ra 04 trong .tmp_v6/results/e2e_v9F<tag>.json (NHAT_KY 2.33). Đường dẫn wav lấy từ manifest natvi / naten."""
+    res = json.load(open(os.path.join(ROOT, ".tmp_v6", "results", f"e2e_v9F{tag}.json"), encoding="utf-8"))["rows"]
+    wav = {}
+    for s in ("natvi", "naten"):
+        for e in json.load(open(os.path.join(V6, s, "manifest.json"), encoding="utf-8")):
+            wav[e["id"]] = os.path.normpath(os.path.join(V6, e["wav"]))          # «../v6/<bộ>/…» tính từ data_labels/v6
+    out = []
+    for r in res:
+        if r["k1"] == "04":
+            ly = r["k1_reasons"] if isinstance(r["k1_reasons"], list) else ast.literal_eval(r["k1_reasons"])
+            out.append((wav[r["id"]], f"{r['set']}|{r['stratum']}|{r['exp']}", r["id"], (ly or [""])[0]))
+    return out
+
+
 def run(bo: str = "p1_tunhien_v2") -> None:
+    """bo = tên bộ data_labels/v6 (đọc _kiem/k1_ket_qua_2611.jsonl), hoặc «e2e:<tag>» (đọc kết quả e2e)."""
     import soundfile as sf
     import torch
     from pyannote.audio import Inference, Model
-    out_p = os.path.join(V6, bo, "_kiem", "doc_lap_2611.jsonl")
+    from scipy.signal import resample_poly
+    e2e = bo.startswith("e2e:")
+    out_p = (os.path.join(ROOT, ".tmp_v6", "results", f"doc_lap_e2e{bo[4:]}.jsonl") if e2e
+             else os.path.join(V6, bo, "_kiem", "doc_lap_2611.jsonl"))
     if os.path.exists(out_p):
         raise SystemExit(f"Đã có {out_p}; không ghi đè")
     torch.set_num_threads(4)
     bh = Inference(Model.from_pretrained("pyannote/brouhaha"))
     rows = []
-    for i, (p, nhom, f, ly) in enumerate(ds(bo)):
+    for i, (p, nhom, f, ly) in enumerate(ds_e2e(bo[4:]) if e2e else ds(bo)):
+        info = sf.info(p)
         y, sr = sf.read(p, dtype="float32", always_2d=True)
         y = y.mean(1)
         if sr != SR:
-            raise SystemExit(f"{f}: sr={sr}, cần 16 kHz")
+            if not e2e:
+                raise SystemExit(f"{f}: sr={sr}, cần 16 kHz")
+            from math import gcd
+            g = gcd(sr, SR)
+            y = resample_poly(y, SR // g, sr // g).astype(np.float32)
         o = bh({"waveform": torch.from_numpy(y[None]), "sample_rate": SR})
-        rows.append({"bo": nhom, "file": f, "k1": ly, **so_do(y, np.asarray(o.data)[:, 0], o.sliding_window.step)})
+        rows.append({"bo": nhom, "file": f, "k1": ly, "dur_header_s": round(info.frames / info.samplerate, 3),
+                     **so_do(y, np.asarray(o.data)[:, 0], o.sliding_window.step)})
         print(i + 1, nhom, f, rows[-1], flush=True)
     with open(out_p, "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)

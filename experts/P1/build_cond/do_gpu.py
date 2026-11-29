@@ -53,10 +53,11 @@ def mot(y32: np.ndarray) -> tuple:
     return {**a, "s": round(time.time() - t, 1)}, dt.nen_bien_the(y, c), dv.do_mot(y, c)
 
 
-def run(bo: str, limit: int | None = None) -> None:
+def run(bo: str, limit: int | None = None, ca: str = "") -> None:
+    """ca: chỉ đo ca có tiền tố này (vd «vang» trên bộ TEST: kiểm nhãn vang mà không đo trước tệp của hàng ồn)."""
     d = os.path.join(dk.ROOT, "data_labels", "v6", bo)
     cases = json.load(open(os.path.join(d, "cases.json"), encoding="utf-8"))
-    cases = cases if isinstance(cases, list) else cases["cases"]
+    cases = [c for c in (cases if isinstance(cases, list) else cases["cases"]) if c["ca"].startswith(ca)]
     os.makedirs(os.path.join(d, "_kiem"), exist_ok=True)
     paths = [os.path.join(d, "_kiem", o) for o in OUTS]
     done = [{json.loads(l)["file"] for l in open(p, encoding="utf-8")} if os.path.exists(p) else set() for p in paths]
@@ -106,6 +107,6 @@ def khop(bo: str, n: int = 30) -> None:
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "run":
-        run(a[1], int(a[a.index("--limit") + 1]) if "--limit" in a else None)
+        run(a[1], int(a[a.index("--limit") + 1]) if "--limit" in a else None, a[a.index("--ca") + 1] if "--ca" in a else "")
     elif a[0] == "khop":
         khop(a[1], int(a[2]) if len(a) > 2 else 30)
