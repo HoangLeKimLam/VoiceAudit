@@ -7,7 +7,7 @@ bo_nghe_vss.py
 # cache, hang doi, nhat ky, ket qua trung gian
 cache/
 oof/
-cuoi/
+/cuoi/
 dem/hang/
 **/jobs/*.log
 *.log

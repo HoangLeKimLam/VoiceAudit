@@ -1,42 +1,117 @@
 {
   "lane": "P4",
   "name": "p4_ghep_xoa_v1",
-  "version": "1.0.0",
-  "date": "2026-11-29",
-  "channels": {"frames": ["ghep", "xoa"]},
+  "version": "1.1.0",
+  "date": "2026-11-30",
+  "changes": "1.1.0 (30/11): co lai MEPD trong cot ghep (oof fbgme3 thay fbge3; A1R hoc tren bound co MEPD); them trong so ban hoc toan bo du lieu cua moi thanh phan + MANIFEST; 1.0.0 (29/11) khong MEPD",
+  "channels": {
+    "frames": [
+      "ghep",
+      "xoa"
+    ]
+  },
   "files": {
-    "oof": "oof_p4_ghep_xoa_v1.pkl (H3 {id: (T, 2) f16}, cot 0 = ghep, cot 1 = xoa; 9010 id = moi tep natvi / naten goc; nen vft4v) — goi du lieu, khong vao git",
+    "oof": "oof_p4_ghep_xoa_v1.pkl (H3 {id: (T, 2) f16}, cot 0 = ghep, cot 1 = xoa; 9010 id = moi tep natvi / naten goc; nen vft4v) — zip trong so, khong vao git",
     "oof_them": "oof_p4_ghep_xoa_v1_vft4vs1.pkl, oof_p4_ghep_xoa_v1_vft4vs2.pkl (cung cong thuc, 2 nen con lai: do on dinh)",
-    "giai_ma": "weights/a1r_<nen>.pkl: HGB chon mep dong ghep (A1R); models['khong_ft']['oof'][k] cho OOF, ['full'] cho ban nop"
+    "giai_ma": "weights/a1r_<nen>.pkl: HGB chon mep dong ghep (A1R); models['khong_ft']['oof'][k] cho OOF, ['full'] cho ban nop",
+    "manifest": "weights/MANIFEST.json: byte, sha256, nguon, vai tro moi tep trong so; goi cu dung lai; mo hinh nen HF (repo + revision)",
+    "hoc_cuoi": "hoc_cuoi/*.job: lenh hoc ban toan bo du lieu dung nhu da chay (kem bien moi truong)"
   },
   "method": {
-    "ghep": "cot 0 cua experts/P4/oof/fbge3_<nen>.pkl: nen P0 vft4v (fuse1 + dau FT-4v) + verify_v1; gop muon tai dinh (cong p >= 0,1): vi = Zipformer TR 3 seed (mau am tieng dot ngot) + whisper A1, en = W (whisper); + LoRA w2v-BERT 2.0 'bg' (r16 tang 13-18, tang cuong vang / on / codec) ca vi va en. KHONG co MEPD.",
+    "ghep": "cot 0 cua experts/P4/oof/fbgme3_<nen>.pkl: nen P0 vft4v (fuse1 + dau FT-4v) + verify_v1; gop muon tai dinh (cong p >= 0,1): vi = Zipformer TR 3 seed (mau am tieng dot ngot) + whisper A1, en = W (whisper); + LoRA w2v-BERT 2.0 'bg' (r16 tang 13-18, tang cuong vang / on / codec) ca vi va en; + MEPD _d24 (dau do mep kia cua dong ghep, kh.py mep).",
     "xoa": "cot 1 cua experts/P4/oof/h6w6b2m3_<nen>.pkl: H6 = z-TB a2z (XLS-R a1 + Zipformer), x1x, x1g + TB logit 3 seed LoRA w2v-BERT 2.0 doan 6 s '_w6b2' (am kho B2: ban rut lang lanh tinh + hoi thoai en ngoai mien).",
-    "giai_ma": "A2X (experts/P4/n1111/q02_req10_en/wx.py giai_ma) = decode_file + A1 (chon mep trong ~24 de cu, HGB du doan IoU) + kenh cap dinh dai; A1R = A1 hoc lai tren chinh bound nay; dat kenh_cap_dai.ZA1_PKL = weights/a1r_<nen>.pkl",
+    "giai_ma": "A2X (experts/P4/n1111/q02_req10_en/wx.py giai_ma) = decode_file + A1 (chon mep trong ~24 de cu, HGB du doan IoU) + kenh cap dinh dai; A1R = A1 hoc lai tren chinh bound nay (gt_p4_w6b2m3_<nen>_ns005); dat kenh_cap_dai.ZA1_PKL = weights/a1r_<nen>.pkl",
     "selection": "moi buoc chon tren OOF 5 fold theo nguoi noi, cong dat truoc (lanes/P4/moi_1116/BAO_*.md), xac nhan 3 nen + bo thuc te; khong chon tren tap cham / tap khoa"
   },
-  "data": {"train": "natvi / naten goc (5 fold theo nguoi noi) + tap hoc P4 (p4_hoc_*, mau am kho rut lang, p4_hoc_am_mien EdAcc / VoxPopuli validation); tap chi cham khong vao hoc",
-           "folds": "item['fold'] = v6.boundary.detect.person_fold (crc32 % 5)", "seeds": "LoRA cot xoa 3 seed (0, 1, 2); TR 3 seed; nen vft4v (nop chinh) / vft4vs1 / vft4vs2"},
-  "budget": {"ghep": 0.005, "xoa": 0.005},
+  "data": {
+    "train": "natvi / naten goc (5 fold theo nguoi noi) + tap hoc P4 (p4_hoc_*, mau am kho rut lang, p4_hoc_am_mien EdAcc / VoxPopuli validation); tap chi cham khong vao hoc",
+    "folds": "item['fold'] = v6.boundary.detect.person_fold (crc32 % 5)",
+    "seeds": "LoRA cot xoa 3 seed (0, 1, 2); TR 3 seed; nen vft4v (nop chinh) / vft4vs1 / vft4vs2"
+  },
+  "budget": {
+    "ghep": 0.005,
+    "xoa": 0.005
+  },
   "metrics_thuoc_cuoi": {
     "source": "experts/P4/p4_ghep_xoa_v1/so_chi_tieu.md (v6/natural/req_check; A2X + A1R, phan vi higher, tach dong xoa; vi = natvi (b) khong VSS; TB 3 nen; P(dat) bootstrap tep 500)",
-    "vi": {"7a": 0.8162, "7b": 0.4695, "Req10_he_thong": 0.4691, "Req10_phan_P4": 0.5801, "Req11_he_thong": 0.7891, "Req11_phan_P4": 0.8027, "Req4": 0.0556,
-           "p_dat": {"7a": 0.96, "7b": 0.0, "Req11_phan_P4": 0.65, "Req11_he_thong": 0.09}},
-    "en": {"7a": 0.8589, "7b": 0.6783, "Req10_he_thong": 0.6635, "Req10_phan_P4": 0.7572, "Req11_he_thong": 0.8458, "Req11_phan_P4": 0.8475, "Req4": 0.0303,
-           "p_dat": {"7a": 1.0, "7b": 0.95, "Req11_he_thong": 1.0, "Req4": 0.50}},
-    "chan_doan_moc": {"vi": {"ghep": 0.7153, "xoa": 0.342}, "en": {"ghep": 0.8322, "xoa": 0.618}}
+    "vi": {
+      "7a": 0.8182,
+      "7b": 0.4693,
+      "Req10_he_thong": 0.4707,
+      "Req10_phan_P4": 0.5823,
+      "Req11_he_thong": 0.8145,
+      "Req11_phan_P4": 0.8332,
+      "Req4": 0.0556,
+      "p_dat": {
+        "7a": 0.97,
+        "7b": 0.0,
+        "Req10_he_thong": 0.0,
+        "Req11_he_thong": 0.98,
+        "Req11_phan_P4": 1.0,
+        "Req4": 0.0
+      }
+    },
+    "en": {
+      "7a": 0.8624,
+      "7b": 0.6783,
+      "Req10_he_thong": 0.6662,
+      "Req10_phan_P4": 0.7613,
+      "Req11_he_thong": 0.859,
+      "Req11_phan_P4": 0.8675,
+      "Req4": 0.0303,
+      "p_dat": {
+        "7a": 1.0,
+        "7b": 0.95,
+        "Req10_phan_P4": 0.03,
+        "Req11_he_thong": 1.0,
+        "Req4": 0.5
+      }
+    },
+    "chan_doan_moc": {
+      "source": "experts/P4/dem/N1126_S5_DO_CHAC.md (ung vien + A1R)",
+      "vi": {
+        "ghep": 0.7186,
+        "xoa": 0.342
+      },
+      "en": {
+        "ghep": 0.8385,
+        "xoa": 0.618
+      }
+    }
   },
   "metrics_ghep_thu_mac_dinh": {
     "source": "ghep_thu_p4_ghep_xoa_v1.md (diem van hanh mac dinh, TINH CA VSS)",
-    "v6natvi": {"Req1": 0.583, "Req2": 0.554, "Req3": 0.964, "Req4": 0.093, "7a": 0.813, "7b": 0.337, "fa_real_kenh03": 0.063},
-    "v6naten": {"Req1": 0.716, "Req2": 0.693, "Req3": 0.990, "Req4": 0.030, "7a": 0.874, "7b": 0.694, "fa_real_kenh03": 0.011},
+    "v6natvi": {
+      "Req1": 0.583,
+      "Req2": 0.554,
+      "Req3": 0.964,
+      "Req4": 0.093,
+      "7a": 0.813,
+      "7b": 0.337,
+      "fa_real_kenh03": 0.063
+    },
+    "v6naten": {
+      "Req1": 0.716,
+      "Req2": 0.693,
+      "Req3": 0.99,
+      "Req4": 0.03,
+      "7a": 0.874,
+      "7b": 0.694,
+      "fa_real_kenh03": 0.011
+    },
     "note": "vu oan kenh 03 vi cao vi moi tep that VSS o fold 0 (nguong fold 0 dat tu fold khong VSS); thuoc (b) bo VSS: Req 4 vi 5,56 % vs nen 5,61 %"
   },
-  "thuc_te": "lanes/P4/BAO_CAO_2911.md §4 (tep dai, kenh ung dung, vang, tach kenh, sua tay, tep that ngoai mien)",
+  "thuc_te": "lanes/P4/BAO_CAO_3011.md §4 (tep dai, kenh ung dung, vang, tach kenh, sua tay, tep that ngoai mien; do KHONG MEPD)",
   "rtf": null,
-  "rtf_note": "CHUA DO: chua co score.py (LoRA _w6b2 x 3 va bg chua co ban hoc toan bo du lieu — can GPU, dang hoan)",
+  "rtf_note": "CHUA DO: chua co score.py (trong so da du, thieu ma noi thanh phan tren wav moi)",
   "memory_mb_est": null,
-  "weights": "weights/ (khong vao git): a1r_<nen>.pkl. Mo hinh thanh phan ban toan bo du lieu co san: TR m_s{0,1,2}_f5, H6 (a2z / x1) f5, FT-4v f5, verify cuoi, FT-2 cuoi (experts/P4/h6i8_v1/weights, experts/P4/cache/n1115_tr_zip/zc). THIEU: LoRA _w6b2 x 3, LoRA bg (chi co ban theo fold).",
+  "weights": "weights/ (khong vao git, zip trong so goi): xoa_w6b2_s{0,1,2}_f5.pt, ghep_bg_f5.pt, ghep_mepd_d24_cuoi.pt, ghep_tr_s{0,1,2}_f5.pt, a1r_<nen>.pkl, hs_bg.json, hs_tr3.json, hs_ft_w6b2m3.json. Dung lai: experts/P4/h6i8_v1/weights (tru xlsr12/model.pt: P0 dung tu nen HF bang h6i8_v1/lay_xlsr12.py), experts/P4/verify_v1/weights.",
+  "base_models_hf": {
+    "facebook/w2v-bert-2.0": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+    "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification": "f7050b586236dc910d1157f430def2d0647b02b4",
+    "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d (chi khi hoc lai A1)",
+    "zzasdf/viet_iter3_pseudo_label": "chi khi hoc lai Zipformer; sha256 pretrained.pt trong MANIFEST"
+  },
   "tests": "python experts/P4/p4_ghep_xoa_v1/tests/test_build.py ; python experts/P4/p4_ghep_xoa_v1/build.py kiem",
-  "bao_cao": "lanes/P4/BAO_CAO_2911.md"
+  "bao_cao": "lanes/P4/BAO_CAO_3011.md"
 }

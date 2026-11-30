@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Gói P4 `p4_ghep_xoa_v1` (29/11/2026) — kênh ghép (cột 0) và xoá (cột 1) của lane P4, dạng OOF theo hợp đồng H3 (`lanes/CHUNG.md` §4).
+"""Gói P4 `p4_ghep_xoa_v1` (30/11/2026, bản 1.1.0 = ứng viên FBGME3_W6B2M3 + A1R, CÓ MEPD) — kênh ghép (cột 0) và xoá (cột 1) của lane P4, dạng OOF theo hợp đồng H3 (`lanes/CHUNG.md` §4).
 
 Thành phần (mọi tệp nguồn là OOF 5 fold theo người nói đã có trong `experts/P4/oof/`):
-  - cột 0 GHÉP = cột 0 của `fbge3_<nen>.pkl`: nền P0 + TR3 (Zipformer TR, 3 seed) + LoRA w2v-BERT `bg` (vi) / W + `bg` (en), gộp muộn tại đỉnh.
-    KHÔNG có MEPD (đầu dò mép kia chưa có trọng số lưu được — xem README §4).
+  - cột 0 GHÉP = cột 0 của `fbgme3_<nen>.pkl`: nền P0 + TR3 (Zipformer TR, 3 seed) + LoRA w2v-BERT `bg` (vi) / W + `bg` (en), gộp muộn tại đỉnh,
+    + MEPD (đầu dò «mép kia» của dòng ghép, `experts/P4/n1116/ket_hop/kh.py mep`).
   - cột 1 XOÁ  = cột 1 của `h6w6b2m3_<nen>.pkl`: H6 (a2z, x1x, x1g) + TB logit 3 seed LoRA w2v-BERT đoạn 6 s `_w6b2` (âm khó B2).
   - giải mã: A2X (`experts/P4/n1111/q02_req10_en/wx.py giai_ma`) với bộ chọn mép A1 HỌC LẠI trên chính bound này (A1R,
-    `experts/P4/cache/giai_ma_hoc_w6b2m3_nomep_<nen>_ns005.pkl`).
+    `experts/P4/cache/giai_ma_hoc_w6b2m3_<nen>_ns005.pkl`).
 <nen> ∈ {vft4v, vft4vs1, vft4vs2}: 3 nền (3 seed của chồng nền FT-4v). Nộp chính: vft4v; hai nền kia để đo độ ổn định.
 
   python experts/P4/p4_ghep_xoa_v1/build.py oof   [--nen vft4v vft4vs1 vft4vs2]   -> oof_p4_ghep_xoa_v1[_<nen>].pkl (cạnh tệp này)
   python experts/P4/p4_ghep_xoa_v1/build.py kiem  [--nen ...]                     -> kiểm hợp đồng H3 trên tệp đã dựng
   python experts/P4/p4_ghep_xoa_v1/build.py so    --md M [--B 500]               -> bảng chỉ tiêu P0 (req_check) kèm bootstrap
   python experts/P4/p4_ghep_xoa_v1/build.py a1r                                    -> chép 3 mô hình A1R vào weights/
+  python experts/P4/p4_ghep_xoa_v1/build.py trong_so                               -> chép trọng số bản toàn bộ dữ liệu + xuất hằng số -> weights/, MANIFEST.json
 """
 from __future__ import annotations
 
@@ -69,7 +70,7 @@ def id_can() -> set:
 
 def oof(a) -> None:
     for s in a.nen:
-        g, x = (pickle.load(open(os.path.join(OOF, f"{n}_{s}.pkl"), "rb")) for n in ("fbge3", "h6w6b2m3"))
+        g, x = (pickle.load(open(os.path.join(OOF, f"{n}_{s}.pkl"), "rb")) for n in ("fbgme3", "h6w6b2m3"))
         d = ghep_cot(g, x); p = ten_tep(s); pickle.dump(d, open(p + ".tmp", "wb")); os.replace(p + ".tmp", p)
         print(f"{s}: {len(d)} id -> {p}", flush=True)
 
@@ -85,8 +86,73 @@ def kiem(a) -> None:
 def a1r(a) -> None:
     os.makedirs(os.path.join(HERE, "weights"), exist_ok=True)
     for s in NEN:
-        src = os.path.join(KHO, "experts", "P4", "cache", f"giai_ma_hoc_w6b2m3_nomep_{s}_ns005.pkl")
+        src = os.path.join(KHO, "experts", "P4", "cache", f"giai_ma_hoc_w6b2m3_{s}_ns005.pkl")
         dst = os.path.join(HERE, "weights", f"a1r_{s}.pkl"); shutil.copy2(src, dst); print(src, "->", dst)
+
+
+# (ten trong weights/, nguon (tuong doi KHO), vai tro) — trong so BAN HOC TOAN BO DU LIEU (fold 5 / cuoi) do lane hoc, can de cham tep moi
+TS = [(f"xoa_w6b2_s{k}_f5.pt", f"experts/P4/cache/n1118_vong/ft8/m_w6b2{t}_f5.pt",
+       f"cot xoa: LoRA w2v-BERT 2.0 doan 6 s '_w6b2' seed {k} (n1118/vong/ssl_ft8.py --fold 5)") for k, t in ((0, ""), (1, "_s1"), (2, "_s2"))] + [
+      ("ghep_bg_f5.pt", "experts/P4/cache/n1116_ft_ben/m_bg_f5.pt", "cot ghep: LoRA w2v-BERT 2.0 'bg' (n1129/cuoi/bg_cuoi.py hoc --cot ghep --tag bg --folds 5)"),
+      ("ghep_mepd_d24_cuoi.pt", "experts/P4/cache/n1129_cuoi/mep_d24_cuoi.pt", "cot ghep: MEPD _d24, dau tren 4 tang w2v-BERT dong bang (n1129/cuoi/mep_cuoi.py cuoi)")] + [
+      (f"ghep_tr_s{k}_f5.pt", f"experts/P4/cache/n1115_tr_zip/zc/m_s{k}_f5.pt", f"cot ghep vi: Zipformer TR seed {k} (n1115/tr_zip)") for k in range(3)] + [
+      ("hs_tr3.json", "experts/P4/cache/n1116_thuc_te/hs_tr3.json", "hang so G6 TR3 theo fold 0-5 (5 = san pham; n1116/thuc_te/tt.py hs)"),
+      ("hs_ft_w6b2m3.json", "experts/P4/cache/n1116_thuc_te/hs_ft_w6b2m3.json", "hang so LoRA xoa W6B2 x 3 seed, vi / en, theo fold 0-5")]
+NGOAI = ["experts/P4/h6i8_v1/weights", "experts/P4/verify_v1/weights"]   # trong so goi cu dung lai (zip rieng)
+NEN_HF = [  # mo hinh nen HF: P0 TU TAI dung revision (khong nam trong zip)
+    {"repo": "facebook/w2v-bert-2.0", "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b", "license": "MIT",
+     "dung_cho": "LoRA xoa _w6b2 x 3, LoRA ghep bg, dac trung MEPD (tang 6/10/14/18 dong bang)", "cach": "AutoModel.from_pretrained(repo, revision=..., cache_dir=$HF_HOME/hub)"},
+    {"repo": "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification", "revision": "f7050b586236dc910d1157f430def2d0647b02b4", "license": "Apache-2.0",
+     "dung_cho": "XLS-R 12 tang dau (h6i8_v1/weights/xlsr12/model.pt): nen FT-4v / FT-2 / verify / H6", "cach": "python experts/P4/h6i8_v1/lay_xlsr12.py (tensor trung ban da dung, script tu kiem MA_TENSOR)"},
+    {"repo": "openai/whisper-small", "revision": "973afd24965f72e36ca33b3055d56a652f456b4d", "license": "Apache-2.0",
+     "dung_cho": "chi khi HOC LAI A1 (n1111/m01_nen_vi/a1.py); luc cham, config da o h6i8_v1/weights/whisper_small, trong so A1 nam trong a1_m*_f5.pt", "cach": "khong can de cham"},
+    {"repo": "zzasdf/viet_iter3_pseudo_label (VietASR Zipformer-vi)", "revision": "pretrained.pt sha256 trong 'nen_hoc_lai'", "license": "Apache-2.0",
+     "dung_cho": "chi khi HOC LAI Zipformer (a2z / x1 / TR); trong so tinh chinh day du da o a2z_m*_f5 / x1_m_f5 / ghep_tr_s*_f5", "cach": "khong can de cham"}]
+
+
+def _sha(p: str) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def trong_so(a) -> None:
+    import json
+    W = os.path.join(HERE, "weights"); a1r(a)
+    for ten, src, _ in TS:
+        dst = os.path.join(W, ten)
+        if os.path.exists(dst):
+            os.remove(dst)
+        try:
+            os.link(os.path.join(KHO, src), dst)             # cung o dia: link cung, khong ton quota
+        except OSError:
+            shutil.copy2(os.path.join(KHO, src), dst)
+    sys.path.insert(0, KHO); sys.path.insert(0, os.path.join(KHO, "experts", "P4", "n1116", "ghep_en"))
+    import ge as GE                                        # hang so bg nhu ge.tt_bang: vi = kh.hang_so, en = ge.hs_en (nen vft4vh)
+    t6 = GE.tab(); w0 = np.load(GE.BG["vft4v"])[: len(t6["id"])]
+    json.dump({"vi": GE.K.hang_so(w0), "en": GE.hs_en(w0, "vft4vh")[0], "lam": GE.LAM,
+               "ghi_chu": "{fold 0-5: [sv, trung vi bg, p99 bg]}; 5 = san pham; z = sv * (bg - trung vi) / (p99 - trung vi), cong LAM * z tai dinh"},
+              open(os.path.join(W, "hs_bg.json"), "w"), indent=1)
+    vt = {t: v for t, _, v in TS}; vt.update({f"a1r_{s}.pkl": f"giai ma: A1R nen {s} (models['khong_ft']['full'] cho ban nop)" for s in NEN})
+    vt["hs_bg.json"] = "hang so LoRA ghep bg vi / en theo fold 0-5 (build.py trong_so)"
+    nguon = {t: s for t, s, _ in TS}; nguon.update({f"a1r_{s}.pkl": f"experts/P4/cache/giai_ma_hoc_w6b2m3_{s}_ns005.pkl" for s in NEN})
+    tep = [{"tep": f"weights/{t}", "byte": os.path.getsize(os.path.join(W, t)), "sha256": _sha(os.path.join(W, t)), "nguon": nguon.get(t, "build.py trong_so"), "vai_tro": vt[t]}
+           for t in sorted(os.listdir(W)) if t != "MANIFEST.json"]
+    ngoai = [{"tep": os.path.relpath(os.path.join(r, f), KHO), "byte": os.path.getsize(os.path.join(r, f)), "sha256": _sha(os.path.join(r, f))}
+             for d in NGOAI for r, _, fs in sorted(os.walk(os.path.join(KHO, d))) for f in sorted(fs)]
+    for x in ngoai:                                        # 12 tang dau XLS-R: P0 tu dung tu nen HF (khong trong zip)
+        if x["tep"].endswith("xlsr12/model.pt"):
+            x.update(trong_zip=False, dung="python experts/P4/h6i8_v1/lay_xlsr12.py", kiem="MA_TENSOR trong lay_xlsr12.py (sha256 tep se khac: torch.save ghi ten tep)")
+    pt = os.path.join(KHO, "experts", "P4", "cache", "n1111_m01_nen_vi", "a2z", "pretrained.pt")
+    json.dump({"goi": TEN, "trong_goi": tep, "goi_cu_dung_lai": ngoai, "nen_hf": NEN_HF,
+               "nen_hoc_lai": [{"tep": os.path.relpath(pt, KHO), "byte": os.path.getsize(pt), "sha256": _sha(pt)}]},
+              open(os.path.join(W, "MANIFEST.json"), "w"), indent=1, ensure_ascii=False)
+    for x in tep:
+        print(f"{x['tep']:40s} {x['byte'] / 1e6:9.1f} MB  {x['sha256'][:12]}", flush=True)
+    print(f"goi cu dung lai: {len(ngoai)} tep, {sum(x['byte'] for x in ngoai) / 1e9:.2f} GB", flush=True)
 
 
 def so(a) -> None:
@@ -102,7 +168,7 @@ def so(a) -> None:
     for lg in ("vi", "en"):
         R = []
         for s in NEN:
-            b = f"gt_p4_w6b2m3_nomep_{s}_ns005"; o = OD.ghi_rec(b, OD.za1(b)); R.append([o[0.005][i] for i in o["sets"][lg]])
+            b = f"gt_p4_w6b2m3_{s}_ns005"; o = OD.ghi_rec(b, OD.za1(b)); R.append([o[0.005][i] for i in o["sets"][lg]])
         real = np.array([r["expected"] == "01" for r in R[0]]); ir, ie = np.where(real)[0], np.where(~real)[0]
         g = [s5b.chi(r) for r in R]; bs = {k: np.zeros(a.B) for k in K}
         for b in range(a.B):
@@ -120,6 +186,6 @@ def so(a) -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["oof", "kiem", "so", "a1r"])
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["oof", "kiem", "so", "a1r", "trong_so"])
     ap.add_argument("--nen", nargs="+", default=list(NEN)); ap.add_argument("--md", default=os.path.join(HERE, "so_chi_tieu.md")); ap.add_argument("--B", type=int, default=500)
-    a = ap.parse_args(); {"oof": oof, "kiem": kiem, "so": so, "a1r": a1r}[a.cmd](a)
+    a = ap.parse_args(); {"oof": oof, "kiem": kiem, "so": so, "a1r": a1r, "trong_so": trong_so}[a.cmd](a)

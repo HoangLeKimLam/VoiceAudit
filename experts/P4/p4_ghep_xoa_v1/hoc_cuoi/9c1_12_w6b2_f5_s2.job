@@ -1,0 +1,7 @@
+# ETA: 240
+# GPU: 4400
+# 29/11 ban HOC TOAN BO DU LIEU cho goi p4_ghep_xoa_v1 (CONTEXT #438; Long: «chay nhung gi can chay, co checkpoint hoac weight, chay luon MEPD»): LoRA cot xoa W6B2 seed 2, fold 5 = moi hang tam_b2 (checkpoint moi 200 buoc, tu chay tiep) -> cache/n1118_vong/ft8/m_w6b2_s2_f5.pt
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=4500 FT8_BANG=$PWD/experts/P4/cache/n1120_b2/tam_b2.pkl FT_SEED=2
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py hoc --fold 5 --tag _w6b2
