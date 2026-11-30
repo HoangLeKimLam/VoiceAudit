@@ -96,8 +96,7 @@ TS = [(f"xoa_w6b2_s{k}_f5.pt", f"experts/P4/cache/n1118_vong/ft8/m_w6b2{t}_f5.pt
       ("ghep_bg_f5.pt", "experts/P4/cache/n1116_ft_ben/m_bg_f5.pt", "cot ghep: LoRA w2v-BERT 2.0 'bg' (n1129/cuoi/bg_cuoi.py hoc --cot ghep --tag bg --folds 5)"),
       ("ghep_mepd_d24_cuoi.pt", "experts/P4/cache/n1129_cuoi/mep_d24_cuoi.pt", "cot ghep: MEPD _d24, dau tren 4 tang w2v-BERT dong bang (n1129/cuoi/mep_cuoi.py cuoi)")] + [
       (f"ghep_tr_s{k}_f5.pt", f"experts/P4/cache/n1115_tr_zip/zc/m_s{k}_f5.pt", f"cot ghep vi: Zipformer TR seed {k} (n1115/tr_zip)") for k in range(3)] + [
-      ("hs_tr3.json", "experts/P4/cache/n1116_thuc_te/hs_tr3.json", "hang so G6 TR3 theo fold 0-5 (5 = san pham; n1116/thuc_te/tt.py hs)"),
-      ("hs_ft_w6b2m3.json", "experts/P4/cache/n1116_thuc_te/hs_ft_w6b2m3.json", "hang so LoRA xoa W6B2 x 3 seed, vi / en, theo fold 0-5")]
+      ("hs_tr3.json", "experts/P4/cache/n1116_thuc_te/hs_tr3.json", "hang so G6 TR3 theo fold 0-5 (5 = san pham; n1116/thuc_te/tt.py hs)")]
 NGOAI = ["experts/P4/h6i8_v1/weights", "experts/P4/verify_v1/weights"]   # trong so goi cu dung lai (zip rieng)
 NEN_HF = [  # mo hinh nen HF: P0 TU TAI dung revision (khong nam trong zip)
     {"repo": "facebook/w2v-bert-2.0", "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b", "license": "MIT",
@@ -119,6 +118,27 @@ def _sha(p: str) -> str:
     return h.hexdigest()
 
 
+def hs_ft(ra: str) -> None:
+    """hang so z cot ft (TB logit 3 seed W6B2) theo fold 0-5 = thuc_te/ft.py hs (ban do chi tinh fold 0-4) them fold 5 (ref = moi fold).
+    Kiem: fold 0-4 phai TRUNG cache/n1116_thuc_te/hs_ft_w6b2m3.json. Ghi tep MOI (os.replace), khong ghi de qua link cung."""
+    import json
+    sys.path.insert(0, KHO)
+    from experts.P4 import common as C
+    from experts.P4.n1111.q03_xoa_tvien import x0 as X0
+    oof_ = lambda n: pickle.load(open(os.path.join(C.OOF_DIR, f"{n}.pkl"), "rb"))  # noqa: E731
+    tab = pickle.load(open(os.path.join(C.P4, "cache", "n1113_h6i8", "ung.pkl"), "rb")); n = len(tab["id"])
+    ft = np.load(os.path.join(C.P4, "cache", "n1118_vong", "ft8", "oof_ft_w6b2m3.npy"))[:n]
+    lay = lambda v: np.array([float(v[i][t, 1]) if (i in v and t < len(v[i])) else np.nan for i, t in zip(tab["id"], tab["t"])])  # noqa: E731
+    pv, pd_ = lay(oof_("q06i8d_zw_vft4vq")), lay(oof_("q06i8d_vft4v")); lv, ld = X0.lg(pv), X0.lg(pd_)
+    R = {"vi": tab["real"] & (pv >= X0.SAN) & tab["vi"] & ~tab["vss"], "en": tab["real"] & (pd_ >= X0.SAN) & ~tab["vi"]}
+    H = {lg: {str(f): [float(np.percentile(l_[r], 99) - np.median(l_[r])), float(np.median(ft[r])), float(np.percentile(ft[r], 99))]
+              for f in range(6) for r in [R[lg] & (tab["fold"] != f) & ~np.isnan(ft)]} for lg, l_ in (("vi", lv), ("en", ld))}
+    cu = json.load(open(os.path.join(C.P4, "cache", "n1116_thuc_te", "hs_ft_w6b2m3.json")))
+    d = max(abs(x - y) for lg in cu for f in cu[lg] for x, y in zip(cu[lg][f], H[lg][f])); assert d == 0.0, d
+    json.dump(H, open(ra + ".tmp", "w"), indent=1); os.replace(ra + ".tmp", ra)
+    print(f"hs_ft: fold 0-4 trung ban cu (max|d| {d}), them fold 5 -> {ra}", flush=True)
+
+
 def trong_so(a) -> None:
     import json
     W = os.path.join(HERE, "weights"); a1r(a)
@@ -130,6 +150,7 @@ def trong_so(a) -> None:
             os.link(os.path.join(KHO, src), dst)             # cung o dia: link cung, khong ton quota
         except OSError:
             shutil.copy2(os.path.join(KHO, src), dst)
+    hs_ft(os.path.join(W, "hs_ft_w6b2m3.json"))
     sys.path.insert(0, KHO); sys.path.insert(0, os.path.join(KHO, "experts", "P4", "n1116", "ghep_en"))
     import ge as GE                                        # hang so bg nhu ge.tt_bang: vi = kh.hang_so, en = ge.hs_en (nen vft4vh)
     t6 = GE.tab(); w0 = np.load(GE.BG["vft4v"])[: len(t6["id"])]
@@ -138,6 +159,7 @@ def trong_so(a) -> None:
               open(os.path.join(W, "hs_bg.json"), "w"), indent=1)
     vt = {t: v for t, _, v in TS}; vt.update({f"a1r_{s}.pkl": f"giai ma: A1R nen {s} (models['khong_ft']['full'] cho ban nop)" for s in NEN})
     vt["hs_bg.json"] = "hang so LoRA ghep bg vi / en theo fold 0-5 (build.py trong_so)"
+    vt["hs_ft_w6b2m3.json"] = "hang so LoRA xoa W6B2 x 3 seed vi / en theo fold 0-5 (build.py hs_ft; 0-4 trung cache/n1116_thuc_te/hs_ft_w6b2m3.json)"
     nguon = {t: s for t, s, _ in TS}; nguon.update({f"a1r_{s}.pkl": f"experts/P4/cache/giai_ma_hoc_w6b2m3_{s}_ns005.pkl" for s in NEN})
     tep = [{"tep": f"weights/{t}", "byte": os.path.getsize(os.path.join(W, t)), "sha256": _sha(os.path.join(W, t)), "nguon": nguon.get(t, "build.py trong_so"), "vai_tro": vt[t]}
            for t in sorted(os.listdir(W)) if t != "MANIFEST.json"]

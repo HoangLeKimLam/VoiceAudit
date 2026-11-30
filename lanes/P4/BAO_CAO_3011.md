@@ -4,12 +4,12 @@ Người làm: Long (P4). Kho: nhánh `lane/p4`. Gói: `experts/P4/p4_ghep_xoa_v
 
 ## 0. Tóm tắt
 
-1. **Nộp lần này:** gói OOF của hai kênh P4 (ghép = cột 0, xoá = cột 1; hợp đồng H3, đủ 9 010 id natvi / naten gốc, 5 fold theo người nói, 3 nền), bộ chọn mép A1R, và **trọng số bản học toàn bộ dữ liệu của mọi thành phần** (kể cả LoRA cột xoá × 3 seed, LoRA `bg`, MEPD — học xong 29–30/11). **Chưa có `score.py` chạy trên wav mới** (§6).
+1. **Nộp lần này:** gói OOF của hai kênh P4 (ghép = cột 0, xoá = cột 1; hợp đồng H3, đủ 9 010 id natvi / naten gốc, 5 fold theo người nói, 3 nền), bộ chọn mép A1R, và **trọng số bản học toàn bộ dữ liệu của mọi thành phần** (kể cả LoRA cột xoá × 3 seed, LoRA `bg`, MEPD — học xong 29–30/11), cùng **`score.py`** chấm wav mới (khớp OOF; **RTF CPU 2,45 — gấp ≈ 40 lần ngân sách lane 0,06**, §6).
 2. So bản 29/11: **có lại MEPD** (đầu dò «mép kia» của dòng ghép) ⇒ Req 11 hệ thống vi 0,789 → **0,815 (đạt, P(đạt) 0,98)**; các chỉ tiêu khác gần như không đổi.
 3. Chấm bằng `v6/natural/req_check` ở thước cuối (A2X + A1R, phân vị `higher`, tách dòng xoá, 0,5 % mỗi kênh), vi = natvi (b) không VSS: **đạt 7a vi / en, 7b en, Req 11 vi / en**; **trượt 7b vi, Req 10 (cả hai), Req 4 vi**; Req 4 en sát ngưỡng (3,03 %, đồng xu).
 4. So bản gốc repo (fuse1, cùng thước): 7a vi 0,562 → 0,818; 7b en 0,276 → 0,678; 7b vi 0,307 → 0,469.
 5. **Lưu ý VSS:** ở điểm vận hành mặc định của `ghep_thu` (tính cả tệp thật VSS) kênh ghép / xoá của P4 vu oan 6,3 % tệp thật vi (nền 4,0 %); nguyên nhân là mọi tệp thật VSS nằm ở fold 0 (§3). Với thước (b) bỏ VSS, P4 không làm Req 4 tăng.
-6. Mọi hướng đã biết cho chỉ tiêu xoá tiếng Việt đã thử và đóng (§7). Bốn điểm cần P0 quyết ở §8.
+6. Mọi hướng đã biết cho chỉ tiêu xoá tiếng Việt đã thử và đóng (§7). Năm điểm cần P0 quyết ở §8.
 
 ## 1. Nộp gì
 
@@ -102,9 +102,9 @@ Chưa chốt nền nào được giao (bảng là TB 3 nền); gói nộp nền 
 
 ## 6. Chưa có / giới hạn
 
-- **`score.py` (wav → điểm): chưa viết.** Trọng số đã đủ cho mọi thành phần (§9); phần còn thiếu là mã nối các thành phần trên wav mới (dựa `experts/P4/h6i8_v1/score.py` + TR3 / bg / MEPD / LoRA xoá / A1R) và kiểm khớp OOF.
+- **`score.py` (wav → điểm) có, khớp OOF** (`experts/P4/p4_ghep_xoa_v1/tests/kiem_score.py`, fold 0): thành phần — LoRA xoá TB 3 seed tương quan 1,0000, LoRA bg 0,9995, MEPD quyết định trùng 100 %; đầu-cuối 18 tệp (9 vi + 9 en) — cột ghép trước MEPD max |Δ| ≤ 0,002, cột xoá ≤ 0,041, mọi đỉnh xoá > 0,1 trùng; sau MEPD lệch ≤ 0,35 ở 3 tệp vì MEPD không có mô hình theo fold. Lưu ý cho P0 khi tự kiểm: 3 086 / 9 010 tệp gốc natvi / naten có `meta.fold` (fold P0 học nền FT-4v / FT-2) khác fold theo người nói (P4) ⇒ nền OOF của chúng là mô hình fold khác, không so được với một mô hình fold k.
 - Bản học toàn bộ dữ liệu của LoRA là bản học lại (GPU không tất định): `bg` học lại fold 0 so bản OOF gốc tương quan 0,988 / 0,983, AUC 0,955 vs 0,958 ⇒ điểm của `score.py` sẽ không trùng bit OOF ở hai cột LoRA; MEPD: đặc trưng trích lại tương quan 1,0000.
-- RTF / bộ nhớ: chưa đo (cần `score.py`). Cột ghép và xoá dùng 5–6 lượt w2v-BERT 2.0 (600 M) trên cửa sổ quanh đỉnh — dự kiến nặng trên CPU.
+- **RTF quá ngân sách:** tệp 302 s, fold 5, CPU 4 luồng: **RTF 2,45–2,60**, RAM đỉnh 11,8 GB (ngân sách lane P4 ≤ 0,06, `lanes/CHUNG.md` §3.3). Thời gian: thân XLS-R int8 của nền h6i8 54 % (phải chạy 1 luồng để khớp OOF), MEPD w2v-BERT cả tệp 31 %, LoRA xoá × 3 10 %. Nếu P0 đưa `hidden_states` / FT-2 / z dùng chung qua `ctx` thì phần 54 % gần như mất; phần còn lại vẫn ≈ 15 lần ngân sách — cần P0 quyết (§8).
 - Mọi số đo trên clip ngắn natvi / naten; tệp dài, kênh ứng dụng, hội thoại kém hơn (§4).
 - Checkpoint FT-2 fp theo fold đã xoá 18/11 ⇒ P4 không chấm OOF được bộ dữ liệu MỚI bằng `trich_khung` (pipeline P0 kiểm sha1 checkpoint ↔ `thresholds_v9F.json`); bản sản phẩm FT-2 (`ft_ft2_cuoi.pt`) vẫn có.
 
@@ -118,10 +118,13 @@ Kết luận kỹ thuật: 7b vi / mốc xoá vi bị chặn ở **phát hiện*
 
 1. **VSS** tính hay bỏ khỏi thước (quyết định 7a vi; §3).
 2. Đọc Req 10 / 11 **gộp** (theo `req_check`) hay **tách theo lane** khi đánh giá P4.
-3. Có nhận giải mã A2X + A1R (mã P4) vào sản phẩm không; nếu có, P4 viết `score.py` (trọng số đã sẵn).
+3. Có nhận giải mã A2X + A1R (mã P4) vào sản phẩm không.
 4. Cỡ tập sửa tay nếu muốn phân giải ngưỡng 60 %.
+5. **RTF:** gói đúng như đo (RTF 2,45 CPU) vượt ngân sách 0,06. P0 chọn: (a) nới ngân sách / chạy GPU, (b) P4 cắt thành phần nặng (MEPD, LoRA xoá × 3 → 1, bg) và đo lại chỉ tiêu, (c) dùng chung thân XLS-R của P0 qua `ctx`.
 
-## 9. Tái lập, trọng số, mô hình nền
+## 9. Tái lập, chấm, trọng số, mô hình nền
+
+Chấm wav mới: `score.score_file(wav, {"fuse1": (T, 6), "lang": "vi" | "en"}, fold=5)` → `{"ghep": (T,), "xoa": (T,)}` (README gói §6).
 
 ```
 python experts/P4/p4_ghep_xoa_v1/tests/test_build.py

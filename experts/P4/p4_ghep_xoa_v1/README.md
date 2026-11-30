@@ -1,6 +1,6 @@
 # `p4_ghep_xoa_v1` — kênh GHÉP lời thật và XOÁ lời của lane P4 (bản 1.1.0, 30/11/2026)
 
-Gói này nộp **điểm OOF** của hai kênh P4 (hợp đồng H3, `lanes/CHUNG.md` §4) để P0 ghép thử bằng `ghep_thu`, cùng **bộ chọn mép A1R** dùng khi giải mã và **trọng số bản học toàn bộ dữ liệu** của mọi thành phần lane tự học. **Chưa có `score.py` chạy trên wav mới** — xem §5.
+Gói này nộp **điểm OOF** của hai kênh P4 (hợp đồng H3, `lanes/CHUNG.md` §4) để P0 ghép thử bằng `ghep_thu`, cùng **bộ chọn mép A1R** dùng khi giải mã, **trọng số bản học toàn bộ dữ liệu** của mọi thành phần lane tự học, và **`score.py`** chấm wav mới (§6; đã kiểm khớp OOF, nhưng RTF CPU 2,45 — gấp ≈ 40 lần ngân sách lane 0,06, §5).
 
 Bản 1.1.0 (30/11) thay 1.0.0 (29/11): **có lại MEPD** (đầu dò «mép kia» của dòng ghép) vì đã học được bản toàn bộ dữ liệu có lưu trọng số; cột xoá, nền, ngân sách không đổi.
 
@@ -10,7 +10,9 @@ Bản 1.1.0 (30/11) thay 1.0.0 (29/11): **có lại MEPD** (đầu dò «mép ki
 |---|---|---|
 | `build.py` | có | dựng / kiểm OOF từ OOF thành phần; chép A1R; gom trọng số + MANIFEST; bảng chỉ tiêu |
 | `hoc_cuoi/*.job` | có | lệnh học bản toàn bộ dữ liệu đúng như đã chạy (§3) |
-| `tests/test_build.py` | có | test hàm thuần (không cần mô hình) |
+| `score.py` | có | wav + ctx → `{"ghep": (T,), "xoa": (T,)}` (hợp đồng §4), §6 |
+| `tests/test_build.py` | có | test hàm thuần (không cần mô hình); `python score.py selftest` cho hàm thuần của score.py |
+| `tests/kiem_score.py` | có | kiểm khớp score.py với OOF trong kho (cần kho + cache) |
 | `card.json` | có | thẻ gói |
 | `ghep_thu_p4_ghep_xoa_v1.md` | có | kết quả `v6.product.ghep_thu` trên OOF của gói (điểm vận hành mặc định §3.1) |
 | `so_chi_tieu.md` | có | chỉ tiêu theo `req_check` ở thước cuối, kèm bootstrap |
@@ -72,10 +74,22 @@ Mã đọc nền từ `$HF_HOME/hub` (`experts/P4/n1116/ssl_lon/ssl_lon.py`: `HU
 - `build.py kiem`: 3 nền, mỗi nền đủ 9 010 / 9 010 id natvi / naten gốc, mảng (T, 2) float16 trong [0, 1] — đạt.
 - OOF gói khớp tuyệt đối cột nguồn (max |Δ| = 0 cả hai cột, 3 nền); bound `ghep_thu` dựng từ OOF gói trùng bit với bound của ứng viên đã đo (`gt_p4_w6b2m3_vft4v_ns005`, max |Δ| = 0).
 - Trọng số bản toàn bộ dữ liệu: bg học lại fold 0 so bản OOF gốc tương quan 0,988 / 0,983, AUC 0,955 vs 0,958 (GPU không tất định, không trùng bit); MEPD: đặc trưng trích lại tương quan 1,0000.
+- `score.py` — `tests/kiem_score.py thanh_phan --fold 0 --n 16` (mô hình fold 0, đúng đoạn cắt của hàng bảng học): LoRA xoá TB 3 seed tương quan 1,0000 với OOF (max |Δ logit| 0,069), LoRA bg 0,9995 (0,445; OOF fp16 GPU vs score.py fp32 CPU); MEPD P(không) max |Δ| 0,002, quyết định và lệch chọn trùng 100 %.
+- `score.py` — `tests/kiem_score.py dau_cuoi --fold 0 --n 18` (chế độ sản phẩm, đỉnh ở giữa đoạn; 9 tệp vi + 9 en có đỉnh): cột ghép trước MEPD max |Δ| ≤ 0,002 mọi tệp, cột xoá ≤ 0,041 (đa số ≤ 0,005), mọi đỉnh xoá > 0,1 trùng; sau MEPD 3 tệp lệch 0,02–0,35 vì MEPD không có mô hình theo fold (kiểm fold 0 buộc dùng bản cuối đã học chính tệp đó). Chỉ so tệp có `meta.fold` của manifest (fold P0 của nền FT-4v / FT-2) = fold theo người nói: 3 086 / 9 010 tệp gốc lệch hai fold, nền OOF của chúng là mô hình fold khác.
 
 ## 5. Chưa có / giới hạn
 
-- **`score.py` (wav → điểm) chưa viết.** Mọi trọng số đã đủ (§3); phần còn thiếu là mã nối các thành phần trên wav mới (dựa `experts/P4/h6i8_v1/score.py` + TR3 / bg / MEPD / LoRA xoá / A1R) và kiểm khớp OOF.
-- RTF / bộ nhớ: chưa đo (cần `score.py`). Cột ghép và xoá dùng 5–6 lượt w2v-BERT 2.0 (600 M) trên cửa sổ quanh đỉnh — dự kiến nặng trên CPU.
+- **RTF quá ngân sách:** tệp 302 s (vi, `p4ddv_that_yt_Ndzg_k4nRVQ_l00`), fold 5, CPU 4 luồng: **RTF 2,45–2,60**, nạp mô hình 25 s, RAM đỉnh 11,8 GB. Ngân sách lane P4 (`lanes/CHUNG.md` §3.3) ≤ 0,06. Chia thời gian (60 s đầu tệp đó): thân XLS-R int8 của nền h6i8 54 % (phải 1 luồng: int8 động đổi kết quả theo số luồng), MEPD chạy w2v-BERT cả tệp 31 %, LoRA xoá × 3 10 %, còn lại ≈ 5 %. Hướng giảm (chưa làm): nhận `hidden_states` / FT-2 / z dùng chung từ thân P0 qua `ctx`; MEPD chỉ chạy cửa sổ quanh đỉnh đủ cao; int8 hoá w2v-BERT; bớt seed.
+- LoRA bg / W6B2 chấm trên đoạn có đỉnh ở giữa; lúc học / OOF tâm đoạn lệch ngẫu nhiên theo hàng ⇒ trên tệp mới điểm hai cột LoRA không trùng bit OOF (bg nhạy vị trí: cùng đỉnh lệch tới 1–2 logit giữa hai vị trí cắt).
+- Tệp dài hơn 30 s: MEPD chạy w2v-BERT theo khúc 30 s chồng 4 s (OOF chạy cả tệp — natvi / naten đều ngắn hơn).
 - MEPD chưa có đường chấm trên bộ thực tế (đặc trưng chỉ trích cho đề cử natvi / naten); bảng bộ thực tế trong báo cáo đo không MEPD. MEPD chủ yếu dời mép dòng ghép (lợi ở Req 11); ở điểm vận hành mặc định `ghep_thu` cho Req 1–4 / 7a / 7b như bản không MEPD đến 3 chữ số.
 - Số đo trên clip ngắn natvi / naten; tệp dài, kênh ứng dụng, hội thoại kém hơn (báo cáo `lanes/P4/BAO_CAO_3011.md` §4).
+
+## 6. Chạy `score.py`
+
+```
+HF_HOME=<cache HF có facebook/w2v-bert-2.0 @ da985ba>  python experts/P4/h6i8_v1/lay_xlsr12.py     # một lần: dựng xlsr12/model.pt
+python experts/P4/p4_ghep_xoa_v1/score.py selftest
+python experts/P4/p4_ghep_xoa_v1/score.py <wav> --lang vi --id <id kho>      # lấy fuse1 OOF từ kho để thử
+```
+Từ mã: `score.score_file(wav, {"fuse1": (T, 6), "lang": "vi" | "en"}, fold=5)` → `{"ghep": (T,), "xoa": (T,)}` float32, khung 20 ms, T = (số mẫu − 400) // 320 + 1. `fuse1` là điểm khung hệ thống P0 (bắt buộc, như gói h6i8_v1); `ctx["hidden_states"]` / `ctx["hs0_khuc"]` (hs[0] thân XLS-R int8 chung) tuỳ chọn. Giải mã: A2X với `kenh_cap_dai.ZA1_PKL = weights/a1r_vft4v.pkl` (§2). Phần nền h6i8 tự đặt 1 luồng torch trong lúc chạy rồi trả lại số luồng cũ.

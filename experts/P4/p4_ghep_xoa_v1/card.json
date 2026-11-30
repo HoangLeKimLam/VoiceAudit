@@ -15,7 +15,8 @@
     "oof_them": "oof_p4_ghep_xoa_v1_vft4vs1.pkl, oof_p4_ghep_xoa_v1_vft4vs2.pkl (cung cong thuc, 2 nen con lai: do on dinh)",
     "giai_ma": "weights/a1r_<nen>.pkl: HGB chon mep dong ghep (A1R); models['khong_ft']['oof'][k] cho OOF, ['full'] cho ban nop",
     "manifest": "weights/MANIFEST.json: byte, sha256, nguon, vai tro moi tep trong so; goi cu dung lai; mo hinh nen HF (repo + revision)",
-    "hoc_cuoi": "hoc_cuoi/*.job: lenh hoc ban toan bo du lieu dung nhu da chay (kem bien moi truong)"
+    "hoc_cuoi": "hoc_cuoi/*.job: lenh hoc ban toan bo du lieu dung nhu da chay (kem bien moi truong)",
+    "score": "score.py: score_file(wav, {fuse1 (T,6), lang}, fold=5) -> {ghep: (T,), xoa: (T,)}; kiem khop: tests/kiem_score.py (thanh_phan / dau_cuoi)"
   },
   "method": {
     "ghep": "cot 0 cua experts/P4/oof/fbgme3_<nen>.pkl: nen P0 vft4v (fuse1 + dau FT-4v) + verify_v1; gop muon tai dinh (cong p >= 0,1): vi = Zipformer TR 3 seed (mau am tieng dot ngot) + whisper A1, en = W (whisper); + LoRA w2v-BERT 2.0 'bg' (r16 tang 13-18, tang cuong vang / on / codec) ca vi va en; + MEPD _d24 (dau do mep kia cua dong ghep, kh.py mep).",
@@ -102,9 +103,9 @@
     "note": "vu oan kenh 03 vi cao vi moi tep that VSS o fold 0 (nguong fold 0 dat tu fold khong VSS); thuoc (b) bo VSS: Req 4 vi 5,56 % vs nen 5,61 %"
   },
   "thuc_te": "lanes/P4/BAO_CAO_3011.md §4 (tep dai, kenh ung dung, vang, tach kenh, sua tay, tep that ngoai mien; do KHONG MEPD)",
-  "rtf": null,
-  "rtf_note": "CHUA DO: chua co score.py (trong so da du, thieu ma noi thanh phan tren wav moi)",
-  "memory_mb_est": null,
+  "rtf": 2.45,
+  "rtf_note": "score.py fold 5, tep 302 s vi, CPU 4 luong (phan int8 1 luong): RTF 2,45-2,60, nap mo hinh 25 s; QUA ngan sach lane 0,06 (lanes/CHUNG.md §3.3). Chia: than XLS-R int8 nen h6i8 54 %, MEPD w2v-BERT ca tep 31 %, LoRA xoa x3 10 %",
+  "memory_mb_est": 11800,
   "weights": "weights/ (khong vao git, zip trong so goi): xoa_w6b2_s{0,1,2}_f5.pt, ghep_bg_f5.pt, ghep_mepd_d24_cuoi.pt, ghep_tr_s{0,1,2}_f5.pt, a1r_<nen>.pkl, hs_bg.json, hs_tr3.json, hs_ft_w6b2m3.json. Dung lai: experts/P4/h6i8_v1/weights (tru xlsr12/model.pt: P0 dung tu nen HF bang h6i8_v1/lay_xlsr12.py), experts/P4/verify_v1/weights.",
   "base_models_hf": {
     "facebook/w2v-bert-2.0": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
@@ -113,5 +114,20 @@
     "zzasdf/viet_iter3_pseudo_label": "chi khi hoc lai Zipformer; sha256 pretrained.pt trong MANIFEST"
   },
   "tests": "python experts/P4/p4_ghep_xoa_v1/tests/test_build.py ; python experts/P4/p4_ghep_xoa_v1/build.py kiem",
-  "bao_cao": "lanes/P4/BAO_CAO_3011.md"
+  "bao_cao": "lanes/P4/BAO_CAO_3011.md",
+  "kiem_score": {
+    "thanh_phan_fold0": {
+      "w6b2_tb3_corr": 1.0,
+      "w6b2_max_dlogit": 0.069,
+      "bg_corr": 0.9995,
+      "bg_max_dlogit": 0.445,
+      "mepd_quyet_dinh_trung": 1.0
+    },
+    "dau_cuoi_fold0_18_tep": {
+      "ghep_truoc_mep_max_d": 0.002,
+      "xoa_max_d": 0.041,
+      "ghep_sau_mep_max_d": 0.35,
+      "ghi_chu": "MEPD khong co mo hinh theo fold; chi tep meta.fold == person_fold"
+    }
+  }
 }
