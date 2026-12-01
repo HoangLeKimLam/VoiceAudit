@@ -65,19 +65,20 @@ def it_loi(d: dict) -> bool:
     return d["loi_s"] < MIN_S or d["loi_pct"] < MIN_PCT
 
 
-def doc_wav(f: str):
+def doc_wav(f: str, src: str = SRC):
     import numpy as np
     import soundfile as sf
-    y, sr = sf.read(os.path.join(SRC, f), dtype="float32", always_2d=True)
+    y, sr = sf.read(os.path.join(src, f), dtype="float32", always_2d=True)
     if sr != SR:
         raise SystemExit(f"{f}: sr={sr}, cần 16 kHz")
     return y.mean(1).astype(np.float32)
 
 
-def m1() -> None:
+def m1(items: list | None = None, out: str = OUT["m1"], src: str = SRC) -> None:
+    """items: [(file, nhom)], mặc định ds(); src: thư mục chứa tệp."""
     sys.stdout.reconfigure(encoding="utf-8")
-    if os.path.exists(OUT["m1"]):
-        raise SystemExit(f"Đã có {OUT['m1']}")
+    if os.path.exists(out):
+        raise SystemExit(f"Đã có {out}")
     import numpy as np
     import torch
     if not torch.cuda.is_available():
@@ -91,20 +92,20 @@ def m1() -> None:
     torch.serialization.add_safe_globals([TorchVersion, Specifications, Problem, Resolution, Introspection])
     bh = Inference(Model.from_pretrained("pyannote/brouhaha"), device=torch.device("cuda"))
     rows = []
-    for f, nhom in ds():
-        y = doc_wav(f)
+    for f, nhom in (ds() if items is None else items):
+        y = doc_wav(f, src)
         o = bh({"waveform": torch.from_numpy(y[None]), "sample_rate": SR})
         st, du = o.sliding_window.step, o.sliding_window.duration
         sp = np.asarray(o.data)[:, 0] > 0.5
         iv = noi([[i * st, i * st + du] for i in np.where(sp)[0]], 0.0)       # khung chồng nhau → hợp
         rows.append({"file": f, "nhom": nhom, **tong(noi(iv), len(y) / SR)})
         print(rows[-1], flush=True)
-    open(OUT["m1"], "w", encoding="utf-8").writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    open(out, "w", encoding="utf-8").writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
 
-def m2() -> None:
-    if os.path.exists(OUT["m2"]):
-        raise SystemExit(f"Đã có {OUT['m2']}")
+def m2(items: list | None = None, out: str = OUT["m2"], src: str = SRC) -> None:
+    if os.path.exists(out):
+        raise SystemExit(f"Đã có {out}")
     import torch
     from transformers import pipeline
     dev = "cuda" if torch.cuda.is_available() else "cpu"          # 01/12: lượt CPU quá chậm (10/48 tệp / 11 phút) → chạy lại cả 48 tệp trên GPU
@@ -112,15 +113,15 @@ def m2() -> None:
     torch.backends.cudnn.allow_tf32 = False
     asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=dev, chunk_length_s=30)
     rows = []
-    for f, nhom in ds():
-        y = doc_wav(f)
+    for f, nhom in (ds() if items is None else items):
+        y = doc_wav(f, src)
         o = asr({"raw": y, "sampling_rate": SR}, return_timestamps="word", generate_kwargs={"task": "transcribe"})
         dur = len(y) / SR
         iv = [[c["timestamp"][0], c["timestamp"][1] if c["timestamp"][1] is not None else dur] for c in o["chunks"]
               if c["timestamp"][0] is not None]
         rows.append({"file": f, "nhom": nhom, "thiet_bi": dev, "so_tu": len(iv), "chu": o["text"][:120], **tong(noi(iv), dur)})
         print(rows[-1], flush=True)
-    open(OUT["m2"], "w", encoding="utf-8").writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    open(out, "w", encoding="utf-8").writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
 
 def wilson(k: int, n: int) -> str:

@@ -40,6 +40,8 @@ Trang này chỉ liệt kê mô hình, **không chứa tệp trọng số**. M�
 | SpeechBrain ECAPA | https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb | `embedding_model.ckpt` (và 3 tệp nhỏ) | 83 316 686 | `0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2` | Apache-2.0 |
 | pyannote community-1 | https://huggingface.co/pyannote/speaker-diarization-community-1 (có cổng, mỗi người tự đồng ý) | snapshot `3533c8cf` | – | xem NHAT_KY 2.59 | CC BY 4.0 |
 | NVIDIA Sortformer 4spk-v2 | https://huggingface.co/nvidia/diar_sortformer_4spk-v2 (chạy trong `venv_nemo` riêng) | – | – | – | **cần kiểm lại:** 2.62 ghi CC BY 4.0, nhưng các bản khác trong họ ghi NVIDIA Open Model License / CC BY-NC (nghiên cứu 01/12) |
+| SepFormer WSJ0-2mix (hàng 20, **đã thử, trượt**, NHAT_KY 2.112) | https://huggingface.co/speechbrain/sepformer-wsj02mix | `masknet.ckpt` (và `encoder.ckpt`, `decoder.ckpt`, `hyperparams.yaml`) | 113 108 458 | `57dd5f49bf21c5a2101bb4e46648d05d34d517a59e26f0b06646d0bebe8214c7` | Apache-2.0 |
+| MossFormer2_SS_16K (hàng 20, **đã thử, trượt**, NHAT_KY 2.112) | https://huggingface.co/alibabasglab/MossFormer2_SS_16K · mã: ClearerVoice-Studio commit `6b3774dc` (Apache-2.0) | `last_best_checkpoint.pt` | 670 353 271 | `00a3a48bda492db1e829b85dd443f8f43a43039a3e90f1a24962ea9caf14a11a` | Apache-2.0 (HF) / MIT (GitHub) |
 
 ## Mô hình bên thứ ba
 
@@ -69,7 +71,7 @@ Trang này chỉ liệt kê mô hình, **không chứa tệp trọng số**. M�
 |---|---|
 | `.venv` (CPU) | sản phẩm, e2e, K1 khi ghép |
 | `D:/venv_k1gpu` (`K1_GPU=1`, `K1_THREADS=3`, tắt TF32) | chấm K1 trên GPU |
-| `D:/venv_brouhaha`, `D:/venv_gpu` (Python 3.11, torch 2.5.1 cpu / 2.7.1+cu128) | Brouhaha |
+| `D:/venv_brouhaha`, `D:/venv_gpu` (Python 3.11, torch 2.5.1 cpu / 2.7.1+cu128) | Brouhaha; `venv_gpu` còn dùng cho whisper (M2), SepFormer, MossFormer2. 01/12: thêm `rotary-embedding-torch==0.9.2` (`--no-deps`) vào `venv_gpu` cho MossFormer2 |
 
 - Cache HF: `F:/hf_cache/hub`. `v6/common.setup_env` đổi `HF_HOME` sang `D:/VoiceAudit/.hf_cache`, mà cache đó thiếu `preprocessor_config.json` của XLS-R, nên phải đặt thêm `HF_HUB_CACHE=F:/hf_cache/hub`.
 - Đặt cả `HF_HUB_OFFLINE=1` và `TRANSFORMERS_OFFLINE=1`.

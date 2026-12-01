@@ -31,12 +31,12 @@
 
 ## 2. Phần còn lại của nhóm «gần đạt»
 
-### Hàng 21 · Phòng vang: **đạt cổng HĐ trên test mới**, đã cài vào `cond.py`
+### Hàng 21 · Phòng vang: **ĐẠT** (cổng HĐ trên test mới + bài kiểm dòng 61), đã cài vào `cond.py`
 - `p1_vang_v7` (160 tệp, RIR thật BUT chưa dùng): bắt **66/66** (Wilson cận dưới 94,5 %), cảnh báo oan **1/94** = 1,1 %. Mã thật khớp mô phỏng 160/160 quyết định.
-- **Còn:** bài kiểm dòng 61 cho `cond.py`.
+- **Bài kiểm dòng 61 (xong 13:25):**
   - T1.x không đi qua `cond.py`, nên không đổi.
-  - e2e natvi / naten (Req 9 không tăng; Req 12 = Req 14 = 100 %), chạy một mình, khoảng 1–1,5 giờ.
-  - `test_ticket`, `selftest`, `test_pipeline_modes`.
+  - e2e `e2e_v9F_p1_0112_condX2` so với `e2e_v9F_p1_2911_k1B4`: Req 9 en 3/242, vi 11/510 (**không đổi**); Req 12 494/494; Req 14 911/911. 911/911 tệp cùng `got` / `code` / `k1_stored`.
+  - `test_ticket` 39/39, `test_pipeline_modes` 15/15, selftest đạt.
 - Trên tệp thật dev, cảnh báo «phòng vang» tăng từ 1/656 lên 30/656 = 4,6 % (vẫn ≤ 5 %). Chưa có phép đo độc lập RT60 cho tệp thật; báo cả hai cách.
 
 ### Hàng 15 · Lượng tiếng nói: **trượt sau khi đo độc lập** (12:15), chuyển sang đề xuất
@@ -57,6 +57,6 @@ Không làm kịp hôm nay nếu còn hàng 15; đề xuất làm ngày 02/12.
 ## 3. Thứ tự đề xuất cho chiều nay
 
 1. ~~Hàng 15 phần dev~~: xong lúc 12:15, trượt.
-2. e2e cho `cond.py` mới (hàng 21): đang chạy từ 12:2x, một mình, khoảng 1–1,5 giờ.
+2. ~~e2e cho `cond.py` mới (hàng 21)~~: xong 13:25, Req 9 / 12 / 14 không đổi.
 3. Trong lúc e2e chạy: Huấn tuyển người và ghi âm hàng 17 (không tốn máy).
 4. Sau e2e: dựng và chấm bộ tự ghi hàng 17 khi có tệp. Huấn đọc `DE_XUAT_DOI_HOP_DONG_0112.md` và chọn phương án từng hàng.

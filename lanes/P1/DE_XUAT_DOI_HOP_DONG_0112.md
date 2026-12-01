@@ -101,6 +101,16 @@ Các hàng khác không nằm trong tài liệu này:
 
 **P1 đề xuất A**, kèm cố định số luồng. Không cần P0 nếu Huấn đồng ý đây là sửa cách đo; vẫn báo cả cách đếm cũ.
 
+**Cập nhật 01/12 13:37: «chỉ cần một pha ồn là loại» → KHÔNG** (nhật ký 2.106 / 2.110, `.tmp_v6/results/DO13_PHA_0112.md`). Thước là SNR Brouhaha theo khung lời, làm mượt 1 s; pha ồn là đoạn lời liên tục < 10 dB dài ≥ X.
+
+| X | tệp thật dev bị chặn **thêm** (ngoài luật toàn tệp) | v4 dev: bắt dương | v4 dev: chặn oan gốc sạch |
+|---|---|---|---|
+| 0,5 s | 172/657 = 26,2 % | 93,4 % | 18,6 % |
+| 3 s | 60/657 = 9,1 % | 64,9 % | 2,7 % |
+
+- Không X nào giữ chặn thêm ≤ 2 %. Làm cảnh báo cũng quá cổng 5 %.
+- Vì vậy phương án A, nếu làm, phải dùng tỉ lệ thời lượng lời lớn (gần trung vị), không dùng một pha đơn lẻ.
+
 ### 2.3 Hàng 14 · Nền ≤ 10 % năng lượng
 
 **Hợp đồng:** nhạc, TV, loa, tiếng động ≤ 10 % năng lượng; vượt → 04 «nền che tiếng nói».
@@ -250,6 +260,18 @@ Các hàng khác không nằm trong tài liệu này:
 - **Phương án còn lại:**
   - **D** (phạm vi tự kiểm, P0 duyệt): K1 khai giới hạn «với hai người cùng giới, tỉ lệ nói chồng có thể lệch tới khoảng ± 6 điểm; cảnh báo oan khoảng 20 % ở chồng thấp». Kèm số đo dev, giống cách hàng 23 / 24.
   - **E** (mô hình): tìm bộ ước có lỗi độc lập với diarization cho cặp cùng giới. Chưa có ứng viên; Sortformer sai tương quan với seg-3.0 (r 0,67–0,89).
+
+**Cập nhật 01/12 13:43: thử E bằng tách nguồn → cả hai TRƯỢT** (NHAT_KY 2.109 / 2.112, `DO20_TACH_0112.md`). Cách làm: tách 2 nguồn, VAD năng lượng từng nguồn (đúng hàm dựng nhãn), ước = khung cả hai có lời / khung có lời.
+
+| dev cùng giới (138) | MAE | cảnh báo oan (r < 8) | Spearman với nhãn |
+|---|---|---|---|
+| SepFormer WSJ0-2mix (Apache-2.0) | 59,6 điểm | 54/54 | −0,09 |
+| MossFormer2_SS_16K (Apache-2.0) | 21,2 điểm | 41/54 | 0,53 |
+| seg-3.0 gốc / tinh chỉnh (mốc) | – | 11/54 · 12/54 | 0,79 · 0,86 |
+
+- Mô hình tách học trên WSJ0-2mix (chồng toàn phần, tiếng Anh đọc). Trên tiếng thật cùng giới, nó chia một giọng ra cả hai đầu ra, nên đếm chồng ngay cả khi không có chồng.
+- Thứ hạng còn kém seg-3.0, nên hiệu chỉnh cũng không cứu được.
+- ⇒ **Hàng 20 còn phương án D** (khai giới hạn, P0 duyệt). Hướng E chưa có ứng viên mở nào tốt hơn seg-3.0.
 
 ### 2.8 Hàng 15 · Lượng tiếng nói (thêm 01/12 12:15, sau khi đo độc lập)
 
