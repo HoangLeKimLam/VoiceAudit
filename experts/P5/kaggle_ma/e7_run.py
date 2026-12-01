@@ -19,17 +19,6 @@ if not B:
             with tarfile.open(os.path.join(r, "bundle.tar")) as t: t.extractall(B)
             break
 print("B =", B, flush=True)
-# 29/11 luot 2: wav o NHIEU dataset (va-p5-e7 + va-p5-l4c AMI) -> WAVP id -> duong; items.json lay ban NHIEU muc nhat (va-p5-e7x)
-WAVP, ITP = {}, None
-for root in ([B] if not KAGGLE else []) + (["/kaggle/input"] if KAGGLE else []):
-    for r, d, f in os.walk(root, followlinks=True):
-        if os.path.basename(r) == "wav":
-            for x in f:
-                if x.endswith(".flac"): WAVP.setdefault(x[:-5], os.path.join(r, x))
-        if "items.json" in f:
-            q = os.path.join(r, "items.json")
-            if ITP is None or os.path.getsize(q) > os.path.getsize(ITP): ITP = q
-print("wav", len(WAVP), "items", ITP, flush=True)
 if KAGGLE:
     sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
     sh(f"{sys.executable} -m pip install -q transformers==4.57.6 soundfile")
@@ -43,7 +32,17 @@ EPOCHS = int(os.environ.get("P5_E7_EP", "12"))
 AUG_P = float(os.environ.get("P5_E7_AUG", "0.7"))
 FOLDS = [int(x) for x in os.environ.get("P5_E7_FOLDS", "0,1,2,3,4").split(",")]
 TTS = "03_chen_giong_may"
-IT = json.load(open(ITP)); _miss = [i for i in IT if i not in WAVP]; IT = {i: v for i, v in IT.items() if i in WAVP}; print("items", len(IT), "thieu wav", len(_miss), flush=True)
+IT = json.load(open(f"{B}/items.json"))
+# 01/12 BAN SACH: ghi de fold / train tu items_sach.json (dataset rieng) -> sua ro fold v4 VIVOS, giu lai ho Kokoro, gop nguoi trung
+_SACH = [os.path.join(r, "items_sach.json") for r, d, f in os.walk("/kaggle/input" if KAGGLE else B, followlinks=True) if "items_sach.json" in f]
+if _SACH:
+    _S = json.load(open(_SACH[0])); _n = 0
+    for i, v in IT.items():
+        if i in _S:
+            _n += (v["fold"], v["train"]) != (_S[i]["fold"], _S[i]["train"]); v["fold"], v["train"] = _S[i]["fold"], _S[i]["train"]
+    print("items_sach:", _SACH[0], "doi", _n, flush=True)
+else:
+    raise SystemExit("THIEU items_sach.json")
 NOISE = [os.path.join(B, "noise", f) for f in sorted(os.listdir(os.path.join(B, "noise")))] if os.path.isdir(os.path.join(B, "noise")) else []
 
 
@@ -115,7 +114,7 @@ def augment(y, rng):
 
 
 def crop(i, rng):
-    m = IT[i]["meta"]; path = WAVP[i]
+    m = IT[i]["meta"]; path = f"{B}/wav/{i}.flac"
     dur = sf.info(path).frames / SR; L = min(CROP_S, dur)
     pos, neg = regions(m); r = rng.random()
     if pos and r < 0.4: a, b = rng.choice(pos); c = rng.uniform(a, b)
@@ -166,24 +165,6 @@ class Net(torch.nn.Module):
         return self.head(h - h.mean(1, keepdim=True))[..., 0]
 
 
-CHUNK, OVL = 16.0, 2.0      # 29/11: tep > 20 s -> khuc 16 s chong 2 s (nhu san pham), giu phan giua moi khuc
-
-
-def score_long(net, y, dev):
-    def one(z):
-        with torch.autocast("cuda", dtype=torch.float16):
-            return torch.sigmoid(net(torch.from_numpy(norm(z))[None].to(dev)))[0].float().cpu().numpy()
-    if len(y) <= 20 * SR: return one(y)
-    T = n_frames(len(y)); P = np.zeros(T, np.float32); hop = CHUNK - OVL; k = 0
-    while True:
-        a = k * hop; z = y[int(a * SR):int((a + CHUNK) * SR)]; p = one(z); last = a + CHUNK >= len(y) / SR
-        lo = 0.0 if k == 0 else OVL / 2; hi = len(z) / SR if last else CHUNK - OVL / 2
-        f0, f1 = int(round(lo / DT)), min(len(p), int(round(hi / DT))); g0 = int(round((a + lo) / DT))
-        n = max(0, min(f1 - f0, T - g0)); P[g0:g0 + n] = p[f0:f0 + n]
-        if last: return P
-        k += 1
-
-
 def run_fold(f, dev):
     torch.manual_seed(f); rng = random.Random(f)
     tr = [i for i, v in sorted(IT.items()) if v["train"] and v["fold"] != f]
@@ -214,9 +195,12 @@ def run_fold(f, dev):
     net.eval(); oof = {}
     with torch.no_grad():
         for i in te:
-            y, _ = sf.read(WAVP[i], dtype="float32"); y = y.mean(1) if y.ndim > 1 else y
-            oof[i] = score_long(net, y, dev).astype(np.float16)
+            y, _ = sf.read(f"{B}/wav/{i}.flac", dtype="float32"); y = y.mean(1) if y.ndim > 1 else y
+            with torch.autocast("cuda", dtype=torch.float16):
+                oof[i] = torch.sigmoid(net(torch.from_numpy(norm(y))[None].to(dev)))[0].float().cpu().numpy().astype(np.float16)
     pickle.dump(oof, open(f"{OUTW}/oof_e7_f{f}.pkl", "wb"))
+    torch.save({"net": {k: v.half().cpu() for k, v in net.state_dict().items()}, "fold": f, "NAME": NAME, "LAYER": LAYER},
+               f"{OUTW}/e7sach_f{f}.pt")   # 01/12: luu trong so fold (fp16) de phat hanh
     print(f"[fold {f}] xong {len(oof)} tep {time.time() - t0:.0f}s", flush=True)
 
 

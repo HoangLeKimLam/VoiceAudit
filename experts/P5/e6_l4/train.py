@@ -98,7 +98,13 @@ def items() -> dict:
     out = {}
     for i, v in D.load_items().items():          # kho chung: natvi / naten / v4 (26/11: du am thanh tu P0 -> du dac trung lop 4)
         if all(os.path.exists(os.path.join(d, i + ".npy")) for d in FRS):
-            out[i] = {"set": v["set"], "meta": v["meta"], "fold": v["fold"], "train": not thuoc_ho(v["meta"]), "wav": None,
+            fo = v["fold"]
+            # 01/12 RO RI: v4 (nguoi VIVOS, meta khong co 'person') lay fold kho chung, KHAC fold 'vivos:<spk>' cua cac bo P5
+            # (54 / 65 nguoi lech) -> cung nguoi vua hoc vua cham. Sua: fold theo nguoi. P5_E6_V4_FOLD_CU=1 = tai lap ban cu.
+            sp = str(v["meta"].get("speaker") or "")
+            if v["set"] == "v4" and sp.startswith("VIVOS") and not os.environ.get("P5_E6_V4_FOLD_CU"):
+                fo = D.person_fold({"person": "vivos:" + sp})
+            out[i] = {"set": v["set"], "meta": v["meta"], "fold": fo, "train": not thuoc_ho(v["meta"]), "wav": None,
                       "lang": "en" if v["set"] == "v6naten" else "vi"}
     held = LB.heldout_engines()
     for s in NEW_SETS + tuple(filter(None, os.environ.get("P5_E6_THEM_BO", "").split(","))):   # 30/11: vd p5_nhoe (tang cuong)
@@ -109,6 +115,17 @@ def items() -> dict:
             tr = dung_de_hoc(e) and not LB.heldout_role(m) and not (set(LB.engines_of(m)) & held) and s not in EVAL_ONLY and not thuoc_ho(m)
             out[e["id"]] = {"set": s, "meta": m, "fold": D.person_fold(m), "train": tr,
                             "wav": os.path.normpath(os.path.join(D.V4, e["wav"])), "lang": m.get("lang", "vi")}
+    # 01/12 RO RI: nguoi trung giua cac kho (x-vector, phan_tich/trung_nguoi.py) -> P5_E6_GOP_NGUOI=<json {ma_nguoi: fold}>
+    # dua moi tep cua ma do ve fold cua ban sao trong natvi (natvi giu nguyen fold de cung thuoc voi ghep_thu)
+    gp = os.environ.get("P5_E6_GOP_NGUOI")
+    if gp:
+        G = json.load(open(gp)); n = 0
+        for i, v in out.items():
+            sp = str(v["meta"].get("speaker") or "")
+            p = "vivos:" + sp if v["set"] == "v4" and sp.startswith("VIVOS") else v["meta"].get("person")
+            if p in G and v["fold"] != G[p]:
+                v["fold"] = int(G[p]); n += 1
+        print(f"gop nguoi trung: doi fold {n} tep", flush=True)
     return out
 
 
@@ -165,6 +182,12 @@ def main() -> None:
                 opt.zero_grad(); loss.backward(); opt.step(); tot += float(loss) * len(j)
             print(f"  fold {f + 1} ep {ep + 1} loss {tot / len(perm):.4f} {time.time() - t0:.0f}s", flush=True)
         net.eval()
+        if os.environ.get("P5_E6_LUU"):                              # 01/12: luu trong so moi fold (suy luan = TB 5 fold, dau vao qua load_z)
+            os.makedirs(os.path.join(HERE, "weights"), exist_ok=True)
+            torch.save({"net": {k: v.cpu() for k, v in net.state_dict().items()}, "mu": mu, "sd": sd, "fold": f,
+                        "cfg": {"FR": [os.path.basename(p) for p in FRS], "NGU_CANH": NGU_CANH, "W_KHO": W_KHO, "EPOCHS": EPOCHS,
+                                "SEED": SEED, "kien_truc": "Linear(D,256)-GELU-Dropout(0.2)-Linear(256,1); sigmoid"}},
+                       os.path.join(HERE, "weights", f"e6{TAG}_f{f}.pt"))
         with torch.inference_mode():
             for i in (i for i, v in it.items() if v["fold"] == f):
                 p = torch.sigmoid(net((torch.from_numpy(load_z(i)).to(DEV) - mu_t) / sd_t))[:, 0].cpu().numpy()
