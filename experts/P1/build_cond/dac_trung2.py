@@ -24,6 +24,7 @@ import torch  # noqa: E402
 import dac_trung as D  # noqa: E402
 
 SR, HOP = 16000, 320
+DEV = "cuda"            # NHAT_KY 2.51 H2: thu_h2_venv.py đặt "cpu" để đo S2 như sản phẩm; mặc định giữ GPU như cũ
 _M: dict = {}
 
 
@@ -66,7 +67,7 @@ def s2(y: np.ndarray) -> np.ndarray:
     hs = []
     for i, s in enumerate(cuts):
         seg = y[s: cuts[i + 1] if i + 1 < len(cuts) else len(y)]
-        x = torch.from_numpy(((seg - seg.mean()) / (seg.std() + 1e-7)).astype(np.float32))[None].to("cuda")
+        x = torch.from_numpy(((seg - seg.mean()) / (seg.std() + 1e-7)).astype(np.float32))[None].to(DEV)
         with torch.no_grad():
             hs.append(torch.stack(_M["w2v"].wav2vec2(x, output_hidden_states=True).hidden_states)[:, 0].cpu().numpy())
     h = np.concatenate(hs, axis=1)                                            # (lớp, khung, 768)

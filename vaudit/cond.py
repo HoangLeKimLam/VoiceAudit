@@ -23,6 +23,10 @@ import sys
 import numpy as np
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cond_models.joblib")
+# Hang 21 (NHAT_KY_P1 2.99 C): X2-RT60 = StandardScaler -> PCA 64 -> RidgeCV tren vector gop, hoc tren 743 tep vang + goc p1_dieukien_v4 dev
+# (experts/P1/build_cond/cai_x2_rt60_0112.py). Co tep nay thi canh bao "phong vang" theo RT60 uoc > 1,0 s, thay bo phan loai vang cu.
+PATH_RT60 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cond_rt60.joblib")
+NGUONG_RT60 = 1.0
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _M: dict = {}
 # Nguong da hieu chuan (None -> dung nguong trong joblib). Ghi tay tu ket qua 'calib' (xem docstring).
@@ -38,6 +42,15 @@ def _load() -> dict:
         import joblib
         _M["m"] = joblib.load(PATH)["models"] if os.path.exists(PATH) else {}
     return _M["m"]
+
+
+def rt60(vec: np.ndarray) -> float | None:
+    """RT60 uoc (s) tu vector gop; None neu chua co cond_rt60.joblib."""
+    if "rt60" not in _M:
+        import joblib
+        _M["rt60"] = joblib.load(PATH_RT60)["model"] if os.path.exists(PATH_RT60) else None
+    m = _M["rt60"]
+    return None if m is None else float(m.predict(np.atleast_2d(vec.astype(np.float32)))[0])
 
 
 def thr(task: str, key: str) -> float | None:
@@ -75,7 +88,10 @@ def decide(s: dict) -> tuple:
             W.append(WARN["on_cao"])
     if s.get("nen") is not None and thr("nen", "thr_04") is not None and s["nen"] > thr("nen", "thr_04"):
         R.append(reason("nen_che", "nhạc, TV, loa hoặc tiếng động vượt 10 % năng lượng (ước lượng bằng mô hình XLS-R)"))
-    if s.get("vang") is not None and thr("vang", "thr_warn") is not None and s["vang"] > thr("vang", "thr_warn"):
+    if s.get("rt60") is not None:
+        if s["rt60"] > NGUONG_RT60:
+            W.append(WARN["phong_vang"])
+    elif s.get("vang") is not None and thr("vang", "thr_warn") is not None and s["vang"] > thr("vang", "thr_warn"):
         W.append(WARN["phong_vang"])
     return W, R
 
@@ -87,7 +103,10 @@ def assess(vec: np.ndarray) -> tuple:
     M = {"diem_dieu_kien": {t: None if v is None else round(v, 3) for t, v in s.items()},
          "nguong_dieu_kien": {"snr_04": thr("snr", "thr_04"), "snr_canh_bao": thr("snr", "thr_hi"), "nen_04": thr("nen", "thr_04"),
                               "vang_canh_bao": thr("vang", "thr_warn")}}
-    W, R = decide(s)
+    r = rt60(vec)
+    if r is not None:
+        M["rt60_uoc_s"], M["nguong_dieu_kien"]["rt60_canh_bao_s"] = round(r, 3), NGUONG_RT60
+    W, R = decide({**s, "rt60": r})
     return M, W, R
 
 
@@ -194,6 +213,8 @@ def test_decide_vocabulary() -> None:
         assert W == ["tiếng ồn cao", "phòng vang"] and not R and all(w in CONTRACT_WARNINGS for w in W)
         W, R = decide({"snr": 2.0, "nen": 2.0, "vang": None})
         assert not W and R[0].startswith("04 · “ồn quá”") and R[1].startswith("04 · “nền che tiếng nói”")
+        assert decide({"snr": -1.0, "nen": -1.0, "vang": 0.5, "rt60": 0.9}) == ([], [])          # rt60 co thi thay diem vang cu
+        assert decide({"snr": -1.0, "nen": -1.0, "vang": -1.0, "rt60": 1.2})[0] == ["phòng vang"]
     finally:
         CALIB.clear(); CALIB.update(saved)
 

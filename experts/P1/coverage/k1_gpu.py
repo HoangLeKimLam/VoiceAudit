@@ -42,7 +42,7 @@ def nhe_cpu() -> None:
     """Huấn cần CPU cho việc khác (26/11): tiến trình chấm chạy ưu tiên Idle (Windows) và ít luồng."""
     for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(v, "2")
-    if os.name == "nt":
+    if os.name == "nt" and os.environ.get("K1_UU_TIEN") != "thuong":     # Huấn 30/11: J0 chạy 4 luồng, ưu tiên thường
         import ctypes
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)   # IDLE_PRIORITY_CLASS
 

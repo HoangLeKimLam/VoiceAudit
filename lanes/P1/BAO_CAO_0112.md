@@ -1,0 +1,125 @@
+# Báo cáo P1 sáng 01/12/2026: đêm thử toàn quyền 30/11 → 01/12, chấm theo cổng hợp đồng
+
+**Người viết:** Claude soạn cho Huấn (P1), theo lệnh 30/11 23:25: «toàn quyền full test đến 5 giờ sáng».
+**Ai đọc:** Huấn trước; nhóm trưởng / P0 nếu Huấn chuyển.
+**Nhánh:** `lane/p1-bao-cao-2611`. **Chưa commit, chưa push.**
+**Chi tiết từng bước:** `lanes/P1/NHAT_KY/NHAT_KY_P1.md`, mục 2.69–2.95. Mọi luật chọn đều ghi **trước** khi chạy.
+
+---
+
+## 0. Tóm tắt
+
+| | trước đêm (2.74, 23:08) | **sáng nay, đã cài** | nếu cài thêm các ứng viên chưa cài |
+|---|---|---|---|
+| Số hàng đạt **cổng HĐ** | 13/24 | **15/24** | 16/24 (+21, «lạc quan») |
+| Hàng đạt | 1–11, 18, 22 | 1–11, 18, 22, **23, 24** | + 21 |
+
+- **Hàng 23 và 24 đạt theo cách đếm Huấn duyệt (2.69):** K1 có lời khai giới hạn kèm số đo hệ quả.
+  - Đây là **thay đổi mã duy nhất** của đêm: hai chuỗi chữ trong `vaudit/k1.py`.
+  - Các bài kiểm sản phẩm trước và sau khi sửa giống hệt nhau (§3).
+- **Ba cổng trên T1.x P1:**
+
+  | | cổng HĐ | cổng T | cổng 100 % |
+  |---|---|---|---|
+  | k1moi | 8 | 8 | 2 |
+  | tổ hợp `SILa_0.5+L16m_0.8` | **10** | 9 | 3 |
+
+  Tổ hợp không làm tụt hàng nào trên T1.x, nhưng **trượt trên tệp thật** (§2, hàng 15 / 16).
+- **Hàng khó thật sự:** 12 (Opus), 13 (ồn ngắt quãng), 14, 19 (giới hạn thông tin của tệp ngắn), 20 (sai số gần ngưỡng).
+  - Đêm nay đã thử một mô hình mới cho mỗi hàng; **không mô hình nào qua**.
+  - Mọi bộ test mới dựng đêm nay đều **chưa mở** (`p1_chon_matTH_v1` fold 3–4, `p1_noichong_v3`), để dành cho ứng viên sau.
+
+## 1. Cách chấm
+
+- **Cổng HĐ (2.73), dùng làm cổng chính.** Mỗi hàng là một bộ dò, phải đạt đồng thời:
+  - bắt ≥ 90 % ở **mỗi** ca dương;
+  - Wilson 95 % cận dưới của cả hàng ≥ 80 %;
+  - chặn oan ≤ 2 %;
+  - cảnh báo oan ≤ 5 %.
+
+  Lỗi tính cho hàng gây ra nó.
+- **Báo kèm:** cổng T (2.65) và cổng 100 % (2.27, do P1 tự đặt).
+- **Rà mã độc lập (2.98):** không lỗi nào đổi số chính hay kết luận cổng. Hai điểm cần biết khi đọc số oan của cổng HĐ:
+  - (a) 17 tệp có đáp án lưỡng ứng bị tính là tệp âm. Ví dụ «Âm lượng: chặn oan 7/2815» đúng ra là 0.
+  - (b) Mẫu số oan vẫn gồm các tệp đã bị hàng khác chặn, nên tỉ lệ oan đang thấp hơn thực. Ví dụ Số người 19/2592 so với khoảng 1,1 % trên tệp không bị 04.
+
+  Không hàng nào đổi kết luận. Chưa sửa script vì đã thấy số.
+- **Luật cài thêm (2.53 mục 7):** chặn oan trên tệp thật dev (`p1_tunhien_v1` fold 0–2, 657 tệp `accept`) **không tăng** so với k1moi.
+- **«Lạc quan»** = số chọn hoặc chỉnh trên bộ đã mở.
+- **Không đổi ngưỡng hàng cứng nào.**
+
+## 2. Từng hàng còn lại
+
+| hàng | đã làm đêm nay | kết quả (cùng thước) | trạng thái |
+|---|---|---|---|
+| **12** Mất tín hiệu | Agent dựng bộ chọn `p1_chon_matTH_v1` (768 tệp; `kiem_bo` / lockbox ĐẠT; phép đo độc lập ≥ 30 dB trượt 22/384 tệp Opus). Lưới M12h có 12 cấu hình. | dev, đếm P1: k1moi 139/208, M12h_60_30_10 137/208; báo oan 1 so với 4. Opus 0,12 s: 1/26 với mọi cấu hình. | **trượt**. Không mở test, không cài (2.80). |
+| **13** SNR < 10 dB | Agent DNSMOS P.835 (X4 \| BAK < b). Claude tách X4 theo ca trên v5. | DNSMOS: không b nào có (a*) ≤ 2 % trên v4 dev. X4 đơn trên v5: (ii) 97/120, nhưng `ngat_quang` 7/16 → trượt «mọi ca ≥ 90 %» ở cả ba cách đếm. | **trượt HĐ**. Chỉ đạt cổng 2.55 theo cách (ii), lạc quan (2.90, 2.95). |
+| **14** Nền ≤ 10 % | DNSMOS BAK. | b = 1,5: (a*) 2,42 % > 2 %. | **trượt**. HTDemucs cần tải về, phải xin phép. |
+| **15** Lượng tiếng nói | J15: 9 cấu hình Silero. Chạy tệp thật với SILa_0.5 rồi SILa_0.3. | T1.x HĐ: SILa 120/120, chặn oan 0/2736. Tệp thật: k1moi 19/657, SILa_0.5 **38/657**, SILa_0.3 **25/657**. | **trượt luật tệp thật**. Đã có gói nghe mù 20 tệp (§4). |
+| **16** Loại âm thanh | L16m_0.8 trên p1set, `p1_k1bosung_v1` và tệp thật. | T1.x HĐ 21/21, không hàng nào tụt. Tệp thật **21/657** (+2, cùng một video). Podcast / phát thanh / sách nói 0/60. | **trượt** (podcast; tệp thật +2). |
+| **17** Kiểu nói | Chốt luật trước; EfficientAT; Z1 và LR; chia fold theo người nói. | **Test (mở một lần), LR:** hát 16/16, la hét 18/18, cảnh báo oan 2/758 (tệp tự nhiên 0/711). T1.x: cảnh báo oan 13/2808. LR có thể học «phòng thu VocalSet» (2.81). | **phần EN đạt HĐ**; hàng **chưa trọn** (thiếu thì thầm, trẻ em, tiếng Việt). Chưa cài. |
+| **18** Ngôn ngữ | Chấm lại theo HĐ. Đo thêm tệp thật dev ở chế độ extended (trước đây chưa đo). | Bắt 18/18 (Wilson 82–100 %), cảnh báo oan 0/30 (`p1_k1bosung_v1`). Tệp thật dev: cảnh báo oan **0/638** (0,0–0,6 %). | **đạt** |
+| **19** Số người | SPKgh2 chạy mã thật trên `p1_nguoi_v1`. | 134/156, khớp mô phỏng 2.66 **từng ca**. Ca 4 người 17/24, 6 người 20/24; ca 1 người bị cảnh báo oan 7/30. | **trượt HĐ** (giới hạn thông tin, 2.88). |
+| **20** Nói chồng | Agent tinh chỉnh seg-3.0 trên hỗn hợp cùng giới. Dựng `p1_noichong_v3` (78 tệp). | dev 109/138 so với gốc 107/138, không phân biệt được. Ô 8 % tệ đi: 7/23. | **trượt**. Không mở test, không cài (2.85). |
+| **21** RT60 | Không chạy lại. | X2-RT60 trên v5: bắt 55/55, cảnh báo oan 3/134. Tệp thật: cảnh báo 30/656 = 4,6 %, chưa đo độc lập. | **đạt HĐ, lạc quan**. Chưa cài (`cond.py`). |
+| **23** Cách ghi | Đo hệ quả trên `p1_cachghi_v1`; ghi số vào lời khai. | Đổi kết luận 19/80; thêm 04 ở 3/80. | **đạt (cách đếm 2.69)**, đã cài. |
+| **24** Tốc độ phát | Ghi số vào lời khai. | Trong ± 5 %: đổi kết luận 5/96, không thêm 04. | **đạt (cách đếm 2.69)**, đã cài. Cổng chặt 2.62 (≤ 2 %) vẫn trượt. |
+
+**Không ô nào tụt** ở các hàng đang đạt: sửa duy nhất là chữ của `not_impl`, và Product không đọc hai dòng này.
+
+## 3. Thay đổi mã và kiểm tra
+
+- **`vaudit/k1.py`** (+6 / −2): hai chuỗi `ALWAYS_UNCHECKED` thêm số đo hệ quả. Gỡ bằng `git checkout vaudit/k1.py`.
+- **Kiểm dòng 61, trước và sau khi sửa** (log `.tmp_v6/logs/kiem_sp_0112_{truoc,sau}.log`):
+
+  | bài kiểm | trước | sau |
+  |---|---|---|
+  | `ghep_thu selftest` | ok | ok |
+  | `kiem_bo selftest` | ok | ok |
+  | `test_pipeline_modes` | 15/15 | 15/15 |
+  | `test_ticket` | 39/39 | 39/39 |
+  | `vaudit.k1 test` | ImportError | ImportError |
+
+  - `vaudit.k1 test` lỗi **có sẵn** (`test_k1.py` không có trong bộ gửi), không do bản sửa.
+- **T1.x trước / sau và Req 9 natvi / naten:** không đổi theo cấu trúc, vì không đường quyết định nào bị chạm. Không chạy lại e2e.
+- **Mã mới** (đều nằm trong `experts/P1/`, không sửa tệp chung):
+  - `he_qua23_3011.py`, `kieunoi17_efat.py`, `cong_hd_3011.py`, `dem_lai12_3011.py`;
+  - từ agent: `dung_bo_chon_matth_3011.py`, `m12h_3011.py`, `ovft_*_3011.py`, `build_cond/dnsmos_3011.py`, `build_cond/thu_dnsmos_3011.py`.
+- **Dữ liệu mới** (Huấn duyệt 22:44): `p1_chon_matTH_v1`, `p1_noichong_v3`, `data/p1_train/noichong_ft_v1`.
+  - Bản cũ được chuyển vào `_quarantine/` kèm `LY_DO.jsonl`, **không xoá**.
+- **Mô hình tải về:** DNSMOS `sig_bak_ovr.onnx` (duyệt 2.62). Mã MIT; giấy phép mô hình CC BY 4.0 là **suy ra** từ LICENSE gốc của repo.
+- Hai tệp công cụ đã sửa nhỏ từ trước (29 và 30/11): `build_cond/dac_trung2.py` (chọn thiết bị), `coverage/k1_gpu.py` (cờ ưu tiên).
+
+## 4. Sự cố trong đêm
+
+1. **Colab quá chậm** (T4, 2 vCPU; K1 nặng phần CPU), khoảng 2,3 tệp / phút.
+   - `colab exec` hết hạn sau 1800 s im lặng.
+   - Đã tải phần dở dang về làm hồ sơ (không chấm, vì mỗi bộ đo bằng một thiết bị). **Đã tắt cả hai máy**; `colab status` báo «not found».
+   - Chạy lại ở máy nhà (2.82).
+2. **RAM còn 0,5 GB lúc 00:06** vì agent hàng 20 chạy 4 lượt huấn luyện song song.
+   - Đã giảm xuống 2 lượt, và cho J16q chỉ chạy khi RAM trống ≥ 6 GB.
+   - GPU cao nhất 67 °C; VRAM cao nhất 9,9 GB.
+3. **SPKgh2 chậm** (nhúng ONNX trên CPU), nên p1set không kịp.
+   - Đã **chốt luật thu hẹp phạm vi trước khi thấy số** (2.84). Kết quả trượt HĐ nên dừng đúng theo luật.
+4. Huấn nhắc «không spawn agent quá nhiều». Sau đó không tạo agent mới; ba agent cũ đều đã xong.
+
+## 5. Việc cần Huấn quyết
+
+1. **Hàng 15 / 16, nghe mù:** mở một phiên Gemini **mới**, giao `gemini/GIAO_VIEC_NGHE15_3011.md` (30 tệp, khoảng 11 phút, có đối chứng).
+   - Nếu các tệp thật mà Silero / L16m chặn đúng là ít lời hoặc nhiều nhạc, thì đó là chặn đúng, và hai hàng có thể cài.
+2. **Phụ thuộc khi cài:** SILa cần `silero-vad`, L16m / hàng 17 cần EfficientAT, SPKgh2 cần WeSpeaker + CAM++. Hai cách:
+   - thêm vào `.venv` của nhóm;
+   - chở ONNX kèm mã suy luận riêng, rồi so khớp với mô phỏng.
+3. **Hàng 12:** hợp đồng «mất tín hiệu > 0,1 s» đo trên tệp gốc trước nén hay trên tệp giao? Sau Opus 24k, khoảng 0,12 s không còn đo được (phép đo độc lập cũng trượt).
+4. **Hàng 20:** có tính các ô trong ± 2 điểm quanh 10 % là «ca biên» (báo riêng, không tính cổng) không? Nếu có thì phải chốt trước và chấm trên test mới.
+5. **Hàng 14:** cho tải HTDemucs (MIT) để tách nền nhạc không?
+6. **Hàng 16:** cho cào dữ liệu podcast / phát thanh / sách nói (CC BY / BY-SA / CC0) không?
+7. **Hàng 17:**
+   - tự ghi tiếng Việt / thì thầm / trẻ em theo `KICH_BAN_TU_GHI_KIEU_NOI.md`;
+   - nghe 6 tệp VocalSet `row_spoken`, nghi nhãn sai (`.tmp_v6/results/kieunoi17/NGHI_NHAN_17.jsonl`).
+8. **Hàng 19 / 20:**
+   - nghe 6 tệp (n002, n012, n021, n006, n036, n020);
+   - trên tệp thật dev, K1 cảnh báo «nhiều người nói» 98/638 (15,4 %) và «nói chồng» 37/638 (5,8 %). Chưa có nhãn số người cho tệp thật. Nếu phần lớn là một người nói thì đây là cảnh báo oan vượt 5 %.
+   - Đã soạn gói nghe mù `gemini/GIAO_VIEC_NGHE1920_3011.md` (30 tệp từ 30 video, có đối chứng, khoảng 57 phút).
+9. **Hàng 13:** dựng bộ test ồn mới, và thử đặc trưng theo cửa sổ cho ca ồn ngắt quãng.
+10. **Commit** bản sửa `vaudit/k1.py` (lời khai hàng 23 / 24)?

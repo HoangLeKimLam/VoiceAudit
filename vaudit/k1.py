@@ -52,8 +52,12 @@ LEGACY = (("nén mạnh", "nen_manh"), ("tiếng ồn", "on_cao"), ("cắt đỉ
           ("phòng vang", "phong_vang"), ("kiểu nói", "kieu_noi"), ("ngôn ngữ khác", "ngon_ngu"), ("nhiều hơn 1 giọng", "nhieu_nguoi"),
           ("nhiều người nói", "nhieu_nguoi"), ("nói chồng", "noi_chong"), ("có đoạn nghi 03", "nghi_03"), ("có thể còn chỗ sửa", "con_cho_sua"),
           ("0,3 s đầu", "dau_cuoi"))
-ALWAYS_UNCHECKED = ["Cách ghi: một lần ghi liên tục, một thiết bị, micro ≤ 2 m (không tự kiểm được)",
-                    "Tốc độ phát lệch ≤ ± 5 % (không tự kiểm được)"]
+# Hang 23 / 24 (NHAT_KY_P1 2.69 / 2.91): tuyen bo kem so do he qua cua chinh K1 nay (bo p1_cachghi_v1 / p1_tocdo_v1, 30/11)
+ALWAYS_UNCHECKED = ["Cách ghi: một lần ghi liên tục, một thiết bị, micro ≤ 2 m (không tự kiểm được; đo hệ quả 30/11: "
+                    "tệp ghi sai cách đổi kết luận K1 ở 19/80 tệp, thêm 04 «quá ít tiếng nói» ở 3/80, "
+                    "chủ yếu do bật / tắt cảnh báo số người nói và nói chồng)",
+                    "Tốc độ phát lệch ≤ ± 5 % (không tự kiểm được; đo hệ quả 30/11: trong ± 5 % đổi kết luận 5/96 tệp, "
+                    "không thêm 04)"]
 NOTE_LOSSY_CLIP = ("Cắt đỉnh trên tệp nén: chỉ ước lượng theo đuôi biên độ (sai số khoảng ± 1 điểm %; Opus cắt nặng có thể đo thiếu) — "
                    "không đo trực tiếp được số mẫu chạm mức tối đa")
 NOTE_GATED_SPK = "Số người nói: tệp có cổng ồn / nhiều đoạn số 0 — phần lớn cửa sổ bị bỏ, không đếm được tin cậy"
