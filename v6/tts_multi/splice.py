@@ -319,22 +319,84 @@ def _best(sel: dict, part: int) -> dict | None:
     return sel["parts"].get(str(part)) if sel else None
 
 
+SEG_MIN_S = 0.6          # 23/11 P5: doan may >= 0,6 s (decode_regions chi nhan vung 0,4-8 s; thay 1 tu ~0,15 s)
+WIDEN_MAX = 3            # moi phia toi da 3 tu cua cau mang (may da doc san) -> may doc lai ca cum quanh cho sua
+
+
+_HOST_EXTRA: dict = {}
+
+
+def host_extra(it: dict) -> dict:
+    """Host cua muc kem word_ok / pause / pos: plan cu (truoc 23/11) khong chep cac truong nay -> tra lai tu kho host
+    (host_dirs trong plan_summary.json) / VIVOS. Khong thay -> host nhu trong plan."""
+    h = it["host"]
+    if h.get("word_ok") is not None:
+        return h
+    key = it["set"]
+    if key not in _HOST_EXTRA:
+        D = P.set_dirs(key)
+        try:
+            dirs = tuple(json.load(open(D["summary"], encoding="utf-8")).get("host_dirs") or ()) or None
+        except (OSError, ValueError):
+            dirs = None
+        hs = P.load_hosts(it["lang"], dirs=dirs) + (P.load_vivos() if it["lang"] == "vi" else [])
+        _HOST_EXTRA[key] = {x["file"]: x for x in hs if x.get("word_ok") is not None}
+    x = _HOST_EXTRA[key].get(h["file"])
+    if x is None or len(x.get("words") or []) != len(h.get("words") or []):
+        return h
+    return {**h, **{k: x[k] for k in ("word_ok", "pause", "pos", "ok_frac") if k in x}}
+
+
+def widen(it: dict, ws: list) -> tuple[int, int]:
+    """(L, R): so tu cau mang hai ben lay them vao doan may cho den khi phan host bi thay >= SEG_MIN_S (uu tien dung o
+    khoang lang that; chi tu tin). Host chua co word_ok (kho cu) -> (0, 0) = hanh vi cu."""
+    h, e = host_extra(it), it["edit"]
+    if h.get("word_ok") is None:
+        return 0, 0
+    k, m = e["k"], e["m"]
+    lo_lim, hi_lim = max(e["carrier_c0"], k - WIDEN_MAX), min(e["carrier_c1"] - 1, m + WIDEN_MAX)
+    span = lambda a_, b_: (ws[b_][2] - ws[a_][1]) if b_ >= a_ else 0.0
+    est = float(e.get("est_s") or 0.0)
+    L = R = 0
+    while max(span(k - L, m + R), est) < SEG_MIN_S:
+        can_l = k - L - 1 >= lo_lim and P._ok(h, k - L - 1, k - L)
+        can_r = m + R + 1 <= hi_lim and P._ok(h, m + R + 1, m + R + 2)
+        if not (can_l or can_r):
+            break
+        if can_l and (not can_r or L <= R):
+            L += 1
+        else:
+            R += 1
+    for _ in range(2):                      # them toi 1 tu moi phia neu cham khoang lang that (diem noi em)
+        if L and k - L - 1 >= lo_lim and not P._is_pause(h, ws, k - L) and P._is_pause(h, ws, k - L - 1) \
+                and P._ok(h, k - L - 1, k - L):
+            L += 1
+        if R and m + R + 1 <= hi_lim and m + R + 1 < len(ws) and not P._is_pause(h, ws, m + R + 1) \
+                and m + R + 2 < len(ws) and P._is_pause(h, ws, m + R + 2) and P._ok(h, m + R + 1, m + R + 2):
+            R += 1
+    return L, R
+
+
 def build_segment(it: dict, sel: dict, y: np.ndarray, rng: random.Random) -> tuple[np.ndarray, dict, str, list]:
-    """may_thay / may_chen -> (song, edit, loi mong doi, thu thuat)."""
+    """may_thay / may_chen -> (song, edit, loi mong doi, thu thuat). Host co word_ok: doan may NOI RONG (widen) ra cac
+    tu lan can trong cau mang -> may doc lai ca cum (>= SEG_MIN_S), loi mong doi khong doi."""
     e, h, tier, lang = it["edit"], it["host"], it["tier"], it["lang"]
     best = _best(sel, 0)
     cand = Q.load16(best["wav"])
-    seg, cinfo = cut_target(cand, best["asr_words"], it["parts"][0]["text"], e["carrier_lo"], e["carrier_hi"], lang)
     ws = h["words"]
-    if it["op"] == "may_chen":
+    Lw, Rw = widen(it, ws)
+    seg, cinfo = cut_target(cand, best["asr_words"], it["parts"][0]["text"], e["carrier_lo"] - Lw, e["carrier_hi"] + Rw,
+                            lang)
+    k0, m0 = e["k"] - Lw, e["m"] + Rw           # tu host bi thay boi doan may (gom ca tu lan can doc lai)
+    if it["op"] == "may_chen" and not (Lw or Rw):
         j = e["k"]
         a = b = (quiet_point(y, ws[j - 1][2], ws[j][1]) if tier != "vung" else (ws[j - 1][2] + ws[j][1]) / 2)
     else:
-        a, b = e["a"], e["b"]
+        a = P._gap_mid(ws, k0, len(y) / SR, True) if (Lw or Rw) else e["a"]
+        b = P._gap_mid(ws, m0, len(y) / SR, False) if (Lw or Rw) else e["b"]
         if tier != "vung":
-            k, m = e["k"], e["m"]
-            a = quiet_point(y, ws[k - 1][2] if k > 0 else a - 0.05, ws[k][1])
-            b = quiet_point(y, ws[m][2], ws[m + 1][1] if m + 1 < len(ws) else b + 0.05)
+            a = quiet_point(y, ws[k0 - 1][2] if k0 > 0 else a - 0.05, ws[k0][1])
+            b = quiet_point(y, ws[m0][2], ws[m0 + 1][1] if m0 + 1 < len(ws) else b + 0.05)
     env = host_env(y) if tier == "ky" else {}
     seg, fade, info, tricks = dress(seg, y, a, b, tier, ws, rng, env)
     seg, lim_db = limit_peak(seg)                     # dinh doan chen <= SEG_PEAK: khong phai chuan hoa ca tep
@@ -348,7 +410,8 @@ def build_segment(it: dict, sel: dict, y: np.ndarray, rng: random.Random) -> tup
     edit = {"level2": "03_chen_giong_may", "sub": "chen_them" if it["op"] == "may_chen" else "thay_the",
             "op": it["op"], "kind": "segment", "start": round(s, 4), "end": round(t, 4), "removed": e["removed"],
             "inserted": e["inserted"], "n_words": e["n_words"], "n_syll": e["n_syll"], "fade_ms": fade,
-            "cut_host": [round(a, 4), round(b, 4)], **cinfo, **info}
+            "cut_host": [round(a, 4), round(b, 4)], "widen": [Lw, Rw],
+            "doc_lai": " ".join(w[0] for w in ws[k0:e["k"]] + ws[e["m"] + 1:m0 + 1]), **cinfo, **info}
     return out, edit, expected, tricks
 
 
@@ -536,7 +599,7 @@ def run_splice(set_name: str, root: str | None = None, keep_failed: bool = False
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Ghep giong may vao ban ghi that (WP7b)")
-    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en"])
+    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en"])
     ap.add_argument("--root", default=None)
     ap.add_argument("--keep-failed", action="store_true")
     ap.add_argument("--reencode-p", type=float, default=0.5)

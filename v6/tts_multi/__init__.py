@@ -28,14 +28,16 @@ PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 REGISTRY_PATH = os.path.join(PKG_DIR, "engines.json")
 MAIN_PY = ROOT + "/.venv/Scripts/python.exe"
 TORCH_CU = ROOT + "/.tmp_v6/torch_cu"            # lop torch CUDA cho .venv chinh (dat TRUOC trong PYTHONPATH)
-VA_GEN = "D:/va_gen"
+VA_GEN = os.environ.get("VA_GEN", "D:/va_gen")          # 12/11 P5: doi duoc bang bien moi truong (Linux / Kaggle)
+_VC = os.environ.get("VA_CACHE", "D:/hf-cache")
+_VT = os.environ.get("VA_TMP", "D:/tmp_va")
 
-# Bien moi truong chung: moi bo nho dem tren D: (C: chi con ~7 GB)
+# Bien moi truong chung: moi bo nho dem tren D: (C: chi con ~7 GB); may khac: dat VA_GEN / VA_CACHE / VA_TMP
 BASE_ENV = {
-    "HF_HOME": "D:/hf-cache", "TORCH_HOME": "D:/hf-cache/torch", "TTS_HOME": "D:/hf-cache/tts",
-    "XDG_CACHE_HOME": "D:/hf-cache/xdg", "TMP": "D:/tmp_va", "TEMP": "D:/tmp_va", "PYTHONIOENCODING": "utf-8",
-    "COQUI_TOS_AGREED": "1", "PYTHONUTF8": "1", "CACHED_PATH_CACHE_ROOT": "D:/hf-cache/cached_path",
-    "NLTK_DATA": "D:/hf-cache/nltk_data", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1",
+    "HF_HOME": _VC, "TORCH_HOME": _VC + "/torch", "TTS_HOME": _VC + "/tts",
+    "XDG_CACHE_HOME": _VC + "/xdg", "TMP": _VT, "TEMP": _VT, "PYTHONIOENCODING": "utf-8",
+    "COQUI_TOS_AGREED": "1", "PYTHONUTF8": "1", "CACHED_PATH_CACHE_ROOT": _VC + "/cached_path",
+    "NLTK_DATA": _VC + "/nltk_data", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1",
 }
 
 
@@ -83,7 +85,10 @@ def _rooted(cfg):
 def registry(path: str = REGISTRY_PATH) -> dict:
     """Doc danh muc may (bo cac khoa bat dau bang '_' la ghi chu)."""
     with open(path, encoding="utf-8") as fh:
-        reg = json.load(fh)
+        txt = fh.read()
+    # 12/11 P5: may khac (Linux / Kaggle) dat VA_GEN / VA_CACHE -> doi duong Windows ghi trong danh muc (may goc: khong doi)
+    txt = txt.replace("D:/va_gen", VA_GEN).replace("D:/hf-cache", _VC)
+    reg = json.loads(txt)
     return {k: _rooted(v) for k, v in reg.items() if not k.startswith("_")}
 
 

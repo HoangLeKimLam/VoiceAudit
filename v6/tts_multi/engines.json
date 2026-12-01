@@ -1183,5 +1183,48 @@
   "RVC v2": "can fine-tune rieng tung nguoi dich (nang) - CHUA lam",
   "F5-TTS speech_edit, VoiceCraft, PlayDiffusion": "may SUA LOI NOI (dien vao giua ban ghi); I3 chua co kind 'edit' - ung vien buoc sau cho nhan 03 kho (khong co moi ghep ro)",
   "SSR-Speech": "audit1_tts khong khuyen dung"
+ },
+ "viettts": {
+  "kind": "tts",
+  "langs": [
+   "vi"
+  ],
+  "family": "cosyvoice",
+  "role": "train",
+  "env_python": ".venv_viettts/bin/python",
+  "gpu_overlay": false,
+  "license": "Ma Apache-2.0; MO HINH CC BY-NC (README dangvansam/viet-tts) - phi thuong mai, chi noi bo",
+  "module": "viettts",
+  "opts": {},
+  "notes": "P5 tu chon 26/11: ho CosyVoice (LLM + flow matching + HiFT), 22,05 kHz, nhai giong tu doan mau 3-10 s, khong can loi mau. Khac ho cong cu de danh."
+ },
+ "spark": {
+  "kind": "tts",
+  "langs": [
+   "en"
+  ],
+  "family": "spark_bicodec",
+  "role": "train",
+  "env_python": "D:/va_gen/venv_spark/bin/python",
+  "gpu_overlay": false,
+  "license": "Ma Apache-2.0; MO HINH CC BY-NC-SA 4.0 (SparkAudio/Spark-TTS-0.5B) - phi thuong mai, chi noi bo",
+  "module": "spark",
+  "opts": {},
+  "notes": "P5 tu chon 27/11: LLM Qwen2.5-0.5B + codec than kinh BiCodec (khac MOSS cua vieneu), 16 kHz, nhai giong can doan mau + loi."
+ },
+ "qwen3tts": {
+  "kind": "tts",
+  "langs": [
+   "vi",
+   "en"
+  ],
+  "family": "qwen3_codec12hz",
+  "role": "train",
+  "env_python": "D:/va_gen/venv_qwen3tts/bin/python",
+  "gpu_overlay": false,
+  "license": "Apache-2.0 (Qwen/Qwen3-TTS-12Hz-1.7B-Base; beyoru/Qwen3-TTS-12Hz-1.7B-Vi tinh chinh, ke thua Apache-2.0)",
+  "module": "qwen3tts",
+  "opts": {},
+  "notes": "P5 tu chon 29/11: LM token codec + bo giai ma codec Qwen3-TTS-Tokenizer-12Hz (khac MOSS cua vieneu, khac StyleTTS2/kNN-VC/Resemble-Enhance), 24 kHz, nhai giong ICL can doan mau + loi. vi: ban tinh chinh beyoru; en: Base."
  }
 }

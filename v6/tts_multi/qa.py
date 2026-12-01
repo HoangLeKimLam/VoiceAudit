@@ -55,7 +55,14 @@ EN_ASR = "facebook/wav2vec2-base-960h"
 VI_ASR = "nguyenvulebinh/wav2vec2-base-vietnamese-250h"
 GATES = {"cer_max": {"vi": 0.15, "en": 0.10}, "cer_max_long": {"vi": 0.20, "en": 0.15}, "spk_z_min": -1.5,
          "spk_cos_min": 0.65, "spk_cos_min_self": 0.80, "sig_min": 3.0, "clip_max": 0.001, "sil_max": 0.7, "pros_z_max": 2.5,
-         "dur_ratio": (0.6, 1.67)}
+         "dur_ratio": (0.6, 1.67),
+         # g2_spk theo DO DAI doan (24/11, experts/P5/phan_tich/hieu_chinh_spk.py): phan vi 10 % spk_z cua doan THAT cung do dai
+         # cat tu chinh tep host (cung nguoi, ngoai tap tam) — nguong co dinh -1.5 loai ca ~50 % giong that vi / 34 % en.
+         # [[gioi_han_tren_s, z_min], ...]; ngon ngu khong co -> spk_z_min.
+         "spk_z_by_sec": {"vi": [[2.5, -8.25], [4.0, -5.61], [99.0, -7.94]], "en": [[4.0, -4.21], [6.0, -2.77], [99.0, -1.62]]},
+         # g4_prosody theo do dai (24/11, hieu_chinh_spk.py --full): phan vi 90 % pros_zmax cua doan THAT cat theo moc tu;
+         # nguong co dinh 2.5 loai ~41 % (vi) / 44 % (en) giong that (ngu dieu doan ngan dao dong manh).
+         "pros_z_by_sec": {"vi": [[2.5, 5.29], [4.0, 4.83], [99.0, 4.97]], "en": [[2.5, 5.9], [4.0, 4.56], [99.0, 4.18]]}}
 VC_GATES = {"cer_max": 0.3, "sig_min": 2.5, "len_ratio": (0.92, 1.08)}
 WEIGHTS = {"cer": 1.0, "spk": 1.5, "ovr_gap": 1.0, "pros_l2": 1.5, "dur_dev": 0.5}
 MAD_FLOOR = {"rate": 0.3, "pause_cv": 0.15, "f0_med_st": 1.0, "f0_range_st": 1.0, "f0_sd_st": 0.5}
@@ -342,6 +349,23 @@ def score_candidate(wav: str, intended: str, lang: str, scorers: Scorers, refs: 
             "clip_frac": round(float(np.mean(np.abs(y) >= 0.999)), 5)}
 
 
+def _by_sec(key: str, fallback: str, lang: str, seconds: float | None) -> float:
+    tab = GATES.get(key, {}).get(lang)
+    if not tab or seconds is None:
+        return GATES[fallback]
+    return next((z for hi, z in tab if seconds < hi), tab[-1][1])
+
+
+def spk_z_min(lang: str, seconds: float | None) -> float:
+    """Nguong spk_z cho doan dai `seconds` (GATES['spk_z_by_sec']; thieu -> GATES['spk_z_min'])."""
+    return _by_sec("spk_z_by_sec", "spk_z_min", lang, seconds)
+
+
+def pros_z_max(lang: str, seconds: float | None) -> float:
+    """Nguong pros_zmax cho doan dai `seconds` (GATES['pros_z_by_sec']; thieu -> GATES['pros_z_max'])."""
+    return _by_sec("pros_z_by_sec", "pros_z_max", lang, seconds)
+
+
 def gates(r: dict, lang: str, clone: bool = True) -> dict[str, bool]:
     """Cong chat luong. clone=False (may giong co san needs_vc: MMS, Kokoro; plan ghi it['clone']): KHONG co cong giong
     nguoi (g2_spk) vi giong co dinh khong the giong host — chi con doc dung / chat luong / ngu dieu / thoi luong.
@@ -353,11 +377,11 @@ def gates(r: dict, lang: str, clone: bool = True) -> dict[str, bool]:
         if r.get("spk_basis") == "mau_giong":
             g["g2_spk"] = r.get("spk_cos") is not None and r["spk_cos"] >= GATES["spk_cos_min_self"]
         else:
-            g["g2_spk"] = (r["spk_z"] >= GATES["spk_z_min"]) if r.get("spk_z") is not None else \
+            g["g2_spk"] = (r["spk_z"] >= spk_z_min(lang, r.get("seconds"))) if r.get("spk_z") is not None else \
                 (r.get("spk_cos") is not None and r["spk_cos"] >= GATES["spk_cos_min"])
     g["g3_quality"] = r["dnsmos_sig"] >= GATES["sig_min"] and r["clip_frac"] <= GATES["clip_max"] \
         and r["max_sil"] <= GATES["sil_max"]
-    g["g4_prosody"] = r["pros_zmax"] is None or r["pros_zmax"] <= GATES["pros_z_max"]
+    g["g4_prosody"] = r["pros_zmax"] is None or r["pros_zmax"] <= pros_z_max(lang, r.get("seconds"))
     lo, hi = GATES["dur_ratio"]
     g["g_dur"] = r["dur_ratio"] is None or lo <= r["dur_ratio"] <= hi
     return g
@@ -662,7 +686,7 @@ def vc_composite(rows: list[dict]) -> list[float]:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Cham + chon ung vien giong may (WP7b)")
-    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en"])
+    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en"])
     ap.add_argument("--engine", default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--root", default=None)

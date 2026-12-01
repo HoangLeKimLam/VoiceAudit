@@ -19,7 +19,7 @@ import sys
 import numpy as np
 import soundfile as sf
 
-VA_GEN = "D:/va_gen"
+VA_GEN = os.environ.get("VA_GEN", "D:/va_gen")   # 12/11 P5: doi duoc bang bien moi truong
 MODELS = VA_GEN + "/models"
 REF_CACHE = VA_GEN + "/tmp/refs"           # ban sao ASCII cua tep tham chieu (thu vien C hay hong voi duong Unicode)
 

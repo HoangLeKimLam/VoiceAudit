@@ -266,7 +266,7 @@ def test_ref_strata() -> None:
     assert P.ref_stratum(h("ami_x_1", "ami", "ami:ES2004a", "ami:M1"), h("ami_x_2", "ami", "ami:ES2004c", "ami:M1")) \
         == "khac_phien"
     assert P.ref_stratum(h("V01_1", "vivos", "vivos:V01", "vivos:V01"), h("V01_2", "vivos", "vivos:V01", "vivos:V01")) \
-        == "cung_phien"
+        == ("khac_cau_doc" if "vivos" in P.MAIN_SINGLE_SESSION else "cung_phien")   # 11/11: VIVOS cau khac = tang chinh
     y = np.random.default_rng(0).normal(0, 0.1, SR)
     assert P.ltas_dist_db(y, y) == 0.0 and P.ltas_dist_db(y, SP.lowpass(y, 2000)) > 3.0
     assert P.ltas_dist_db(y[:100], y) is None

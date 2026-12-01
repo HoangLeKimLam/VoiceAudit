@@ -11,7 +11,8 @@ Chon ban goc (host) + nguoi bi nhai giong + mau giong + loi moi, chia quota deu 
 Nguon duoc phep (DECISIONS.md muc 2): host vi = vox, celeb ; en = edacc, ami, voxp (bo nguoi 'voxp:None' = khong ro danh tinh)
   MAC DINH BO celeb (DEFAULT_EXCLUDE): muc 2 vua liet ke Vietnam-Celeb vua cam nhai 'nguoi noi tieng' -> cho nguoi dung
   quyet dinh; bat lai bang --include-sources celeb.
-  + VIVOS (vi) / LibriSpeech dev|test-clean (en) lam dich them cho may_ca_file (loi chuan). CAM vss / vsasv / vivoice / tep cao.
+  + VIVOS (vi) / LibriSpeech dev|test-clean (en) lam dich them cho may_ca_file (loi chuan); VIVOS co moc tu (dong hang cuong
+  buc, experts/P5/du_lieu/vivos_words.py) -> them host may_thay / may_chen. CAM vss / vsasv / vivoice / tep cao.
 Mau giong: tu BAN GHI KHAC cua cung nguoi (khong bao gio tu chinh tep host), cat 3-10 s o ranh gioi tu, ghi <work>/refs/.
   tang mau giong (ref_stratum):
     khac_phien   biet chac khac phien (khac cuoc hop AMI / khac chuong sach LibriSpeech)
@@ -21,6 +22,7 @@ Mau giong: tu BAN GHI KHAC cua cung nguoi (khong bao gio tu chinh tep host), cat
     khac_tep_ke  cung nguon tren nhung cach < FAR_GAP hang, HOAC khong tinh duoc khoang cach (thieu parquet) -> coi la
                  CUNG video. Do 11/10: khoi hang cua moi nguoi celeb dai trung vi 8,5 hang (p90 27; buoc hang lien tiep
                  p99 = 6) -> gan nhu moi mau giong celeb roi vao tang nay; vox: buoc lien tiep p95 18, p99 59.
+    khac_cau_doc (tang CHINH, 11/11) nguon doc mot phien (VIVOS): cau khac cua cung nguoi — xem MAIN_SINGLE_SESSION
     cung_phien   biet chac cung phien (EdAcc: moi nguoi chi o mot cuoc hoi thoai; AMI cung cuoc hop; voxp cung bai
                  phat bieu; VIVOS mot phien doc)
   Tang CHINH chi dung khac_phien | khac_tep_xa (quyet dinh 2: nhai tu ban ghi KHAC). Tang SO SANH (~P_SAME muc, co
@@ -67,7 +69,10 @@ from v6 import common as C  # noqa: E402
 SR = 16000
 NAT = os.path.join(BASE, "data", "natural_v6")
 REGISTRY = os.path.join(BASE, "v6", "tts_multi", "engines.json")
-SETS = {"ttsmulti_vi": ("vi", "v6ttsmvi"), "ttsmulti_en": ("en", "v6ttsmen"), "vcmulti": ("vi+en", "v6vcm")}
+SETS = {"ttsmulti_vi": ("vi", "v6ttsmvi"), "ttsmulti_en": ("en", "v6ttsmen"), "vcmulti": ("vi+en", "v6vcm"),
+        # 26/11 P5: bo rieng cho cong cu P5 tu chon (ngoai ke hoach P0) - khong lap lai ke hoach ttsmulti_* da sinh
+        "p5tts2_vi": ("vi", "v6p5t2vi"), "p5tts2_en": ("en", "v6p5t2en"),
+        "p5tts3_vi": ("vi", "v6p5t3vi"), "p5tts3_en": ("en", "v6p5t3en")}
 HOST_SOURCES = {"vi": ("vox", "celeb"), "en": ("edacc", "ami", "voxp")}
 FORBIDDEN = ("vss", "vsasv", "vivoice", "viet", "phoaudio", "scrape", "real_pilot", "yt")
 OPS = ("may_thay", "may_chen", "may_ca_file")
@@ -86,10 +91,15 @@ DEFAULT_EXCLUDE = ("celeb",)       # cho quyet dinh nguoi dung ve 'nguoi noi tie
 PARQUET_GLOB = {"vox": os.path.join("voxvietnam", "data", "test-*.parquet"),
                 "celeb": os.path.join("vietnam_celeb", "data", "test-*.parquet"),
                 "voxp": os.path.join("en_voxpopuli", "en", "test-*.parquet")}
-MAIN_STRATA = ("khac_phien", "khac_tep_xa")
+MAIN_STRATA = ("khac_phien", "khac_tep_xa", "khac_cau_doc")
 SAME_STRATA = ("cung_phien", "khac_tep_ke")
 STRATA = MAIN_STRATA + SAME_STRATA
 SINGLE_SESSION = ("vivos",)        # nguon ma moi nguoi chi co mot phien ghi (cum = nguoi nhung that ra cung phien)
+# 11/11 (P5, nguoi dung chon): nguon doc mot phien -> mau giong = CAU KHAC cua cung nguoi (dung chu DECISIONS muc 2:
+# khong lay tu chinh tep chen) tinh vao tang CHINH voi nhan rieng 'khac_cau_doc' (khong gop vao khac_phien, de tach khi do).
+# Ly do: nguoi vi duoc phep nhai co nhieu phien chi con vox (~17 nguoi; vox moi = tap khoa) -> ke hoach vi 245 / 783.
+MAIN_SINGLE_SESSION = ("vivos",)
+VIVOS_MAX_CER = 0.1                # cau VIVOS chi lam host doan sua khi giai ma tham lam khop loi chuan (CER <= 0,1)
 PERSON_CAP_FRAC = 0.03             # moi nguoi <= 3 % so muc cua bo (toi thieu 2)
 EXTRA_FRAC = 0.25                  # ty le may_ca_file lay tu VIVOS / LibriSpeech
 LOW_TIER_SCALE = 1 / 3            # may giong co san (needs_vc: MMS, Kokoro) = bac chat luong thap -> ~<= 10 % so muc
@@ -123,16 +133,22 @@ LEX = {
         "hour": ["năm", "sáu", "bảy", "tám", "chín", "mười", "mười một"],
         "small": ["hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"],
         "name": ["Minh", "Lan", "Hùng", "Mai", "Tuấn", "Hoa", "Nam", "Thảo"],
+        "name_m": ["Minh", "Hùng", "Tuấn", "Nam", "Dũng", "Quân"], "name_f": ["Lan", "Mai", "Hoa", "Thảo", "Hương", "Linh"],
         "place": ["Hà Nội", "Đà Nẵng", "Cần Thơ", "Huế", "Hải Phòng", "Nha Trang"],
         "time": ["hôm qua", "hôm nay", "ngày mai", "tuần trước", "tuần sau", "năm ngoái", "sáng nay", "tối qua"],
         "one": ["không", "chưa", "đã", "sẽ", "rất", "cũng", "vẫn", "mới", "luôn", "thường", "hai", "ba", "năm", "mười"],
-        "tpl": ["{num}", "{num} {unit}", "{time}", "không phải", "chưa bao giờ", "rất nhiều", "một chút", "anh {name}",
-                "chị {name}", "ở {place}", "khoảng {num} {unit}", "vào {time}", "không bao giờ quên", "đã đến {place}",
-                "gần {num} {unit}", "khoảng {num} {unit} nữa", "vào ngày {day} tháng {month}", "anh {name} đã nói rằng",
+        "tpl": ["{num}", "{num} {unit}", "{time}", "không phải", "chưa bao giờ", "rất nhiều", "một chút", "anh {name_m}",
+                "chị {name_f}", "ở {place}", "khoảng {num} {unit}", "vào {time}", "không bao giờ quên", "đã đến {place}",
+                "gần {num} {unit}", "khoảng {num} {unit} nữa", "vào ngày {day} tháng {month}", "anh {name_m} đã nói rằng",
                 "tôi không đồng ý với điều đó", "chúng tôi đã gặp nhau ở {place}", "số tiền khoảng {num} {money}",
                 "mất khoảng {small} {unit} để làm", "tôi đã ở {place} {small} {unit}",
                 "và sau đó chúng tôi ở lại thêm {small} ngày nữa", "tôi nhớ là vào khoảng {hour} giờ sáng hôm đó",
-                "lúc đó tôi chưa biết gì về chuyện này cả", "chị {name} nói là sẽ quay lại vào {time}"],
+                "lúc đó tôi chưa biết gì về chuyện này cả", "chị {name_f} nói là sẽ quay lại vào {time}"],
+        # 23/11 P5: cum CHEN (may_chen, host co word_ok) = trang ngu dung duoc o cho ngat
+        "adv": ["{time}", "vào {time}", "từ {time}", "khoảng {small} {unit} sau", "thật ra thì", "nói thật là",
+                "chắc chắn là", "có lẽ là", "ngay lúc đó", "ở {place}", "tại {place}", "cùng với anh {name_m}",
+                "cùng với chị {name_f}", "theo tôi biết", "lần thứ {small}", "vào ngày {day} tháng {month}",
+                "khoảng {hour} giờ sáng", "sau {small} {unit}"],
     },
     "en": {
         "num": ["two", "three", "four", "five", "seven", "ten", "twelve", "fifteen", "twenty", "thirty", "forty five",
@@ -153,8 +169,42 @@ LEX = {
                 "we met each other in {place}", "it cost about {num} {money}", "it took about {small} {unit} to finish",
                 "and then we decided to stay for {small} more days", "i remember it was around {hour} in the morning",
                 "at that time i did not know anything about it", "{name} said she would come back {time}"],
+        "adv": ["{time}", "back in {place}", "about {small} {unit} later", "to be honest", "i think", "probably",
+                "at that time", "in {place}", "with my friend {name}", "for the {ord} time", "on the {ord} of {month}",
+                "around {hour} in the morning", "after {small} {unit}"],
     },
 }
+# 23/11 P5: lop tu THAY CUNG LOAI (ke gia mao doi tu mang nghia: thi, phu dinh, so, muc do, dai tu, trai nghia)
+# moi lop: (tu, tu loai cho phep cua tu, tu loai cho phep cua tu KE SAU) — tu loai pyvi (tu_tin.py ghi 'pos'; am tiet
+# trong tu ghep co '_' -> khong thay); None = khong rang buoc. Bo lop da nghia (di/ve, len/xuong, vao/ra, het/con).
+_PRED = {"V", "A", "R"}
+SWAP = {
+    "vi": [(["đã", "sẽ", "đang", "vừa", "chưa"], {"R"}, _PRED), (["không", "chưa", "chẳng"], {"R"}, _PRED),
+           (["rất", "hơi", "khá"], {"R"}, {"A", "V"}), (["nhiều", "ít"], {"A"}, None),
+           (["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"], {"M"}, None),
+           (["trước", "sau"], None, None), (["sáng", "chiều", "tối"], {"N"}, None),
+           (["lớn", "nhỏ"], {"A"}, None), (["to", "bé"], {"A"}, None), (["cao", "thấp"], {"A"}, None),
+           (["dài", "ngắn"], {"A"}, None), (["nhanh", "chậm"], {"A"}, None), (["đúng", "sai"], {"A"}, None),
+           (["tốt", "xấu"], {"A"}, None), (["giàu", "nghèo"], {"A"}, None),
+           (["anh", "chị", "em", "ông", "bà", "cô", "chú"], {"N", "P", "Nc"}, None), (["luôn", "thường"], {"R"}, None),
+           (["vui", "buồn"], {"A"}, None), (["dễ", "khó"], {"A"}, None), (["nóng", "lạnh"], {"A"}, None),
+           (["được", "bị"], {"V"}, {"V"}), (["mua", "bán"], {"V"}, None)],
+    "en": [(g, None, None) for g in (
+           ["is", "was"], ["are", "were"], ["do", "did"], ["will", "would"], ["can", "could"], ["should", "must"],
+           ["always", "never", "often", "sometimes"], ["more", "less"], ["before", "after"], ["yes", "no"],
+           ["he", "she"], ["his", "her"], ["big", "small", "large"], ["good", "bad"], ["first", "last"],
+           ["early", "late"], ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "twenty"],
+           ["monday", "tuesday", "friday", "sunday"], ["yesterday", "today", "tomorrow"],
+           # 23/11 P5: them lop cung loai (tieng Anh it tu thay -> o may_thay thieu host tang chinh)
+           ["this", "that"], ["these", "those"], ["here", "there"], ["all", "some"], ["many", "few"],
+           ["now", "then"], ["i", "we"], ["my", "our"], ["me", "us"], ["has", "had"], ["don't", "didn't"],
+           ["can't", "couldn't"], ["won't", "wouldn't"], ["isn't", "wasn't"], ["aren't", "weren't"],
+           ["think", "thought"], ["know", "knew"], ["say", "said"], ["get", "got"], ["go", "went"],
+           ["want", "wanted"], ["possible", "impossible"], ["agree", "disagree"], ["support", "oppose"],
+           ["increase", "decrease"], ["higher", "lower"], ["better", "worse"], ["new", "old"], ["most", "least"],
+           ["clear", "unclear"], ["easy", "hard"], ["true", "false"])],
+}
+_SWAP_IDX = {lg: {w: c for c in cs for w in c[0]} for lg, cs in SWAP.items()}
 _SLOT_RE = re.compile(r"\{(\w+)\}")
 NUM_SLOTS = ("num", "day", "hour", "small")    # o chi so: doan bi thay co tu chi so -> chon mau co mot trong cac o nay
 
@@ -177,7 +227,7 @@ def _fill(tpl: str, lex: dict, rng: random.Random) -> str:
     return _SLOT_RE.sub(lambda m: rng.choice(lex[m.group(1)]), tpl)
 
 
-def new_phrase(lang: str, n: int, removed: list[str], rng: random.Random) -> list[str]:
+def new_phrase(lang: str, n: int, removed: list[str], rng: random.Random, pool_key: str = "tpl") -> list[str]:
     """Loi moi dai ~n tu (+-1) hop cau: doan bi thay co tu chi so -> mau co {num}; n = 1 -> tu don (phu dinh / pho tu /
     so); khac voi doan bi thay. Tra danh sach tu (tach theo khoang trong)."""
     lex = LEX[lang]
@@ -185,10 +235,10 @@ def new_phrase(lang: str, n: int, removed: list[str], rng: random.Random) -> lis
     has_num = any(w.lower() in nums for w in removed)
     rem = " ".join(removed).lower()
     for _ in range(60):
-        if n <= 1 and not has_num:
+        if n <= 1 and not has_num and pool_key == "tpl":
             out = [rng.choice(lex["one"])]
         else:
-            pool = [t for t in lex["tpl"] if (not has_num or any("{" + s + "}" in t for s in NUM_SLOTS))]
+            pool = [t for t in lex[pool_key] if (not has_num or any("{" + s + "}" in t for s in NUM_SLOTS))]
             cand = [_fill(t, lex, rng).split() for t in rng.sample(pool, len(pool))]
             near = [c for c in cand if abs(len(c) - n) <= (0 if n <= 2 else 1)]
             out = near[0] if near else min(cand, key=lambda c: abs(len(c) - n))
@@ -275,24 +325,41 @@ def annotate_rows(h: dict) -> dict:
 
 
 def load_vivos(limit_per_spk: int = 40) -> list[dict]:
-    """VIVOS co loi chuan (data/vivos_labeled): moi cau = mot 'host' khong co moc tu (chi may_ca_file / dich VC)."""
+    """VIVOS co loi chuan (data/vivos_labeled): moi cau = mot 'host' (may_ca_file / dich VC).
+    Co words_<split>.jsonl (experts/P5/du_lieu/vivos_words.py, dong hang cuong buc) -> cau CER <= VIVOS_MAX_CER co moc tu
+    va 'seg_ok' -> lam host may_thay / may_chen. Moi nguoi lay limit_per_spk cau DAI nhat (on dinh: hoa -> theo ten)."""
     out = []
     for split in ("train", "test"):
-        p = os.path.join(BASE, "data", "vivos_labeled", f"metadata_{split}.jsonl")
+        d = os.path.join(BASE, "data", "vivos_labeled")
+        p = os.path.join(d, f"metadata_{split}.jsonl")
         if not os.path.exists(p):
             continue
-        cnt: Counter = Counter()
+        wp = os.path.join(d, f"words_{split}.jsonl")
+        words = {}
+        if os.path.exists(wp):
+            with open(wp, encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    w = json.loads(line)
+                    if w.get("cer", 1.0) <= VIVOS_MAX_CER and w.get("words"):
+                        words[w["file"]] = w
+        by_spk: dict[str, list[dict]] = defaultdict(list)
         with open(p, encoding="utf-8") as fh:
             for line in fh:
                 r = json.loads(line)
-                spk = r["speaker_id"]
-                if cnt[spk] >= limit_per_spk:
-                    continue
-                cnt[spk] += 1
+                by_spk[r["speaker_id"]].append(r)
+        for spk in sorted(by_spk):
+            for r in sorted(by_spk[spk], key=lambda x: (-float(x["duration"]), x["file"]))[:limit_per_spk]:
                 f = os.path.splitext(r["file"])[0]
-                out.append({"file": f, "source": "vivos", "cluster": f"vivos:{spk}", "person": f"vivos:{spk}",
-                            "dur": float(r["duration"]), "text": r["sentence"], "words": None, "ref": r["sentence"],
-                            "lang": "vi", "wav": os.path.join(BASE, "data", "vivos_labeled", r["file"]), "extra": True})
+                wr = words.get(r["file"]) or {}
+                ws = wr.get("words")
+                h = {"file": f, "source": "vivos", "cluster": f"vivos:{spk}", "person": f"vivos:{spk}",
+                     "dur": float(r["duration"]), "text": r["sentence"], "words": ws, "ref": r["sentence"],
+                     "lang": "vi", "wav": os.path.join(d, r["file"]), "extra": True, "seg_ok": bool(ws)}
+                if ws and wr.get("pause"):     # 23/11 P5: loi chuan -> moi tu tin; khoang lang that (tu_tin.py --vivos)
+                    h.update(pause=wr["pause"], word_ok=[1] * len(ws), ok_frac=1.0, pos=wr.get("pos"))
+                out.append(h)
     return out
 
 
@@ -397,7 +464,7 @@ def ref_stratum(host: dict, ref_host: dict) -> str:
     """khac_phien | cung_phien (biet phien: cum AMI/LibriSpeech, ma bai voxp) · khac_tep_xa | khac_tep_ke (cum == nguoi:
     uoc luong theo hang parquet toan cuc; khong tinh duoc -> KE, bao thu theo quyet dinh 2)."""
     if str(host.get("source")) in SINGLE_SESSION:
-        return "cung_phien"
+        return "khac_cau_doc" if str(host.get("source")) in MAIN_SINGLE_SESSION else "cung_phien"
     if host.get("session") and ref_host.get("session"):
         return "khac_phien" if host["session"] != ref_host["session"] else "cung_phien"
     if host["cluster"] == host["person"] or ref_host["cluster"] == ref_host["person"]:
@@ -442,7 +509,7 @@ def ref_window(h: dict) -> tuple[float, float, str, str] | None:
             d = ws[j][2] - ws[i][1]
             if d > REF_DUR[1] - 0.2:
                 break
-            if d >= REF_DUR[0] - 0.2:
+            if d >= REF_DUR[0] - 0.2 and _ok(h, i, j + 1):
                 sc = abs(d - REF_TARGET_S)
                 if best is None or sc < best[0]:
                     best = (sc, i, j)
@@ -522,6 +589,116 @@ def _clean(w: str) -> str:
     return re.sub(r"<[^>]*>|\[[^\]]*\]", "", str(w)).strip()
 
 
+WHOLE_OK_FRAC = 0.95     # 23/11 P5: may_ca_file tu host co word_ok -> >= 95 % tu tin
+SNAP_MAX = 4             # 23/11 P5: noi cau mang toi khoang lang gan nhat trong <= 4 tu
+
+
+def _ok(h: dict, i: int, j: int) -> bool:
+    """Tu i..j-1 deu tin (word_ok: tu tin_tu.py — ASR cheo khop + do dai hop ly). Khong co word_ok -> coi la tin."""
+    wo = h.get("word_ok")
+    return wo is None or all(wo[max(0, i):j])
+
+
+def _is_pause(h: dict, ws, j: int) -> bool:
+    """Khoang lang truoc tu j: co 'pause' (tu_tin.py, kiem nang luong) -> dung no; khong -> khe dong hang >= PAUSE_MIN."""
+    p, pos = h.get("pause"), h.get("pos")
+    if pos is not None and 0 < j < len(pos) and pos[j].endswith("~"):    # giua tu ghep (doc ngat 'danh | cap')
+        return False
+    return bool(p[j]) if p is not None else ws[j][1] - ws[j - 1][2] >= PAUSE_MIN
+
+
+_NO_AFTER = {"E", "L", "M", "Nc"}      # gioi tu, luong tu, so tu, loai tu: can bo ngu ngay sau
+_NO_BEFORE = {"N", "Nc", "Np", "M"}    # truoc danh tu / so: dang giua cum danh tu
+
+
+EN_NO_AFTER = {"the", "a", "an", "their", "his", "her", "my", "our", "your", "its", "this", "these", "those", "of",
+               "to", "in", "on", "at", "for", "with", "from", "by", "is", "are", "was", "were", "be", "been", "will",
+               "would", "can", "could", "should", "must", "cannot", "not", "very", "more", "most", "do", "does", "did",
+               "have", "has", "had", "and", "or", "but", "that", "which", "who", "allow", "about", "into", "than"}
+EN_CLAUSE = {"and", "but", "so", "because", "then", "i", "we", "you", "they", "he", "she", "it", "this", "there",
+             "which", "when", "if", "or", "now", "also", "however", "although", "while", "after", "before"}
+
+
+def _insert_ok(h: dict, j: int) -> bool:
+    """23/11 P5: chen truoc tu j khong cat ngang cum danh tu / gioi tu ('cua [+ ...] thang toi', 'nhung [+ ...] cay');
+    tieng Anh (khong co tu loai): chi chen o DAU VE moi (and / but / i / we ...), khong sau mao tu / gioi tu / tro dong tu."""
+    pos = h.get("pos")
+    if h.get("lang") == "en":
+        ws = h["words"]
+        prev, nxt = _clean(ws[j - 1][0]).lower(), _clean(ws[j][0]).lower()
+        return prev not in EN_NO_AFTER and nxt in EN_CLAUSE
+    if pos is None:
+        return True
+    base = lambda t: t.rstrip("_~")
+    a, b = base(pos[j - 1]), base(pos[j])
+    if (a in {"N", "Nc"} and b == "A") or (a == "V" and b == "V"):     # 'nuoc [+] ban', 'tham gia [+] giang day'
+        return False
+    return a not in _NO_AFTER and b not in _NO_BEFORE
+
+
+def _snap(h: dict, ws, c0: int, c1: int, k: int, m: int) -> tuple[int, int]:
+    """23/11 P5: dua bien cau mang [c0, c1) ve KHOANG LANG (>= PAUSE_MIN) gan nhat (uu tien mo rong, <= SNAP_MAX tu)
+    -> TTS doc tron cum tu, khong cat giua cau ('... dieu do trong'). Khong co -> giu nguyen."""
+    gap_before = lambda q: q <= 0 or _is_pause(h, ws, q)
+    gap_after = lambda q: q >= len(ws) or _is_pause(h, ws, q)
+    for q in range(c0, max(-1, c0 - SNAP_MAX - 1), -1):        # chi MO RONG (khong bop cau mang)
+        if gap_before(q):
+            c0 = q
+            break
+    for q in range(c1, min(len(ws), c1 + SNAP_MAX) + 1):
+        if gap_after(q):
+            c1 = q
+            break
+    return c0, c1
+
+
+def _swap_pos(h: dict, ws, lang: str) -> list[int]:
+    """Vi tri tu thay cung loai duoc (SWAP), tu tin, khong o mep."""
+    idx, pos = _SWAP_IDX.get(lang, {}), h.get("pos")
+    out = []
+    for i in range(1, len(ws) - 1):
+        c = idx.get(_clean(ws[i][0]).lower())
+        if not c or not _ok(h, i, i + 1):
+            continue
+        if pos is not None:
+            if "_" in pos[i] or (c[1] and pos[i] not in c[1]) or (c[2] and pos[i + 1].rstrip("_") not in c[2]):
+                continue
+        out.append(i)
+    return out
+
+
+_NUMW = {"vi": {"một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mươi", "trăm", "nghìn", "ngàn",
+                "triệu", "lăm", "mốt", "tư", "linh", "lẻ"},
+         "en": {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+                "fifteen", "twenty", "thirty", "forty", "fifty", "sixty", "hundred", "thousand", "million"}}
+
+
+def _typed_spans(h: dict, ws, lang: str) -> list[tuple[int, int, str]]:
+    """23/11 P5: cum CUNG KIEU thay duoc: chuoi so >= 2 tu ('hai muoi lam') -> so khac; cum thoi gian trong LEX['time']
+    ('hom qua', 'last week') -> thoi gian khac. Toan tu tin, khong o mep."""
+    low = [_clean(w[0]).lower() for w in ws]
+    pos, out, i = h.get("pos"), [], 1
+    while i < len(ws) - 1:
+        j = i
+        while j < len(ws) - 1 and low[j] in _NUMW.get(lang, ()):
+            j += 1
+        if j - i >= 2 and _ok(h, i, j) and (pos is None or any(pos[q].startswith("M") for q in range(i, j))):
+            out.append((i, j - 1, "num"))
+        i = max(j, i + 1)
+    for ph in LEX[lang]["time"]:
+        t = ph.split()
+        for i in range(1, len(ws) - len(t)):
+            if low[i:i + len(t)] == t and _ok(h, i, i + len(t)):
+                out.append((i, i + len(t) - 1, "time"))
+    return out
+
+
+def _phrase_spans(h: dict, ws) -> list[tuple[int, int]]:
+    """Cum [k, m] nam tron giua hai khoang lang that, 2-12 tu, toan tu tin, khong o mep."""
+    b = [i for i in range(1, len(ws)) if _is_pause(h, ws, i)]
+    return [(b[t], b[t + 1] - 1) for t in range(len(b) - 1) if 2 <= b[t + 1] - b[t] <= 12 and _ok(h, b[t], b[t + 1])]
+
+
 def _span_len(op: str, rng: random.Random) -> int:
     if op == "may_chen":
         return rng.choice([1, 1, 2, 3, rng.randint(4, 8)])
@@ -535,16 +712,50 @@ def pick_edit(h: dict, op: str, lang: str, st: dict, rng: random.Random) -> dict
         return None
     syll_dur = st["syll_dur"]
     # may_chen: uu tien chen o KHOANG LANG (>= PAUSE_MIN, ~ ranh gioi cum tu) nhu ke tan cong that; khong co -> bat ky
-    pauses = [j for j in range(2, len(ws) - 1) if ws[j][1] - ws[j - 1][2] >= PAUSE_MIN]
+    pauses = [j for j in range(2, len(ws) - 1) if _is_pause(h, ws, j)]
+    strict = h.get("word_ok") is not None          # 23/11 P5: host loi moi -> chen CHI o khoang lang, doan toan tu tin
+    if strict and op == "may_chen":
+        pauses = [j for j in pauses if _insert_ok(h, j)]
+        if not pauses:
+            return None
+    if strict and op == "may_thay":
+        swaps, typed, phrases = _swap_pos(h, ws, lang), _typed_spans(h, ws, lang), _phrase_spans(h, ws)
+        # cum tu do giua hai khoang lang -> loi mau ngau nhien nghe VO NGHIA ('just like at home -> about forty five months')
+        # -> bo (trong so 0); chi thay tu cung loai + cum so / thoi gian
+        kinds = [(k, w) for k, w, c in (("swap", 0.70, swaps), ("typed", 0.30, typed), ("phrase", 0.0, phrases))
+                 if c and w > 0]
+        if not kinds:
+            return None
     for t in range(30):
         n = _span_len(op, rng)
-        new = new_phrase(lang, n, [], rng) if op == "may_chen" else None
+        if strict and op == "may_chen":
+            n = max(2, n)                         # chen >= 2 tu (mot tu don chen o khoang lang nghe lac)
+        new = new_phrase(lang, n, [], rng, "adv" if strict else "tpl") if op == "may_chen" else None
         at_pause = None
         if op == "may_chen":
-            at_pause = bool(pauses) and t < 20
+            at_pause = bool(pauses) and (t < 20 or strict)
             j = rng.choice(pauses) if at_pause else rng.randint(2, len(ws) - 2)
             a = b = (ws[j - 1][2] + ws[j][1]) / 2
             k, m, removed = j, j - 1, []
+        elif strict:
+            # 23/11 P5: thay MOT tu cung loai (70 %) hoac MOT CUM CUNG KIEU so / thoi gian (30 %) — chuan hoa theo loai co san
+            kind = rng.choices([k_ for k_, _ in kinds], weights=[w_ for _, w_ in kinds])[0]
+            new = None
+            if kind == "swap":
+                k = m = rng.choice(swaps)
+                w0 = _clean(ws[k][0]).lower()
+                new = rng.choice([x for x in _SWAP_IDX[lang][w0][0] if x != w0]).split()
+            elif kind == "typed":
+                k, m, ty = rng.choice(typed)
+                old = " ".join(_clean(w[0]).lower() for w in ws[k:m + 1])
+                pool = [x for x in (LEX[lang]["num"] if ty == "num" else LEX[lang]["time"]) if x != old]
+                new = rng.choice(pool).split()
+            else:
+                k, m = rng.choice(phrases)
+            a, b = _gap_mid(ws, k, dur, True), _gap_mid(ws, m, dur, False)
+            removed = [w[0] for w in ws[k:m + 1]]
+            if new is None:
+                new = new_phrase(lang, m - k + 1, removed, rng)
         else:
             n2 = max(1, min(n, len(ws) - 3))
             k = rng.randint(1, len(ws) - 1 - n2)
@@ -567,6 +778,10 @@ def pick_edit(h: dict, op: str, lang: str, st: dict, rng: random.Random) -> dict
                 c1 -= 1
             elif c0 < k:
                 c0 += 1
+        if strict:
+            c0, c1 = _snap(h, ws, c0, c1, k, m)
+            if not _ok(h, c0, c1):
+                continue
         left = [c for c in (_clean(w[0]) for w in ws[c0:k]) if c]
         right = [c for c in (_clean(w[0]) for w in ws[m + 1:c1]) if c]
         carrier = left + new + right
@@ -772,6 +987,8 @@ def _whole_ok(h: dict) -> bool:
     """Host dung duoc cho may_ca_file: co loi (ASR / chuan), <= 25 s (doc thoi luong neu thieu)."""
     if not (h.get("ref") if h.get("extra") else h.get("text")):
         return False
+    if h.get("word_ok") is not None and h.get("ok_frac", 0) < WHOLE_OK_FRAC:
+        return False
     try:
         h["dur"] = float(h.get("dur") or sf.info(h["wav"]).duration)
     except (OSError, RuntimeError):
@@ -809,6 +1026,7 @@ def _tts_item(h: dict, cell: tuple, want: bool, ctx: dict) -> tuple[dict, list] 
         parts.append({"part": pi, "text": txt, "jobs": jids})
     host = {k: h.get(k) for k in ("file", "source", "cluster", "person", "dur", "text", "words", "wav", "ref", "info",
                                   "extra")}
+    host.update({k: h[k] for k in ("word_ok", "pause", "pos", "ok_frac") if k in h})   # 23/11 P5: cho splice.widen
     host.update({k: h[k] for k in ("pool",) + HOST_KEEP if k in h})
     ent = reg.get(eng, {})
     item = {"item_id": iid, "set": ctx["set"], "prefix": ctx["prefix"], "lang": lang, "op": op, "tier": tier,
@@ -872,7 +1090,8 @@ def make_plan(set_name: str, per_cell: int = 20, n_cand: int = 3, n_refs: int = 
     multi = [h for h in hosts + extra if len(by_person[h["person"]]) >= 2]
     elig = eligibility(multi, by_person)
     pairs = paired_real(lang) if pairs is None else pairs
-    seg = _fold_pools([h for h in multi if not h.get("extra") and h.get("words") and len(h["words"]) >= 6])
+    seg = _fold_pools([h for h in multi if (not h.get("extra") or h.get("seg_ok")) and h.get("words")
+                       and len(h["words"]) >= 6])
     whole = _fold_pools([h for h in multi if _whole_ok(h)])
     cells = [(e, t, o) for e in engs for t in tiers for o in ops]
     quota = {c: _quota(reg, c[0], per_cell) for c in cells}
@@ -1003,7 +1222,7 @@ def plan_kwargs(a: argparse.Namespace) -> dict:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Ke hoach sinh giong may nhieu may (WP7b)")
-    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en"])
+    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en"])
     ap.add_argument("--per-cell", type=int, default=20)
     ap.add_argument("--n-cand", type=int, default=3)
     ap.add_argument("--refs", type=int, default=1)
