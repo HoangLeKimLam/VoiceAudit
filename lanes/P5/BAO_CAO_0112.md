@@ -54,6 +54,13 @@ Ghép thêm E7 tinh chỉnh (lõi Gustking hoặc XLS-R) không giúp thêm.
 
 ## 4. Đang chạy
 - E7 sạch (tinh chỉnh Gustking, cùng cách chia sạch), sau đó ghép với E6 sạch.
-- Trọng số: E6 sạch đã lưu 5 fold. E7 lưu trọng số khi học lại xong. Phát hành qua HuggingFace (private), không qua git.
+- E7 lưu trọng số khi học lại xong; nếu ghép với E6 sạch mà tốt hơn thì bổ sung vào cùng repo trọng số.
+
+## 5. Trọng số
+**https://huggingface.co/helloimgay/voiceaudit-p5** — E6 sạch, 5 fold.
+- Kèm `infer.py`: chạy thẳng từ âm thanh 16 kHz, ra điểm giọng máy mỗi khung 20 ms. Đã kiểm khớp OOF, lệch tối đa 0,0002.
+- Ngưỡng độc lập ở mức báo nhầm 0,25 % trên tệp thật: vi 0,62 / en 0,58. Trong `ghep_thu`, ngưỡng đặt theo fold.
+- Chỉ dùng nghiên cứu, không thương mại: dữ liệu học có giọng sinh từ mô hình CC BY-NC.
+- Trọng số không đưa vào git: kho công khai, và `.gitignore` loại sẵn `*.pt`.
 
 Mã: `experts/P5/e6_l4/train.py`, `run_sach.sh`, `phan_tich/bootstrap_8a.py`, `phan_tich/trung_nguoi.py`, `kaggle_ma/e7_run.py`.
