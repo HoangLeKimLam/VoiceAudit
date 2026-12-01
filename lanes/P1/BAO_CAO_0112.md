@@ -2,7 +2,7 @@
 
 **Người viết:** Claude soạn cho Huấn (P1), theo lệnh 30/11 23:25: «toàn quyền full test đến 5 giờ sáng».
 **Ai đọc:** Huấn trước; nhóm trưởng / P0 nếu Huấn chuyển.
-**Nhánh:** `lane/p1-bao-cao-2611`. **Chưa commit, chưa push.**
+**Nhánh:** `lane/p1-bao-cao-2611`. Bản sáng: commit `e19a6db` (đã push). Mã chiều: commit `9b2ec19`. §6 và mã tối 01/12: commit kế tiếp. Cả hai push tối 01/12 theo lệnh Huấn.
 **Chi tiết từng bước:** `lanes/P1/NHAT_KY/NHAT_KY_P1.md`, mục 2.69–2.95. Mọi luật chọn đều ghi **trước** khi chạy.
 
 ---
@@ -123,3 +123,48 @@
    - Đã soạn gói nghe mù `gemini/GIAO_VIEC_NGHE1920_3011.md` (30 tệp từ 30 video, có đối chứng, khoảng 57 phút).
 9. **Hàng 13:** dựng bộ test ồn mới, và thử đặc trưng theo cửa sổ cho ca ồn ngắt quãng.
 10. **Commit** bản sửa `vaudit/k1.py` (lời khai hàng 23 / 24)?
+
+## 6. Cập nhật chiều tối 01/12 (Huấn chốt hàng 20; chi tiết NHAT_KY_P1 2.100–2.119)
+
+### 6.1 Hàng 20 · Nói chồng: **TRƯỢT** (Huấn chốt: ghi trượt, chú thích rõ ca cùng giới)
+
+- Bộ đo trong K1: pyannote seg-3.0 gốc. Ca biên ± 2 điểm quanh ngưỡng 10 %: chồng thật > 12 % phải cảnh báo, < 8 % không được cảnh báo (2.102).
+- **Trượt ở cặp hai người CÙNG GIỚI** (nam + nam hoặc nữ + nữ; dev `noichong_ft_v1`, 138 tệp, bộ dùng để chọn):
+
+  | ô (chồng danh nghĩa) | yêu cầu | kết quả | |
+  |---|---|---|---|
+  | 0 % | không cảnh báo | cảnh báo oan 2/23 = 8,7 % | cao hơn mức 5 % |
+  | 5 % | không cảnh báo | cảnh báo oan 5/23 = 21,7 % | **trượt** |
+  | 8 % (phần < 8 %) | không cảnh báo | cảnh báo oan 4/8 = 50,0 % | **trượt** |
+  | 12 % (phần > 12 %) | có cảnh báo | 10/12 = 83,3 % | **trượt** (< 90 %) |
+  | 20 % | có cảnh báo | 16/23 = 69,6 % | **trượt** (< 90 %) |
+  | 40 % | có cảnh báo | 23/23 = 100 % | đạt |
+  | gộp | | bắt 49/58 = 84,5 % (73,1–91,6); cảnh báo oan **11/54 = 20,4 %** (11,8–32,9), cần ≤ 5 % | **trượt** |
+
+  - Theo ngôn ngữ: cảnh báo oan vi 7/18 = 38,9 %, en 4/36 = 11,1 %.
+  - Lần truy nguyên nhân trước (2.62), trên bộ có cả hai loại cặp: 10/10 tệp sai đều là cặp cùng giới (chênh F0 1,3–12,5 Hz).
+- **Cặp KHÁC GIỚI đạt** (`p1_noichong_v2`, 120 tệp, bộ đã mở → lạc quan): bắt 59/60, cảnh báo oan 2/60.
+  - Theo ô: 0 % 0/30, 5 % 2/30, 20 % 29/30, 40 % 30/30.
+- **Đã thử, không cứu được** (đều trên dev cùng giới):
+  - seg-3.0 tinh chỉnh: bắt 55/58, nhưng cảnh báo oan 12/54;
+  - Sortformer: sai tương quan với seg-3.0 (r 0,67–0,89);
+  - tách nguồn SepFormer: cảnh báo oan 54/54;
+  - tách nguồn MossFormer2: cảnh báo oan 41/54.
+- **Không cài gì, không mở `p1_noichong_v3`.** Số trên là dev (đã dùng để chọn), chưa có số trên bộ test chưa mở.
+
+### 6.2 Các hàng chưa đạt cổng HĐ (tính đến tối 01/12)
+
+**Đạt 16/24:** 1–11, 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.
+
+**Chưa đạt 8/24:**
+
+| hàng | lý do chính | đang làm |
+|---|---|---|
+| 12 Mất tín hiệu | khoảng mất ngắn sau Opus 24k gần như không đo được (0,12 s: 1/26) | chờ P0 (định nghĩa đo trên tệp giao) |
+| 13 SNR | ồn ngắt quãng: X4 bắt 15/41, X4 theo cửa sổ còn kém hơn (6/41); «một pha ồn» chặn thêm 9–26 % tệp thật | hết đường đo trên XLS-R (2.118); còn phương án hợp đồng, chờ P0 |
+| 14 Nền ≤ 10 % | chưa có bộ đo ship được | chờ P0 (gộp với hàng 13?) |
+| 15 Lượng tiếng nói | ô 20 % của T1.x 20/24 (nhãn dựng); bước gộp «năng lượng ∩ AST» đếm cả khoảng nghỉ dài là lời | **mô phỏng `san65` qua cổng dev** (2.119): T1.x 118/120, ô thấp nhất 95,8 %, chặn oan tệp thật không đổi (8/657). Số lạc quan (T1.x đã mở); **chưa cài** `k1.py`, chưa có bộ test mới |
+| 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | chờ P0 (kiểm ở khâu thu thập) |
+| 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | chờ Huấn tự ghi âm (`KE_HOACH_0112.md`) |
+| 19 Số người nói | ca 4 / 6 người và ca 1 người bị cảnh báo oan (giới hạn thông tin của tệp ngắn) | chờ P0 |
+| 20 Nói chồng | cặp cùng giới (§6.1) | ghi trượt, không làm tiếp |

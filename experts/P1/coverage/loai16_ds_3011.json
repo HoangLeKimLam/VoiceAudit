@@ -1,0 +1,4024 @@
+{
+"seed": 3011,
+"cap": 200,
+"bo_cham_loai_tru": [
+"k1axes/p1_v1",
+"p1_tunhien_v1",
+"p1_nguoi_v1",
+"p1_noichong_v2",
+"p1_loai_v1",
+"p1_k1bosung_v1"
+],
+"so_tep_da_dung_loai_tru": 2461,
+"so_nguoi_loai_tru": 409,
+"tep": [
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_IOnf0ujogsI_3.wav",
+"nhan": "loi",
+"nhom": "yt:UC1aLaKjE4obKLN4pwYugzNw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ux2V9w4OrTI_3.wav",
+"nhan": "loi",
+"nhom": "yt:UC1bCf8hI0kh4onMli-2q4Gg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_q4V2r-hTbcE_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC3a8gIxOO-v0eox-TXfTqLw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_5OrhSJL2Ro4_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC5suxh16ZBcKCvMbdfAvkKg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_EzzrYIBb1wA_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC6PJV3P1Sa7vhsTbPZABLEA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_aMPBRbyW69M_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC6RoJsJOF3WtpRKUWCiZJtw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_PYtfQibXK1Q_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCDPX3AxRhyjwIt89PbDLxxQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ESrtUAnAnt4_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCJwTI1gJFw6KU4YlO8-E-PQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_-LKGt5qo0Qc_4.wav",
+"nhan": "loi",
+"nhom": "yt:UCK_EWgQIX8AW_oLpx57ipOQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_bxk1hetVi_o_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCPeYq4OgbK7NHfgzWgMKv-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_EenwcyaVEdE_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCSLdC4tqYFWpsSAwTQTa5zQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_KwgdGPBd6vI_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCVEqxL1_VHHMvxhk80Bd7-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_CAq_fykgdrI_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCWR_gVxNIJn-jBaEaoD0mvA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_gipN2ejtU8E_3.wav",
+"nhan": "loi",
+"nhom": "yt:UC_zQYG0YhyHJSlCsxiV7vKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_wEEMxQ9BKjI_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCdSIUG0uAhNOd_5SaJ1NWKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_7bryMgHEkc0_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCdteisZ7lZyUWe_nblKmARQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_7U22LiiF3fM_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCfZquiNnCA9Z34LiCqVM5RQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_BKrD13bbntQ_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCmq-TjYtmJuNsfSVqxKgyhg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_3VOuN2HTm_k_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCoqoVG1HTsTPW_Uz1KeFmpQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_Q_J_ZYAFw6Y_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCorqoN2JaLv4lMCViGC8URA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_MCobcK7oOUk_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCpeHH_slyYOGQm35G2Lqixg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_IL02k3TnnUc_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCtAbL1TprMe465zRm3Rbwsg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_tCjW7zthA4k_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCzyeBKc95ee2-rk_u4b-JTQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_IOnf0ujogsI_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC1aLaKjE4obKLN4pwYugzNw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ux2V9w4OrTI_2.wav",
+"nhan": "loi",
+"nhom": "yt:UC1bCf8hI0kh4onMli-2q4Gg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_EzzrYIBb1wA_2.wav",
+"nhan": "loi",
+"nhom": "yt:UC6PJV3P1Sa7vhsTbPZABLEA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_aMPBRbyW69M_2.wav",
+"nhan": "loi",
+"nhom": "yt:UC6RoJsJOF3WtpRKUWCiZJtw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_PYtfQibXK1Q_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCDPX3AxRhyjwIt89PbDLxxQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ESrtUAnAnt4_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCJwTI1gJFw6KU4YlO8-E-PQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_-LKGt5qo0Qc_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCK_EWgQIX8AW_oLpx57ipOQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_bxk1hetVi_o_4.wav",
+"nhan": "loi",
+"nhom": "yt:UCPeYq4OgbK7NHfgzWgMKv-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_EenwcyaVEdE_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCSLdC4tqYFWpsSAwTQTa5zQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_KwgdGPBd6vI_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCVEqxL1_VHHMvxhk80Bd7-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_CAq_fykgdrI_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCWR_gVxNIJn-jBaEaoD0mvA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_gipN2ejtU8E_2.wav",
+"nhan": "loi",
+"nhom": "yt:UC_zQYG0YhyHJSlCsxiV7vKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_wEEMxQ9BKjI_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCdSIUG0uAhNOd_5SaJ1NWKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_7bryMgHEkc0_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCdteisZ7lZyUWe_nblKmARQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_7U22LiiF3fM_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCfZquiNnCA9Z34LiCqVM5RQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_BKrD13bbntQ_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCmq-TjYtmJuNsfSVqxKgyhg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_3VOuN2HTm_k_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCoqoVG1HTsTPW_Uz1KeFmpQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_Q_J_ZYAFw6Y_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCorqoN2JaLv4lMCViGC8URA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_MCobcK7oOUk_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCpeHH_slyYOGQm35G2Lqixg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_IL02k3TnnUc_4.wav",
+"nhan": "loi",
+"nhom": "yt:UCtAbL1TprMe465zRm3Rbwsg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_tCjW7zthA4k_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCzyeBKc95ee2-rk_u4b-JTQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_IOnf0ujogsI_4.wav",
+"nhan": "loi",
+"nhom": "yt:UC1aLaKjE4obKLN4pwYugzNw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ux2V9w4OrTI_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC1bCf8hI0kh4onMli-2q4Gg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_EzzrYIBb1wA_3.wav",
+"nhan": "loi",
+"nhom": "yt:UC6PJV3P1Sa7vhsTbPZABLEA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_PYtfQibXK1Q_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCDPX3AxRhyjwIt89PbDLxxQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ESrtUAnAnt4_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCJwTI1gJFw6KU4YlO8-E-PQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_-LKGt5qo0Qc_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCK_EWgQIX8AW_oLpx57ipOQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_bxk1hetVi_o_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCPeYq4OgbK7NHfgzWgMKv-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_KwgdGPBd6vI_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCVEqxL1_VHHMvxhk80Bd7-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_CAq_fykgdrI_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCWR_gVxNIJn-jBaEaoD0mvA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_gipN2ejtU8E_4.wav",
+"nhan": "loi",
+"nhom": "yt:UC_zQYG0YhyHJSlCsxiV7vKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_wEEMxQ9BKjI_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCdSIUG0uAhNOd_5SaJ1NWKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_7U22LiiF3fM_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCfZquiNnCA9Z34LiCqVM5RQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_BKrD13bbntQ_4.wav",
+"nhan": "loi",
+"nhom": "yt:UCmq-TjYtmJuNsfSVqxKgyhg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_Q_J_ZYAFw6Y_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCorqoN2JaLv4lMCViGC8URA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_IL02k3TnnUc_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCtAbL1TprMe465zRm3Rbwsg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_IOnf0ujogsI_2.wav",
+"nhan": "loi",
+"nhom": "yt:UC1aLaKjE4obKLN4pwYugzNw",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_EzzrYIBb1wA_4.wav",
+"nhan": "loi",
+"nhom": "yt:UC6PJV3P1Sa7vhsTbPZABLEA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_ESrtUAnAnt4_4.wav",
+"nhan": "loi",
+"nhom": "yt:UCJwTI1gJFw6KU4YlO8-E-PQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_-LKGt5qo0Qc_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCK_EWgQIX8AW_oLpx57ipOQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_bxk1hetVi_o_1.wav",
+"nhan": "loi",
+"nhom": "yt:UCPeYq4OgbK7NHfgzWgMKv-g",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/vi/p1n2_vi_gipN2ejtU8E_1.wav",
+"nhan": "loi",
+"nhom": "yt:UC_zQYG0YhyHJSlCsxiV7vKA",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_7U22LiiF3fM_4.wav",
+"nhan": "loi",
+"nhom": "yt:UCfZquiNnCA9Z34LiCqVM5RQ",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_BKrD13bbntQ_2.wav",
+"nhan": "loi",
+"nhom": "yt:UCmq-TjYtmJuNsfSVqxKgyhg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data_labels/v6/p1_tunhien_v2/en/p1n2_en_IL02k3TnnUc_3.wav",
+"nhan": "loi",
+"nhom": "yt:UCtAbL1TprMe465zRm3Rbwsg",
+"giay_phep": "YouTube CC BY"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0001.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0001",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0003.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0003",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0004.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0004",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0005.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0005",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0006.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0006",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0007.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0007",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0008.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0008",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0009.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0009",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0013.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0013",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0016.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0016",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0018.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0018",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0019.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0019",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0020.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0020",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0021.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0021",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0022.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0022",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0023.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0023",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0025.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0025",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0026.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0026",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0027.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0027",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0028.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0028",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0029.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0029",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0030.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0030",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0031.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0031",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0032.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0032",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0033.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0033",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0035.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0035",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0037.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0037",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0039.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0039",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0040.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0040",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0041.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0041",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0042.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0042",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0043.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0043",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0046.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0046",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0047.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0047",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0048.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0048",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0049.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0049",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0050.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0050",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0054.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0054",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0055.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0055",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0056.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0056",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0057.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0057",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0059.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0059",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0060.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0060",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0061.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0061",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0064.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0064",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0066.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0066",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0068.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0068",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0069.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0069",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0070.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0070",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0071.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0071",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0072.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0072",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0073.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0073",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0075.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0075",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0076.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0076",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0077.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0077",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0079.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0079",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0080.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0080",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0081.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0081",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0082.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0082",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0083.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0083",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0084.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0084",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0085.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0085",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0087.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0087",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0088.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0088",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0091.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0091",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0092.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0092",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0097.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0097",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0098.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0098",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0099.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0099",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0100.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0100",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0101.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0101",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0102.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0102",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0104.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0104",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0105.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0105",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0107.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0107",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0108.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0108",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0109.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0109",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0110.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0110",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0111.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0111",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0112.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0112",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0115.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0115",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0117.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0117",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0118.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0118",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0121.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0121",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0122.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0122",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0123.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0123",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0124.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0124",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0125.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0125",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0126.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0126",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0129.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0129",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0130.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0130",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0131.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0131",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0133.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0133",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0134.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0134",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0135.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0135",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0136.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0136",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0137.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0137",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0142.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0142",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0143.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0143",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0144.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0144",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0145.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0145",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0146.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0146",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0147.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0147",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0148.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0148",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0150.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0150",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0151.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0151",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0152.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0152",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0156.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0156",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0157.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0157",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0158.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0158",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0159.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0159",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0160.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0160",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0161.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0161",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0163.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0163",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0164.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0164",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0166.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0166",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0167.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0167",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0169.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0169",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/librivox/speech-librivox-0170.wav",
+"nhan": "doc",
+"nhom": "musan:speech-librivox-0170",
+"giay_phep": "in the Public Domain."
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0000.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0000",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0001.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0001",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0002.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0002",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0003.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0003",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0004.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0004",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0005.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0005",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0006.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0006",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0007.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0007",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0008.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0008",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0009.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0009",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0010.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0010",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0011.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0011",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0013.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0013",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0015.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0015",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0016.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0016",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0017.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0017",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0018.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0018",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0019.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0019",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0020.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0020",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0021.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0021",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0022.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0022",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0023.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0023",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0024.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0024",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0025.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0025",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0026.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0026",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0027.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0027",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0028.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0028",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0029.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0029",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0030.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0030",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0031.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0031",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0032.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0032",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0033.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0033",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0034.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0034",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0036.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0036",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0037.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0037",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0038.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0038",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0040.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0040",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0041.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0041",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0042.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0042",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0044.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0044",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0045.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0045",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0046.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0046",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0047.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0047",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0048.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0048",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0049.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0049",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0052.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0052",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0053.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0053",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0054.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0054",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0055.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0055",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0056.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0056",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0057.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0057",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0058.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0058",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0059.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0059",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0060.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0060",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0061.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0061",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0062.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0062",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0063.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0063",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0064.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0064",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0065.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0065",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0066.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0066",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0067.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0067",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0068.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0068",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0069.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0069",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0070.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0070",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0071.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0071",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0073.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0073",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0074.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0074",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0075.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0075",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0076.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0076",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0077.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0077",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0078.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0078",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0079.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0079",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0080.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0080",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0081.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0081",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0082.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0082",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0083.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0083",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0085.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0085",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0086.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0086",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0087.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0087",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0089.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0089",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/speech/us-gov/speech-us-gov-0090.wav",
+"nhan": "doc",
+"nhom": "musan:speech-us-gov-0090",
+"giay_phep": "that are in the US Public Domain. These files have been obtained from the"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0026.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the December 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0008.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Alecs_Band",
+"giay_phep": "Alec's band by Alec's Band is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0031.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Backnbloom",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0012.wav",
+"nhan": "hat",
+"nhom": "nghe_si:BrokeMC",
+"giay_phep": "Seeing Things by BrokeMC is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0018.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Bryan_Mathys",
+"giay_phep": "Wild Heart by Bryan Mathys is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0056.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Cantus",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0067.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Carnal",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0026.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Cullah",
+"giay_phep": "CC BY-SA 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0076.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Freeky_Cleen",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0080.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Good_kit",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0090.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hasenchat",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0045.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hi_Rez",
+"giay_phep": "Lost Time by Hi-Rez is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0100.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Ice",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0064.wav",
+"nhan": "hat",
+"nhom": "nghe_si:J_Mano",
+"giay_phep": "CC BY-SA 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0101.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Jos_Carillo",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0073.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Josh_Woodward",
+"giay_phep": "Crawford Street by Josh Woodward is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0113.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Katrina",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0078.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kellee_Maize",
+"giay_phep": "The Remixes by Kellee Maize is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0084.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kelly_Latimore",
+"giay_phep": "Prelude by Kelly Latimore is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0119.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Latasha_Lee",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0121.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lobo_Loco",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0127.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lollita",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0090.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lorenzo",
+"giay_phep": "Just Had To Let You Know by Lorenzo's Music is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0128.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Marc_Reeves",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0132.wav",
+"nhan": "hat",
+"nhom": "nghe_si:MattMigma",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0135.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Mau",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0137.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Melanie_Ungar",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0146.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Mirva",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0167.wav",
+"nhan": "hat",
+"nhom": "nghe_si:N_OR",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0099.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Quiet_Music_for_Tiny_Robots",
+"giay_phep": "CC BY 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0195.wav",
+"nhan": "hat",
+"nhom": "nghe_si:SRA",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0106.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Copycuts",
+"giay_phep": "Sketches by The Copycuts is licensed under a Attribution-ShareAlike License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0209.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Down_and_Outs",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0108.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Freak",
+"giay_phep": "Wild Goats and Useless Heroes by The Freak Fandango Orchestra is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0113.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Tricky_Diesel",
+"giay_phep": "Give Me a Beat by Tricky Diesel is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0024.wav",
+"nhan": "hat",
+"nhom": "nghe_si:buenosaires",
+"giay_phep": "Singles by bueno.sair.es is licensed under a Attribution-ShareAlike 2.5 Portugal License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0187.wav",
+"nhan": "hat",
+"nhom": "nghe_si:s_and_y",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female1/scales/breathy/f1_scales_breathy_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female2/long_tones/forte/f2_long_forte_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female3/scales/fast_forte/f3_scales_f_fast_forte_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:female3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female4/scales/vocal_fry/f4_scales_vocal_fry_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female5/arpeggios/fast_forte/f5_arpeggios_c_fast_forte_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:female5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female6/scales/slow_piano/f6_scales_c_slow_piano_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female7/arpeggios/fast_piano/f7_arpeggios_f_fast_piano_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:female7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female8/scales/fast_forte/f8_scales_f_fast_forte_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female9/scales/belt/f9_scales_belt_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male1/long_tones/pp/m1_long_pp_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male10/scales/slow_forte/m10_scales_c_slow_forte_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male10",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male11/arpeggios/breathy/m11_arpeggios_breathy_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male11",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male2/scales/fast_forte/m2_scales_f_fast_forte_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male3/arpeggios/fast_piano/m3_arpeggios_f_fast_piano_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:male3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male4/arpeggios/slow_piano/m4_arpeggios_f_slow_piano_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male5/scales/slow_piano/m5_scales_f_slow_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male6/scales/slow_forte/m6_scales_f_slow_forte_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male7/scales/fast_forte/m7_scales_f_fast_forte_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male8/scales/fast_piano/m8_scales_c_fast_piano_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male9/arpeggios/fast_piano/m9_arpeggios_f_fast_piano_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0020.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the December 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0009.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Alecs_Band",
+"giay_phep": "Alec's band by Alec's Band is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0036.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Backnbloom",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0015.wav",
+"nhan": "hat",
+"nhom": "nghe_si:BrokeMC",
+"giay_phep": "Seeing Things by BrokeMC is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0017.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Bryan_Mathys",
+"giay_phep": "Wild Heart by Bryan Mathys is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0058.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Cantus",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0061.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Carnal",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0093.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Cullah",
+"giay_phep": "CC BY-SA 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0078.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Freeky_Cleen",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0087.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hasenchat",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0042.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hi_Rez",
+"giay_phep": "Lost Time by Hi-Rez is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0099.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Ice",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0065.wav",
+"nhan": "hat",
+"nhom": "nghe_si:J_Mano",
+"giay_phep": "CC BY-SA 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0103.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Jos_Carillo",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0067.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Josh_Woodward",
+"giay_phep": "Crawford Street by Josh Woodward is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0118.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Katrina",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0074.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kellee_Maize",
+"giay_phep": "The Remixes by Kellee Maize is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0081.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kelly_Latimore",
+"giay_phep": "Prelude by Kelly Latimore is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0120.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lobo_Loco",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0124.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lollita",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0089.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lorenzo",
+"giay_phep": "Just Had To Let You Know by Lorenzo's Music is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0129.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Marc_Reeves",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0131.wav",
+"nhan": "hat",
+"nhom": "nghe_si:MattMigma",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0138.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Melanie_Ungar",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0145.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Mirva",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0170.wav",
+"nhan": "hat",
+"nhom": "nghe_si:N_OR",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0097.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Quiet_Music_for_Tiny_Robots",
+"giay_phep": "CC BY 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0197.wav",
+"nhan": "hat",
+"nhom": "nghe_si:SRA",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0105.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Copycuts",
+"giay_phep": "Sketches by The Copycuts is licensed under a Attribution-ShareAlike License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0206.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Down_and_Outs",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0111.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Freak",
+"giay_phep": "Wild Goats and Useless Heroes by The Freak Fandango Orchestra is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0025.wav",
+"nhan": "hat",
+"nhom": "nghe_si:buenosaires",
+"giay_phep": "Singles by bueno.sair.es is licensed under a Attribution-ShareAlike 2.5 Portugal License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0186.wav",
+"nhan": "hat",
+"nhom": "nghe_si:s_and_y",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female1/scales/straight/f1_scales_straight_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:female1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female2/scales/slow_forte/f2_scales_c_slow_forte_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female3/arpeggios/slow_piano/f3_arpeggios_c_slow_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female4/arpeggios/vibrato/f4_arpeggios_vibrato_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:female4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female5/scales/fast_piano/f5_scales_f_fast_piano_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female6/scales/fast_forte/f6_scales_f_fast_forte_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female7/arpeggios/vocal_fry/f7_arpeggios_vocal_fry_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female8/long_tones/messa/f8_long_messa_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female9/scales/slow_piano/f9_scales_c_slow_piano_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male1/arpeggios/belt/m1_arpeggios_belt_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:male1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male10/scales/vibrato/m10_scales_vibrato_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:male10",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male11/arpeggios/slow_piano/m11_arpeggios_c_slow_piano_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:male11",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male2/scales/fast_piano/m2_scales_c_fast_piano_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:male2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male3/arpeggios/vocal_fry/m3_arpeggios_vocal_fry_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male4/arpeggios/straight/m4_arpeggios_straight_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male5/scales/fast_piano/m5_scales_f_fast_piano_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male6/arpeggios/fast_piano/m6_arpeggios_c_fast_piano_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male7/arpeggios/vocal_fry/m7_arpeggios_vocal_fry_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male8/long_tones/forte/m8_long_forte_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male9/scales/straight/m9_scales_straight_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0022.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the December 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0006.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Alecs_Band",
+"giay_phep": "Alec's band by Alec's Band is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0032.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Backnbloom",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0013.wav",
+"nhan": "hat",
+"nhom": "nghe_si:BrokeMC",
+"giay_phep": "Seeing Things by BrokeMC is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0020.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Bryan_Mathys",
+"giay_phep": "Wild Heart by Bryan Mathys is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0059.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Cantus",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0065.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Carnal",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0075.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Freeky_Cleen",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0088.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hasenchat",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0047.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hi_Rez",
+"giay_phep": "Lost Time by Hi-Rez is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0096.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Ice",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0063.wav",
+"nhan": "hat",
+"nhom": "nghe_si:J_Mano",
+"giay_phep": "CC BY-SA 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0106.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Jos_Carillo",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0069.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Josh_Woodward",
+"giay_phep": "Crawford Street by Josh Woodward is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0116.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Katrina",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0080.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kellee_Maize",
+"giay_phep": "The Remixes by Kellee Maize is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0087.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kelly_Latimore",
+"giay_phep": "Prelude by Kelly Latimore is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0123.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lobo_Loco",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0126.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lollita",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0088.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lorenzo",
+"giay_phep": "Just Had To Let You Know by Lorenzo's Music is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0133.wav",
+"nhan": "hat",
+"nhom": "nghe_si:MattMigma",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0140.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Melanie_Ungar",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0168.wav",
+"nhan": "hat",
+"nhom": "nghe_si:N_OR",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0196.wav",
+"nhan": "hat",
+"nhom": "nghe_si:SRA",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0104.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Copycuts",
+"giay_phep": "Sketches by The Copycuts is licensed under a Attribution-ShareAlike License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0204.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Down_and_Outs",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0107.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Freak",
+"giay_phep": "Wild Goats and Useless Heroes by The Freak Fandango Orchestra is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0021.wav",
+"nhan": "hat",
+"nhom": "nghe_si:buenosaires",
+"giay_phep": "Singles by bueno.sair.es is licensed under a Attribution-ShareAlike 2.5 Portugal License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0184.wav",
+"nhan": "hat",
+"nhom": "nghe_si:s_and_y",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female1/arpeggios/fast_piano/f1_arpeggios_f_fast_piano_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:female1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female2/long_tones/trillo/f2_long_trillo_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female3/scales/belt/f3_scales_belt_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:female3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female4/scales/belt/f4_scales_belt_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female5/arpeggios/fast_forte/f5_arpeggios_f_fast_forte_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:female5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female6/scales/vocal_fry/f6_scales_vocal_fry_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:female6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female7/long_tones/pp/f7_long_pp_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:female7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female8/arpeggios/slow_piano/f8_arpeggios_c_slow_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female9/arpeggios/straight/f9_arpeggios_straight_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male1/arpeggios/vocal_fry/m1_arpeggios_vocal_fry_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male10/scales/slow_piano/m10_scales_f_slow_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male10",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male11/arpeggios/breathy/m11_arpeggios_breathy_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male11",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male2/scales/fast_forte/m2_scales_f_fast_forte_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male3/scales/fast_piano/m3_scales_c_fast_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male4/arpeggios/belt/m4_arpeggios_belt_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male5/arpeggios/fast_forte/m5_arpeggios_c_fast_forte_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male6/arpeggios/belt/m6_arpeggios_belt_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male7/scales/fast_forte/m7_scales_c_fast_forte_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male8/arpeggios/lip_trill/m8_arpeggios_lip_trill_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male9/scales/fast_piano/m9_scales_f_fast_piano_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:male9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0038.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Backnbloom",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0014.wav",
+"nhan": "hat",
+"nhom": "nghe_si:BrokeMC",
+"giay_phep": "Seeing Things by BrokeMC is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0019.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Bryan_Mathys",
+"giay_phep": "Wild Heart by Bryan Mathys is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0057.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Cantus",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0062.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Carnal",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0074.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Freeky_Cleen",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0091.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hasenchat",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0044.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Hi_Rez",
+"giay_phep": "Lost Time by Hi-Rez is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0098.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Ice",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0062.wav",
+"nhan": "hat",
+"nhom": "nghe_si:J_Mano",
+"giay_phep": "CC BY-SA 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0104.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Jos_Carillo",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0068.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Josh_Woodward",
+"giay_phep": "Crawford Street by Josh Woodward is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0111.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Katrina",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0079.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kellee_Maize",
+"giay_phep": "The Remixes by Kellee Maize is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0083.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Kelly_Latimore",
+"giay_phep": "Prelude by Kelly Latimore is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0125.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Lollita",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0136.wav",
+"nhan": "hat",
+"nhom": "nghe_si:Melanie_Ungar",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0166.wav",
+"nhan": "hat",
+"nhom": "nghe_si:N_OR",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0208.wav",
+"nhan": "hat",
+"nhom": "nghe_si:The_Down_and_Outs",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0023.wav",
+"nhan": "hat",
+"nhom": "nghe_si:buenosaires",
+"giay_phep": "Singles by bueno.sair.es is licensed under a Attribution-ShareAlike 2.5 Portugal License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0180.wav",
+"nhan": "hat",
+"nhom": "nghe_si:s_and_y",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female1/scales/slow_forte/f1_scales_f_slow_forte_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:female1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female2/arpeggios/fast_piano/f2_arpeggios_f_fast_piano_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female3/scales/breathy/f3_scales_breathy_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female4/long_tones/messa/f4_long_messa_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female5/scales/slow_forte/f5_scales_f_slow_forte_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:female5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female6/scales/belt/f6_scales_belt_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:female6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female7/arpeggios/fast_forte/f7_arpeggios_f_fast_forte_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female8/scales/straight/f8_scales_straight_u.wav",
+"nhan": "hat",
+"nhom": "vocalset:female8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/female9/scales/vocal_fry/f9_scales_vocal_fry_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:female9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male1/scales/straight/m1_scales_straight_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male1",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male10/arpeggios/fast_piano/m10_arpeggios_c_fast_piano_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male10",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male11/arpeggios/slow_piano/m11_arpeggios_f_slow_piano_o.wav",
+"nhan": "hat",
+"nhom": "vocalset:male11",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male2/arpeggios/straight/m2_arpeggios_straight_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male2",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male3/long_tones/straight/m3_long_straight_e.wav",
+"nhan": "hat",
+"nhom": "vocalset:male3",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male4/scales/slow_piano/m4_scales_c_slow_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male4",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male5/long_tones/forte/m5_long_forte_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male5",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male6/arpeggios/slow_piano/m6_arpeggios_c_slow_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male6",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male7/scales/belt/m7_scales_belt_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male7",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male8/scales/belt/m8_scales_belt_i.wav",
+"nhan": "hat",
+"nhom": "vocalset:male8",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/vocalset_2811/VocalSet/FULL/male9/scales/fast_piano/m9_scales_f_fast_piano_a.wav",
+"nhan": "hat",
+"nhom": "vocalset:male9",
+"giay_phep": "CC BY 4.0 (VocalSet)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0007.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0002.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Aaron_Dunn",
+"giay_phep": "Muzio Clementi's Sonatina No. 1 in C Major by Aaron Dunn is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0010.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the December 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0000.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Airglow",
+"giay_phep": "Memory Bank by Airglow is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0010.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Arne_Huseby",
+"giay_phep": "Stormy Blues by Arne Huseby is licensed under a Attribution 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0050.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0039.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bellanger",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0065.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0043.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bod",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0031.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Brendan_Kinsella",
+"giay_phep": "Mozart's Piano Sonata in B-flat Major by Brendan Kinsella is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0063.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Carnal",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0029.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Czech_Natl_Symphony",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0043.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0071.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:FOURTEENO",
+"giay_phep": "Attribution-ShareAlike 4.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0029.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Fabian_Measures",
+"giay_phep": "Emotion Music by Fabian Measures is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0037.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0082.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Good_kit",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0108.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:JPMOUNIER",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0050.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0058.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jason",
+"giay_phep": "Audionautix: Acoustic by Jason Shaw is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0035.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:John_Harrison",
+"giay_phep": "License: CC BY-SA 1.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0045.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0072.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Josh_Woodward",
+"giay_phep": "Crawford Street by Josh Woodward is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0022.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0039.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLoad",
+"giay_phep": "License: CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0134.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Mau",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0024.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Museopen",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0179.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0098.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Quiet_Music_for_Tiny_Robots",
+"giay_phep": "CC BY 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0101.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Rolemusic",
+"giay_phep": "Pop Singles Compilation 2014 by Rolemusic is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0052.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Shelley_Katz",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0191.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Sim_Band",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0079.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0033.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Steven_Dunlop",
+"giay_phep": "License:CC BY-SA 2.5"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0205.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:The_Down_and_Outs",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0114.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Tricky_Diesel",
+"giay_phep": "Give Me a Beat by Tricky Diesel is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0118.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:US_Army_Blues",
+"giay_phep": "Live At Blues Alley by U.S. Army Blues is licensed under a Public Domain Mark 1.0 License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0046.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Weinberger",
+"giay_phep": "wcfsymphony In Concert by Jason Weinberger & wcfsymphony is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0157.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:mounier",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0008.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0001.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Aaron_Dunn",
+"giay_phep": "Muzio Clementi's Sonatina No. 1 in C Major by Aaron Dunn is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0021.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0003.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Airglow",
+"giay_phep": "Memory Bank by Airglow is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0011.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Arne_Huseby",
+"giay_phep": "Stormy Blues by Arne Huseby is licensed under a Attribution 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0048.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0040.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bellanger",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0064.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0045.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bod",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0030.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Brendan_Kinsella",
+"giay_phep": "Mozart's Piano Sonata in B-flat Major by Brendan Kinsella is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0030.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Czech_Natl_Symphony",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0032.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0070.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:FOURTEENO",
+"giay_phep": "Attribution-ShareAlike 4.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0031.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Fabian_Measures",
+"giay_phep": "Emotion Music by Fabian Measures is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0034.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0084.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Good_kit",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0056.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0061.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jason",
+"giay_phep": "Audionautix: Acoustic by Jason Shaw is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0037.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:John_Harrison",
+"giay_phep": "License: CC BY-SA 1.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0042.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0070.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Josh_Woodward",
+"giay_phep": "Crawford Street by Josh Woodward is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0015.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0023.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Museopen",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0172.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0100.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Quiet_Music_for_Tiny_Robots",
+"giay_phep": "CC BY 4.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0103.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Rolemusic",
+"giay_phep": "Pop Singles Compilation 2014 by Rolemusic is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0188.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Sim_Band",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0075.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0115.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Tricky_Diesel",
+"giay_phep": "Give Me a Beat by Tricky Diesel is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0123.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:US_Army_Blues",
+"giay_phep": "Live At Blues Alley by U.S. Army Blues is licensed under a Public Domain Mark 1.0 License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0045.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Weinberger",
+"giay_phep": "wcfsymphony In Concert by Jason Weinberger & wcfsymphony is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0156.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:mounier",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0003.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0000.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Aaron_Dunn",
+"giay_phep": "Muzio Clementi's Sonatina No. 1 in C Major by Aaron Dunn is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0011.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0001.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Airglow",
+"giay_phep": "Memory Bank by Airglow is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0053.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0041.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bellanger",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0014.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0046.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bod",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0029.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Brendan_Kinsella",
+"giay_phep": "Mozart's Piano Sonata in B-flat Major by Brendan Kinsella is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0027.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Czech_Natl_Symphony",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0034.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0072.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:FOURTEENO",
+"giay_phep": "Attribution-ShareAlike 4.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0033.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Fabian_Measures",
+"giay_phep": "Emotion Music by Fabian Measures is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0035.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0081.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Good_kit",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0052.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0059.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jason",
+"giay_phep": "Audionautix: Acoustic by Jason Shaw is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0036.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:John_Harrison",
+"giay_phep": "License: CC BY-SA 1.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0041.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0007.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0034.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Museopen",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0176.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0102.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Rolemusic",
+"giay_phep": "Pop Singles Compilation 2014 by Rolemusic is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0192.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Sim_Band",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0073.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0117.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Tricky_Diesel",
+"giay_phep": "Give Me a Beat by Tricky Diesel is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0124.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:US_Army_Blues",
+"giay_phep": "Live At Blues Alley by U.S. Army Blues is licensed under a Public Domain Mark 1.0 License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0044.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Weinberger",
+"giay_phep": "wcfsymphony In Concert by Jason Weinberger & wcfsymphony is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0159.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:mounier",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0005.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0004.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0002.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Airglow",
+"giay_phep": "Memory Bank by Airglow is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0051.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0057.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0044.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bod",
+"giay_phep": "Attribution 3.0 Unported (CC BY 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0028.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Czech_Natl_Symphony",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0038.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0032.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Fabian_Measures",
+"giay_phep": "Emotion Music by Fabian Measures is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0036.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0086.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Good_kit",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0051.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0060.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jason",
+"giay_phep": "Audionautix: Acoustic by Jason Shaw is licensed under a Attribution 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0046.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0057.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0026.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Museopen",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0175.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0190.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Sim_Band",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0080.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0120.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:US_Army_Blues",
+"giay_phep": "Live At Blues Alley by U.S. Army Blues is licensed under a Public Domain Mark 1.0 License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0155.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:mounier",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0000.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0016.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0005.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Airglow",
+"giay_phep": "Memory Bank by Airglow is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0052.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0005.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0040.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0041.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0085.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Good_kit",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0057.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0044.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0076.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0173.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0076.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0122.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:US_Army_Blues",
+"giay_phep": "Live At Blues Alley by U.S. Army Blues is licensed under a Public Domain Mark 1.0 License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0158.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:mounier",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0004.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0017.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0004.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Airglow",
+"giay_phep": "Memory Bank by Airglow is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0047.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0020.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0036.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0040.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0049.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0040.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0086.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0177.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0078.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0121.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:US_Army_Blues",
+"giay_phep": "Live At Blues Alley by U.S. Army Blues is licensed under a Public Domain Mark 1.0 License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0154.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:mounier",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0006.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0019.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0054.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0032.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0037.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0039.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0048.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0047.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jon_Sayles",
+"giay_phep": "License:Public Domain"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0056.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0178.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Outsider",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0082.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0002.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:AFTER_WORK",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0013.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0049.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0011.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0042.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0038.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Factory_Sounds",
+"giay_phep": "baby boys' summer by Factory Sounds is licensed under a Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma/music-fma-0055.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Jahzzar",
+"giay_phep": "Paris, Lisboa by Jahzzar is licensed under a Attribution-ShareAlike 3.0 International License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0032.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0072.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0008.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the 2005-2006 Season by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/jamendo/music-jamendo-0055.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:BS",
+"giay_phep": "Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0055.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0033.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0066.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "Classical Sampler by Kevin MacLeod is licensed under a Creative Commons Attribution License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0081.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Skidmore",
+"giay_phep": "Mussorgsky's Pictures at an Exhibition by Skidmore College Orchestra is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0009.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the November 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0018.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0039.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Daniel_Veesey",
+"giay_phep": "Beethoven's Sonata No. 1 In F Minor by Daniel Veesey is licensed under a Public Domain License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0096.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0003.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the November 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0012.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0055.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0007.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the December 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0009.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0003.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0006.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the November 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0053.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0084.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0015.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the November 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License."
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0051.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0025.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/fma-western-art/music-fma-wa-0014.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Advent_Chamber",
+"giay_phep": "Selections from the December 2006 Concert by Advent Chamber Orchestra is licensed under a Attribution-Share Alike 3.0 United States License"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0074.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0143.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0001.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0071.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0073.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+},
+{
+"path": "data/p1_raw/musan/musan/music/rfm/music-rfm-0011.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Kevin_MacLeod",
+"giay_phep": "CC BY 3.0"
+},
+{
+"path": "data/p1_raw/musan/musan/music/hd-classical/music-hd-0062.wav",
+"nhan": "nhac",
+"nhom": "nghe_si:Bernd_Krueger",
+"giay_phep": "License:CC BY-SA 3.0 DE"
+}
+]
+}

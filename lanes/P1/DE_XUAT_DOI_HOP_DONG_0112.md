@@ -111,6 +111,18 @@ Các hàng khác không nằm trong tài liệu này:
 - Không X nào giữ chặn thêm ≤ 2 %. Làm cảnh báo cũng quá cổng 5 %.
 - Vì vậy phương án A, nếu làm, phải dùng tỉ lệ thời lượng lời lớn (gần trung vị), không dùng một pha đơn lẻ.
 
+**Cập nhật 01/12 20:29: thử phương án A bằng X4 theo cửa sổ 2 s, lấy trung vị → TRƯỢT, kém X4 gộp** (nhật ký 2.116 / 2.118, `.tmp_v6/results/DO13_CUASO_0112.md`).
+- Nhãn từng cửa sổ = SNR tham chiếu, tách từ lời gốc. Chấm OOF trên v4 dev, BLAS 1 luồng.
+
+| cách đếm bắt rõ | X4 gộp: gộp · ngắt quãng | X4 cửa sổ: gộp · ngắt quãng |
+|---|---|---|
+| (i) nhãn dựng | 85,9 % · 18/56 | 79,8 % · 6/56 |
+| (iii) `bh` < 10 | 93,5 % · 14/26 | 87,2 % · 6/26 |
+| (iv) trung vị SNR theo cửa sổ < 10 | 88,5 % · 15/41 | 83,1 % · 6/41 |
+
+- Tệp thật dev: cả hai chặn 39/656. Chặn oan theo cách P1: gộp 2, cửa sổ 5.
+- ⇒ Đường đo trên XLS-R cho «ồn ngắt quãng» coi như hết. **Hàng 13 còn phương án C (hợp đồng, P0):** tách «ồn ngắt quãng» thành cảnh báo riêng, hoặc gộp với hàng 14.
+
 ### 2.3 Hàng 14 · Nền ≤ 10 % năng lượng
 
 **Hợp đồng:** nhạc, TV, loa, tiếng động ≤ 10 % năng lượng; vượt → 04 «nền che tiếng nói».
@@ -312,6 +324,19 @@ Các hàng khác không nằm trong tài liệu này:
 | **C** (giữ nguyên) | Giữ k1moi | Hàng trượt ở T1.x ca 20 % | – |
 
 **P1 đề xuất A.** Đây là cách đo nên P1 tự quyết được, nhưng phải chốt luật trước khi chấm.
+
+**Cập nhật 01/12 22:33: sửa bước hợp «năng lượng ∩ AST» của K1** (NHAT_KY_P1 2.114, 2.115, 2.119; mô phỏng, chưa cài).
+- **Nguyên nhân ô 20 %:** CTC đo đúng < 30 %, nên K1 sang bước hợp (`k1.py:427`). Sàn ồn tính theo phân vị 10 cả tệp, bị đuôi −70 dBFS của T1.x kéo xuống −70,3 dB. Vì vậy cả khoảng nghỉ dài và tiếng nền đều thành «lời».
+- **Sửa (`san65`):** trong bước hợp, sàn = phân vị 10 của các khung > −65 dBFS. Bản mô phỏng khớp K1 hiện tại trên 3 531 / 3 531 tệp.
+
+| | T1.x (i) nhãn dựng | T1.x (ii) cách P1 | tệp thật dev: chặn oan cách P1 |
+|---|---|---|---|
+| K1 hiện tại | 115/120, ô 20 % 83,3 % → **trượt** | 107/109 → đạt | 8/657 |
+| `san65` | 118/120, ô thấp nhất 95,8 % → **đạt** | 108/109, chặn oan 1/2 738 → đạt | 8/657 (không đổi tệp nào) |
+
+- `san60` cho quyết định giống hệt. `noi05` (bỏ AST, nối nghỉ ≤ 0,5 s) trượt: chặn oan tệp thật 11.
+- **Lạc quan:** T1.x đã mở. Muốn có số chính thức thì cần cài vào `k1.py`, chạy mã thật, chạy bài kiểm dòng 61, rồi chấm trên bộ T1.x dựng lại (chưa mở).
+- Phương án A ở trên chưa thử. `san65` không giải bài toán «% lời» trên ghi âm tự nhiên (bảng Brouhaha / whisper / Gemini ở trên), chỉ không làm nó xấu thêm.
 
 ## 3. Câu hỏi cho P0
 
