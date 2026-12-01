@@ -79,7 +79,7 @@ def load_z(i: str) -> np.ndarray:
 
 # 30/11: P5_E6_GIU_HO=<ho> (family trong engines.json, vd f5 / xtts / zipvoice / vits / kokoro / cosyvoice / spark_bicodec /
 # qwen3_codec12hz): moi tep co giong may cua ho do -> CHI CHAM (danh gia giu lai tung ho, khong dung cong cu de danh)
-GIU_HO = os.environ.get("P5_E6_GIU_HO", "")
+GIU_HO = set(filter(None, os.environ.get("P5_E6_GIU_HO", "").split(",")))   # 01/12: nhieu ho, vd kokoro,xtts
 
 
 def _ho_cua() -> dict:
@@ -91,7 +91,7 @@ HO = _ho_cua()
 
 
 def thuoc_ho(m: dict) -> bool:
-    return bool(GIU_HO) and any(HO.get(str(n).lower()) == GIU_HO for n in LB.engines_of(m))
+    return bool(GIU_HO) and any(HO.get(str(n).lower()) in GIU_HO for n in LB.engines_of(m))
 
 
 def items() -> dict:

@@ -3,32 +3,34 @@
 Thước: OOF natvi / naten 5 fold theo người nói, ngân sách `--f03 0.005 --freg 0.005 --fh 0.0025 --ftts 0.0025`, có luật đổi dòng ghép trùng vùng máy (đề xuất 24/11). Đây là báo cáo tiến độ, **chưa xin bật kênh**.
 
 ## 1. Tiến độ
-**Bản hiện tại: E6 sạch** — MLP khung trên đặc trưng **ghép hai lõi**:
-- Gustking lớp 4 và XLS-R-300M thuần lớp 12;
-- trừ trung bình tệp;
-- tăng trọng số khung thật đã bị sửa (×4).
+**Bản hiện tại: bản lai sạch.** Đã lọc hết rò đã biết (mục 2).
+- **Kênh khung `giong_may`** = trung bình hai mô hình:
+  - **E6 sạch:** MLP trên đặc trưng ghép hai lõi đóng băng (Gustking lớp 4 + XLS-R-300M thuần lớp 12), trừ trung bình tệp, tăng trọng số khung thật đã bị sửa ×4;
+  - **E7 sạch:** Gustking tinh chỉnh 5 lớp đầu, có tăng cường âm học.
+- **Đầu cả tệp `tts_file`:** chỉ lấy từ E6 sạch, vì E6 bắt cả tệp công cụ lạ tốt hơn.
 
-Đã lọc hết rò đã biết (mục 2). Khoảng tin cậy 95 % là bootstrap theo người: 123 người natvi, 1 000 lần.
+Khoảng tin cậy 95 % là bootstrap theo người: 123 người natvi, 1 000 lần.
 
-| Chỉ tiêu | Đích | 30/11 | **01/12 (E6 sạch)** |
+| Chỉ tiêu | Đích | 30/11 | **01/12 (bản lai sạch)** |
 |---|---|---|---|
-| 8a F1 một đoạn, natvi | ≥ 0,86 | 0,729 | **0,814** [0,54–0,94] (P 0,77 · R 0,87) |
-| 8b cả tệp, natvi | ≥ 0,90 | 0,857 (6 / 7) | **1,0** (7 / 7)¹ |
-| Req 6 ghép thật bị gọi máy, vi / en | ≤ 5 % | 0,7 % / 1,7 % | **0,9 % / 1,4 %** ✅ |
-| Công cụ chưa thấy, bắt đoạn vi / en | tụt ≤ 10 điểm | 0,20 / 0,40 | **0,41 / 0,49** (đã học: 0,79 / 0,56) |
-| Công cụ chưa thấy, bắt cả tệp vi / en | | | 0,73 / 0,93 |
+| 8a F1 một đoạn, natvi | ≥ 0,86 | 0,729 | **0,746** (P 0,67 · R 0,84)¹ |
+| 8b cả tệp, natvi | ≥ 0,90 | 0,857 (6 / 7) | **1,0** (7 / 7) |
+| Req 6 ghép thật bị gọi máy, vi / en | ≤ 5 % | 0,7 % / 1,7 % | **1,0 % / 2,2 %** ✅ |
+| Công cụ chưa thấy (VieNeu, StyleTTS2), bắt đoạn vi / en | tụt ≤ 10 điểm | 0,20 / 0,40 | **0,39 / 0,68** (đã học: 0,92 / 0,87) |
+| Kokoro (giấu khi học), bắt đoạn en | | | 0,69 |
 
-¹ Khoảng tin cậy của 8b không có nghĩa: 7 / 7 tệp đều đúng thì mọi mẫu lấy lại cũng đều 1,0.
+¹ E6 sạch một mình đạt 8a 0,814 [0,54–0,94]; ghép E6 + E7 sạch đạt 0,752 [0,50–0,89]. Chênh giữa các bản **nằm trong nhiễu** (ví dụ −0,06 [−0,19; +0,05]), vì natvi chỉ có 31 đoạn máy.
 
-- Các ô giọng máy trên natvi khi bật kênh: `may_thay`, `may_chen`, `may_ca_file` đều đạt 100 %.
-- So với bản 30/11, cùng thước và cùng mẫu lấy lại: chênh 8a **không phân biệt được** (+0,02 [−0,09; +0,13]). natvi chỉ có 31 đoạn máy, nên chênh dưới khoảng 0,1 là nhiễu.
+**Vì sao chọn bản lai thay cho E6 sạch một mình** (chọn trên các bộ của P5, không theo natvi):
+- Bắt đoạn máy tốt hơn hẳn: công cụ đã học vi / en 0,79 / 0,56 → 0,92 / 0,87; chưa thấy en 0,49 → 0,68; Kokoro 0,50 → 0,69.
+- Báo nhầm trên tệp thật che giấu vụng gần như hết: vi 28 % → 0,7 %, en 17 % → 1,3 %.
+- Đổi lại, báo nhầm trên ghép thật tăng nhẹ: vi 1,5 → 2,4 %, en 2,2 → 3,3 % (đo trên bộ P5), vẫn dưới đích 5 %.
 
 **Cái giúp nhiều nhất:**
 - dữ liệu Qwen3-TTS (họ codec);
-- ghép hai lõi;
-- tăng trọng số khung thật đã bị sửa.
-
-Ghép thêm E7 tinh chỉnh (lõi Gustking hoặc XLS-R) không giúp thêm.
+- ghép hai lõi cho E6;
+- tăng trọng số khung thật đã bị sửa;
+- E7 tăng cường âm học (giảm báo nhầm trên tệp che giấu).
 
 ## 2. Rò dữ liệu — đã kiểm và đã lọc
 1. **Fold v4 (đã sửa).**
@@ -47,20 +49,34 @@ Ghép thêm E7 tinh chỉnh (lõi Gustking hoặc XLS-R) không giúp thêm.
 ## 3. Vấn đề đang có
 1. **natvi quá nhỏ để kết luận đạt / trượt:** khoảng tin cậy của 8a rộng khoảng ±0,2, còn 8b chỉ có 7 tệp và naten không có giọng máy. Cần bộ chấm lớn hơn; P5 sẽ đề xuất riêng.
 2. **Chưa đủ điều kiện ghép (§3.3):**
-   - vi `doi_giong_ai` khi bật kênh 0,81 → 0,72: đầu cả tệp gọi tệp đổi giọng AI là máy cả tệp;
-   - Req 4 khi bật cao hơn khi tắt: vi 7,0 → 7,6 %, en 3,8 → 4,4 %;
-   - báo nhầm trên tệp thật che giấu vụng (vi) 28 %, trên 150 tệp.
-3. **Công cụ chưa thấy vẫn tụt nhiều:** khi giấu từng họ, trung bình tụt vi 13, en 19 điểm (đích ≤ 10). Cần công cụ giữ kín sạch, P5 đề xuất Zonos.
+   - vi `doi_giong_ai` khi bật kênh 0,81 → 0,71: đầu cả tệp gọi tệp đổi giọng AI là máy cả tệp;
+   - Req 4 khi bật cao hơn khi tắt: vi 7,0 → 7,6 %, en 3,8 → 4,4 %.
+3. **Công cụ chưa thấy vẫn tụt nhiều** (đích ≤ 10 điểm). Phép giấu từng họ trên E6 sạch:
 
-## 4. Đang chạy
-- E7 sạch (tinh chỉnh Gustking, cùng cách chia sạch), sau đó ghép với E6 sạch.
-- E7 lưu trọng số khi học lại xong; nếu ghép với E6 sạch mà tốt hơn thì bổ sung vào cùng repo trọng số.
+   | Họ giấu | Tụt (vi) | Tụt (en) |
+   |---|---|---|
+   | XTTS | 41 | 15 |
+   | CosyVoice | 24 | — |
+   | F5 | 3 | 11 |
+
+   - Giọng máy trong natvi là viXTTS, nên 8a natvi dựa nhiều vào việc đã học họ XTTS.
+   - Cần công cụ giữ kín sạch; P5 đề xuất Zonos.
+
+## 4. Tiếp theo
+- Sửa ô đổi giọng AI bị gọi máy cả tệp: học thêm tệp đổi giọng AI làm mẫu âm cho đầu cả tệp; đo trên bộ của P5.
+- Giấu nốt các họ còn lại trên bản sạch, để có thước chọn đầy đủ.
 
 ## 5. Trọng số
-**https://huggingface.co/helloimgay/voiceaudit-p5** — E6 sạch, 5 fold.
-- Kèm `infer.py`: chạy thẳng từ âm thanh 16 kHz, ra điểm giọng máy mỗi khung 20 ms. Đã kiểm khớp OOF, lệch tối đa 0,0002.
-- Ngưỡng độc lập ở mức báo nhầm 0,25 % trên tệp thật: vi 0,62 / en 0,58. Trong `ghep_thu`, ngưỡng đặt theo fold.
+**https://huggingface.co/helloimgay/voiceaudit-p5** — bản lai sạch: E6 sạch 5 × 2 MB, E7 sạch 5 × 150 MB.
+- Kèm `infer.py`: chạy thẳng từ âm thanh 16 kHz, ra điểm giọng máy mỗi khung 20 ms và điểm cả tệp.
+  - `--ban e6` để chỉ dùng E6 sạch (nhẹ).
+  - Đã kiểm khớp OOF: lệch tối đa 0,001.
+- Ngưỡng độc lập ở mức báo nhầm 0,25 % trên tệp thật:
+  - điểm khung: vi 0,61 / en 0,57;
+  - điểm cả tệp: vi 0,36 / en 0,37.
+
+  Trong `ghep_thu`, ngưỡng đặt theo fold.
 - Chỉ dùng nghiên cứu, không thương mại: dữ liệu học có giọng sinh từ mô hình CC BY-NC.
 - Trọng số không đưa vào git: kho công khai, và `.gitignore` loại sẵn `*.pt`.
 
-Mã: `experts/P5/e6_l4/train.py`, `run_sach.sh`, `phan_tich/bootstrap_8a.py`, `phan_tich/trung_nguoi.py`, `kaggle_ma/e7_run.py`.
+Mã: `experts/P5/e6_l4/train.py`, `run_sach.sh`, `run_lofo_sach.sh`, `infer.py`, `phan_tich/bootstrap_8a.py`, `phan_tich/trung_nguoi.py`, `kaggle_ma/e7_run.py`.
