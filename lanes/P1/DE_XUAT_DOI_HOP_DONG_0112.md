@@ -336,6 +336,7 @@ Các hàng khác không nằm trong tài liệu này:
 
 - `san60` cho quyết định giống hệt. `noi05` (bỏ AST, nối nghỉ ≤ 0,5 s) trượt: chặn oan tệp thật 11.
 - **Lạc quan:** T1.x đã mở. Muốn có số chính thức thì cần cài vào `k1.py`, chạy mã thật, chạy bài kiểm dòng 61, rồi chấm trên bộ T1.x dựng lại (chưa mở).
+- **03/12: đã cài vào `k1.py`** (Huấn duyệt giữ). Mã thật khớp mô phỏng; tệp thật dev không đổi; e2e Req 9 giữ 14 ca. **2 ca chặn oan mới** trên natvi (tệp khoảng 3,6 s, K1 đếm 1,9 s, M1 / M2 đo ≥ 2,2 s). Chi tiết ở `BAO_CAO_0112.md` §6.2.
 - Phương án A ở trên chưa thử. `san65` không giải bài toán «% lời» trên ghi âm tự nhiên (bảng Brouhaha / whisper / Gemini ở trên), chỉ không làm nó xấu thêm.
 
 ## 3. Câu hỏi cho P0

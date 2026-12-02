@@ -2,7 +2,7 @@
 
 **Người viết:** Claude soạn cho Huấn (P1), theo lệnh 30/11 23:25: «toàn quyền full test đến 5 giờ sáng».
 **Ai đọc:** Huấn trước; nhóm trưởng / P0 nếu Huấn chuyển.
-**Nhánh:** `lane/p1-bao-cao-2611`. Bản sáng: commit `e19a6db` (đã push). Mã chiều: commit `9b2ec19`. §6 và mã tối 01/12: commit kế tiếp. Cả hai push tối 01/12 theo lệnh Huấn.
+**Nhánh:** `lane/p1-bao-cao-2611`. Bản sáng: commit `e19a6db` (đã push). Mã chiều: commit `9b2ec19`. §6 và mã tối 01/12: commit `65ab86f`. Cả hai push tối 01/12 theo lệnh Huấn. Cài K1 `san65` (hàng 15) và cập nhật §6.2: commit sáng 03/12.
 **Chi tiết từng bước:** `lanes/P1/NHAT_KY/NHAT_KY_P1.md`, mục 2.69–2.95. Mọi luật chọn đều ghi **trước** khi chạy.
 
 ---
@@ -124,7 +124,7 @@
 9. **Hàng 13:** dựng bộ test ồn mới, và thử đặc trưng theo cửa sổ cho ca ồn ngắt quãng.
 10. **Commit** bản sửa `vaudit/k1.py` (lời khai hàng 23 / 24)?
 
-## 6. Cập nhật chiều tối 01/12 (Huấn chốt hàng 20; chi tiết NHAT_KY_P1 2.100–2.119)
+## 6. Cập nhật chiều tối 01/12 (Huấn chốt hàng 20; chi tiết NHAT_KY_P1 2.100–2.121)
 
 ### 6.1 Hàng 20 · Nói chồng: **TRƯỢT** (Huấn chốt: ghi trượt, chú thích rõ ca cùng giới)
 
@@ -152,18 +152,27 @@
   - tách nguồn MossFormer2: cảnh báo oan 41/54.
 - **Không cài gì, không mở `p1_noichong_v3`.** Số trên là dev (đã dùng để chọn), chưa có số trên bộ test chưa mở.
 
-### 6.2 Các hàng chưa đạt cổng HĐ (tính đến tối 01/12)
+### 6.2 Các hàng chưa đạt cổng HĐ (cập nhật sáng 03/12)
 
-**Đạt 16/24:** 1–11, 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.
+**Đạt 17/24:** 1–11, 15 (đã cài `san65`, số dev lạc quan, xem dưới), 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.
 
-**Chưa đạt 8/24:**
+**Hàng 15 · Lượng tiếng nói: ĐẠT trên dev, đã cài `san65`** (Huấn duyệt giữ 03/12; NHAT_KY_P1 2.114–2.121).
+- **Sửa:** trong bước gộp «năng lượng ∩ AST» của K1, sàn ồn tính trên các khung > −65 dBFS (`k1.union_mask`). Đuôi lặng −70 dBFS không còn kéo sàn xuống, nên khoảng nghỉ dài và tiếng nền không bị đếm là lời.
+- **T1.x (đã mở, nên số lạc quan):** nhãn dựng từ 115/120 (ô 20 % 83,3 %) lên **118/120** (ô thấp nhất 95,8 %), chặn oan 0/2 736. Cách P1 (theo M1) từ 107/109 lên 108/109. Mã thật khớp mô phỏng 2 856/2 856. Mọi hàng khác không đổi.
+- **Tệp thật dev (675 tệp):** không đổi tệp nào; chặn oan cách P1 vẫn 8/657.
+- **e2e natvi / naten:** Req 9 14 → 14 ca (tỉ lệ 1,862 → 1,867 % vì mẫu số giảm 2); Req 12 = Req 14 = 100 %.
+- **Ô tụt: 2 ca chặn oan mới trên natvi**, `doi_giong_ai_0065` và `_0204`.
+  - Tệp dài khoảng 3,6–3,9 s, K1 đếm 1,9 s lời; M1 đo 2,2–2,5 s, M2 đo 2,6–3,0 s. Trước đó cả hai ra 02 đúng.
+  - Chặn «quá ít» natvi tầng gốc 8/529 = 1,5 %, dưới 2 %.
+- **Chưa có số chính thức:** cần dựng lại các ca T1.x hàng 15 thành bộ chưa mở.
+
+**Chưa đạt 7/24:**
 
 | hàng | lý do chính | đang làm |
 |---|---|---|
 | 12 Mất tín hiệu | khoảng mất ngắn sau Opus 24k gần như không đo được (0,12 s: 1/26) | chờ P0 (định nghĩa đo trên tệp giao) |
 | 13 SNR | ồn ngắt quãng: X4 bắt 15/41, X4 theo cửa sổ còn kém hơn (6/41); «một pha ồn» chặn thêm 9–26 % tệp thật | hết đường đo trên XLS-R (2.118); còn phương án hợp đồng, chờ P0 |
 | 14 Nền ≤ 10 % | chưa có bộ đo ship được | chờ P0 (gộp với hàng 13?) |
-| 15 Lượng tiếng nói | ô 20 % của T1.x 20/24 (nhãn dựng); bước gộp «năng lượng ∩ AST» đếm cả khoảng nghỉ dài là lời | **mô phỏng `san65` qua cổng dev** (2.119): T1.x 118/120, ô thấp nhất 95,8 %, chặn oan tệp thật không đổi (8/657). Số lạc quan (T1.x đã mở); **chưa cài** `k1.py`, chưa có bộ test mới |
 | 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | chờ P0 (kiểm ở khâu thu thập) |
 | 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | chờ Huấn tự ghi âm (`KE_HOACH_0112.md`) |
 | 19 Số người nói | ca 4 / 6 người và ca 1 người bị cảnh báo oan (giới hạn thông tin của tệp ngắn) | chờ P0 |

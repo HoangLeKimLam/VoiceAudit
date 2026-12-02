@@ -247,6 +247,16 @@ def asr_speech_mask(y, win=0.03):
 
 
 AST_SPEECH_WIN, AST_SPEECH_THR = 2.0, 0.3      # chon tren dev, Huan duyet 23/11 truoc khi mo test (NHAT_KY_P1 2.14)
+UNION_FLOOR_DBFS = -65.0                       # san65 (NHAT_KY_P1 2.115 / 2.119, Huan duyet cai 02/12)
+
+
+def union_mask(db):
+    """Mat na nang luong cho buoc hop 'qua it tieng noi': san = phan vi 10 cua khung > -65 dBFS (duoi 10 % khung: nhu speech_mask).
+    Sua 02/12: duoi lang -70 dBFS keo san cua speech_mask xuong, khoang nghi dai va nen thanh 'loi' (T1.x o 20 %, NHAT_KY_P1 2.114)."""
+    ok = db > UNION_FLOOR_DBFS
+    if ok.mean() < 0.1:
+        return speech_mask(db)[0]
+    return (db > np.percentile(db[ok], 10) + 10) & (db > -60)
 
 
 def ast_speech_frames(y, n, win=0.03):
@@ -426,9 +436,9 @@ def analyse_channel(y, dur, extended=False, events=False, clip=None, lossy=False
     # Ban nhe (test, asr_speech_mask bi thay) khong nap AST.
     if (sp_s < 2 or sp_s < 0.3 * dur) and getattr(asr_speech_mask, "__name__", "") == "asr_speech_mask":
         try:
-            u = sp_a[:k] | (sp_e[:k] & (ast_speech_frames(y, k) > AST_SPEECH_THR))
+            u = sp_a[:k] | (union_mask(db)[:k] & (ast_speech_frames(y, k) > AST_SPEECH_THR))
             sp_s = max(sp_s, float(u.sum() * 0.03))
-            m["tieng_noi_do"] = "ctc ∪ (năng lượng ∩ AST > 0,3)"
+            m["tieng_noi_do"] = "ctc ∪ (năng lượng sàn > −65 dBFS ∩ AST > 0,3)"
         except Exception as ex:             # noqa: BLE001  AST hong / thieu: giu so do ctc (van chan), ghi loi
             m["tieng_noi_ast_loi"] = f"{type(ex).__name__}: {str(ex)[:120]}"
     m["tieng_noi_s"] = round(sp_s, 1)
