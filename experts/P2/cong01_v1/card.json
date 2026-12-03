@@ -1,0 +1,143 @@
+{
+ "ten": "cong01_v1",
+ "lane": "P2",
+ "ngay": "2026-12-02",
+ "trang_thai": "THU NGHIEM — so OOF GPU fp32, chua phai so nop (int8 CPU do P0 chay khi ghep)",
+ "dau": {
+  "cong01": "xac suat ca tep «co dau vet sua» (02 / 03) so voi tep that (01)"
+ },
+ "cho_cam": "K7 (P0): luat tam cau 8 — p < nguong[lang][fold] va nhan 02 / 03 -> 01, bo dong; 04 giu nguyen",
+ "dau_vao": "diem khung 6 kenh (ghep, xoa, den, voi, spl, ttsr) + 3 dau ca tep (nen, giong, ttsf) cua san pham v9F; khong doc wav",
+ "dac_trung": "moi kenh: logit max, logit trung binh 0,25 s cao nhat, logit trung vi, ti le khung > 0,5; log do dai; logit 3 dau (28 chieu); nhieu kenh am thanh -> max",
+ "mo_hinh": "Linear(28, 64) -> GELU -> Dropout 0,2 -> Linear(64, 1); AdamW lr 1e-3 wd 1e-2, 30 vong, lo 256, BCE co trong so 1/sqrt(so tep o (nguon, ngon ngu, lop))",
+ "ngon_ngu": [
+  "vi",
+  "en"
+ ],
+ "du_lieu_hoc": {
+  "tu_nhien": "natvi / naten goc 8684 tep (sua 7237), khong K1 04",
+  "ngoai_doi": "scrapevi / scrapeen / p2x_caovi / p2x_caovisua 2603 tep (sua 1934); bo {'giu_rieng': 758, 'k1_04': 20}",
+  "nhom_giu_rieng": "khong hoc, khong danh gia (tap do chung P0)"
+ },
+ "fold": "tu nhien: Ctx9.fold (nguoi noi); ngoai doi: crc32(nhom kenh) % 5; mo hinh fold k hoc fold != k cua ca hai quan the",
+ "seed": [
+  0,
+  1,
+  2
+ ],
+ "oof": {
+  "tep": "oof_cong01.pkl",
+  "n": 9010,
+  "k1_04_chi_du_doan": 326,
+  "cot": [
+   "cong01"
+  ]
+ },
+ "nguong": {
+  "vi": {
+   "0": 0.7229810651053136,
+   "1": 0.8996481730496031,
+   "2": 0.9089564520780647,
+   "3": 0.8992363379928436,
+   "4": 0.8988445950286187,
+   "tat_ca": 0.896645966850525
+  },
+  "en": {
+   "0": 0.5662914701404017,
+   "1": 0.6454812402973675,
+   "2": 0.6374969842535546,
+   "3": 0.5840632993264091,
+   "4": 0.5847237387672748,
+   "tat_ca": 0.5976516139837892
+  }
+ },
+ "so_do": {
+  "auc_tu_nhien": {
+   "vi": 0.8476,
+   "en": 0.9355
+  },
+  "auc_ngoai_doi": {
+   "vi": 0.8609,
+   "en": 0.9088
+  },
+  "tep_that_bi_bao_tu_nhien": {
+   "vi": 0.1857,
+   "en": 0.1027
+  },
+  "tep_that_bi_bao_ngoai_doi": {
+   "vi": 0.0391,
+   "en": 0.2038
+  },
+  "nguong_khong_fold": {
+   "tep_that_bi_bao_tu_nhien": {
+    "vi": 0.0473,
+    "en": 0.0995
+   },
+   "tep_that_bi_bao_ngoai_doi": {
+    "vi": 0.0312,
+    "en": 0.172
+   },
+   "ghi_chu": "moi tep da duoc 4 / 5 mo hinh hoc -> ti le lac quan; san pham nen luon dua fold"
+  },
+  "he_thong_tu_nhien": {
+   "ns3": {
+    "vi": {
+     "khong_cong": {
+      "req2": 0.448,
+      "req4": 0.0485
+     },
+     "co_cong": {
+      "req2": 0.399,
+      "req4": 0.0425
+     }
+    },
+    "en": {
+     "khong_cong": {
+      "req2": 0.5995,
+      "req4": 0.0321
+     },
+     "co_cong": {
+      "req2": 0.5932,
+      "req4": 0.0273
+     }
+    }
+   },
+   "F": {
+    "vi": {
+     "khong_cong": {
+      "req2": 0.5614,
+      "req4": 0.0959
+     },
+     "co_cong": {
+      "req2": 0.4857,
+      "req4": 0.0728
+     }
+    },
+    "en": {
+     "khong_cong": {
+      "req2": 0.7117,
+      "req4": 0.0706
+     },
+     "co_cong": {
+      "req2": 0.6921,
+      "req4": 0.0401
+     }
+    }
+   }
+  }
+ },
+ "rtf": {
+  "giay_moi_tep_300s": 0.0014,
+  "rtf_300s": 4.59e-06
+ },
+ "bo_nho_trong_so_byte": 178030,
+ "phan_cung_hoc": "GPU fp32 (torch CUDA)",
+ "phan_cung_cham": "CPU, numpy (scipy tuy chon), khong mang",
+ "han_che": [
+  "chua dat AUC 0,98",
+  "vi tu nhien: cong bao 18.6 % tep that — tep that VSS (deu o fold 0) bi bao 39,5 %, nguon vi khac 6,0 %",
+  "ngoai doi: cong bao 20.4 % tep that en (157 tep), 3.9 % vi — nguong chi dat tren tep that tu nhien",
+  "nguong chi tu tep that tu nhien (cau hoi P0: co gop tep that ngoai doi?)",
+  "fold=None (khong dinh tuyen): ti le bao chi xap xi, xem so_do.nguong_khong_fold"
+ ]
+}

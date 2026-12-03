@@ -1,13 +1,13 @@
-# P2 — Tóm tắt tiến độ (cập nhật 29/11/2026)
+# P2 — Tóm tắt tiến độ (cập nhật 02/12/2026)
 
-Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`.
+Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`, `BAO_CAO_3011.md`.
 
 ## Tóm tắt
 
 - **Đã có:** bộ âm cứng v1 (82 tệp), kho phân vị tệp thật ngoài đời v1 (2 260 tệp, đủ mọi hàng «01 phủ những gì»), bộ lành tính ghép cặp (1 860 tệp, 31 điều kiện), bộ ghi âm thật tiếng Việt mới `p2x_caovi` (273 tệp, 37 nhóm kênh mới). Mọi bộ đều qua `kiem_bo --moi` và `lockbox check`.
 - **Ghi âm thật tiếng Việt:** từ 8 lên **45 nhóm kênh** (đích ≥ 30). Đã tải hết các kênh đã chọn.
 - **Hiểu được vu oan tới đâu:** vu oan trên ghi âm thật chủ yếu thuộc về chính bản ghi gốc, không do biến đổi lành tính. Nó tập trung ở các nguồn mô hình chưa thấy (VSS trong natvi, ghi âm cào). Bốn cách xử lý sau khi các kênh đã chấm điểm đều đổi vu oan lấy phát hiện với tỷ giá xấu. Hai cách có lợi là cho mô hình học thêm tệp thật ngoài đời, và đặt ngưỡng kênh đoạn có tính cả tệp thật ngoài đời.
-- **Chưa đạt:** Req 4 ≤ 3 % và vu oan ngoài đời ≤ 8 % mỗi cơ chế. Cổng 01 chưa nộp, AUC thăm dò 0,78 / 0,89 so với đích 0,98.
+- **Chưa đạt:** Req 4 ≤ 3 % và vu oan ngoài đời ≤ 8 % mỗi cơ chế. Cổng 01 bản 1 (02/12) đạt AUC 0,85 / 0,94, đích 0,98; đã đóng gói `experts/P2/cong01_v1/`, chưa nộp (chờ P0 trả lời ba câu).
 - **Chưa có gói nào được P0 ghép vào sản phẩm.** Ba đề xuất đang chờ P0 trả lời.
 
 ## 1. So với đích của P2
@@ -16,10 +16,12 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 |---|---|---|
 | Req 4 ≤ 3 % trên natvi / naten (ngân sách 3 %) | vi 7,0 % · en 3,8 % (baseline tái tạo khớp tài liệu); bỏ nguồn VSS thì vi 4,9 % | chưa đạt |
 | Vu oan ghi âm thật ngoài đời, mỗi cơ chế ≤ 8 % | bộ cào cũ 13,2 % (GPU fp32); 45 nhóm tiếng Việt gộp 9,1 % (khoảng 95 %: 5,4–13,0) | chưa đạt |
-| Cổng 01: AUC ≥ 0,98, ≤ 10 % tệp thật bị báo, Req 2 tụt ≤ 5 điểm | thăm dò tốt nhất AUC 0,784 (vi) / 0,889 (en); tệp thật bị báo vi 20 %; Req 2 vi tụt 7,5 điểm | chưa đạt, chưa nộp |
+| Cổng 01: AUC ≥ 0,98, ≤ 10 % tệp thật bị báo, Req 2 tụt ≤ 5 điểm | bản 1 (02/12, biến thể C): AUC 0,848 (vi) / 0,936 (en) trên tập tự nhiên, 0,861 / 0,909 ngoài đời; tệp thật tự nhiên bị báo vi 18,6 % (fold VSS) / en 10,3 %; ở cùng vu oan, en bắt nhiều hơn không cổng, vi tự nhiên kém khoảng 4 điểm | chưa đạt AUC; đã đóng gói `experts/P2/cong01_v1/` (02/12) |
 | Kho phân vị tệp thật thay kho VIVOS, mỗi hàng ≥ 10 tệp, ≥ 5 người nói | `experts/P2/kho_that_v1/`: mọi hàng đạt ở cả hai ngôn ngữ | đạt về số lượng; chưa gắn vào sản phẩm (cần chấm lại bằng int8) |
 | Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v1/`: 82 tệp, 23 nhóm kênh (P3 75, P4 8, P5 0) | đã dựng; chưa gửi âm thanh |
 | Ghi âm thật tiếng Việt ≥ 30 nhóm kênh | 45 nhóm (8 trong `scrapevi` + 37 trong `p2x_caovi`) | đạt |
+
+Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật ngoài đời (cào cũ và 37 nhóm mới, đo 30/11): `lanes/P2/tham_do/KET_QUA_CONSTRAINT.md`. Không chỉ tiêu nào đạt chắc trên tiếng Việt; trên 37 nhóm mới vu oan 5,5 % (3,4–8,9), bắt tệp sửa 52,6 %.
 
 ## 2. Các đợt đã làm
 
@@ -59,15 +61,54 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 | Gộp | 45 | 9,1 % (5,4–13,0) | 13,8 % |
 
   Mọi ca vu oan trên bộ mới đều bị gán 02, từ các đầu khử ồn và đổi giọng; không ca nào bị gán 03. Hai khoảng tin cậy chồng nhau, nên chưa kết luận được là kênh mới ít bị vu oan hơn.
+- **Kiểm lại «học thêm tệp thật» trên 37 nhóm mới** (`lanes/P2/dau_ca_tep/KET_QUA_NHOM_MOI.md`): bản sao đầu đổi giọng học thêm tệp thật cào cũ vu oan 0 / 273 tệp của nhóm chưa thấy, so với 12 / 273 khi không thêm, ở cùng mức bắt trên tập tự nhiên. Phần vu oan còn lại trên bộ mới đều do đầu khử ồn.
+
+### 30/11 — Bản sửa 02 / 03 trên nhóm kênh mới (`BAO_CAO_3011.md`)
+- **Bộ `p2x_caovisua`:** 966 bản sửa (7 loại × 138) từ 37 nhóm mới. Công cụ 02 do P2 dựng lại (gói P2 thiếu `v6/tools/backends.py`); bộ đối chứng `p2x_doichung02` cho thấy điểm trùng bản của nhóm (tương quan 1,00 trên 227 cặp).
+- **Mức bắt trên nhóm mới gần bằng nhóm cũ** (51,8 % so với 55,4 %, trung bình đều 7 loại), trừ đầu đổi giọng cả tệp kém rõ (47,8 % so với 62,2 %).
+- **«Học thêm tệp thật» chỉ chỉnh mức, không tách giỏi hơn**, nay khẳng định trên nhóm chưa thấy: vu oan 4,4 → 0 % nhưng bắt đổi giọng 57,8 → 44,4 %; AUC giữ khoảng 0,92; ở cùng mức vu oan, các biến thể bắt như nhau.
+- **Hai đầu cả tệp học cặp đối chứng + vector ba tầng: tách tốt hơn một ít** (`lanes/P2/dau_ca_tep/KET_QUA_CAP.md`). Rõ nhất ở đầu khử ồn tiếng Anh (+21 điểm mức bắt ở vu oan 3 %, trên bản sửa của nhóm); ở tiếng Việt chỉ thấy trên bản sửa do P2 sinh. Mô phỏng hệ thống trên 37 nhóm mới: thêm 1–5 điểm Req 2 ở cùng mức vu oan. Phần giảm vu oan (5,5 % → khoảng 1–2 %) đến từ việc đặt ngưỡng trên cả tệp thật ngoài đời, không phải từ cách học, và nó làm mức bắt trên tập tự nhiên giảm. Báo P0 / P3: `lanes/DE_XUAT/3011_P2_cap-doi-chung-cho-dau-ca-tep.md`.
+
+### 02/12 — Làm theo trả lời của P0, ngưỡng gộp / max cho 6 kênh (`BAO_CAO_0212.md`)
+- **P0 đã trả lời cả 21 câu (01/12, thư ngoài git).** Đã làm:
+  - sửa nhãn 424 bản ghi khử ồn một đoạn về 02 (câu 7);
+  - giữ riêng 12 nhóm kênh tiếng Anh làm tập đo chung (câu 3; danh sách `lanes/P2/nguong_gop/GIU_RIENG.md`);
+  - đặt `v6/tools/backends.py` vào kho (câu 5);
+  - so int8 / fp32 theo cặp (câu 6);
+  - sửa hai thư gửi P3 / P1 (câu 21).
+- **Ngưỡng có tính ghi âm ngoài đời** (`lanes/P2/nguong_gop/KET_QUA_NGUONG_GOP.md`). Công cụ giải mã lại tái tạo đúng nhãn e2e ở 3 380 / 3 381 tệp. Ở điểm F, cách «max» (max của ngưỡng tự nhiên và ngưỡng ngoài đời) hạ vu oan ngoài đời so với sản phẩm hiện tại:
+  - vi cũ: 12,8 → 7,2 %;
+  - vi mới: 4,8 → 2,4 %;
+  - en: 16,6 → 10,2 %.
+
+  Req 2 giảm 4–8 điểm, chủ yếu ở đổi giọng cả tệp. Cách «gộp» theo đúng chữ câu 2 hạ ngưỡng ghép / xoá tiếng Việt, nên vu oan natvi không giảm; P2 đề nghị P0 chọn «max».
+- **int8 so với fp32:** khoảng 7 % tệp đổi nhãn (chủ yếu 01 ↔ 04), Req 4 lệch ≤ 1 điểm.
+- **Phát hiện:** 12 nhóm tiếng Anh vừa giữ riêng có trong các gói đã giao: âm cứng v1 17 tệp, kho phân vị v1 484, `p2xlanhen` 372. Các bản v2 sẽ bỏ.
+- **Cổng 01 bản 1** (đợt 2, chỉ GPU; `lanes/P2/cong01/`, `BAO_CAO_0212.md` mục 7). Cổng học thêm ghi âm ngoài đời. AUC tăng: tự nhiên 0,78 → 0,85 (vi), 0,90 → 0,94 (en); ngoài đời 0,80 → 0,86 (vi), 0,86 → 0,91 (en). Quét ngân sách cho thấy, ở cùng mức vu oan:
+  - cổng giúp tập tự nhiên tiếng Anh;
+  - cổng giúp ghi âm ngoài đời tiếng Việt khi cần vu oan rất thấp;
+  - cổng làm tập tự nhiên tiếng Việt kém khoảng 4 điểm, do fold VSS;
+  - cổng gần như không đổi ghi âm ngoài đời tiếng Anh.
+- **Gói `experts/P2/cong01_v1/`** (đợt 3, chỉ GPU; `BAO_CAO_0212.md` mục 8). Gói gồm `score.py` chạy numpy, `signs.py`, trọng số 5 fold × 3 hạt giống, OOF H3 đủ 9 010 id goc, thẻ và test 14/14. Tách tệp thật bị cổng báo theo nguồn: VSS (fold 0) bị báo 39,5 %, các nguồn vi khác 6,0 %. Vì vậy tỉ lệ 18,6 % đến từ một nguồn mô hình chưa từng thấy, không phải lỗi luật cổng.
 
 ## 3. Đang chờ nhóm trưởng (P0)
 
+**P0 đã trả lời toàn bộ 21 câu ngày 01/12** (thư `P2_tra_loi_3011.md`, ngoài git; việc đã làm theo: `BAO_CAO_0212.md` mục 1). Còn chờ P0:
+- chốt luật ngưỡng ngoài đời («max» hay «gộp»);
+- bản `kiem_bo` đã sửa theo luật mới;
+- `rules.py` (nếu còn);
+- kết luận nghe mù VSS (chờ phiếu của Nhật).
+
+Bảng dưới là các tệp gốc (đã được trả lời qua tệp tổng hợp `lanes/DE_XUAT/3011_P2_cau-hoi-tong-hop.md`).
+
 | Tệp đề xuất | Nội dung chính | Trạng thái |
 |---|---|---|
-| `lanes/DE_XUAT/1211_P2_cho-cam-cong01-va-cau-hoi-dau.md` | chỗ cắm cổng 01 trong `ghep_thu`; định nghĩa AUC 0,98; VSS; xin mã bộ lành tính cũ, âm thanh VSS, `scores.npz` | chưa trả lời |
-| `lanes/DE_XUAT/2611_P2_int8-vs-fp32.md` | lệch nhãn int8 / fp32; P2 nên báo số theo cấu hình nào | chưa trả lời |
-| `lanes/DE_XUAT/2711_P2_mau-am-that-va-kho-phan-vi.md` | (1) đầu cả tệp học thêm tệp thật (P3); (2) kho phân vị ngoài đời (P1); (3) ngưỡng kênh đoạn có tính tệp thật ngoài đời; câu hỏi về ngưỡng khử ồn đoạn | chưa trả lời |
-| `lanes/P2/BAO_CAO_2811.md` mục 5 | giữ `p2x_caovi` là bộ riêng hay gộp vào `scrapevi`; giữ hay gạch kênh công ty nhỏ; có nới ngưỡng vết cắt của bộ lọc không | chưa trả lời |
+| `lanes/DE_XUAT/1211_P2_cho-cam-cong01-va-cau-hoi-dau.md` | chỗ cắm cổng 01 trong `ghep_thu`; định nghĩa AUC 0,98; VSS; xin mã bộ lành tính cũ, âm thanh VSS, `scores.npz` | đã trả lời 01/12 |
+| `lanes/DE_XUAT/2611_P2_int8-vs-fp32.md` | lệch nhãn int8 / fp32; P2 nên báo số theo cấu hình nào | đã trả lời 01/12 |
+| `lanes/DE_XUAT/2711_P2_mau-am-that-va-kho-phan-vi.md` | (1) đầu cả tệp học thêm tệp thật (P3); (2) kho phân vị ngoài đời (P1); (3) ngưỡng kênh đoạn có tính tệp thật ngoài đời; câu hỏi về ngưỡng khử ồn đoạn | đã trả lời 01/12 |
+| `lanes/DE_XUAT/3011_P2_cap-doi-chung-cho-dau-ca-tep.md` | kết quả học cặp đối chứng cho hai đầu cả tệp (thay việc 1 của 2711); xin `backends.py`; tập khoá tiếng Anh; nhóm kênh giữ riêng | đã trả lời 01/12 |
+| `lanes/DE_XUAT/0312_P2_goi-cong01-v1-va-cau-hoi.md` | gói cổng 01 bản 1; (1) bật cổng cả hai ngôn ngữ hay chỉ en; (2) ngưỡng cổng có tính tệp thật ngoài đời; (3) chia lại fold VSS | chờ trả lời |
+| `lanes/P2/BAO_CAO_2811.md` mục 5 | giữ `p2x_caovi` là bộ riêng hay gộp vào `scrapevi`; giữ hay gạch kênh công ty nhỏ; có nới ngưỡng vết cắt của bộ lọc không | đã trả lời 01/12 |
 
 ## 4. Bước tiếp
 

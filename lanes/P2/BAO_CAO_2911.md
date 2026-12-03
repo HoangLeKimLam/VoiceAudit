@@ -64,8 +64,34 @@ Cùng đường chấm như các lần trước: v9F, điểm F, có ngưỡng t
 
 Giữ nguyên ba câu ở `BAO_CAO_2811.md` mục 5: bộ riêng hay gộp vào `scrapevi`; kênh công ty nhỏ; ngưỡng vết cắt của bộ lọc. `data/scrape/channels_whitelist.tsv` (đã thêm các kênh mới) vẫn chưa commit, chờ câu thứ nhất.
 
-## 6. Bước tiếp
+## 6. Đợt hai trong ngày: kiểm lại «học thêm tệp thật» trên 37 nhóm mới
 
+**Giả thuyết:** kết quả 27/11 (đầu đổi giọng cả tệp học thêm tệp thật cào thì bớt vu oan) chỉ dựa trên 8 nhóm kênh tiếng Việt. Nếu đúng thật thì nó phải lặp lại trên nhóm kênh mà không mô hình nào từng thấy.
+
+**Đã làm:** trích vector cho `p2x_caovi` (GPU), học lại bản sao đầu đổi giọng đúng công thức 27/11, chấm 273 tệp của 37 nhóm mới. Biến thể và hệ số lặp giữ nguyên từ 27/11; không chọn gì trên bộ mới. Mã: `lanes/P2/dau_ca_tep/kiem_nhom_moi.py`; bảng đầy đủ: `lanes/P2/dau_ca_tep/KET_QUA_NHOM_MOI.md`.
+
+| Biến thể (ngưỡng theo luật hệ thống) | Vu oan trên 37 nhóm mới | Nhóm bị vu oan | Bắt đổi giọng tự nhiên vi | Bắt đổi giọng trên tệp cào cũ vi |
+|---|---|---|---|---|
+| `goc` (không thêm gì) | 12/273 = 4,4 % | 4/37 | 69,0 % | 65,9 % |
+| `am_cung_x5` (thêm 77 tệp âm cứng v1) | 7/273 = 2,6 % | 4/37 | 68,0 % | 62,2 % |
+| `that_x5` (thêm mọi tệp thật cào cũ) | **0/273** | 0/37 | 69,9 % | **49,6 %** |
+
+- **Kết quả 27/11 lặp lại trên nhóm chưa thấy.** Ở cùng mức bắt trên tập tự nhiên (69 %), `goc` vu oan 12 tệp, `that_x5` 0 tệp. Ưu thế giữ ở mọi ngân sách đã quét: ví dụ ở mức bắt tự nhiên 75–76 %, `goc` vu oan 23 tệp, `that_x5` 5 tệp. AUC «đổi giọng tự nhiên so với tệp thật mới» tăng 0,910 → 0,945.
+- **Con số 0 không nên đọc là 0 %.** 0 / 37 nhóm cho chặn trên 95 % là khoảng 8 % số nhóm. Tệp mới gần ngưỡng nhất chỉ thấp hơn ngưỡng 0,004; có 3 tệp trong khoảng 0,01 dưới ngưỡng.
+- **Bằng chứng theo nhóm còn mỏng:** 12 tệp vu oan của `goc` nằm trong 4 nhóm kênh. Cả 4 nhóm đều giảm, không nhóm nào tăng (p theo nhóm 0,125; p theo tệp 0,0005 là lạc quan).
+- **Mức hệ thống (mô phỏng):** thay đầu này bằng `that_x5` thì vu oan trên bộ mới từ 7,3 % (`goc`) xuống 2,9 %, bằng đúng mức khi tắt hẳn đầu này. 8 tệp vu oan còn lại và 31 tệp 04 đều do đầu khử ồn.
+
+**Ô tụt:** bắt đổi giọng trên tệp cào cũ đã sửa giảm 65,9 → 49,6 % (27/11 đo được 61,5 → 51,1 %). Trên nhóm mới chưa đo được vì bộ mới không có bản sửa.
+
+**Giới hạn:**
+- Nhóm kênh là mới, nhưng kiểu nguồn thì không: cùng YouTube, cùng chuỗi cào, cùng kiểu mã hoá với tệp cào cũ. Mô hình có thể đang học «tệp kiểu YouTube là thật», tức hạ điểm cả tệp thật lẫn tệp sửa của kiểu nguồn này; ô tụt ở trên khớp với cách giải thích đó. Kết quả không nói gì về cuộc gọi hay ứng dụng nhắn tin.
+- Học lại hai lần không cho đúng cùng số: `goc` lệch 1–4 điểm giữa lần 27/11 và lần này (chưa tìm nguyên nhân). Chênh lệch nhỏ hơn mức đó không đọc được.
+- Rà soát mã độc lập: không tìm thấy đường rò rỉ dữ liệu (đã đối chiếu người nói, bản ghi, đoạn host, video, kênh với mọi bộ có thể nằm trong tập học) và không có lỗi làm sai số. Các góp ý về cách trình bày (khoảng tin cậy của số 0, cột giá phải trả, kiểm định theo nhóm) đã đưa vào bảng.
+
+## 7. Bước tiếp
+
+- **Dựng bản sửa 02 / 03 từ host mới** để đo mức bắt trên nhóm chưa thấy: đây là mảnh còn thiếu để biết `that_x5` đổi vu oan lấy phát hiện với giá bao nhiêu.
+- **Thử cùng cách cho đầu khử ồn cả tệp:** nó gây toàn bộ 8 tệp vu oan và 31 tệp 04 còn lại trên bộ mới.
 - Nghe mẫu 5 % host mới và 10 tệp bị loại vì «quá nhiều vết cắt».
 - Bộ âm cứng v2 và kho phân vị: thêm 37 nhóm tiếng Việt mới.
 - Dựng bản sửa 02 / 03 từ host mới để đo Req 2 trên nhóm kênh chưa thấy.
