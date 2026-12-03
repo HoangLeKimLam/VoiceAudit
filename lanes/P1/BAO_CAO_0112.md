@@ -2,7 +2,7 @@
 
 **Người viết:** Claude soạn cho Huấn (P1), theo lệnh 30/11 23:25: «toàn quyền full test đến 5 giờ sáng».
 **Ai đọc:** Huấn trước; nhóm trưởng / P0 nếu Huấn chuyển.
-**Nhánh:** `lane/p1-bao-cao-2611`. Bản sáng: commit `e19a6db` (đã push). Mã chiều: commit `9b2ec19`. §6 và mã tối 01/12: commit `65ab86f`. Cả hai push tối 01/12 theo lệnh Huấn. Cài K1 `san65` (hàng 15) và cập nhật §6.2: commit sáng 03/12.
+**Nhánh:** `lane/p1` (viết trên `lane/p1-bao-cao-2611`; ngày 03/12 gộp vào `lane/p1` bằng fast-forward rồi xoá nhánh đó). Bản sáng: commit `e19a6db` (đã push). Mã chiều: commit `9b2ec19`. §6 và mã tối 01/12: commit `65ab86f`. Cả hai push tối 01/12 theo lệnh Huấn. Cài K1 `san65` (hàng 15) và cập nhật §6.2: commit sáng 03/12.
 **Chi tiết từng bước:** `lanes/P1/NHAT_KY/NHAT_KY_P1.md`, mục 2.69–2.95. Mọi luật chọn đều ghi **trước** khi chạy.
 
 ---

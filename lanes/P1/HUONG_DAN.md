@@ -1,4 +1,4 @@
-# Hướng dẫn đọc và chạy lại việc của P1 (nhánh `lane/p1-bao-cao-2611`)
+# Hướng dẫn đọc và chạy lại việc của P1 (nhánh `lane/p1`; nhánh `lane/p1-bao-cao-2611` đã gộp vào và xoá ngày 03/12)
 
 **Ai đọc:** nhóm trưởng và Claude của nhóm trưởng.
 **Mục đích:** biết đọc gì trước, mỗi thư mục dùng làm gì, chạy lại các số trong báo cáo bằng lệnh nào, cần xin dữ liệu gì từ máy P1.
