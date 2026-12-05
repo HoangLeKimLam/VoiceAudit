@@ -3,8 +3,9 @@
   thanh_phan --fold k --n N : LoRA bg / W6B2 (tung seed) tren DUNG doan cua hang bang hoc (s0 / p nhu luc hoc) vs OOF hang fold k;
                               MEPD: dac trung w2v-BERT ca tep vs f_w2vbert.npy + softmax dau cuoi tren hai ban dac trung
   dau_cuoi  --fold k --n N : score_file(fold k) che do san pham tren N tep natvi / naten fold k vs OOF fbge3 / fbgme3 cot 0, h6w6b2m3 cot 1.
-              CHI tep co meta["fold"] (fold P0: nen FT-4v / FT-2 hoc theo fold nay) == fold theo nguoi (thanh vien P4): 3 086 / 9 010 tep goc
-              lech hai fold -> nen OOF cua chung la mo hinh fold khac, khong so duoc voi mot mo hinh fold k."""
+              CHI tep co meta["fold"] == fold theo nguoi: 3 086 / 9 010 tep goc lech hai fold. FT-4v / FT-2 / moi thanh vien deu hoc theo fold
+              NGUOI NOI (khong lo); nhung buoc int8 (n1111/q06_rtf/int8_ft4v.py ds_tep) chi tinh lai tep co meta.fold == k, tep con lai giu diem
+              FP32 cua cung mo hinh -> khac duong tinh int8 cua score.py (sua 04/12: ban 30/11 ghi sai la «mo hinh fold khac»)."""
 import argparse
 import os
 import pickle

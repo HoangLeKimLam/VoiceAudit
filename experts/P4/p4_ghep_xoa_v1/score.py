@@ -306,25 +306,51 @@ def nap(fold: int = 5, dev: str = "cpu") -> dict:
 
 
 # ================================================================ ca tep
-def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict | None = None) -> dict:
-    """wav: duong dan hoac mang 16 kHz mono. trung_gian (dict) -> ghi them cac tang giua (kiem khop)."""
+def khung(x: np.ndarray, ctx: dict, M: dict) -> dict:
+    """= h6i8 dau_khung; ctx co SAN ca "ft2" lan "z" (than XLS-R dung chung cua P0) -> bo 12 tang int8 'dong', chi chay hai dau FT-4v
+    (nhu experts/P4/n1116/thuc_te/tt.py khung). Ket qua dau FT-4v y het."""
+    if ctx.get("ft2") is None or ctx.get("z") is None:
+        return S.dau_khung(x, ctx, M)
     import torch
+    K, H0 = S.khuc(len(x)), S.hs0_khuc(x, ctx); acc = {"ft4h": [], "ft4q": []}
+    with torch.no_grad():
+        for (s0, a, b), h0 in zip(K, H0):
+            h0 = h0.float(); acc["ft4h"].append(M["Hh"].chunk_probs(h0)[a:b]); acc["ft4q"].append(M["Hq"].chunk_probs(h0)[a:b])
+    return {k: S.HT.FTHead.smooth_cols(np.concatenate(v)) for k, v in acc.items()}
+
+
+BO = ("mep", "bg", "w6", "w6_1", "tr")   # thanh phan tat duoc (do RTF / bang cat 04/12); w6_1 = LoRA xoa chi seed 0 (hang so z van cua TB 3 seed)
+
+
+def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict | None = None, bo: tuple = ()) -> dict:
+    """wav: duong dan hoac mang 16 kHz mono. trung_gian (dict) -> ghi them cac tang giua + "giay" thoi gian tung tang.
+    bo: thanh phan TAT (trong BO); mac dinh () = ung vien day du (ban nop)."""
+    import torch
+    assert set(bo) <= set(BO), bo
     x = S.doc_wav(wav) if isinstance(wav, str) else np.asarray(wav, np.float32)
     R = nap(fold, dev); M, Mg, W = R["M"], R["Mg"], R["w2b"]; T0 = S.n_frames(len(x)); lang = str(ctx.get("lang") or "")[:2]
+    G = {}; t0 = time.perf_counter()
+
+    def moc(k):
+        nonlocal t0
+        t1 = time.perf_counter(); G[k] = G.get(k, 0.0) + t1 - t0; t0 = t1
     nt = torch.get_num_threads(); torch.set_num_threads(1)              # int8 dong (fbgemm) doi ket qua theo so luong: OOF cham 1 luong
     try:
-        fu = S.f16(ctx["fuse1"]); k = S.dau_khung(x, ctx, M)
+        fu = S.f16(ctx["fuse1"]); k = khung(x, ctx, M); moc("nen_xlsr")
         ft2 = S.f16(ctx["ft2"] if ctx.get("ft2") is not None else k["ft2"]); z = np.asarray(ctx["z"], np.float32) if ctx.get("z") is not None else k["z"]
         v = {}
         for chan, ft4, ver in ((0, k["ft4h"], M["ver_h"]), (1, k["ft4q"], M["ver_q"])):
             f1p = S.fuse1p(fu, ft2, S.f16(ft4)); n = min(len(fu), len(f1p)); p6 = fu[:n].copy(); p6[:, :2] = f1p[:n]
             v[chan] = S.verify(x, z, p6, ver, chans=(chan,))[:, chan]
+        moc("verify")
     finally:
         torch.set_num_threads(nt)
     v0, v1 = v[0], v[1]
     # ---- cot 0 ghep
-    c = S.f16(S.cot_ghep(v0, x, lang, Mg))                                   # TR3 (vi) / W (en); luu f16 nhu h32tr3
-    if lang == "vi":
+    c = S.f16(S.cot_ghep(v0, x, lang, M if "tr" in bo else Mg)); moc("tr3")  # TR3 (vi) / W (en); luu f16 nhu h32tr3; bo tr -> zipwh cua h6i8
+    if "bg" in bo:
+        pass
+    elif lang == "vi":
         D = [int(t) for t in P.dinh(v0) if v0[t] >= G_CONG and c[t] != v0[t]]
         w = dict(zip(D, W.logit_lora(x, D, R["d"]["bg"], BG))); c = S.f16(cot0_moi(v0, c, w, R["bg"]["vi"]))
     elif lang == "en":
@@ -332,24 +358,31 @@ def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict
         w = W.logit_lora(x, D, R["d"]["bg"], BG); Dall = P.dinh(c); wd = dict(zip(D, w))
         A = np.array([LAM * S.zs(wd[int(t)], R["bg"]["en"]) if int(t) in wd else np.nan for t in Dall])
         c = S.f16(S.gop(c, Dall, A, G_CONG))
-    c_bg = c
-    Dm = P.dinh(c); Pm = W.mep(x, Dm, R["d"]["mep"]); c0 = S.f16(mep_ap(c, Pm, W.OFF if Pm else off()))
+    c_bg = c; moc("bg")
+    if "mep" in bo:
+        Pm, c0 = {}, c
+    else:
+        Dm = P.dinh(c); Pm = W.mep(x, Dm, R["d"]["mep"]); c0 = S.f16(mep_ap(c, Pm, W.OFF if Pm else off()))
+    moc("mep")
+    w6p = [] if "w6" in bo else R["d"]["w6"][:1] if "w6_1" in bo else R["d"]["w6"]
     # ---- cot 1 xoa
     if lang == "vi":
-        D = P.dinh_x(v1); h = M["hs"]["h6"][R["fold"]]; xx, xg = S.tv_x1(M, x, D); a2z = S.tv_zf(M, x, D, seeds=(0,), ep16=False)[0]
-        ft = W.logit_lora(x, D, R["d"]["w6"], W6)
-        Z = np.vstack([S.zs(a2z, h["a2z"]), S.zs(xx, h["x1x"]), S.zs(xg, h["x1g"]), S.zs(ft, R["ft"]["vi"])]) if len(D) else np.zeros((4, 0))
-        c1 = S.f16(gop_xoa(v1, D, Z))
+        D = P.dinh_x(v1); h = M["hs"]["h6"][R["fold"]]; xx, xg = S.tv_x1(M, x, D); a2z = S.tv_zf(M, x, D, seeds=(0,), ep16=False)[0]; moc("h6")
+        Z = [S.zs(a2z, h["a2z"]), S.zs(xx, h["x1x"]), S.zs(xg, h["x1g"])]
+        if w6p:
+            Z.append(S.zs(W.logit_lora(x, D, w6p, W6), R["ft"]["vi"]))
+        moc("w6"); c1 = S.f16(gop_xoa(v1, D, np.vstack(Z) if len(D) else np.zeros((len(Z), 0))))
     elif lang == "en":
-        x0 = S.f16(S.cot_xoa(v1, x, "en", M)); D = P.dinh_x(x0); ft = W.logit_lora(x, D, R["d"]["w6"], W6)
-        c1 = S.f16(gop_xoa(x0, D, np.atleast_2d(S.zs(ft, R["ft"]["en"])) if len(D) else np.zeros((1, 0))))
+        x0 = S.f16(S.cot_xoa(v1, x, "en", M)); D = P.dinh_x(x0); moc("h6")
+        c1 = S.f16(gop_xoa(x0, D, np.atleast_2d(S.zs(W.logit_lora(x, D, w6p, W6), R["ft"]["en"])) if len(D) else np.zeros((1, 0)))) if w6p else x0
+        moc("w6")
     else:
         c1 = S.f16(v1)
     out = {}
     for ten, col in (("ghep", c0), ("xoa", c1)):
         s = np.zeros(T0, np.float32); m = min(T0, len(col)); s[:m] = col[:m]; out[ten] = s
     if trung_gian is not None:
-        trung_gian.update(verify0=v0, verify1=v1, ghep_bg=c_bg, mep=Pm)
+        trung_gian.update(verify0=v0, verify1=v1, ghep_bg=c_bg, mep=Pm, giay=G)
     return out
 
 
