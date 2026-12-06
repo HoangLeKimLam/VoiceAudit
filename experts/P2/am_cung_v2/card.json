@@ -1,0 +1,110 @@
+{
+ "ten": "am_cung_v2",
+ "lane": "P2",
+ "ngay": "2026-12-03",
+ "bo_du_lieu": "data_labels/v6/p2xamcung2/manifest.json",
+ "vector": "data_labels/v6/p2xamcung2/vector_gop.npz (ids, src, X (N, 6144) = XLS-R gop tang 8 / 12 / 16, co_vector)",
+ "nguon": "tệp thật (nhãn 01) của scrapevi / scrapeen / p2x_caovi — kênh không chuyên, giấy phép mở; «01 có khả năng»",
+ "bo_ra": "10 nhóm kênh vi + 12 nhóm kênh en giữ riêng (tập đo chung, lanes/P2/nguong_gop/GIU_RIENG.md); tệp K1 04",
+ "cau_hinh_cham": "GPU fp32; nhãn và điểm giải mã lại từ scores.npz bằng lanes/P2/nguong_gop (khớp nhãn e2e 3 380 / 3 381 tệp)",
+ "dinh_nghia": {
+  "no": "bị gán 02 / 03 ở điểm F theo ngưỡng tự nhiên tính lại sau câu 7 (tn_hc) hoặc theo ngưỡng sản phẩm hiện có (sp)",
+  "sat_nguong": "không nổ, nhưng điểm một kênh (quy về độ dài tham chiếu như lencal) ≥ ngưỡng tự nhiên ở ngân sách gấp đôi F (f03 0,02 · freg 0,06 · fh 0,01)"
+ },
+ "n_ban_ghi": 245,
+ "n_tep_that_xet": {
+  "en": 157,
+  "vi": 512
+ },
+ "thieu_vector": [],
+ "theo_loai": {
+  "vi_sat_nguong": 130,
+  "vi_no": 49,
+  "en_sat_nguong": 40,
+  "en_no": 26
+ },
+ "theo_bo_goc": {
+  "scrapeen": 66,
+  "p2x_caovi": 52,
+  "scrapevi": 127
+ },
+ "theo_chuyen_gia_dong_no": {
+  "giong": 29,
+  "voi": 23,
+  "den": 15,
+  "nen": 7,
+  "ghep": 5,
+  "xoa": 1
+ },
+ "theo_chuyen_gia_sat_nguong": {
+  "giong": 77,
+  "den": 73,
+  "nen": 71,
+  "voi": 40,
+  "ghep": 7,
+  "xoa": 4
+ },
+ "theo_lane": {
+  "P3": 236,
+  "P4": 11
+ },
+ "theo_fold": {
+  "en_f1": 18,
+  "en_f2": 10,
+  "en_f3": 31,
+  "en_f4": 7,
+  "vi_f1": 8,
+  "vi_f2": 70,
+  "vi_f3": 42,
+  "vi_f4": 59
+ },
+ "nhan_tn_hc": {
+  "03": 6,
+  "02": 67,
+  "01": 88,
+  "04": 84
+ },
+ "nhan_sp": {
+  "03": 6,
+  "02": 69,
+  "01": 86,
+  "04": 84
+ },
+ "nhan_max_hc": {
+  "03": 5,
+  "02": 60,
+  "04": 87,
+  "01": 93
+ },
+ "n_nhom_kenh": {
+  "vi": 25,
+  "en": 11
+ },
+ "so_voi_v1": {
+  "v1": 82,
+  "v1_con_trong_v2": 65,
+  "v1_khong_con": [
+   "v6scrapeen_nen_toan_cuc_0089",
+   "v6scrapeen_nen_toan_cuc_0148",
+   "v6scrapeen_nguyen_ban_0071",
+   "v6scrapeen_nguyen_ban_0094",
+   "v6scrapeen_nguyen_ban_0126",
+   "v6scrapeen_nguyen_ban_0161",
+   "v6scrapeen_nguyen_ban_0209",
+   "v6scrapeen_nguyen_ban_0246",
+   "v6scrapeen_nguyen_ban_0302",
+   "v6scrapeen_nguyen_ban_0341",
+   "v6scrapeen_nguyen_ban_0408",
+   "v6scrapeen_nguyen_ban_0415",
+   "v6scrapeen_nguyen_ban_0417",
+   "v6scrapeen_nguyen_ban_0420",
+   "v6scrapeen_nguyen_ban_0451",
+   "v6scrapeen_nguyen_ban_0478",
+   "v6scrapeen_nguyen_ban_0536"
+  ],
+  "moi_o_v2": 180
+ },
+ "fold": "crc32(meta.person) % 5, meta.person = nhóm kênh (= fold mà sản phẩm định tuyến)",
+ "luat_dung": "mô hình fold k chỉ học bản ghi am_cung.fold != k; số trên scrape* / p2x_caovi sau đó phải chấm bằng định tuyến fold; không học, không chọn ngưỡng trên nhóm giữ riêng",
+ "tai_tao": "bash .tmp_v6/wf/run_serial.sh .venv/Scripts/python.exe lanes/P2/am_cung/dung_am_cung_v2.py"
+}

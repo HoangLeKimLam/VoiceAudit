@@ -1,0 +1,274 @@
+{
+ "ten": "kho_that_v2",
+ "lane": "P2",
+ "ngay": "2026-12-03",
+ "so_thanh_vien": 1983,
+ "bo_qua": [],
+ "nguon_e2e": [
+  "_p2_scrape_all_gpu",
+  "_p2_lanh_gpu",
+  "_p2_caovi2_gpu"
+ ],
+ "bo_nhom_giu_rieng": "10 nhóm vi + 12 nhóm en (lanes/P2/nguong_gop/GIU_RIENG.md), cả bản lành tính ghép cặp của chúng",
+ "so_tep_goc": {
+  "vi": 492,
+  "en": 150
+ },
+ "so_nhom_kenh_goc": {
+  "vi": 35,
+  "en": 12
+ },
+ "fold_goc": {
+  "vi": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "en": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "do_phu": [
+  {
+   "hang": "0_goc",
+   "mo_ta": "tệp thật nguyên bản (cào, kênh không chuyên)",
+   "lang": "vi",
+   "so_tep": 492,
+   "so_tep_goc": 492,
+   "so_nguoi_noi": 35,
+   "dieu_kien": [],
+   "dat": true
+  },
+  {
+   "hang": "0_goc",
+   "mo_ta": "tệp thật nguyên bản (cào, kênh không chuyên)",
+   "lang": "en",
+   "so_tep": 150,
+   "so_tep_goc": 150,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [],
+   "dat": true
+  },
+  {
+   "hang": "1_nen_khi_ghi",
+   "mo_ta": "nén khi ghi (MP3, AAC, Opus, AMR)",
+   "lang": "vi",
+   "so_tep": 252,
+   "so_tep_goc": 30,
+   "so_nguoi_noi": 8,
+   "dieu_kien": [
+    "aac_32",
+    "aac_64",
+    "amrnb_12",
+    "amrwb_23",
+    "g711_8k",
+    "mp3_32",
+    "mp3_64",
+    "opus_12",
+    "opus_24",
+    "opus_48"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "1_nen_khi_ghi",
+   "mo_ta": "nén khi ghi (MP3, AAC, Opus, AMR)",
+   "lang": "en",
+   "so_tep": 144,
+   "so_tep_goc": 18,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [
+    "aac_32",
+    "aac_64",
+    "amrwb_23",
+    "mp3_32",
+    "mp3_64",
+    "opus_12",
+    "opus_24",
+    "opus_48"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "2_nen_lai",
+   "mo_ta": "nén lại nhiều lần",
+   "lang": "vi",
+   "so_tep": 90,
+   "so_tep_goc": 30,
+   "so_nguoi_noi": 8,
+   "dieu_kien": [
+    "lap_aac64_opus24",
+    "lap_mp3_64_x3",
+    "lap_opus24_x2"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "2_nen_lai",
+   "mo_ta": "nén lại nhiều lần",
+   "lang": "en",
+   "so_tep": 54,
+   "so_tep_goc": 18,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [
+    "lap_aac64_opus24",
+    "lap_mp3_64_x3",
+    "lap_opus24_x2"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "3_thiet_bi",
+   "mo_ta": "tinh chỉnh mặc định của thiết bị (tự chỉnh mức, lọc thông cao, cân âm lượng, EQ)",
+   "lang": "vi",
+   "so_tep": 150,
+   "so_tep_goc": 30,
+   "so_nguoi_noi": 8,
+   "dieu_kien": [
+    "agc",
+    "eq",
+    "hpf_100",
+    "hpf_300",
+    "loudnorm"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "3_thiet_bi",
+   "mo_ta": "tinh chỉnh mặc định của thiết bị (tự chỉnh mức, lọc thông cao, cân âm lượng, EQ)",
+   "lang": "en",
+   "so_tep": 90,
+   "so_tep_goc": 18,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [
+    "agc",
+    "eq",
+    "hpf_100",
+    "hpf_300",
+    "loudnorm"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "4_tan_so",
+   "mo_ta": "đổi định dạng / tần số lấy mẫu",
+   "lang": "vi",
+   "so_tep": 36,
+   "so_tep_goc": 30,
+   "so_nguoi_noi": 8,
+   "dieu_kien": [
+    "rs_44k",
+    "rs_8k"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "4_tan_so",
+   "mo_ta": "đổi định dạng / tần số lấy mẫu",
+   "lang": "en",
+   "so_tep": 18,
+   "so_tep_goc": 18,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [
+    "rs_44k"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "5_cat_muc_toc_do",
+   "mo_ta": "cắt đầu–cuối, đổi âm lượng tổng, tốc độ ± 5 %",
+   "lang": "vi",
+   "so_tep": 150,
+   "so_tep_goc": 30,
+   "so_nguoi_noi": 8,
+   "dieu_kien": [
+    "cat_dau_cuoi",
+    "toc_m5",
+    "toc_p5",
+    "vol_m6",
+    "vol_p6"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "5_cat_muc_toc_do",
+   "mo_ta": "cắt đầu–cuối, đổi âm lượng tổng, tốc độ ± 5 %",
+   "lang": "en",
+   "so_tep": 90,
+   "so_tep_goc": 18,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [
+    "cat_dau_cuoi",
+    "toc_m5",
+    "toc_p5",
+    "vol_m6",
+    "vol_p6"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "6_khu_on_ung_dung",
+   "mo_ta": "khử ồn đơn sơ có sẵn của ứng dụng (WebRTC NS mức 0–2)",
+   "lang": "vi",
+   "so_tep": 20,
+   "so_tep_goc": 20,
+   "so_nguoi_noi": 6,
+   "dieu_kien": [],
+   "dat": true
+  },
+  {
+   "hang": "6_khu_on_ung_dung",
+   "mo_ta": "khử ồn đơn sơ có sẵn của ứng dụng (WebRTC NS mức 0–2)",
+   "lang": "en",
+   "so_tep": 7,
+   "so_tep_goc": 7,
+   "so_nguoi_noi": 5,
+   "dieu_kien": [],
+   "dat": false
+  },
+  {
+   "hang": "khac",
+   "mo_ta": "ngoài sáu hàng: DTX, rớt gói, tạm dừng ghi, cổng ồn",
+   "lang": "vi",
+   "so_tep": 150,
+   "so_tep_goc": 30,
+   "so_nguoi_noi": 8,
+   "dieu_kien": [
+    "cong_on",
+    "opus24_dtx",
+    "rot_goi_2",
+    "rot_goi_5",
+    "tam_dung"
+   ],
+   "dat": true
+  },
+  {
+   "hang": "khac",
+   "mo_ta": "ngoài sáu hàng: DTX, rớt gói, tạm dừng ghi, cổng ồn",
+   "lang": "en",
+   "so_tep": 90,
+   "so_tep_goc": 18,
+   "so_nguoi_noi": 12,
+   "dieu_kien": [
+    "cong_on",
+    "opus24_dtx",
+    "rot_goi_2",
+    "rot_goi_5",
+    "tam_dung"
+   ],
+   "dat": true
+  }
+ ],
+ "dich": {
+  "so_tep_moi_hang": 10,
+  "so_nguoi_noi_moi_hang": 5
+ },
+ "cau_hinh_cham_diem": "GPU fp32 (lanes/P2/lanh_tinh/chay_gpu.py) — khác cấu hình phát hành int8 trên CPU; bảng điểm chuyên gia phải tính lại bằng int8 trước khi gắn vào sản phẩm",
+ "do_tin_cay_nhan": "«01 có khả năng» (bản cào đã qua QC), chưa phải tệp chắc chắn 01; các hàng 1–5 là giả lập bằng ffmpeg trên tệp thật, chưa phải ứng dụng thật",
+ "luu_y_fold": "bộ cào là tập kiểm thử của nhóm; kho chỉ dùng để ghi phân vị trong hồ sơ (cờ «bất thường» không đổi nhãn tệp). Không dùng kho để đặt ngưỡng.",
+ "tai_tao": "python lanes/P2/kho_that/dung_kho.py --phien-ban v2"
+}
