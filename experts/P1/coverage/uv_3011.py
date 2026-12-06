@@ -436,7 +436,7 @@ def _doc_jl(path: str) -> dict:
 
 def _loi(kenh: dict) -> str | None:
     """Lỗi mô hình mà K1 nuốt (AST sự kiện / AST lời nói): ghi ra để không tính nhầm thành kết quả."""
-    return kenh.get("su_kien_am_loi") or kenh.get("tieng_noi_ast_loi")
+    return kenh.get("su_kien_am_loi") or kenh.get("tieng_noi_ast_loi") or kenh.get("efat_loi")
 
 
 def chay_bo(bo: str, uv: str, k1) -> str:

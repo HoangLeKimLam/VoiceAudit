@@ -21,6 +21,13 @@ TEP = {
     "seg30_ovft/model.onnx": (".tmp_research/models/seg30_ovft_3011/model.onnx", "eb16531ca122f1421cfc96ede9938e0d6a8cdb490dd73a02f6f09a360b68903c"),
     "loai16/lr.npz": (".tmp_v6/results/loai16/lr.npz", "dfec0c681c7145b736340e3f6066392f31ea4732160ecb0971a6056d2c4c6e09"),
     "loai16/chon.json": (".tmp_v6/results/loai16/chon.json", "d779f981a25c5237b1c5b4221a141cc5632729b4e4d64c562bc3ce1c2036c08a"),
+    # vaudit/efat.py (hàng 16 + 17, NHAT_KY_P1 2.137): EfficientAT mn10_as (MIT) dạng TorchScript + LR. CHƯA tải lên HF (chờ Huấn).
+    "efficientat-mn10_as-ts/mn10_as.ts.pt": (".tmp_research/models/efficientat-mn10_as-ts/mn10_as.ts.pt",
+                                             "639656684d64e688de098f8dcc45bb9056626a54cbb1e621c521e7501691fbcb"),
+    "efficientat-mn10_as-ts/loai16_lr.npz": (".tmp_research/models/efficientat-mn10_as-ts/loai16_lr.npz",
+                                             "9306c361792ec02caa0e8bdb469007b8b9faf3c055438c8b97b76d7dece20759"),
+    "efficientat-mn10_as-ts/kieunoi17_lr.npz": (".tmp_research/models/efficientat-mn10_as-ts/kieunoi17_lr.npz",
+                                                "4a595e3425ceaf29258211502d27b3ee54218c0aa54300c907e4bb49717b484b"),
 }
 
 

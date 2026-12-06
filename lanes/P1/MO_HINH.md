@@ -21,8 +21,14 @@ Trang này chỉ liệt kê mô hình, **không chứa tệp trọng số**. M�
 | [`loai16/lr.npz`](https://huggingface.co/MihuCoding/voiceaudit-p1-models/resolve/main/loai16/lr.npz) | `.tmp_v6/results/loai16/lr.npz` | L16m, hàng «Loại âm thanh» (2.76) | thử nghiệm, chưa cài | 24 302 | `dfec0c681c7145b736340e3f6066392f31ea4732160ecb0971a6056d2c4c6e09` |
 | [`loai16/chon.json`](https://huggingface.co/MihuCoding/voiceaudit-p1-models/resolve/main/loai16/chon.json) | `.tmp_v6/results/loai16/chon.json` | ngưỡng L16m | thử nghiệm | 598 | `d779f981a25c5237b1c5b4221a141cc5632729b4e4d64c562bc3ce1c2036c08a` |
 
+| `efficientat-mn10_as-ts/mn10_as.ts.pt` (**chưa tải lên HF, chờ Huấn**) | `.tmp_research/models/efficientat-mn10_as-ts/` | mạng EfficientAT mn10_as dạng TorchScript cho `vaudit/efat.py` (hàng 16 + 17, 2.137) | **đã cài** | 20 043 366 | `639656684d64e688de098f8dcc45bb9056626a54cbb1e621c521e7501691fbcb` |
+| `efficientat-mn10_as-ts/loai16_lr.npz` (chưa tải lên) | như trên | L16m bản `loai16_v2` (sửa `_cua_so`, t = 0,65; 2.131 / 2.132) | **đã cài** | 24 568 | `9306c361792ec02caa0e8bdb469007b8b9faf3c055438c8b97b76d7dece20759` |
+| `efficientat-mn10_as-ts/kieunoi17_lr.npz` (chưa tải lên) | như trên | LR hàng 17 khớp trên dev `kieunoi17_v2`, t_lr 2.79 | **đã cài** | 20 424 | `4a595e3425ceaf29258211502d27b3ee54218c0aa54300c907e4bb49717b484b` |
+
 - Không đưa lên: `emb.npz`, `diem.npz`, `cond_learn.npz`. Đó là đặc trưng trích từ dữ liệu, không phải mô hình.
-- Hàng 17 (LR trên EfficientAT) và X4 (hàng 13) học lại khi chạy, nên không có tệp riêng.
+- `loai16/lr.npz` và `loai16/chon.json` trên HF là **bản cũ** (trước khi sửa `_cua_so`), chỉ giữ để đối chiếu.
+- Từ 06/12, hàng 17 có tệp LR riêng (`kieunoi17_lr.npz`), không học lại lúc chạy nữa. X4 (hàng 13) vẫn học lại lúc chạy.
+- `mn10_as.ts.pt` sinh từ `mn10_as_mAP_471.pt` (MIT, bảng dưới) bằng `experts/P1/coverage/xuat_efat_ts.py xuat`. Khi phát hành phải kèm giấy phép MIT của EfficientAT.
 
 ## Mô hình bên thứ ba P1 tải khi thử 30/11–01/12: tải từ nguồn gốc (không chép lại)
 

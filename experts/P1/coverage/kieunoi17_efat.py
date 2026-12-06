@@ -21,7 +21,8 @@ sys.path.insert(0, HERE)
 import loai16_efat as L  # noqa: E402
 from k1_axes_p1 import wilson  # noqa: E402
 
-V6, RES = L.V6, os.path.join(L.ROOT, ".tmp_v6", "results", "kieunoi17")
+V6, RES = L.V6, os.path.join(L.ROOT, ".tmp_v6", "results", "kieunoi17_v2")   # v2: điểm đo lại sau khi sửa L._cua_so (2.131)
+CHON = os.path.join(L.ROOT, ".tmp_v6", "results", "kieunoi17", "chon.json")       # lựa chọn đã chốt 2.79 (LR, t_lr): giữ nguyên, không chọn lại
 HAT, LA = (27, 32, 33), (8, 9, 11, 14)             # AudioSet: Singing, Male / Female singing · Shout, Bellow, Yell, Screaming
 OAN_TONG, OAN_MOT = 0.02, 0.01
 DUONG = ("kieunoi.hat_en", "kieunoi.lahet_en")
@@ -73,7 +74,13 @@ def diem() -> None:
     if os.path.exists(out):
         raise SystemExit(f"Đã có {out}")
     ts = _tep()
-    P, F = zip(*(_mot(t["path"]) for t in ts))
+    P, F = [], []
+    for i, t in enumerate(ts):
+        p, f = _mot(t["path"])
+        P.append(p)
+        F.append(f)
+        if i % 100 == 0:
+            print(i, len(ts), t["path"][-60:], flush=True)
     meta = [{k: t[k] for k in ("file", "bo", "ca", "base")} for t in ts]
     np.savez(out, P=np.stack(P), F=np.stack(F), meta=json.dumps(meta, ensure_ascii=False))
     print("xong", len(ts), "tệp →", out)
@@ -161,7 +168,7 @@ def test() -> None:
     if os.path.exists(out):
         raise SystemExit(f"Test đã mở: {out}")
     P, F, meta = _nap()
-    c = json.load(open(os.path.join(RES, "chon.json"), encoding="utf-8"))
+    c = json.load(open(CHON, encoding="utf-8"))
     dev = np.array([fold(x["base"]) <= 2 for x in meta])
     y = np.array([x["ca"] in DUONG for x in meta])
     if c["chon"] == "Z1":
@@ -169,7 +176,8 @@ def test() -> None:
         co = (sh > c["t_h"]) | (sl > c["t_l"])
     else:
         co = _lr_fit(F[dev], y[dev]).predict_proba(F)[:, 1] > c["t_lr"]
-    L_ = [f"# Hàng 17 · TEST (fold 3–4, mở một lần) · {c['chon']} (NHAT_KY 2.79)", ""] + _bang(meta, np.flatnonzero(~dev), co, f"{c['chon']} (test)")
+    L_ = [f"# Hàng 17 · TEST (fold 3–4) · {c['chon']} (NHAT_KY 2.79) · {os.path.basename(RES)}", "",
+          "> v2: test ĐÃ MỞ ở 2.79; đây là đo lại với cửa sổ mới (2.131), lựa chọn và ngưỡng giữ nguyên, chỉ báo số.", ""] + _bang(meta, np.flatnonzero(~dev), co, f"{c['chon']} (test)")
     open(out, "w", encoding="utf-8").write("\n".join(L_) + "\n")
     print("\n".join(L_))
 
@@ -180,7 +188,7 @@ def t1x() -> None:
     sys.path.insert(0, L.ROOT)
     from vaudit import k1
     P, F, meta = _nap()
-    c = json.load(open(os.path.join(RES, "chon.json"), encoding="utf-8"))
+    c = json.load(open(CHON, encoding="utf-8"))
     dev = np.array([fold(x["base"]) <= 2 for x in meta])
     y = np.array([x["ca"] in DUONG for x in meta])
     m = _lr_fit(F[dev], y[dev])

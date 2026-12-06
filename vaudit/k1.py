@@ -696,7 +696,7 @@ def _speechlike(sec: float, seed: int = 0) -> np.ndarray:
 
 # noi sinh DUY NHAT cua tung canh bao hop dong (O-2; vaudit/test_k1.test_warning_sources kiem du 12)
 WARN_SOURCE = {"nén mạnh": "k1 (toc do bit khai)", "cắt đỉnh": "k1 (do tin hieu)", "có đoạn mất tín hiệu": "k1 (do tin hieu)",
-               "nhiều người nói": "k1 (resemblyzer)", "kiểu nói ngoài phạm vi": "vaudit.events (AST)", "ngôn ngữ khác": "vaudit.k1x (--extended)",
+               "nhiều người nói": "k1 (resemblyzer)", "kiểu nói ngoài phạm vi": "vaudit.efat (EfficientAT; AST khi thiếu mô hình)", "ngôn ngữ khác": "vaudit.k1x (--extended)",
                "nói chồng": "vaudit.k1x (--extended)", "0,3 s đầu và cuối không được soi": "k1 (luon co khi nhan)",
                "tiếng ồn cao": "vaudit.cond (pipeline)", "phòng vang": "vaudit.cond (pipeline)",
                "có đoạn nghi 03 chưa đủ chắc": "ticket (WP3)", "có thể còn chỗ sửa khác": "ticket (WP3)"}

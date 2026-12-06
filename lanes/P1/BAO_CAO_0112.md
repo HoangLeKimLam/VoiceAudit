@@ -152,6 +152,44 @@
   - tách nguồn MossFormer2: cảnh báo oan 41/54.
 - **Không cài gì, không mở `p1_noichong_v3`.** Số trên là dev (đã dùng để chọn), chưa có số trên bộ test chưa mở.
 
+### 6.3 Tối 06/12 (Huấn: «làm hết đi trong tối này»; NHAT_KY_P1 2.129–2.138)
+
+**Tổng:** đạt hẳn **18/24**, cộng hàng 16 và 17 đạt phần bắt buộc của thư P0 và **chờ P0 duyệt câu chữ dòng giới hạn**, nên sẽ thành **20/24** khi cài dòng đó. Chưa đạt: 13, 14, 19, 20.
+
+| hàng | tối 06/12 | trạng thái |
+|---|---|---|
+| 15 Lượng tiếng nói | Dựng T1.x mới chưa mở `p1_v2_15`: 24 gốc kênh fold 3–4, seed 612, 3 084 tệp. Chấm K1 thật (san65) một lần: **120/120 (96,9–100), chặn oan 0/2 736**; cách đếm M1 119/119 | **ĐẠT chính thức** |
+| 16 Loại âm thanh | Sửa `_cua_so` (tệp 10–20 s chỉ được xem 10 s đầu), train lại theo luật cũ, t = 0,65. Đóng gói EfficientAT bằng TorchScript và **cài** (`vaudit/efat.py`). T1.x `p1_v1`: 0/1 → **24/24 ĐẠT HĐ**, chặn oan 3/2 808. Tệp thật dev: **chặn oan do L16m 5/657 = 0,8 % (0,3–1,8) ≤ 2 %**. `p1_loai_v1`: nhạc / hát 110/110 | đạt phần bắt buộc; chờ dòng giới hạn podcast |
+| 17 Kiểu nói | Thay bộ dò AST bằng EfficientAT + LR (cài cùng gói). Test (đã mở 2.79; đo lại, ngưỡng giữ): hát 16/16, la hét 18/18. Cảnh báo oan: tệp tự nhiên 1/711, T1.x 6/2 856, tệp thật dev 0 tệp mới | đạt phần bắt buộc; chờ dòng giới hạn trẻ em; thì thầm / tiếng Việt chưa có số (cần Huấn tự ghi) |
+| 19 Số người nói | SPKgh2 trên 12 tệp thật cùng 4 nhân: RTF 0,40 → 1,59 (thêm 1,19). Trượt ngân sách Req 15 | **không cài**; tiếp tục tìm bộ đếm nhanh |
+| 13, 14, 20 | Chưa làm tối nay (14 cần tải HTDemucs: phải hỏi Huấn) | chưa đạt |
+
+- **Dòng 61 cho bản cài EfficientAT:**
+  - T1.x trước / sau: không hàng nào tụt (bảng ở 2.138).
+  - Tệp thật: mã thật khớp mô phỏng 675/675.
+  - `p1_k1bosung_v1`: 159 → 163/168.
+  - Bài kiểm sản phẩm: `test_ticket` 39/39, `test_pipeline_modes` 15/15, `ghep_thu` và `kiem_bo` selftest đạt; `vaudit.efat test` 4/4.
+  - **e2e natvi / naten** (911 tệp): K1 ra cùng quyết định trên **911/911** tệp so với `k1san65`.
+    - Req 9 tầng gốc 14/750 → **13/750**.
+    - Req 9 kênh ứng dụng 5 → 7/120 (5,8 % ≤ 8 %): 2 ca «04 phân tích» K3 / K5, không do K1.
+    - Req 12 485/485, Req 14 911/911.
+  - Sau bản rà mã độc lập (không lỗi CRITICAL / HIGH), đã sửa đường lỗi và đường thiếu mô hình. Chạy lại `p1_loai_v1`: quyết định không đổi trên 225/225 tệp.
+- **Req 15 (đo có kiểm soát: máy rảnh, 4 nhân P, 4 luồng, đã gồm EfficientAT):** RTF trung vị K1 + XLS-R + TCN = **0,263** (p90 0,421; cả chuỗi kèm PDF 0,294) → **ĐẠT ≤ 0,6**.
+  - Số 0,62 đo trước đây là do máy bận: tầng XLS-R, không phải mã P1, cũng chậm gấp đôi.
+- **Ô tụt:**
+  - chặn oan tệp thật dev tăng 5 tệp, cả 5 do L16m, cần người nghe xem có nhạc thật không;
+  - cảnh báo kiểu nói trên T1.x tăng 5 → 6;
+  - Req 9 kênh ứng dụng 5 → 7/120 (không do K1).
+- **Ghi nhận chưa sửa:**
+  - L16 (như AST) gắn thêm lý do vào 3 tệp T1.x đã bị chặn «quá ít»;
+  - bộ dò mới chưa bắt thì thầm (P0 chỉ đòi báo số);
+  - `vaudit.events test` có 1 test lỗi từ trước vì thiếu tệp dữ liệu `v6naten_nguyen_ban_0000.wav`.
+- **Việc cần Huấn:**
+  1. Gửi P0 `lanes/P1/DONG_GIOI_HAN_16_17_0612.md` để duyệt câu chữ.
+  2. Nghe 5 tệp L16m chặn và 6 tệp hàng 19 (danh sách ở 2.135 / 2.136).
+  3. Cho phép tải gói EfficientAT lên repo HF `voiceaudit-p1-models` (repo công khai; máy chủ cần gói này).
+  4. Commit / push khi Huấn ra lệnh.
+
 ### 6.2 Các hàng chưa đạt cổng HĐ (cập nhật 06/12)
 
 **Đạt 18/24:** 1–11, 12 (đạt trên test chưa mở, xem dưới), 15 (đã cài `san65`, số dev lạc quan, xem dưới), 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.

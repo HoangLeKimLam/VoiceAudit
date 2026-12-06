@@ -33,6 +33,8 @@ sys.path[:0] = [ROOT, os.path.join(ROOT, "experts", "P1", "build_cond")]
 from v6.coverage import k1_axes as K  # noqa: E402
 
 SEED = 2418
+FOLD_TEST = False                  # True: gốc lấy kênh fold 3–4 (bộ chưa mở k1_axes_p1v2, NHAT_KY 2.130)
+ID_PREFIX = "p1k1"
 N_BASE, N_LONG = 24, 10
 NEN_A_MAX = 3.0
 OUT = os.path.join(ROOT, "data_labels", "v6", "k1axes", "p1_v1")
@@ -60,7 +62,7 @@ def pick(n: int = N_BASE) -> list:
         by_ch = defaultdict(list)
         for b in V.goc_that(lang):
             f = b["file"]
-            if fold(b["kenh"]) < 3 and (mn[f].get("nen_a") is not None and mn[f]["nen_a"] <= NEN_A_MAX) and f in k1 and _k1_ok(k1[f]):
+            if (fold(b["kenh"]) >= 3) == FOLD_TEST and (mn[f].get("nen_a") is not None and mn[f]["nen_a"] <= NEN_A_MAX) and f in k1 and _k1_ok(k1[f]):
                 by_ch[b["kenh"]].append(b)
         chans = sorted(set(by_ch) - used)
         if len(chans) < k:
@@ -68,7 +70,7 @@ def pick(n: int = N_BASE) -> list:
         got = []
         for i, ch in enumerate(rng.sample(chans, k)):
             b = rng.choice(sorted(by_ch[ch], key=lambda x: x["file"]))
-            got.append({"id": f"p1k1{lang}_{i:02d}", "wav": b["wav"],
+            got.append({"id": f"{ID_PREFIX}{lang}_{i:02d}", "wav": b["wav"],
                         "meta": {"lang": lang, "person": ch, "source": "yt", "file": b["file"], "license": b["license"],
                                  "nen_a": mn[b["file"]]["nen_a"]}})
         per_lang[lang] = got

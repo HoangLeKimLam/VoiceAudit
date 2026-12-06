@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path[:0] = [ROOT, HERE, os.path.join(ROOT, "experts", "P1", "build_cond")]
 V6 = os.path.join(ROOT, "data_labels", "v6")
-RES = os.path.join(ROOT, ".tmp_v6", "results", "loai16")
+RES = os.path.join(ROOT, ".tmp_v6", "results", "loai16_v2")    # v2: train lại sau khi sửa _cua_so (2.131); loai16/ là bản cũ, giữ nguyên
 DS = os.path.join(HERE, "loai16_ds_3011.json")
 MODELS = os.environ.get("P1_MODELS", os.path.join(ROOT, ".tmp_research", "models"))
 LOP = ("loi", "doc", "hat", "nhac")
@@ -152,10 +152,12 @@ def _efat():
 
 
 def _cua_so(n: int, sr: int, k: int) -> list:
+    """Điểm đầu các cửa sổ CROP_S rải đều, tối đa k, PHỦ hết tệp (làm tròn lên: tệp 10–20 s có 2 cửa sổ đầu / cuối).
+    Bản cũ dùng n // w nên tệp 10–20 s chỉ xem 10 s đầu (NHAT_KY_P1 2.76, sửa 2.131)."""
     w = int(CROP_S * sr)
     if n <= w:
         return [0]
-    return sorted({int(s) for s in np.linspace(0, n - w, min(k, max(1, n // w)))})
+    return sorted({int(s) for s in np.linspace(0, n - w, min(k, -(-n // w)))})
 
 
 def vector(y16: np.ndarray, k: int = MAX_WIN) -> np.ndarray:
@@ -289,6 +291,7 @@ def selftest() -> None:
     t, oan, bat = _chon_t(s, la, ~la)
     assert t == 0.3 and oan == 0.01 and bat == 1.0, (t, oan, bat)
     assert _cua_so(100, 10, 6) == [0] and _cua_so(1000, 10, 3) == [0, 450, 900]
+    assert _cua_so(150, 10, 6) == [0, 50] and _cua_so(250, 10, 6) == [0, 75, 150], "tệp 10–30 s phải phủ hết"
     a, b = set(), set()
     _gom({"x": [{"path": "data/p1_raw/a/b.wav", "person": "yt:UC1"}], "y": "vocalset:female1"}, a, b)
     assert a == {"b.wav"} and b == {"yt:UC1", "vocalset:female1"}

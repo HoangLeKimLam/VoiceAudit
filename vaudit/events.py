@@ -133,8 +133,20 @@ def decide(per: dict) -> tuple:
 
 
 def assess(y: np.ndarray) -> tuple:
-    """(measures, warnings, reasons) cho MOT kenh mono 16 kHz (cung dang k1.analyse_channel)."""
-    return decide(scores(y))
+    """(measures, warnings, reasons) cho MOT kenh mono 16 kHz (cung dang k1.analyse_channel).
+    Co EfficientAT (vaudit/efat.py, P0 03/12): hang 16 them L16m (nhac / hat -> 04); hang 17 dung bo do EfficientAT THAY canh bao kieu noi
+    cua AST (AST gan nhu khong bat hat that). Thieu mo hinh / EfficientAT loi: giu nguyen ket qua AST, ghi bo_do_16_17 (+ efat_loi)."""
+    M, W, R = decide(scores(y))
+    from . import efat
+    if not efat.available():
+        return {**M, "bo_do_16_17": "AST (thiếu EfficientAT)"}, W, R
+    from .k1 import WARN
+    try:
+        me, we, re_ = efat.assess(y, bool(R))
+    except Exception as ex:             # noqa: BLE001  EfficientAT hong: van con AST (khong mat 04 nhac cua AST)
+        return {**M, "bo_do_16_17": "AST (EfficientAT lỗi)", "efat_loi": f"{type(ex).__name__}: {str(ex)[:120]}"}, W, R
+    M = {k: v for k, v in M.items() if k != "kieu_noi_chi_tiet"}
+    return {**M, **me, "bo_do_16_17": "EfficientAT"}, [w for w in W if w != WARN["kieu_noi"]] + we, R + re_
 
 
 # ------------------------------------------------------------------ hieu chuan tren tep that hop le (nhe: <= vai chuc tep)
