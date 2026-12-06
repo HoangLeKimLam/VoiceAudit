@@ -6,7 +6,7 @@ Gói đã sẵn sàng để P0 ghép thử. Trước khi chốt, P2 cần P0 tr�
 
 - **Lane / người đề xuất:** P2 / Nhật
 - **Muốn đổi gì:** cắm cổng 01 vào K7 theo luật tạm đã duyệt ở câu 8 (tệp dưới ngưỡng cổng mà đang mang nhãn 02 / 03 → 01, bỏ mọi dòng; nhãn 04 giữ nguyên).
-- **Gói gồm:** `score.py` (chỉ numpy, chạy CPU, không mạng, không đọc wav — chỉ đọc điểm khung 6 kênh và 3 đầu cả tệp sản phẩm đã có), `signs.py` (3 dấu hiệu kèm phân vị so với tệp thật, cho K9), `card.json`, `README.md`, `tests/` (14/14). Trọng số 5 fold × 3 hạt giống (174 KB), ngưỡng, kho phân vị, OOF H3 đủ 9 010 id natvi / naten và `tests/mau.pkl` **không nằm trên git** (`.gitignore` chặn `weights/`, `*.pkl`, `*.npz`); P2 gửi theo gói dữ liệu khi P0 cần.
+- **Gói gồm:** `score.py` (chỉ numpy, chạy CPU, không mạng, không đọc wav — chỉ đọc điểm khung 6 kênh và 3 đầu cả tệp sản phẩm đã có), `signs.py` (3 dấu hiệu kèm phân vị so với tệp thật, cho K9), `card.json`, `README.md`, `tests/` (14/14). Trọng số 5 fold × 3 hạt giống (`weights/cong01_c.npz`, 141 KB), ngưỡng (`weights/nguong.json`), kho phân vị (`weights/kho_that.json`) và OOF H3 đủ 9 010 id natvi / naten (`oof_cong01.pkl`) **đã đưa lên nhánh `lane/p2` ngày 06/12** bằng `git add -f`, vì `.gitignore` chung chặn `weights/`, `*.pkl`, `*.npz`. `.gitignore` không bị sửa. Đây là ngoại lệ so với quy ước của nhóm; nếu P0 muốn giữ quy ước, P2 sẽ gỡ khỏi git và gửi theo gói dữ liệu. `tests/mau.pkl` vẫn chưa ở trên git.
 - **Vì sao** (OOF, GPU fp32; số nộp int8 do P0 chạy khi ghép):
 
 | | AUC tự nhiên vi / en | AUC ngoài đời vi / en | Tệp thật bị cổng báo: tự nhiên vi / en · ngoài đời vi / en |
@@ -64,6 +64,19 @@ Gói đã sẵn sàng để P0 ghép thử. Trước khi chốt, P2 cần P0 tr�
 | en `edacc` | 1–4 | 141 | 5–23 % |
 
   Bỏ VSS ra, tiếng Việt chỉ còn 6,0 %, trong mức 10 %. Như vậy 18,6 % là lỗi tổng quát sang nguồn chưa thấy, không phải lỗi luật cổng. Có thể đây cũng là một phần nguyên nhân vu oan tiếng Việt chung của các kênh (cùng dồn ở fold 0).
+- **Bổ sung 06/12: VSS cũng là phần chính của Req 4 natvi, kể cả khi dùng ngưỡng «max».** P2 đo lại Req 4 trên OOF natvi (nhãn đã sửa theo câu 7, cùng thước với `ghep_thu`, không cắm cổng), so ngưỡng tự nhiên với ngưỡng «max» đang chờ P0 chốt (`3011_P2_cau-hoi-tong-hop.md` câu 2). Chi tiết: `lanes/P2/tham_do/KET_QUA_NATVI_MAX.md`.
+
+| Ngân sách | Ngưỡng | Req 4 natvi cả bộ | Req 4 natvi bỏ VSS | Vu oan tệp VSS | Req 2 natvi |
+|---|---|---|---|---|---|
+| ns3 | tự nhiên | 4,9 % (0,9–7,6) | 1,8 % (0,7–3,2) | 31 / 314 | 44,8 % |
+| ns3 | max | 4,2 % (0,4–7,0) | **1,0 %** (0,2–2,1) | 30 / 314 | 37,9 % |
+| F | tự nhiên | 9,6 % (3,1–13,9) | 4,5 % (2,7–6,7) | 56 / 314 | 56,1 % |
+| F | max | 7,5 % (1,6–11,6) | **2,7 %** (1,4–4,4) | 48 / 314 | 51,4 % |
+
+  - Bỏ VSS ra, natvi đạt Req 4 ≤ 3 % với ngưỡng «max» ở cả hai ngân sách.
+  - Ở ns3, 30 / 35 tệp vu oan là VSS, và cả 30 thuộc **một người nói** (`vss:nguyenkhangofficial`). Vì vậy khoảng tin cậy của cả bộ rất rộng.
+  - 29 / 30 tệp VSS vu oan có dòng của **kênh ghép** (`03_ghep_giong_that`). Ngưỡng ghép tiếng Việt theo «max» bằng đúng ngưỡng tự nhiên (0,991), vì tệp ngoài đời có điểm ghép thấp hơn. Do đó chỉnh ngưỡng không chạm được phần này. Chỉ có hai cách: cho mô hình ghép thấy nguồn VSS (lựa chọn (a) dưới đây), hoặc P4 học thêm tệp thật VSS.
+  - Đây là số thăm dò: ngưỡng «max» dùng ghi âm cào, là tập kiểm thử chung; điểm GPU fp32.
 - **Lựa chọn:**
   - (a) Chia lại người nói VSS (và `edacc`) ra 5 fold; mọi lane học lại theo fold mới.
   - (b) Chỉ cổng 01 dùng fold riêng chia lại cho VSS; các lane khác giữ `Ctx9.fold`.

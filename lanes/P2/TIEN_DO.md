@@ -1,4 +1,4 @@
-# P2 — Tóm tắt tiến độ (cập nhật 03/12/2026)
+# P2 — Tóm tắt tiến độ (cập nhật 06/12/2026)
 
 Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`, `BAO_CAO_3011.md`, `BAO_CAO_0212.md`, `BAO_CAO_0312.md`.
 
@@ -14,7 +14,7 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 
 | Đích (`lanes/P2/CLAUDE.md` mục 2) | Hiện tại | Trạng thái |
 |---|---|---|
-| Req 4 ≤ 3 % trên natvi / naten (ngân sách 3 %) | vi 7,0 % · en 3,8 % (baseline tái tạo khớp tài liệu); bỏ nguồn VSS thì vi 4,9 % | chưa đạt |
+| Req 4 ≤ 3 % trên natvi / naten (ngân sách 3 %) | nhãn cũ: vi 7,0 % · en 3,8 % (baseline tái tạo khớp tài liệu). Nhãn đã sửa (câu 7), ns3: vi 4,9 % · en 3,2 %; ngưỡng «max»: vi 4,2 % · en **1,6 %**; «max» bỏ VSS: vi **1,0 %** (06/12, `lanes/P2/tham_do/KET_QUA_NATVI_MAX.md`). Vu oan vi còn lại: 30 / 35 tệp là VSS, cùng một người nói, chủ yếu do kênh ghép | en đạt với «max»; vi chưa đạt (vướng VSS) |
 | Vu oan ghi âm thật ngoài đời, mỗi cơ chế ≤ 8 % | bộ cào cũ 13,2 % (GPU fp32); 45 nhóm tiếng Việt gộp 9,1 % (khoảng 95 %: 5,4–13,0) | chưa đạt |
 | Cổng 01: AUC ≥ 0,98, ≤ 10 % tệp thật bị báo, Req 2 tụt ≤ 5 điểm | bản 1 (02/12, biến thể C): AUC 0,848 (vi) / 0,936 (en) trên tập tự nhiên, 0,861 / 0,909 ngoài đời; tệp thật tự nhiên bị báo vi 18,6 % (fold VSS) / en 10,3 %; ở cùng vu oan, en bắt nhiều hơn không cổng, vi tự nhiên kém khoảng 4 điểm | chưa đạt AUC; đã đóng gói `experts/P2/cong01_v1/` (02/12) |
 | Kho phân vị tệp thật thay kho VIVOS, mỗi hàng ≥ 10 tệp, ≥ 5 người nói | `experts/P2/kho_that_v2/` (03/12): vi 492 tệp / 35 nhóm kênh; mọi hàng đạt trừ khử ồn ứng dụng en (7 tệp) | gần đạt; chưa gắn vào sản phẩm (cần chấm lại bằng int8) |
@@ -112,7 +112,7 @@ Bảng dưới là các tệp gốc (đã được trả lời qua tệp tổng 
 | `lanes/DE_XUAT/2611_P2_int8-vs-fp32.md` | lệch nhãn int8 / fp32; P2 nên báo số theo cấu hình nào | đã trả lời 01/12 |
 | `lanes/DE_XUAT/2711_P2_mau-am-that-va-kho-phan-vi.md` | (1) đầu cả tệp học thêm tệp thật (P3); (2) kho phân vị ngoài đời (P1); (3) ngưỡng kênh đoạn có tính tệp thật ngoài đời; câu hỏi về ngưỡng khử ồn đoạn | đã trả lời 01/12 |
 | `lanes/DE_XUAT/3011_P2_cap-doi-chung-cho-dau-ca-tep.md` | kết quả học cặp đối chứng cho hai đầu cả tệp (thay việc 1 của 2711); xin `backends.py`; tập khoá tiếng Anh; nhóm kênh giữ riêng | đã trả lời 01/12 |
-| `lanes/DE_XUAT/0312_P2_goi-cong01-v1-va-cau-hoi.md` | gói cổng 01 bản 1; (1) bật cổng cả hai ngôn ngữ hay chỉ en; (2) ngưỡng cổng có tính tệp thật ngoài đời; (3) chia lại fold VSS | chờ trả lời |
+| `lanes/DE_XUAT/0312_P2_goi-cong01-v1-va-cau-hoi.md` | gói cổng 01 bản 1; (1) bật cổng cả hai ngôn ngữ hay chỉ en; (2) ngưỡng cổng có tính tệp thật ngoài đời; (3) chia lại fold VSS; bổ sung 06/12: Req 4 natvi với ngưỡng «max», tách VSS; weight cổng đã lên git | chờ trả lời |
 | `lanes/P2/BAO_CAO_2811.md` mục 5 | giữ `p2x_caovi` là bộ riêng hay gộp vào `scrapevi`; giữ hay gạch kênh công ty nhỏ; có nới ngưỡng vết cắt của bộ lọc không | đã trả lời 01/12 |
 
 ## 4. Bước tiếp
