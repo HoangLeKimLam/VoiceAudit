@@ -152,9 +152,19 @@
   - tách nguồn MossFormer2: cảnh báo oan 41/54.
 - **Không cài gì, không mở `p1_noichong_v3`.** Số trên là dev (đã dùng để chọn), chưa có số trên bộ test chưa mở.
 
-### 6.2 Các hàng chưa đạt cổng HĐ (cập nhật sáng 03/12)
+### 6.2 Các hàng chưa đạt cổng HĐ (cập nhật 06/12)
 
-**Đạt 17/24:** 1–11, 15 (đã cài `san65`, số dev lạc quan, xem dưới), 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.
+**Đạt 18/24:** 1–11, 12 (đạt trên test chưa mở, xem dưới), 15 (đã cài `san65`, số dev lạc quan, xem dưới), 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.
+
+**Hàng 12 · Mất tín hiệu: ĐẠT trên test chưa mở** (06/12; NHAT_KY_P1 2.125–2.128).
+- **Căn cứ:** thư P0 03/12 mục 2: đáp án tính trên **tệp hệ thống nhận được**, theo đúng chữ «toàn số 0» với dung sai giải mã K1 (|y| < 3e-5 cho tệp nén). Bộ đo K1 (`dropouts`) **không đổi**; chỉ chấm lại đáp án. Luật chấm chốt trước khi tính.
+- **Test fold 3–4 của `p1_chon_matTH_v1`** (352 tệp, mở lần đầu 06/12 khi Huấn duyệt; `k1.check` thật):
+  - cảnh báo + mốc khớp **145/145** [97,4–100];
+  - cảnh báo oan **0/207** [0,0–1,8];
+  - mọi ca dương 100 %.
+  - Sau Opus 24k, đoạn mất 0,12 s không còn chuỗi số 0 nào (0/22 tệp), nên theo chữ là không vi phạm; K1 không cảnh báo, tức là đúng.
+- **Dev (đã mở):** bộ chọn dev 176/176, cảnh báo oan 0/240. T1.x toàn bộ 144/144, cảnh báo oan 0/1 728 (lạc quan).
+- **Số cũ theo đáp án lúc dựng** (cùng lần chạy test): bắt kèm mốc 115/176 theo cách P1, 101/176 theo cách gốc, nên trượt.
 
 **Hàng 15 · Lượng tiếng nói: ĐẠT trên dev, đã cài `san65`** (Huấn duyệt giữ 03/12; NHAT_KY_P1 2.114–2.121).
 - **Sửa:** trong bước gộp «năng lượng ∩ AST» của K1, sàn ồn tính trên các khung > −65 dBFS (`k1.union_mask`). Đuôi lặng −70 dBFS không còn kéo sàn xuống, nên khoảng nghỉ dài và tiếng nền không bị đếm là lời.
@@ -166,14 +176,13 @@
   - Chặn «quá ít» natvi tầng gốc 8/529 = 1,5 %, dưới 2 %.
 - **Chưa có số chính thức:** cần dựng lại các ca T1.x hàng 15 thành bộ chưa mở.
 
-**Chưa đạt 7/24:**
+**Chưa đạt 6/24:**
 
 | hàng | lý do chính | đang làm |
 |---|---|---|
-| 12 Mất tín hiệu | khoảng mất ngắn sau Opus 24k gần như không đo được (0,12 s: 1/26) | chờ P0 (định nghĩa đo trên tệp giao) |
-| 13 SNR | ồn ngắt quãng: X4 bắt 15/41, X4 theo cửa sổ còn kém hơn (6/41); «một pha ồn» chặn thêm 9–26 % tệp thật | hết đường đo trên XLS-R (2.118); còn phương án hợp đồng, chờ P0 |
-| 14 Nền ≤ 10 % | chưa có bộ đo ship được | chờ P0 (gộp với hàng 13?) |
-| 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | chờ P0 (kiểm ở khâu thu thập) |
-| 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | chờ Huấn tự ghi âm (`KE_HOACH_0112.md`) |
-| 19 Số người nói | ca 4 / 6 người và ca 1 người bị cảnh báo oan (giới hạn thông tin của tệp ngắn) | chờ P0 |
-| 20 Nói chồng | cặp cùng giới (§6.1) | ghi trượt, không làm tiếp |
+| 13 SNR | ồn ngắt quãng: X4 bắt 15/41, X4 theo cửa sổ còn kém hơn (6/41); «một pha ồn» chặn thêm 9–26 % tệp thật | P0 03/12: không đổi hợp đồng, tính SNR cả tệp, phải đạt; cố định số luồng CPU; tìm bộ đo khác (giấy phép NC của Brouhaha: P0 trả lời riêng) |
+| 14 Nền ≤ 10 % | chưa có bộ đo ship được | P0 03/12: không gộp với 13, phải đạt; thử HTDemucs nếu trong Req 15; dựng bộ test nền mới |
+| 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | P0 03/12: podcast / phát thanh / sách nói chỉ cần dòng giới hạn, không qua cổng; cài L16m (nhạc / hát), chặn oan ≤ 2 % |
+| 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | P0 03/12: bỏ phần trẻ em (một dòng giới hạn), cả hàng không qua cổng; thay bộ dò bằng EfficientAT + hồi quy logistic; thì thầm / tiếng Việt chỉ cần báo số (Huấn tự ghi) |
+| 19 Số người nói | ca 4 / 6 người và ca 1 người bị cảnh báo oan (giới hạn thông tin của tệp ngắn) | P0 03/12: không đổi điều kiện, phải đạt; cài SPKgh2 nếu qua tốc độ và chặn oan; 6 tệp nghi sai nhãn cần người nghe |
+| 20 Nói chồng | cặp cùng giới (§6.1) | P0 03/12: không duyệt phương án D, phải đạt cả cặp cùng giới; tìm bộ ước khác |

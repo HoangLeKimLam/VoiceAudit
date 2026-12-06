@@ -66,6 +66,8 @@ Các hàng khác không nằm trong tài liệu này:
 | **B** (phạm vi tự kiểm) | Với Opus ≤ 24 kbps: K1 tuyên bố «khoảng mất < 0,3 s sau Opus không đo được», kèm số 1/26 (0,12 s) và 18/26 (0,3 s) | Đạt theo cách đếm 2.69 cho phần Opus ngắn | Người dùng gửi Opus sẽ không được bảo vệ ở khoảng mất ngắn; phải ghi rõ trong ticket |
 | **C** (giữ nguyên) | Không đổi | Hàng trượt; chưa có ứng viên nào hơn k1moi | – |
 
+**Cập nhật 06/12:** P0 không duyệt A / B, và chốt «đáp án tính trên tệp hệ thống nhận được». Chấm lại với bộ đo K1 giữ nguyên thì **hàng 12 đạt trên test chưa mở**: 145/145, cảnh báo oan 0/207 (`BAO_CAO_0112.md` §6.2, NHAT_KY_P1 2.128). Phần dưới giữ để đối chiếu.
+
 **P1 đề xuất A + B.** Câu hỏi cho P0: hợp đồng đo «> 0,1 s» trên **tệp gốc trước nén** hay trên **tệp giao**? Nếu trên tệp giao thì 0,12 s sau Opus 24k thực tế không còn là đoạn mất > 0,1 s đo được, và B là cách nói đúng.
 
 ### 2.2 Hàng 13 · SNR

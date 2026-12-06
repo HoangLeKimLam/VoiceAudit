@@ -62,25 +62,33 @@ Quy ước chung:
 
 Ghi chú: «cỡ» là dung lượng thư mục trên máy P1 (của `p1_tunhien_v1` đã trừ `_quarantine`), «wav» không tính tệp mp3 / wma / … của `k1axes`. Kích thước từng tệp tar nằm trong `SHA256SUMS.txt` và trên Drive.
 
-## 3. Trạng thái 24 hàng Constraint: **đạt 17/24**
+## 3. Trạng thái 24 hàng Constraint: **đạt 18/24** (cập nhật 06/12)
 
 Bảng đầy đủ: `lanes/P1/BANG_24_CONSTRAINT_2811.md` (bảng gốc) và `lanes/P1/BAO_CAO_0112.md` §6.2 (cập nhật mới nhất).
 
-- **Đạt (17):** 1–11, 15, 18, 21, 22, 23, 24.
+**Thư P0 03/12** (bản trên máy Huấn: `P1_tra_loi_0212.md`) chốt các điểm sau:
+- không đổi con số, không thêm tham số / loại cảnh báo, không đổi 04 ↔ cảnh báo, không gộp / tách / chuyển hàng;
+- mọi hàng có con số phải đạt cổng HĐ trên bộ chưa mở, không có ngoại lệ;
+- dòng giới hạn chỉ dùng cho phần người dùng tự biết của hàng 16, 17;
+- thêm ràng buộc Req 15: RTF ≤ 0,6 trên CPU 4 nhân.
+
+- **Đạt (18):** 1–11, 12, 15, 18, 21, 22, 23, 24.
+  - 12 (Mất tín hiệu): bộ đo K1 không đổi; chấm theo đáp án P0 (chuỗi số 0 trên tệp nhận được).
+    - Trên test chưa mở `p1_chon_matTH_v1` fold 3–4: 145/145, cảnh báo oan 0/207 (06/12).
+    - Bộ đó nay đã mở.
   - 15 (Lượng tiếng nói): đạt trên dev sau khi cài `san65` (03/12). Số lạc quan vì T1.x đã mở. Ô tụt: 2 ca chặn oan mới trên natvi (tệp ngắn khoảng 3,6 s). Muốn có số chính thức phải dựng lại ca T1.x hàng 15 thành bộ chưa mở.
   - 21 (Vang RT60): X2-RT60 đã cài vào `vaudit/cond.py`, đạt trên bộ test `p1_vang_v7`.
   - 23, 24: đạt theo cách đếm «khai giới hạn có số đo hệ quả» (Huấn duyệt).
-- **Chưa đạt (7):**
+- **Chưa đạt (6):**
 
 | hàng | lý do | chờ |
 |---|---|---|
-| 12 Mất tín hiệu | khoảng mất ngắn sau Opus 24k gần như không đo được | P0 chốt định nghĩa đo trên tệp giao |
-| 13 SNR < 10 dB | ồn ngắt quãng: X4 bắt 15/41; X4 theo cửa sổ còn kém hơn (6/41) | P0: đổi hợp đồng (tách cảnh báo ồn ngắt quãng / gộp với 14) |
-| 14 Nền ≤ 10 % | chưa có bộ đo ship được | P0 |
-| 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | P0 (kiểm ở khâu thu thập) |
-| 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | Huấn tự ghi âm (`KE_HOACH_0112.md`) |
-| 19 Số người nói | cảnh báo oan ở ca 1 người và ca 4–6 người (tệp ngắn) | P0 |
-| 20 Nói chồng | sai ở cặp cùng giới: cảnh báo oan 11/54 khi chồng < 8 % | đã chốt ghi **trượt**, có chú thích ca cùng giới |
+| 13 SNR < 10 dB | ồn ngắt quãng: X4 bắt 15/41; X4 theo cửa sổ còn kém hơn (6/41) | P0 03/12: không đổi hợp đồng, tính SNR cả tệp, phải đạt; cố định số luồng CPU; tìm bộ đo khác |
+| 14 Nền ≤ 10 % | chưa có bộ đo ship được | P0 03/12: không gộp, phải đạt; thử HTDemucs; dựng bộ test nền mới |
+| 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | P0 03/12: podcast chỉ cần dòng giới hạn; cài L16m (nhạc / hát), chặn oan ≤ 2 % |
+| 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | P0 03/12: bỏ trẻ em (dòng giới hạn), không qua cổng; bộ dò EfficientAT + hồi quy logistic; thì thầm / tiếng Việt Huấn tự ghi, chỉ báo số |
+| 19 Số người nói | cảnh báo oan ở ca 1 người và ca 4–6 người (tệp ngắn) | P0 03/12: phải đạt; cài SPKgh2 nếu qua tốc độ và chặn oan; 6 tệp cần người nghe |
+| 20 Nói chồng | sai ở cặp cùng giới: cảnh báo oan 11/54 khi chồng < 8 % | P0 03/12: không duyệt khai giới hạn, phải đạt cả cặp cùng giới; tìm bộ ước khác |
 
 Phương án hợp đồng từng hàng: `lanes/P1/DE_XUAT_DOI_HOP_DONG_0112.md`.
 
@@ -148,8 +156,14 @@ Thời gian CPU trên máy P1:
 ## 5. Bước tiếp đang mở
 
 1. Hàng 15: dựng lại ca T1.x hàng 15 thành bộ chưa mở để có số chính thức (sinh dữ liệu, cần Huấn cho).
-2. Hàng 12 / 13 / 14 / 16 / 19: chờ P0 trả lời các câu ở `DE_XUAT_DOI_HOP_DONG_0112.md` §3.
-3. Hàng 17: Huấn ghi âm theo `KICH_BAN_TU_GHI_KIEU_NOI.md` / `KE_HOACH_0112.md`.
+2. Theo thứ tự thư P0 03/12:
+   - 16: hoàn tất L16m (nhạc / hát), chặn oan tệp thật ≤ 2 %;
+   - 19: cài SPKgh2 nếu qua tốc độ và chặn oan; người nghe xác nhận 6 tệp nghi sai nhãn;
+   - 17: bộ dò kiểu nói EfficientAT + hồi quy logistic, dùng chung gói với L16m;
+   - dòng giới hạn hàng 16 / 17: gửi P0 duyệt câu chữ trước khi cài;
+   - 13 / 14 / 20: tìm bộ đo khác; với hàng 14 thì đo RTF của HTDemucs và dựng bộ test nền mới.
+   - Lưu ý Req 15: e2e 03/12 đo RTF trung vị 0,62 trên máy 16 luồng, đã vượt 0,6.
+3. Hàng 17: Huấn tự ghi thì thầm / tiếng Việt theo `KICH_BAN_TU_GHI_KIEU_NOI.md` / `KE_HOACH_0112.md`, chỉ cần báo số.
 4. Tải mô hình / dữ liệu lên Hugging Face: Huấn bảo «từ từ làm»; Huấn tự đăng nhập bằng token có quyền ghi.
 
 ## 6. Luật bắt buộc (tóm từ `P1_QUY_TRINH.md`; tệp gốc của nhóm vẫn thắng)
