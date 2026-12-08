@@ -190,6 +190,21 @@
   3. Cho phép tải gói EfficientAT lên repo HF `voiceaudit-p1-models` (repo công khai; máy chủ cần gói này).
   4. Commit / push khi Huấn ra lệnh.
 
+### 6.4 Ngày 07/12 (NHAT_KY_P1 2.141–2.160)
+
+**Tổng không đổi:** đạt hẳn **18/24**; 16 / 17 chờ P0 duyệt dòng giới hạn (thành 20/24); chưa đạt 13, 14, 19, 20.
+
+| việc | đã làm | kết quả |
+|---|---|---|
+| Hàng 16: 5 tệp thật L16m chặn | Gemini nghe mù (gói A, 12 tệp, có đối chứng) + HTDemucs đo độc lập | Gemini và HTDemucs khớp nhau 12/12 về có / không nhạc. 3 tệp ngắn (≤ 6 s) là **lời sạch → chặn oan**. 2 tệp `-ITsoNdPCt8` là lời trên nhạc chiếm 60–71 % năng lượng: đúng phải chặn, nhưng **sai lý do** (lẽ ra «nền»). Chặn oan tệp thật: nhóm 5/657 = 0,76 %, P1 3/657 = 0,46 %, đều ≤ 2 %. Chặn oan dồn vào tệp < 6 s (3/56), chưa sửa |
+| Hàng 19: nhãn `p1_nguoi_v1` | Gemini nghe mù 2 lượt, Huấn nghe tay 3 tệp + 36 khúc vênh; tệp xác nhận riêng ở `_kiem/` (không sửa `cases.json`) | Cờ «≥ 2 người» của pyannote đúng 19/44 khúc. Sửa nhãn làm mọi bộ đếm tụt nhẹ (SPKgh2 85,9 → 85,3 %; `k1moi` 37,2 → 34,6 %), tức **lỗi chủ yếu do bộ đếm, không do nhãn**. Gemini đếm thiếu người nói câu ngắn (khớp Huấn 25/35). **Huấn 07/12: ca khó (tiếng cười, giọng chen như nền) bỏ qua, coi là ca biên** |
+| Hàng 14: bộ đo | HTDemucs (tải 07/12, **chỉ nghiên cứu**: giấy phép trọng số không rõ; CPU RTF khoảng 1,5). Bốn họ ứng viên trên dev, luật chốt trước: C1 / C2 (EfficientAT + LR / ridge), C3 (đo vật lý theo khoảng nghỉ / phân vị năng lượng), C4 (ghép) | **Không đạt.** Ở chặn oan ≤ 2 %, bắt tốt nhất khoảng 70 % trên dữ liệu trộn (cần ≥ 90 %). HTDemucs trượt hiệu chuẩn (khớp 85–90 % < 90 %), nên không dùng làm phép đo độc lập. Khoảng 14 % ghi âm thật vi có ước nền > 10 % mà không xác nhận được. Theo luật: dừng; **Huấn chốt dừng hàng 14**, sang 13 / 20 |
+| Hàng 14: bộ test mới | Dựng `p1_nen_v1` (288 tệp, 33 người, 3 loại nền × 7 mức + biên) | Kiểm nhãn 287/288 lệch ≤ 0,3; `kiem_bo` / `lockbox` ĐẠT. **Chưa mở**, để dành cho ứng viên sau |
+| Gói mô hình EfficientAT lên HF | Thử lại | Vẫn **403**: token đang đăng nhập chỉ đọc. Huấn cần `hf auth login` bằng token có quyền ghi |
+| Hàng 13: bộ đo ồn (chiều 07/12, NHAT_KY_P1 2.153–2.156) | Hai lượt trên v4 dev, luật chốt trước, cổng tính theo SNR cả tệp như thư P0 03/12. Lượt 1: S1 (đo vật lý, VAD năng lượng), S2 (X4), S3 (ghép logistic), S4 (X4 HOẶC S1). Lượt 2: S5 (SNR theo VAD pyannote 3.0, MIT), S6 (X4 HOẶC S5). Mốc X4 tái lập 0,5414 | **Không đạt.** Tốt nhất là S4, gần như bằng X4: bắt rõ 329/382 = 86,1 %, nhưng ồn **ngắt quãng 18/56 = 32 %** và `nguoi_noi_1` 53/59 = 89,8 %. Đo theo năng lượng bắt 0/56 ca ngắt quãng. S5 không lệch tâm trên ca ồn (trung vị ≈ 0 dB), nhưng tản rộng (p10 −16 dB) và coi đuôi vang là nền (ca `vang` lệch −7,4 dB), nên không cấu hình nào giữ được (a*) ≤ 2 % (ở t 0 dB, (a*) đã 7,6 %). Kể cả nới hết, S6 cũng chỉ bắt 43–49/56 ca ngắt quãng. **Lượt 3 (2.157–2.158):** S7 hồi quy SNR theo cửa sổ XLS-R rồi gộp năng lượng ra cả tệp; S8 = X4 HOẶC S7. S8 tốt nhất: (a*) 1,99 %, bắt rõ 343/382 = 89,8 %, **ngắt quãng 29/56 = 52 %** (X4 18/56), `nguoi_noi_1` 52/59, nên **vẫn trượt**. Theo luật: dừng, không dựng bộ test |
+| Hàng 20: hiệu chỉnh seg-3.0 (tối 07/12, NHAT_KY_P1 2.159–2.160) | Dùng xác suất mềm của seg-3.0 gốc (8 đặc trưng tệp): ngưỡng lại tỉ lệ cứng, tỉ lệ mềm, logistic. Học trên `noichong_ft_v1/train` (có sẵn, không dựng dữ liệu mới), chọn trên dev cùng giới 138 theo cổng 2.102 | **Trượt cả.** Khi giữ cảnh báo oan ≤ 5 %, ô chồng 20 % cùng giới tốt nhất 18/23 = 78 % (cần ≥ 90 %). Muốn đạt 90 % thì cảnh báo oan lên 28/54. Đầu ra seg-3.0 không đủ thông tin cho cặp cùng giới. Cặp khác giới (v2) vẫn qua. Không mở `p1_noichong_v3` |
+| Hàng 20: tinh chỉnh lại có phạt cảnh báo oan (tối 07/12, NHAT_KY_P1 2.161–2.162) | Mất mát PIT + phạt lệch tỉ lệ chồng mềm, phạt ước cao nặng hơn; 3 cấu hình (λ, κ); GPU khoảng 8 phút; dừng và chọn theo cổng 2.102; đo lại bằng ONNX CPU | **Trượt.** Tốt nhất (λ 20, κ 4): ô 20 % cùng giới 19/23 = 83 %, cảnh báo oan 7/54 = 13 % (gốc: 16/23, 11/54). Khác giới 60/60, oan 2/60. Tệp thật bị cảnh báo vi 33 → 38/426. Không cài, không mở test |
+
 ### 6.2 Các hàng chưa đạt cổng HĐ (cập nhật 06/12)
 
 **Đạt 18/24:** 1–11, 12 (đạt trên test chưa mở, xem dưới), 15 (đã cài `san65`, số dev lạc quan, xem dưới), 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.
@@ -219,7 +234,7 @@
 | hàng | lý do chính | đang làm |
 |---|---|---|
 | 13 SNR | ồn ngắt quãng: X4 bắt 15/41, X4 theo cửa sổ còn kém hơn (6/41); «một pha ồn» chặn thêm 9–26 % tệp thật | P0 03/12: không đổi hợp đồng, tính SNR cả tệp, phải đạt; cố định số luồng CPU; tìm bộ đo khác (giấy phép NC của Brouhaha: P0 trả lời riêng) |
-| 14 Nền ≤ 10 % | chưa có bộ đo ship được | P0 03/12: không gộp với 13, phải đạt; thử HTDemucs nếu trong Req 15; dựng bộ test nền mới |
+| 14 Nền ≤ 10 % | chưa có bộ đo ship được; 07/12: bốn họ ứng viên trượt trên dev, HTDemucs trượt hiệu chuẩn (§6.4) | P0 03/12: không gộp với 13, phải đạt. 07/12 Huấn chốt tạm dừng; bộ test `p1_nen_v1` đã dựng, chưa mở |
 | 16 Loại âm thanh | podcast / phát thanh / sách nói 0/60 | P0 03/12: podcast / phát thanh / sách nói chỉ cần dòng giới hạn, không qua cổng; cài L16m (nhạc / hát), chặn oan ≤ 2 % |
 | 17 Kiểu nói | phần EN đạt; thiếu thì thầm, tiếng Việt, trẻ em | P0 03/12: bỏ phần trẻ em (một dòng giới hạn), cả hàng không qua cổng; thay bộ dò bằng EfficientAT + hồi quy logistic; thì thầm / tiếng Việt chỉ cần báo số (Huấn tự ghi) |
 | 19 Số người nói | ca 4 / 6 người và ca 1 người bị cảnh báo oan (giới hạn thông tin của tệp ngắn) | P0 03/12: không đổi điều kiện, phải đạt; cài SPKgh2 nếu qua tốc độ và chặn oan; 6 tệp nghi sai nhãn cần người nghe |
