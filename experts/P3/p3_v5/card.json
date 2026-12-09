@@ -1,0 +1,88 @@
+{
+  "lane": "P3",
+  "name": "p3_v5",
+  "version": "5.0.0",
+  "date": "2026-12-09",
+  "rule_version": "P0 01/12 (moi khu on 1 doan ke ca WebRTC <= 2 la 02_nen_cuc_bo; tieng nen tu thay doi 1 mep la 01)",
+  "channels": {"frames": ["den", "voi"], "heads": ["nen", "giong"]},
+  "files": {
+    "oof": "oof_p3v5.pkl (H3 {id: (T, 2) f16}, 13407 id cua boundary_oof_fuse1)",
+    "heads": "heads_p3v5.pkl ({id: (2,) f32}, 24717 id cua heads2_h2)",
+    "thresholds": "thr_p3v5.json (4 diem van hanh A_sieu_chat / B_can_bang / C_nhay / D_kham_nghiem theo vi & en)"
+  },
+  "contract_note": "nhu p3_v4: tep khong co .wav (kieu P4 / P5) va tep ngoai natvi / naten goc: diem 0. Khi suy luan doc lap (khong co fuse1/h2 tu P0), score.py tu chuyen sang nhanh thuan v5 (trong so chuan hoa tuong duong).",
+  "method": {
+    "architecture": "4 ho mo hinh nen da huan luyen san + vat ly 2-mep/1-mep: (1) Gustking XLS-R 6-layer LoRA v5 (rank=16, layers 6..11, hoc lai dung luat 01/12 + p3nen_tn), (2) Pretrained ResNet18d 2D Linear-STFT + TCN v5 (s2df_v5), (3) Tang 2 Clean Physics + Edge-Guard LightGBM v5 (stk_v5, 65 dac trung gom 12 rich_physics + 10 edge_guard 2-mep vs 1-mep), (4) LightGBM st2_v5 (fuse1 + ctxfeat + 10 edge_guard) & TCN s4_v5, (5) Dau toan cuc ResNet34d 2D-Sorted + Pretrained microsoft/wavlm-base-plus (wonly, wx1, tpl5) + p3_v3 heads.",
+    "frames": "V5: den = post_raw_mx(soft_prob(0.20 lo/2.5 + 0.15 s2/1.3 + 0.25 sk/1.8 + 0.30 st2_v5 + 0.10 s4_v5, T=1.0), 1, 1); voi = post_raw_mx(soft_prob(max(dsp, vc - off_vc), T=1.25), 5, 5) voi dsp = 0.25 lo/1.4 + 0.15 s2/1.4 + 0.20 sk/1.0 + 0.30 st2_v5 + 0.10 s4_v5, vc = 0.55 lo/1.4 + 0.15 s2/1.4 + 0.30 sk/1.0, off_vc = 0.4 (en) / 4.5 (vi).",
+    "heads": "GM2: nen = soft_prob((0.45 v3_nen + 0.35 wom + 0.10 t5/5.0 + 0.10 r34) / 1.25); giong = soft_prob((0.45 v3_gio + 0.35 max(wxl_dsp, wxl_vc) + 0.10 max(wom_dsp, wom_vc) + 0.10 max(r34_dsp, r34_vc)) / 1.25).",
+    "selection": "OOF 5 fold theo nguoi noi (D.person_fold), dung ngan sach --f03 0.005 --freg 0.005 --fh 0.0025 so voi moc 01/12 ngansach3_moi; 0 o `!` tut > 5 diem; Req 3 >= 0.97; Req 5 >= 0.92; moi vu oan kenh <= ngan sach + 2 sigma."
+  },
+  "data": {
+    "train": "natvi / naten (da cap nhat 424 nhan nen_cuc_bo_ky ve 02 theo TSV 01/12) + benign (bo 60 benign/ns3) + p3nen (4113, 400 doan WebRTC 1-2 len 02 theo luat 01/12) + p3giong (2000) + p3vc (584) + p3ai_nen (1400) + p3dai ngan (192) + p3nen_tn (1400: 6 tinh huong tieng nen tu thay doi 01 + doi chung 2 mep 02). Loai toan bo cong cu giu kin va tam_loai.",
+    "folds": "D.person_fold (crc32 % 5); khong chong nguoi noi giua train va val."
+  },
+  "natural_bg_change_eval": {
+    "source": "reports/nen_tu_nhien_p3v5.md (p3nen_tn 1400 tep + p3nen WebRTC 1-2 doan; nguong OOF B 0.5% / C 1.5%)",
+    "doi_thiet_bi_1mep_fa": {"vi_B": 0.000, "vi_C": 0.030, "en_B": 0.000, "en_C": 0.020, "voi_B_vi_en": [0.000, 0.000]},
+    "quat_tat_fa": {"vi_B": 0.010, "vi_C": 0.040, "en_B": 0.000, "en_C": 0.010},
+    "quat_bat_fa": {"vi_B": 0.010, "vi_C": 0.020, "en_B": 0.000, "en_C": 0.020},
+    "quat_tat_dan_fa": {"vi_B": 0.020, "vi_C": 0.030, "en_B": 0.010, "en_C": 0.010},
+    "dong_cua_fa": {"vi_B": 0.000, "vi_C": 0.000, "en_B": 0.000, "en_C": 0.000},
+    "webrtc_bat_nhip_ca_tep_fa": {"vi_B": 0.010, "vi_C": 0.020, "en_B": 0.000, "en_C": 0.000},
+    "doi_chung_2mep_tpr": {"vi_B": 0.960, "vi_C": 1.000, "en_B": 0.980, "en_C": 0.990},
+    "webrtc_ns1_doan_tpr": {"vi_B": 0.957, "vi_C": 0.978, "en_B": 0.908, "en_C": 0.990},
+    "webrtc_ns2_doan_tpr": {"vi_B": 0.972, "vi_C": 1.000, "en_B": 0.990, "en_C": 1.000}
+  },
+  "unseen_tools": {
+    "source": "reports/ngoai_p3v5.md (nguong he thong OOF natvi / naten)",
+    "p3ai_nen_doan_den": {"en": {"da_thay": 0.775, "giu_kin_metricgan": 0.840, "chenh": 0.065}, "vi": {"da_thay": 0.855, "giu_kin_metricgan": 0.800, "chenh": -0.055}},
+    "p3nen_doan_den": {"en": {"da_thay": 0.964, "giu_kin_anlmdn_afwtdn": 0.917, "chenh": -0.047}, "vi": {"da_thay": 0.989, "giu_kin_anlmdn_afwtdn": 0.829, "chenh": -0.160}},
+    "p3giong_doan_voi": {"en": {"da_thay": 0.885, "giu_kin_asetrate_pv": 0.622, "chenh": -0.263}, "vi": {"da_thay": 0.476, "giu_kin_asetrate_pv": 0.581, "chenh": 0.106}},
+    "p3vc_ca_tep_giong": {"en": {"auc_freevc24": 1.0000, "auc_ov2": 0.9906, "auc_ov1_giu_kin": 0.9945}, "vi": {"auc_freevc24": 0.9995, "auc_ov2": 0.9990, "auc_ov1_giu_kin": 0.9973}}
+  },
+  "budget": {"den": 0.005, "voi": 0.005, "nen": 0.0025, "giong": 0.0025},
+  "metrics_oof_budget": {
+    "source": "reports/ghep_thu_p3_v5.md, reports/evalp3_p3v5.md (moc 01/12 ngansach3_moi)",
+    "zero_regression_cells": true,
+    "v6naten": {
+      "Req1": 0.732, "Req2": 0.715, "Req3": 0.991, "Req4": 0.030, "Req5": 0.981,
+      "Req10_02": {"all": 0.817, "02_nen_cuc_bo": 0.738, "02_giong_cuc_bo": 0.878},
+      "Req11_02": {"all": 0.883, "02_nen_cuc_bo": 0.873, "02_giong_cuc_bo": 0.890},
+      "f1_nen_toan_cuc": 0.645,
+      "ghep_thu_den": {"nen_cuc_bo": 0.79, "nen_cuc_bo_ky": 0.89},
+      "tpr_typed": {
+        "02_nen_cuc_bo": [0.794, 0.741, 0.838],
+        "02_giong_cuc_bo": [0.912, 0.884, 0.938],
+        "02_nen_toan_cuc": [0.495, 0.436, 0.546],
+        "02_giong_toan_cuc": [0.958, 0.936, 0.978]
+      },
+      "fa_real": {"den": 0.0032, "voi": 0.0016, "nen": 0.0032, "giong": 0.0032},
+      "auc_heads": {"nen": 0.918, "giong": 0.999}
+    },
+    "v6natvi": {
+      "Req1": 0.581, "Req2": 0.529, "Req3": 0.979, "Req4": 0.058, "Req5": 0.955,
+      "Req10_02": {"all": 0.630, "02_nen_cuc_bo": 0.734, "02_giong_cuc_bo": 0.558},
+      "Req11_02": {"all": 0.850, "02_nen_cuc_bo": 0.876, "02_giong_cuc_bo": 0.828},
+      "f1_nen_toan_cuc": 0.487,
+      "ghep_thu_den": {"nen_cuc_bo": 0.74, "nen_cuc_bo_ky": 0.88},
+      "doi_giong_ai_acc": 0.84,
+      "tpr_typed": {
+        "02_nen_cuc_bo": [0.766, 0.706, 0.880],
+        "02_giong_cuc_bo": [0.613, 0.566, 0.639],
+        "02_nen_toan_cuc": [0.324, 0.288, 0.403],
+        "02_giong_toan_cuc": [0.824, 0.648, 0.907]
+      },
+      "fa_real": {"den": 0.0036, "voi": 0.0061, "nen": 0.0036, "giong": 0.0061},
+      "auc_heads": {"nen": 0.921, "giong": 0.996}
+    }
+  },
+  "rtf_p3_only": 0.0309,
+  "rtf_detail": {
+    "cpu_int8_300s": {"sec": 9.27, "rtf": 0.0309, "budget": 0.06, "pass": true, "breakdown": "feats_2d=2.10s, s2df_r18=0.82s, xlsr_lora=3.91s, lgb_stack=0.10s, r34=0.04s, wavlm=1.57s, st2_s4_post=0.72s"},
+    "cpu_fp32_300s": {"sec": 12.66, "rtf": 0.0422, "budget": 0.06, "pass": true},
+    "gpu_rtx5070_300s": {"sec": 3.02, "rtf": 0.0101}
+  },
+  "signs": "signs.py (wrapper K9 tu p3_v2/signs.py + signs_ref.json)",
+  "verify": "verify.py (bo xac minh doc lap K7/V5 thuan vat ly)",
+  "tests": "python experts/P3/p3_v5/tests/test_p3v5.py"
+}

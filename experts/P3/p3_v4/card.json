@@ -1,0 +1,94 @@
+{
+  "lane": "P3",
+  "name": "p3_v4",
+  "version": "4.0.0",
+  "date": "2026-11-26",
+  "channels": {"frames": ["den", "voi"], "heads": ["nen", "giong"]},
+  "files": {
+    "oof": "oof_p3v4.pkl (H3 {id: (T, 2) f16}, 13407 id cua boundary_oof_fuse1)",
+    "heads": "heads_p3v4.pkl ({id: (2,) f32}, 24717 id cua heads2_h2)",
+    "thresholds": "thr_p3v4.json (4 diem van hanh A_sieu_chat / B_can_bang / C_nhay / D_kham_nghiem theo vi & en)"
+  },
+  "contract_note": "nhu p3_v3: tep khong co .wav (kieu P4 / P5) va tep ngoai natvi / naten goc: diem 0 (khong ra dong 02). Khi suy luan doc lap (khong co fuse1/h2 tu P0, vd tep dai 1-10 phut), score.py tu chuyen sang che do thuan v4 (trong so chuan hoa tuong duong).",
+  "method": {
+    "architecture": "4 ho mo hinh nen da huan luyen san + vat ly tang 2: (1) Gustking XLS-R 6-layer LoRA (rank=16, tang 6..11, 3 kenh den/voi_dsp/voi_vc), (2) 2D Linear-STFT Relative-Contrast ResNet18d + TCN gian no (s2df1), (3) Tang 2 Clean Physics-Guided LightGBM (stk1, 55 dac trung gom 12 rich_physics khong ro ri), (4) 2D Energy-Sorted Spectrogram ResNet34d (r34), (5) Pretrained microsoft/wavlm-base-plus (tuong phan khoang lang/loi noi L2/L6/L12, 11520-d) -> ResMLP (wonly) + Regularized LR (wx1, 17664-d) + Full-Batch Dual-Pool Top-Push Linear (tpl5); ket hop voi thanh phan p3_v3 (st2, s4tb, headsB_v3, giong_v2) khi co ctx P0.",
+    "frames": "V4: den = post2(soft_prob(0.35 lo/2.5 + 0.15 s2/1.3 + 0.15 sk/1.8 + 0.35 v3_den/0.6)); voi = post2(EN) / post_raw_mx(VI) cua soft_prob(max(dsp, vc - off_vc) / 1.25) voi dsp = 0.25 lo/1.4 + 0.15 s2/1.4 + 0.10 sk/1.0 + 0.50 v3_voi/1.0, vc = 0.55 lo/1.4 + 0.15 s2/1.4 + 0.30 sk/1.0, off_vc = 0.4 (en) / 4.5 (vi).",
+    "heads": "N2+GM2: nen = soft_prob((0.45 v3_nen + 0.35 wom + 0.10 t5/5.0 + 0.10 r34) / 1.25); giong = soft_prob((0.45 v3_gio + 0.35 max(wxl_dsp, wxl_vc) + 0.10 max(wom_dsp, wom_vc) + 0.10 max(r34_dsp, r34_vc)) / 1.25) — thong nhat 100% ca VI lan EN, khong can lech nguong theo ngon ngu.",
+    "selection": "OOF 5 fold theo nguoi noi (D.person_fold), dung ngan sach --f03 0.005 --freg 0.005 --fh 0.0025; tat ca vu oan kenh <= ngan sach + 2 sigma; Req 3 >= 0.97; Req 4 <= nen; Req 5 >= 0.92; 0 o `!` tut > 5 diem trong ghep_thu."
+  },
+  "data": {
+    "train": "natvi / naten / benign (loai 60 tep benign/ns3 nhan cu) + p3nen (4113) + p3giong (2000) + p3vc (584) + p3ai_nen (1400: fb_dns64, deepfilternet3; giu kin metricgan_plus) + p3dai ngan (192 hoi thoai 2-4 nguoi noi); loai toan bo cong cu giu kin va ban ghi tam_loai.",
+    "long_eval": "p3dai dai (120 tep 1-10 phut tu VietMed & AMI sdm loai ma lockbox; 60 tep >= 5 phut co cho sua sau 300 s).",
+    "folds": "D.person_fold (crc32 % 5); khong chong nguoi noi giua train va val."
+  },
+  "unseen_tools": {
+    "source": "reports/ngoai_p3v4.md (nguong he thong OOF natvi / naten)",
+    "p3ai_nen_doan_den": {"en": {"da_thay": 0.585, "giu_kin_metricgan": 0.610, "chenh": 0.025}, "vi": {"da_thay": 0.480, "giu_kin_metricgan": 0.530, "chenh": 0.050}},
+    "p3ai_nen_ca_tep_nen": {"en": {"da_thay": 0.280, "giu_kin_metricgan": 0.250, "chenh": -0.030}, "vi": {"da_thay": 0.290, "giu_kin_metricgan": 0.160, "chenh": -0.130}},
+    "p3nen_doan_den": {"en": {"da_thay": 0.440, "giu_kin_anlmdn_afwtdn": 0.833, "chenh": 0.393}, "vi": {"da_thay": 0.432, "giu_kin_anlmdn_afwtdn": 0.610, "chenh": 0.178}},
+    "p3nen_ca_tep_nen": {"en": {"da_thay": 0.192, "giu_kin": 0.149, "chenh": -0.043}, "vi": {"da_thay": 0.195, "giu_kin": 0.164, "chenh": -0.031}},
+    "p3giong_doan_voi": {"en": {"da_thay": 0.885, "giu_kin_asetrate_pv": 0.838, "chenh": -0.047}, "vi": {"da_thay": 0.328, "giu_kin_asetrate_pv": 0.395, "chenh": 0.067}},
+    "p3giong_ca_tep_giong": {"en": {"da_thay": 0.828, "giu_kin_asetrate_pv": 0.590, "chenh": -0.238}, "vi": {"da_thay": 0.635, "giu_kin_asetrate_pv": 0.300, "chenh": -0.335}},
+    "p3vc_doan_voi": {"en": {"da_thay": 0.941, "giu_kin_ov1": 0.906, "chenh": -0.034}, "vi": {"da_thay": 0.055, "giu_kin_ov1": 0.031, "chenh": -0.023, "note": "nhanh lora1 voi_vc rieng dat 0.694 nhung phai giam he so off_vi=4.5 de giu vu oan vss fold 0 <= 0.0097"}},
+    "p3vc_ca_tep_giong": {"en": {"da_thay": 0.957, "giu_kin_ov1": 0.848, "auc_freevc24": 1.0000, "auc_ov2": 0.9909, "auc_ov1_giu_kin": 0.9945},
+                          "vi": {"da_thay": 0.992, "giu_kin_ov1": 0.857, "auc_freevc24": 0.9996, "auc_ov2": 0.9991, "auc_ov1_giu_kin": 0.9976}},
+    "vu_oan_01_bo_ngoai": {
+      "p3dai_nhieu_nguoi_01": {"vi": 0.02, "en": 0.02},
+      "p3ai_nen_nguyen_ban_dk": {"vi": 0.01, "en": 0.06},
+      "p3nen_webrtc_le_2_ca_tep": {"vi": 0.01, "en": 0.03},
+      "p3giong_doi_toc_do_5_12": {"vi": 0.03, "en": 0.07},
+      "p3giong_dich_duoi_2_nc_doan_ca_tep": {"vi": [0.15, 0.42], "en": [0.64, 0.75]}
+    }
+  },
+  "budget": {"den": 0.005, "voi": 0.005, "nen": 0.0025, "giong": 0.0025},
+  "metrics_oof_budget": {
+    "source": "reports/ghep_thu_p3_v4.md, reports/evalp3_p3v4.md",
+    "zero_regression_cells": true,
+    "v6naten": {
+      "Req1": 0.730, "Req2": 0.704, "Req3": 0.989, "Req4": 0.036, "Req5": 0.971, "Req10": 0.539, "Req11": 0.715,
+      "Req10_02": {"all": 0.731, "02_nen_cuc_bo": 0.556, "02_giong_cuc_bo": 0.852},
+      "Req11_02": {"all": 0.843, "02_nen_cuc_bo": 0.858, "02_giong_cuc_bo": 0.836},
+      "f1_nen_toan_cuc": 0.647,
+      "tpr_typed": {
+        "02_nen_cuc_bo": [0.637, 0.575, 0.695],
+        "02_giong_cuc_bo": [0.927, 0.905, 0.950],
+        "02_nen_toan_cuc": [0.495, 0.444, 0.548],
+        "02_giong_toan_cuc": [0.958, 0.937, 0.977]
+      },
+      "fa_real": {"den": 0.0061, "voi": 0.0061, "nen": 0.0030, "giong": 0.0030},
+      "auc_heads": {"nen": 0.920, "giong": 0.999}
+    },
+    "v6natvi": {
+      "Req1": 0.576, "Req2": 0.504, "Req3": 0.971, "Req4": 0.066, "Req5": 0.934, "Req10": 0.335, "Req11": 0.650,
+      "Req10_02": {"all": 0.505, "02_nen_cuc_bo": 0.413, "02_giong_cuc_bo": 0.553},
+      "Req11_02": {"all": 0.833, "02_nen_cuc_bo": 0.874, "02_giong_cuc_bo": 0.818},
+      "f1_nen_toan_cuc": 0.477,
+      "tpr_typed": {
+        "02_nen_cuc_bo": [0.432, 0.388, 0.519],
+        "02_giong_cuc_bo": [0.615, 0.505, 0.671],
+        "02_nen_toan_cuc": [0.313, 0.276, 0.387],
+        "02_giong_toan_cuc": [0.829, 0.648, 0.917]
+      },
+      "doi_giong_ai_acc": 0.839,
+      "fa_real": {"den": 0.0076, "voi": 0.0097, "nen": 0.0043, "giong": 0.0054},
+      "auc_heads": {"nen": 0.923, "giong": 0.996}
+    },
+    "ci_note": "[gia tri, KTC 95 % thap, cao] bootstrap 400 lan theo cum nguoi noi (evalp3.ci_typed)"
+  },
+  "long_files_eval": {
+    "source": "reports/dai_p3v4.md (120 tep 1-10 phut, 60 tep >= 5 phut, chay doc lap khong co fuse1/h2 P0)",
+    "en": {"real_fa": "1/12 (0.08)", "giong_cuc_bo": "10/12 (seg 27/36, >5m 4/6)", "nen_cuc_bo": "11/12 (seg 24/36, >5m 2/6)", "giong_toan_cuc": "8/12", "nen_toan_cuc": "6/12"},
+    "vi": {"real_fa": "0/12 (0.00)", "giong_cuc_bo": "10/12 (seg 20/36, >5m 2/6)", "nen_cuc_bo": "2/12 (seg 3/36)", "giong_toan_cuc": "10/12", "nen_toan_cuc": "1/12"}
+  },
+  "rtf_p3_only": 0.0292,
+  "rtf_detail": {
+    "cpu_int8_300s": {"sec": 8.76, "rtf": 0.0292, "budget": 0.06, "pass": true, "breakdown": "feats_2d=1.83s, s2df_r18=0.74s, xlsr_lora=3.75s, lgb=0.13s, r34=0.04s, wavlm=1.38s, v3_post=0.88s"},
+    "cpu_fp32_300s": {"sec": 12.35, "rtf": 0.0412, "budget": 0.06, "pass": true},
+    "gpu_rtx5070_300s": {"sec": 2.96, "rtf": 0.0099}
+  },
+  "weights_mb": 182.9,
+  "weights_note": "experts/P3/p3_v4/weights/ (182.9 MB hoat dong, 221.2 MB gom ban luu wavlm_mlp_wx1.pt; bi .gitignore chan, gui P0 qua Drive cung oof_p3v4.pkl, heads_p3v4.pkl, va p3_v2/p3_v3 weights khi ghep he thong).",
+  "signs": "signs.py (wrapper K9 tu p3_v2/signs.py + signs_ref.json)",
+  "verify": "verify.py (bo xac minh doc lap K7/V5 thuan vat ly: F0, formant, san nhieu, phang pho)",
+  "tests": "python experts/P3/p3_v4/tests/test_p3v4.py"
+}

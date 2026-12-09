@@ -1,0 +1,83 @@
+{
+  "note": "4 diem van hanh P3 v5 tinh tu phan vi tep THAT OOF natvi / naten goc (luat 01/12; B_can_bang = dung ngan sach 0.005 / 0.0025)",
+  "A_sieu_chat": {
+    "budgets": {
+      "den": 0.002,
+      "voi": 0.002,
+      "nen": 0.001,
+      "giong": 0.001
+    },
+    "vi": {
+      "den": 0.924314,
+      "voi": 0.967904,
+      "nen": 0.971812,
+      "giong": 0.964843
+    },
+    "en": {
+      "den": 0.945545,
+      "voi": 0.663176,
+      "nen": 0.878109,
+      "giong": 0.345966
+    }
+  },
+  "B_can_bang": {
+    "budgets": {
+      "den": 0.005,
+      "voi": 0.005,
+      "nen": 0.0025,
+      "giong": 0.0025
+    },
+    "vi": {
+      "den": 0.841318,
+      "voi": 0.939302,
+      "nen": 0.967075,
+      "giong": 0.662776
+    },
+    "en": {
+      "den": 0.861733,
+      "voi": 0.540227,
+      "nen": 0.864537,
+      "giong": 0.244059
+    }
+  },
+  "C_nhay": {
+    "budgets": {
+      "den": 0.015,
+      "voi": 0.015,
+      "nen": 0.0075,
+      "giong": 0.0075
+    },
+    "vi": {
+      "den": 0.530273,
+      "voi": 0.806465,
+      "nen": 0.887177,
+      "giong": 0.473267
+    },
+    "en": {
+      "den": 0.605679,
+      "voi": 0.278857,
+      "nen": 0.824609,
+      "giong": 0.199618
+    }
+  },
+  "D_kham_nghiem": {
+    "budgets": {
+      "den": 0.03,
+      "voi": 0.03,
+      "nen": 0.015,
+      "giong": 0.015
+    },
+    "vi": {
+      "den": 0.3929,
+      "voi": 0.678584,
+      "nen": 0.742334,
+      "giong": 0.292649
+    },
+    "en": {
+      "den": 0.517236,
+      "voi": 0.176428,
+      "nen": 0.689271,
+      "giong": 0.120975
+    }
+  }
+}
