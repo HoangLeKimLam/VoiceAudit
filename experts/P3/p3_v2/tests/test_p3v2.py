@@ -9,9 +9,11 @@ import numpy as np  # noqa: E402
 
 
 def test_all() -> None:
-    import compose, ctxfeat, evalp3, feats, feats_pause, post, score, signs  # noqa: E401
-    from train_frames import frame_labels, turn_plan
-    for m in (feats, ctxfeat, post, signs, evalp3, compose, feats_pause, score):
+    import compose, ctxfeat, evalp3, feats, feats_pause, phu_du_lieu, post, score, signs  # noqa: E401
+    from train_frames import frame_labels, nhan_cu_mau_thuan, turn_plan
+    assert nhan_cu_mau_thuan({"meta": {"app_ns_relabel": {"x": 1}, "cond": "ns3"}})
+    assert not nhan_cu_mau_thuan({"meta": {"app_ns_relabel": {"x": 1}, "cond": "ns2"}}) and not nhan_cu_mau_thuan({"meta": {"cond": "ns3"}})
+    for m in (feats, ctxfeat, post, signs, evalp3, compose, feats_pause, score, phu_du_lieu):
         m.selftest()
     yd, yv, ign, ky = frame_labels({"edits": [{"level2": "02_giong_cuc_bo", "kind": "segment", "start": 1.0, "end": 1.6}],
                                     "edits_khong_tinh": [{"kind": "segment", "start": 2.0, "end": 2.5}]}, 200)

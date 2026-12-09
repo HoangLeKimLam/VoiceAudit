@@ -117,6 +117,10 @@ def main() -> None:
     ap.add_argument("--no-app", action="store_true")
     ap.add_argument("--folds", default="01234")
     ap.add_argument("--final", action="store_true", help="hoc tren TOAN BO tep (khong giu fold) -> weights/seq.pt + seq_norm.npz (cho score.py)")
+    ap.add_argument("--device", default="cpu", help="cpu / cuda")
+    ap.add_argument("--extra-sets", nargs="*", default=[], help="bo them (data_labels/v6/<bo>): CHAM OOF dung fold nguoi noi; --train-extra de hoc ca")
+    ap.add_argument("--train-extra", action="store_true", help="hoc them bo phu (tru tep cong cu giu kin meta.giu_kin)")
+    ap.add_argument("--weights-dir", default=os.path.join(HERE, "weights"), help="thu muc luu trong so khi --final")
     a = ap.parse_args()
     import torch
     from multiprocessing import Pool
@@ -128,6 +132,22 @@ def main() -> None:
     ids = pool_ids(items)
     if a.no_app:
         ids = [i for i in ids if items[i]["cfg"] == "goc"]
+    extra, held = [], set()
+    if a.extra_sets:
+        import json
+        from train_frames import FF, zpath
+        from v6.data.kiem_bo import dung_de_hoc
+        for st in a.extra_sets:
+            for r in json.load(open(os.path.join(BASE, "data_labels", "v6", st, "manifest.json"), encoding="utf-8")):
+                if not dung_de_hoc(r) or not os.path.exists(os.path.join(FF, r["id"] + ".npy")) or not os.path.exists(zpath(r["id"])):
+                    continue
+                items[r["id"]] = {"set": st, "kind": r["kind"], "cfg": r["cfg"], "meta": r["meta"], "fold": D.person_fold(r["meta"]),
+                                  "real": not r["meta"].get("level2")}
+                extra.append(r["id"])
+                if r["meta"].get("giu_kin"):
+                    held.add(r["id"])
+        ids = ids + extra
+        print(f"bo phu {a.extra_sets}: {len(extra)} tep ({len(held)} cong cu giu kin, khong hoc)", flush=True)
     X = {}
     with Pool(min(a.threads, 22)) as pool:
         for i, x in pool.imap_unordered(file_job, [(i, None, None, None, "full") for i in ids], chunksize=16):
@@ -137,17 +157,19 @@ def main() -> None:
     print(f"{len(ids)} tep · {d_in} chieu · {time.time() - t0:.0f}s", flush=True)
     fold = {i: items[i]["fold"] for i in ids}
     ev = [i for i in ids if items[i]["cfg"] == "goc"]
+    no_train = held | (set(extra) if not a.train_extra else set())
+    dev = torch.device(a.device)
     out_f, out_h = {}, {}
     for f in ([-1] if a.final else map(int, a.folds)):
         sd0 = a.seed * 10 + (f if f >= 0 else 9)
         torch.manual_seed(sd0)
         rng = np.random.default_rng(sd0)
-        tr = [i for i in ids if fold[i] != f]
+        tr = [i for i in ids if fold[i] != f and i not in no_train]
         samp = np.vstack([X[i][::7].astype(np.float32) for i in tr])
         mu, sd = samp.mean(0), samp.std(0) + 1e-3
         del samp
-        mu_t, sd_t = torch.tensor(mu), torch.tensor(sd)
-        net = build_model(d_in)
+        mu_t, sd_t = torch.tensor(mu, device=dev), torch.tensor(sd, device=dev)
+        net = build_model(d_in).to(dev)
         opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-3)
         steps = a.epochs * (len(tr) // 32 + 1)
         sch = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps, pct_start=0.15)
@@ -182,11 +204,12 @@ def main() -> None:
                     yh[n] = h
                     seg.append([(max(0, p - s0), min(ln, q - s0), c) for p, q, c in sg if q - s0 > 8 and p - s0 < ln - 8])
                     neg.append(ng)
-                xt = (torch.tensor(xb) - mu_t) / sd_t
+                xt = (torch.tensor(xb, device=dev) - mu_t) / sd_t
                 xt = xt.clamp(-8, 8).transpose(1, 2)
-                M = torch.tensor(mb)
+                M = torch.tensor(mb, device=dev)
                 fr, hd = net(xt * M[:, None, :], M)
-                loss = loss_fn(fr, hd, torch.tensor(yb).transpose(1, 2), torch.tensor(wb).transpose(1, 2), torch.tensor(yh), M, seg, neg, a.lam)
+                loss = loss_fn(fr, hd, torch.tensor(yb, device=dev).transpose(1, 2), torch.tensor(wb, device=dev).transpose(1, 2),
+                               torch.tensor(yh, device=dev), M, seg, neg, a.lam)
                 opt.zero_grad()
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0)
@@ -196,21 +219,23 @@ def main() -> None:
             print(f"fold {f} ep {ep} loss {tot / len(tr):.4f} · {time.time() - t0:.0f}s", flush=True)
         net.eval()
         if a.final:
-            W = os.path.join(HERE, "weights")
+            W = a.weights_dir
             os.makedirs(W, exist_ok=True)
-            torch.save(net.state_dict(), os.path.join(W, "seq.pt"))
-            np.savez(os.path.join(W, "seq_norm.npz"), mu=mu, sd=sd, d_in=d_in)
-            print("-> weights/seq.pt", f"{time.time() - t0:.0f}s")
+            nm = "seq.pt" if a.seed == 0 else f"seq_s{a.seed}.pt"
+            torch.save({k: v.cpu() for k, v in net.state_dict().items()}, os.path.join(W, nm))
+            np.savez(os.path.join(W, nm.replace(".pt", "_norm.npz").replace("seq_norm", "seq_norm") if a.seed else "seq_norm.npz"),
+                     mu=mu.cpu().numpy() if hasattr(mu, "cpu") else mu, sd=sd.cpu().numpy() if hasattr(sd, "cpu") else sd, d_in=d_in)
+            print("->", os.path.join(W, nm), f"{time.time() - t0:.0f}s")
             return
         with torch.no_grad():
             for i in ev:
                 if fold[i] != f:
                     continue
-                xt = ((torch.tensor(X[i].astype(np.float32)) - mu_t) / sd_t).clamp(-8, 8).T[None]
-                M = torch.ones(1, xt.shape[2])
+                xt = ((torch.tensor(X[i].astype(np.float32), device=dev) - mu_t) / sd_t).clamp(-8, 8).T[None]
+                M = torch.ones(1, xt.shape[2], device=dev)
                 fr, hd = net(xt, M)
-                out_f[i] = torch.sigmoid(fr[0]).T.numpy().astype(np.float16)
-                out_h[i] = torch.sigmoid(hd[0]).numpy().astype(np.float32)
+                out_f[i] = torch.sigmoid(fr[0]).T.cpu().numpy().astype(np.float16)
+                out_h[i] = torch.sigmoid(hd[0]).cpu().numpy().astype(np.float32)
         print(f"fold {f} xong · {time.time() - t0:.0f}s", flush=True)
     p = os.path.join(CACHE, f"p3v2_seq_{a.tag}.pkl")
     pickle.dump({"frames": out_f, "heads": out_h}, open(p, "wb"), protocol=pickle.HIGHEST_PROTOCOL)

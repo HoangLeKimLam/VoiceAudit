@@ -32,6 +32,15 @@ DT = 0.02
 IGN = 0.04
 
 
+FR_P3V3 = os.path.join(CACHE, "p3v3_xlsr", "frames")
+
+
+def zpath(i: str) -> str:
+    """Khung XLS-R cua tep: cache P0 (data_labels/realistic_v4/xlsr_frames) neu co, khong thi ban dung lai cua P3 v3 (xlsr_tai_tao.py)."""
+    p = os.path.join(FR, i + ".npy")
+    return p if os.path.exists(p) else os.path.join(FR_P3V3, i + ".npy")
+
+
 def frame_labels(meta: dict, T: int) -> tuple:
     """(y_den, y_voi, bo_qua, trong_so_ky) theo khung tu meta.edits (ham thuan). Doan: khung co tam trong [start, end];
     bo qua khung cach bien <= 40 ms. Tep sua ca tep: duong moi khung. WebRTC NS <= 2 (edits_khong_tinh): khung trong doan -> trong so cao."""
@@ -87,7 +96,7 @@ def file_job(args: tuple):
     rel = bool(args[7]) if len(args) > 7 else False
     import ctxfeat
     ff = np.load(os.path.join(FF, i + ".npy"))
-    z = np.load(os.path.join(FR, i + ".npy"))
+    z = np.load(zpath(i))
     X = ctxfeat.ctx_feats(ff, z)
     T = len(X)
     if drop or rel:
@@ -173,9 +182,17 @@ def _job(t: tuple):
     return synth_job(t) if isinstance(t[2], list) else file_job(t)
 
 
+def nhan_cu_mau_thuan(it: dict) -> bool:
+    """Ban ghi mang nhan CU trai quyet dinh 18 (20/10, WebRTC NS muc 3 = 02): benign `ns3` doi thanh 01 ngay 10/10 (app_ns_relabel) va
+    chua doi lai -> khong dung de hoc (khong sua nhan cua bo — de xuat lanes/DE_XUAT/2211_P3_benign-ns3.md) (ham thuan)."""
+    m = it.get("meta") or {}
+    return bool(m.get("app_ns_relabel")) and str(m.get("cond") or (m.get("axis") or {}).get("gia_tri")) == "ns3"
+
+
 def pool_ids(items: dict) -> list:
     have = {x[:-4] for x in os.listdir(FF)}
-    return sorted(i for i, it in items.items() if it["set"] in SETS and i in have and os.path.exists(os.path.join(FR, i + ".npy")))
+    return sorted(i for i, it in items.items() if it["set"] in SETS and i in have and os.path.exists(os.path.join(FR, i + ".npy"))
+                  and not nhan_cu_mau_thuan(it))
 
 
 def main() -> None:

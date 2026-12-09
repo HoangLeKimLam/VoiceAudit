@@ -92,7 +92,9 @@ def main() -> None:
     t0 = time.time()
     items = D.load_items()
     have = {x[:-4] for x in os.listdir(FF)}
-    ids = sorted(i for i, it in items.items() if it["set"] in SETS and i in have and os.path.exists(os.path.join(POOL, i + ".npy")))
+    from train_frames import nhan_cu_mau_thuan
+    ids = sorted(i for i, it in items.items() if it["set"] in SETS and i in have and os.path.exists(os.path.join(POOL, i + ".npy"))
+                 and not nhan_cu_mau_thuan(it))
     with Pool(a.jobs) as pool:
         S = dict(pool.imap_unordered(stat_job, ids, chunksize=32))
     XS = np.stack([S[i] for i in ids])

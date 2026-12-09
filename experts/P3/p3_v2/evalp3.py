@@ -194,6 +194,55 @@ def ci_typed(res: dict, n_boot: int = 400, seed: int = 0) -> dict:
     return out
 
 
+def wilson(k: float, n: float, z: float = 1.96) -> tuple:
+    """Khoang tin cay Wilson 95 % (ham thuan)."""
+    if n <= 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def breakdown(res: dict, items: dict, dur: dict) -> list:
+    """Bang TPR dung loai va vu oan theo cac cach chia bat buoc (PHU_DU_LIEU muc 1.2): do dai tep <= 20 s / > 20 s, do dai cho sua
+    1-3 tieng / dai hon, tieng Viet toan bo / khong VSS / rieng VSS. dur: {id: giay}. Tra cac dong markdown (ham thuan tren res)."""
+    st = defaultdict(lambda: [0, 0])
+    for r in res["recs"]:
+        if r["final"] == "04":
+            continue
+        lg = "vi" if r["set"] == "v6natvi" else "en"
+        src = str(r["_m"].get("source"))
+        groups = [lg] + ([f"vi khong VSS" if src != "vss" else "vi rieng VSS"] if lg == "vi" else [])
+        lv = {x["level2"] + ("/toan" if x.get("kind") == "global" else "") for x in r["rows"]}
+        dg = "<= 20 s" if dur.get(r["id"], 0) <= 20 else "> 20 s"
+        if r["expected"] == "01":
+            for ch in ("02_nen_cuc_bo", "02_giong_cuc_bo", "02_nen_toan_cuc/toan", "02_giong_toan_cuc/toan"):
+                for g in groups:
+                    for ax in ("tat ca", dg):
+                        st[(g, "vu oan " + ch, ax)][0] += int(ch in lv)
+                        st[(g, "vu oan " + ch, ax)][1] += 1
+        for e in r["_m"].get("edits", []):
+            if not str(e.get("level2", "")).startswith("02"):
+                continue
+            want = e["level2"] + ("/toan" if e.get("kind") == "global" else "")
+            hit = int(want in lv and (r["final"] != "03" or r["expected"] == "03"))
+            axes = ["tat ca", dg]
+            if e.get("kind") == "segment":
+                w = str(e.get("words") or "").split()
+                axes.append("sua 1-3 tieng" if 0 < len(w) <= 3 else "sua > 3 tieng" if w else "sua ?")
+            for g in groups:
+                for ax in axes:
+                    st[(g, e["level2"], ax)][0] += hit
+                    st[(g, e["level2"], ax)][1] += 1
+    L = ["| nhom | chi so | cach chia | n | ti le | KTC 95 % (Wilson) |", "|---|---|---|---|---|---|"]
+    for (g, m, ax), (k, n) in sorted(st.items()):
+        lo, hi = wilson(k, n)
+        L.append(f"| {g} | {m} | {ax} | {n} | {k / max(n, 1):.3f} | {lo:.3f}-{hi:.3f} |")
+    return L
+
+
 def _lg(p: np.ndarray) -> np.ndarray:
     p = np.clip(np.asarray(p, np.float32), 1e-4, 1 - 1e-4)
     return np.log(p / (1 - p))
@@ -218,6 +267,8 @@ def selftest() -> None:
     assert kind_label({"kind": "nen_cuc_bo_ky", "real": True}) == "nen_cuc_bo_ky@01"
     assert kind_label({"kind": "nen_toan_cuc", "real": False}) == "nen_toan_cuc"
     assert np.allclose(_lg(np.array([0.5])), 0.0)
+    lo, hi = wilson(90, 100)
+    assert abs(lo - 0.826) < 0.005 and abs(hi - 0.945) < 0.005
     print("evalp3 selftest dat")
 
 
