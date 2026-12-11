@@ -205,6 +205,17 @@
 | Hàng 20: hiệu chỉnh seg-3.0 (tối 07/12, NHAT_KY_P1 2.159–2.160) | Dùng xác suất mềm của seg-3.0 gốc (8 đặc trưng tệp): ngưỡng lại tỉ lệ cứng, tỉ lệ mềm, logistic. Học trên `noichong_ft_v1/train` (có sẵn, không dựng dữ liệu mới), chọn trên dev cùng giới 138 theo cổng 2.102 | **Trượt cả.** Khi giữ cảnh báo oan ≤ 5 %, ô chồng 20 % cùng giới tốt nhất 18/23 = 78 % (cần ≥ 90 %). Muốn đạt 90 % thì cảnh báo oan lên 28/54. Đầu ra seg-3.0 không đủ thông tin cho cặp cùng giới. Cặp khác giới (v2) vẫn qua. Không mở `p1_noichong_v3` |
 | Hàng 20: tinh chỉnh lại có phạt cảnh báo oan (tối 07/12, NHAT_KY_P1 2.161–2.162) | Mất mát PIT + phạt lệch tỉ lệ chồng mềm, phạt ước cao nặng hơn; 3 cấu hình (λ, κ); GPU khoảng 8 phút; dừng và chọn theo cổng 2.102; đo lại bằng ONNX CPU | **Trượt.** Tốt nhất (λ 20, κ 4): ô 20 % cùng giới 19/23 = 83 %, cảnh báo oan 7/54 = 13 % (gốc: 16/23, 11/54). Khác giới 60/60, oan 2/60. Tệp thật bị cảnh báo vi 33 → 38/426. Không cài, không mở test |
 
+### 6.5 Tối 11/12: bốn hướng cải tiến (NHAT_KY_P1 2.164–2.168)
+
+Huấn duyệt cả bốn hướng. Mọi hướng có luật chốt trước khi có số, chỉ chạy dev, không mở test, không dựng dữ liệu mới.
+
+| hướng | đã làm | kết quả |
+|---|---|---|
+| **19-A** · ca khó là ca biên | Chấm lại `p1_nguoi_v1`: tệp có tiếng cười / giọng chen là ca biên (Huấn 07/12). Hai cách: P1 (ô đổi theo cách đếm, 1 tệp) và P1+ (mọi tệp có giọng chen, 26 tệp) | **Không cứu được.** SPKgh2 theo P1+: nhận 22/26, cảnh báo 59/67, 04 33/37, tổng 87,7 %. Các ô 85–89 %, dưới 90 %. Lỗi do bộ đếm |
+| **14-A** · S7 cho nền % | Hồi quy SNR theo cửa sổ XLS-R + gộp năng lượng, đổi ra nền % | **Dừng.** Không ngưỡng nào khả thi: muốn chặn oan v4 ≤ 2 % thì phải t ≥ 25 %, lúc đó bắt chỉ 25 %. Ước nền quá tản |
+| **13-A** · S7 học mọi cửa sổ | Như S7 / S8 lượt 3 nhưng học trên mọi cửa sổ thay vì tối đa 4 / tệp | **Gần đạt, còn một ô.** S8: bắt rõ gộp 350/382 = **91,6 %**; (a*) 1,89 %; `nguoi_noi_1` **56/59 = 95 %** (đã qua); 4 loại khác ≥ 96 %. **Ngắt quãng 31/56 = 55 %** vẫn trượt |
+| **20-D** · đầu dò nói chồng trên XLS-R | Đầu nhỏ (trọng số 3 lớp + MLP) trên đặc trưng XLS-R mà sản phẩm đã tính cho X4; học trên `noichong_ft_v1/train` có sẵn; GPU khoảng 35 phút | **QUA cổng dev cùng giới và v2 (lần đầu).** Dev cùng giới: ô 20 % **23/23**, ô 40 % 23/23, bắt 57/58 (Wilson dưới 91 %), cảnh báo oan **1/54** (t 11 %; ở t 10 % là 2/54). Khác giới 60/60, oan 0/60. **Rủi ro:** cảnh báo oan dao động 2–13/54 giữa các epoch nên số dev lạc quan; tệp thật bị cảnh báo vi 44/426 (gốc 33), chưa có người nghe; số đo GPU fp32, chưa đo trên CPU int8. **Chưa mở `p1_noichong_v3`, chờ Huấn** |
+
 ### 6.2 Các hàng chưa đạt cổng HĐ (cập nhật 06/12)
 
 **Đạt 18/24:** 1–11, 12 (đạt trên test chưa mở, xem dưới), 15 (đã cài `san65`, số dev lạc quan, xem dưới), 18, 21 (đã cài, đạt trên test mới), 22, 23, 24.

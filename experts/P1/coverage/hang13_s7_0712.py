@@ -34,6 +34,7 @@ from cham_dieu_kien import fold  # noqa: E402
 M, W = H13.M, H13.W
 T_S7 = [round(x, 1) for x in np.arange(-6, 14.01, 0.5)]
 UV, GOP = ("X2", "X1"), ("nl", "min")
+TOI_DA, TEN_OUT = 4, "CHON_HANG13_S7.md"          # 2.157: tối đa 4 cửa sổ / tệp; 13-A (2.165) đổi qua hang13_s7b_1112
 
 
 def t_cs(bo: str) -> dict:
@@ -75,7 +76,7 @@ def hoc_cs(files: list, NH: dict, Z: dict, da: dict, seed: int = 113) -> tuple:
         if da[f]["bien"] or (r["lech"] is not None and abs(r["lech"]) > 0.3):
             continue
         assert np.allclose(r["t"], Z[f][2]), f
-        for j in rng.sample(range(len(r["snr_w"])), min(4, len(r["snr_w"]))):
+        for j in rng.sample(range(len(r["snr_w"])), min(TOI_DA, len(r["snr_w"]))):
             Xs.append(Z[f][0][j])
             ys.append(float(np.clip(r["snr_w"][j], -10, 40)))
     return np.stack(Xs).astype(np.float32), np.array(ys)
@@ -125,7 +126,7 @@ def diem_s7(tr, ev, acc, da) -> list:
 
 
 def chon() -> None:
-    p_out = os.path.join(H13.OUT, "CHON_HANG13_S7.md")
+    p_out = os.path.join(H13.OUT, TEN_OUT)
     if os.path.exists(p_out):
         raise SystemExit(f"Đã có {p_out}; không ghi đè")
     da, Vp, tr, ev, acc, share, bh = H13.tap()
