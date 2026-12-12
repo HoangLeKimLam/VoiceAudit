@@ -29,9 +29,9 @@ lap() {   # lap mot lenh co --budget-min cho den khi khong con bao het ngan sach
   echo "[$tag] dung sau 20 vong"; return 5
 }
 
-lap tabs $W v6.scrape.discover tabs --lang vi --max-channels 200 --per-tab 100 --prio 3 --budget-min 9 || exit $?
+lap tabs $W v6.scrape.discover tabs --lang "${P2_LANG:-vi}" --max-channels 200 --per-tab 100 --prio 3 --budget-min 9 || exit $?
 CH=$($PY -c "import sys; sys.path.insert(0, 'lanes/P2/cao'); import chi_kenh_moi as M; print(' '.join('--channel ' + c for c in sorted(M.kenh_chon())))")
 [ -n "$CH" ] || { echo "DUNG: danh sach kenh rong"; exit 4; }
-lap meta $W v6.scrape.discover meta --lang vi --per-channel "$PER" --prefer-search $CH --budget-min 9 || exit $?
+lap meta $W v6.scrape.discover meta --lang "${P2_LANG:-vi}" --per-channel "$PER" --prefer-search $CH --budget-min 9 || exit $?
 # KHONG chay 'python -m v6.scrape.gate' o day: no ghi lai gated.jsonl / gate_stats.json chung, trong khi moi buoc sau deu tinh lai cong
-# trong bo nho (gate.current). Xem so video qua cong bang: python lanes/P2/cao/chi_kenh_moi.py v6.scrape.fetch --lang vi --dry-run
+# trong bo nho (gate.current). Xem so video qua cong bang: python lanes/P2/cao/chi_kenh_moi.py v6.scrape.fetch --lang "${P2_LANG:-vi}" --dry-run

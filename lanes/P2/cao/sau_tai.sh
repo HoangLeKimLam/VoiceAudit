@@ -35,11 +35,11 @@ buoc() {
     probe)   $RS nice -n 19 $PY -m v6.scrape.probe > "$LOG/p2_probe.log" 2>&1 || return $?
              tail -1 "$LOG/p2_probe.log"; echo "probe loai: $(grep -c "ok=False" "$LOG/p2_probe.log")" ;;
     filter)  lap filter $RS nice -n 19 $PY -m v6.scrape.filter --budget-min 9 ;;
-    segment) $RS nice -n 19 $PY $W v6.scrape.segment --lang vi --max-std "$MAX_STD" --max-long "$MAX_LONG" > "$LOG/p2_segment.log" 2>&1 || return $?
+    segment) $RS nice -n 19 $PY $W v6.scrape.segment --lang "${P2_LANG:-vi}" --max-std "$MAX_STD" --max-long "$MAX_LONG" > "$LOG/p2_segment.log" 2>&1 || return $?
              tail -1 "$LOG/p2_segment.log" ;;
-    align)   PYTHONPATH="$ROOT/.cache/gpu_lib" lap align $RS $PY $WG v6.scrape.align --lang vi --budget-min 9 ;;
-    lid)     PYTHONPATH="$ROOT/.cache/gpu_lib" lap lid $RS $PY $WG v6.scrape.lid --lang vi --threads 2 --budget-min 9 ;;
-    spk)     PYTHONPATH="$ROOT/.cache/gpu_lib" lap spk $RS $PY $WG v6.scrape.spk_cluster --lang vi --max-per-channel 60 --budget-min 9 ;;
+    align)   PYTHONPATH="$ROOT/.cache/gpu_lib" lap align $RS $PY $WG v6.scrape.align --lang "${P2_LANG:-vi}" --budget-min 9 ;;
+    lid)     PYTHONPATH="$ROOT/.cache/gpu_lib" lap lid $RS $PY $WG v6.scrape.lid --lang "${P2_LANG:-vi}" --threads 2 --budget-min 9 ;;
+    spk)     PYTHONPATH="$ROOT/.cache/gpu_lib" lap spk $RS $PY $WG v6.scrape.spk_cluster --lang "${P2_LANG:-vi}" --max-per-channel 60 --budget-min 9 ;;
     *) echo "buoc la: probe filter segment align lid spk"; return 2 ;;
   esac
 }

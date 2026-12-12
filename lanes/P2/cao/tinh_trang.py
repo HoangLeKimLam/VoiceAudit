@@ -34,7 +34,7 @@ def main() -> int:
                                                          for r in Fl.get(i, {}).get("reasons", ["chua loc"])).most_common())
     S = [s for s in U.read_jsonl(U.SEGMENTS) if s.get("file") and s.get("channel_id") in ids]
     print(f"doan da cat: {dict(collections.Counter(s['tier'] for s in S))} tu {len({s['channel_id'] for s in S})} kenh")
-    p = os.path.join(U.META, "p2x_spk_groups.json")
+    p = os.path.join(U.META, f"p2x_spk_groups{M.duoi()}.json")
     if os.path.exists(p):
         with open(p, encoding="utf-8") as fh:
             g = json.load(fh)

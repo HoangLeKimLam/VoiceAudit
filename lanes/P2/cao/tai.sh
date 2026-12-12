@@ -17,7 +17,7 @@ export PYTHONIOENCODING=utf-8
 i=1
 MAXV=${VONG:-40}   # VONG=3: mot lo nho (khoang 30 tep o 1M) roi nghi vai gio, tranh bi YouTube chan
 while [ $i -le "$MAXV" ]; do
-  $RS $PY $W v6.scrape.fetch --lang vi --per-channel "$PER" --max-hours-channel "$HRS" --max-gb 40 --max-dur "$DUR" \
+  $RS $PY $W v6.scrape.fetch --lang "${P2_LANG:-vi}" --per-channel "$PER" --max-hours-channel "$HRS" --max-gb 40 --max-dur "$DUR" \
       --religious skip --order prefer --rate "${RATE:-2M}" --budget-min 9 ${RETRY:+--retry-failed} > "$LOG/p2_fetch_${TAG:-}$i.log" 2>&1
   rc=$?
   grep "ke hoach tai" "$LOG/p2_fetch_${TAG:-}$i.log"; grep -c "^  \[" "$LOG/p2_fetch_${TAG:-}$i.log"; grep "LOI" "$LOG/p2_fetch_${TAG:-}$i.log" | head -5

@@ -30,8 +30,10 @@ BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 sys.path.insert(0, BASE)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-LANG = "vi"
-TEN_BO = "p2x_caovi"
+import chi_kenh_moi as M  # noqa: E402  (ngon ngu dot cao: P2_LANG = vi | en)
+
+LANG = M.ngon_ngu()
+TEN_BO = f"p2x_cao{LANG}"                                            # p2x_caovi | p2x_caoen
 TIEN_TO = f"{TEN_BO}_"
 NATURAL_HOSTS = os.path.join(BASE, "data", "natural_v6", "hosts", "hosts.jsonl")
 GIOI_HAN_DOI_CHIEU = 6000          # so host tu nhien doi chieu trung lap (nhu hang doi chung)
@@ -39,16 +41,20 @@ GIOI_HAN_DOI_CHIEU = 6000          # so host tu nhien doi chieu trung lap (nhu h
 
 def duong_dan() -> dict[str, str]:
     from v6.scrape import util as U
-    return {"host_std": os.path.join(U.SCRAPE, "p2x_hosts_vi", "hosts.jsonl"),
-            "host_long": os.path.join(U.SCRAPE, "p2x_hosts_long_vi", "hosts.jsonl"),
-            "dedup": os.path.join(U.META, "p2x_qc_dedup.json"),
-            "spk": os.path.join(U.META, "p2x_spk_groups.json"),
+    d = M.duoi(LANG)                                                 # '' cho vi: giu nguyen ten tep cu
+    return {"host_std": os.path.join(U.SCRAPE, f"p2x_hosts_{LANG}", "hosts.jsonl"),
+            "host_long": os.path.join(U.SCRAPE, f"p2x_hosts_long_{LANG}", "hosts.jsonl"),
+            "dedup": os.path.join(U.META, f"p2x_qc_dedup{d}.json"),
+            "spk": os.path.join(U.META, f"p2x_spk_groups{d}.json"),
             "bo": os.path.join(BASE, "data_labels", "v6", TEN_BO)}
 
 
-def _crc_khoa(khoa_kenh: str) -> bool:
+def _crc_khoa(khoa_kenh: str, lang: str = LANG) -> bool:
+    """Khoa kenh / ten nhom (= nguoi noi cua tep cao) thuoc tap khoa: crc32 % 5 == 0 (du lieu cao, lanes/DU_LIEU.md muc 6);
+    tieng Anh them crc32 % 2 == 1 (luat ban 1 nguoi noi tieng Anh trong v6.common.lockbox_reason)."""
     import zlib
-    return zlib.crc32(khoa_kenh.encode("utf-8")) % 5 == 0       # luat tap khoa cua du lieu cao (lanes/DU_LIEU.md muc 6)
+    c = zlib.crc32(khoa_kenh.encode("utf-8"))
+    return c % 5 == 0 or (lang == "en" and c % 2 == 1)
 
 
 def ban_do_nhom(spk_map: Mapping[str, str], kenh_moi: Iterable[str], nhom_cu: Mapping[str, str],
@@ -69,8 +75,32 @@ def ban_do_nhom(spk_map: Mapping[str, str], kenh_moi: Iterable[str], nhom_cu: Ma
         cu = sorted({nhom_cu[m] for m in thanh_vien[g] if m in nhom_cu})
         if len(cu) > 1:
             raise ValueError(f"kenh {k} trung giong voi nhieu nhom cu {cu}: can nguoi xem (khong tu gop nhom cua bo chung)")
-        out[k] = cu[0] if cu else g
+        if cu:
+            if la_khoa(cu[0]):
+                raise ValueError(f"kenh {k} trung giong voi nhom cu {cu[0]} thuoc tap khoa: phai bo kenh nay va bao P0")
+            out[k] = cu[0]
+            continue
+        # ten nhom sau gop la nguoi noi cua tep (build_sets._meta_fix) -> chinh ten nay phai ngoai tap khoa; khong thi lay khoa kenh
+        # thanh vien nho nhat ngoai tap khoa lam ten (tat dinh), van chung mot nhom nen cung fold
+        ten = g if not la_khoa(g) else next((m for m in sorted(thanh_vien[g]) if not la_khoa(m)), None)
+        if ten is None:
+            raise ValueError(f"nhom gop {g} khong co ten nao ngoai tap khoa: can nguoi xem")
+        out[k] = ten
     return out
+
+
+def kiem_khong_khoa(ban_ghi: Iterable[Mapping[str, Any]]) -> None:
+    """Chot cuoi truoc khi ghi: khong ban ghi nao thuoc lockbox (v6.common.lockbox_reason) hay fold 0 cua du lieu cao.
+    ban_ghi: muc manifest ({'id', 'meta'}) hoac dong host ({'group', 'person'}); loi -> ValueError (khong ghi gi)."""
+    from v6 import common as C
+    hong = []
+    for e in ban_ghi:
+        meta = e.get("meta") or {"lang": LANG, "speaker": e.get("person") or e.get("group"), "person": e.get("person") or e.get("group")}
+        why = C.lockbox_reason({"id": e.get("id", ""), "meta": meta})
+        if why or C.assign_fold([str(meta.get("person"))]) == 0:
+            hong.append((e.get("id") or e.get("file"), why or "fold0"))
+    if hong:
+        raise ValueError(f"{len(hong)} ban ghi thuoc tap khoa, khong ghi: {hong[:5]}")
 
 
 def video_trung(dedup: Mapping[str, Any], ids_moi: set[str]) -> dict[str, str]:
@@ -94,7 +124,6 @@ def video_trung(dedup: Mapping[str, Any], ids_moi: set[str]) -> dict[str, str]:
 
 def kenh_va_cong() -> tuple[set[str], dict[str, dict]]:
     """(tap kenh moi, cong hien tai da thu hep ve kenh moi va da bo co loai mac dinh)."""
-    import chi_kenh_moi as M
     from v6.scrape import gate as G
     ids = M.kenh_chon()
     khoa = M.kiem_tap_khoa(ids)
@@ -159,6 +188,7 @@ def buoc_host(max_hours: float) -> None:
     for tier, key in (("std", "host_std"), ("long", "host_long")):
         rows, why = H.build_rows(segs, aligned, *tabs, lang=LANG, tier=tier, lid=lid, spk_map=spk)
         rows = H.cap_groups(rows, max_hours)
+        kiem_khong_khoa(rows)
         os.makedirs(os.path.dirname(P[key]), exist_ok=True)
         U.write_jsonl(P[key], rows)
         hrs = sum(r["dur"] for r in rows) / 3600
@@ -231,6 +261,7 @@ def buoc_bo(per_video: int, seed: int) -> None:
         sf.write(p, wav, BN.SR)
         man.append({"id": vid, "kind": "nguyen_ban", "cfg": "goc", "src": vid,
                     "wav": os.path.relpath(p, BS.V4).replace("\\", "/"), "meta": BS._meta_fix(meta, r, LANG)})
+    kiem_khong_khoa(man)
     with open(man_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(man, fh, ensure_ascii=False, indent=0)
     os.replace(man_path + ".tmp", man_path)
@@ -290,6 +321,29 @@ def selftest() -> None:
     got = chon_host(rows, 2, 0, 8)
     assert len(got) == 4 and all(r["file"] != "f0" for r in got) and got == chon_host(rows, 2, 0, 8)
     assert collections.Counter(r["video_id"] for r in got) == {"v": 2, "w": 2}
+    # ten nhom sau gop roi vao tap khoa -> doi sang khoa kenh thanh vien ngoai khoa; nhom cu thuoc khoa -> bao loi
+    khoa_g = lambda k: k.startswith("scrape:")                         # noqa: E731
+    assert ban_do_nhom({"yt:N": "scrape:x", "yt:P": "scrape:x"}, ["yt:N", "yt:P"], {}, khoa_g) == {"yt:N": "yt:N", "yt:P": "yt:N"}
+    try:
+        ban_do_nhom({"yt:A": "g", "yt:N": "g"}, ["yt:N"], {"yt:A": "scrape:cu"}, khoa_g)
+        raise AssertionError("phai bao loi khi nhom cu thuoc tap khoa")
+    except ValueError:
+        pass
+    import zlib
+    le = next(f"yt:x{i}" for i in range(200) if zlib.crc32(f"yt:x{i}".encode()) % 5 and zlib.crc32(f"yt:x{i}".encode()) % 2)
+    assert _crc_khoa(le, "en") and not _crc_khoa(le, "vi")
+    from v6.common import lockbox_reason
+    assert lockbox_reason({"meta": {"lang": "en", "speaker": le}}) is not None
+    tot = next(f"yt:x{i}" for i in range(200) if zlib.crc32(f"yt:x{i}".encode()) % 5 and zlib.crc32(f"yt:x{i}".encode()) % 2 == 0)
+    kiem_khong_khoa([{"id": "a", "meta": {"lang": "en", "speaker": tot, "person": tot}}, {"file": "f", "group": tot, "person": tot}])
+    for xau in ({"id": "b", "meta": {"lang": "en", "speaker": le, "person": le}},
+                {"id": "c", "meta": {"lang": "vi", "speaker": "scrape:x", "person": next(f"yt:z{i}" for i in range(200)
+                                                                                       if zlib.crc32(f"yt:z{i}".encode()) % 5 == 0)}}):
+        try:
+            kiem_khong_khoa([xau])
+            raise AssertionError(f"phai chan {xau['id']}")
+        except ValueError:
+            pass
     print("selftest dat")
 
 

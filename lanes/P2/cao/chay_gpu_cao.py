@@ -68,14 +68,21 @@ def va_spk() -> None:
     resemblyzer.VoiceEncoder = VoiceEncoderGpu
     from v6 import common as C
     chon = S.pick_segments
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import chi_kenh_moi as M
 
     def chon_khong_khoa(*a, **kw):
-        """gom giong tren MOI kenh co doan (cu + moi) de bat kenh trung nguoi, tru kenh tap khoa (khong duoc xu ly)."""
-        return {k: v for k, v in chon(*a, **kw).items() if C.assign_fold([k]) != 0}
+        """gom giong tren MOI kenh co doan (cu + moi) de bat kenh trung nguoi, tru kenh tap khoa (khong duoc xu ly);
+        P2_LANG=en them luat khoa tieng Anh (crc32 % 2 == 1)."""
+        import zlib
+        en = M.ngon_ngu() == "en"
+        # khoa kenh co dang '<nguon>:<kenh>' (yt:, fosdem:, ccc:, ia:) va chinh la nguoi noi cua tep cao -> luat tieng Anh ap len CA khoa
+        return {k: v for k, v in chon(*a, **kw).items()
+                if C.assign_fold([k]) != 0 and not (en and zlib.crc32(k.encode("utf-8")) % 2 == 1)}
 
     S.pick_segments = chon_khong_khoa
-    S.OUT = os.path.join(U.META, "p2x_spk_groups.json")
-    S.EMB = os.path.join(U.META, "p2x_spk_emb.npz")
+    S.OUT = os.path.join(U.META, f"p2x_spk_groups{M.duoi()}.json")
+    S.EMB = os.path.join(U.META, f"p2x_spk_emb{M.duoi()}.npz")
 
 
 def main() -> int:

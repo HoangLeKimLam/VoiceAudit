@@ -21,8 +21,25 @@ VI_RE = re.compile(r"[ăâđêôơưàảãáạằẳẵắặầẩẫấậè
 MAX_BAD = 0.34                                                       # ti le tieu de vuong luat noi dung toi da de con duoc goi y
 
 
+NON_EN_RE = re.compile(r"[^\x00-\x7f’‘“”–—…]")                       # ky tu ngoai ASCII (tru dau cau kieu chu)
+MIN_CHU_EN = 8                                                       # tieu de qua ngan khong du de doan ngon ngu
+
+
 def la_tieng_viet(title: str) -> bool:
     return len(VI_RE.findall(title or "")) >= 3
+
+
+def la_tieng_anh(title: str) -> bool:
+    """Tieu de 'co ve tieng Anh': du chu cai Latin, khong ky tu ngoai ASCII (loai tieng Viet, tieng Han, chu Kirin...)."""
+    t = title or ""
+    return sum(ch.isascii() and ch.isalpha() for ch in t) >= MIN_CHU_EN and not NON_EN_RE.search(t)
+
+
+def khoa_tieng_anh(cid: str) -> bool:
+    """Luat tap khoa ban 1 cho nguoi noi tieng Anh (v6.common.lockbox_reason): crc32(nguoi noi) % 2 == 1; nguoi noi cua tep cao
+    tieng Anh la khoa kenh 'yt:<kenh>' -> kenh nay se bi lockbox check gan co, khong dung duoc."""
+    from v6.common import lockbox_reason                            # goi dung luat goc, khong chep lai (tranh lech khi luat doi)
+    return lockbox_reason({"meta": {"lang": "en", "speaker": f"yt:{cid}"}}) is not None
 
 
 def fold_kenh(cid: str) -> int:
@@ -57,8 +74,10 @@ def gom(rows: list[dict], wl: dict) -> list[dict]:
         ten = next((r.get("channel") for r in rs if r.get("channel")), "")
         co = Counter(c for r in vids.values() for c in co_cua_tieu_de(r.get("title") or "", ten, cid))
         out.append({"cid": cid, "ten": ten, "n": len(vids), "gio": sum((r.get("duration") or 0) for r in vids.values()) / 3600,
-                    "vi": sum(la_tieng_viet(r.get("title") or "") for r in vids.values()) / len(vids), "co": dict(co),
-                    "xau": max(co.values(), default=0) / len(vids), "fold": fold_kenh(cid), "wl": cid in wl,
+                    "vi": sum(la_tieng_viet(r.get("title") or "") for r in vids.values()) / len(vids),
+                    "en": sum(la_tieng_anh(r.get("title") or "") for r in vids.values()) / len(vids), "co": dict(co),
+                    "xau": max(co.values(), default=0) / len(vids), "fold": fold_kenh(cid), "khoa_en": khoa_tieng_anh(cid),
+                    "wl": cid in wl,
                     "truy_van": sorted({r.get("query") for r in rs if r.get("query")}), "tieu_de": [r.get("title") for r in list(vids.values())[:4]]})
     return out
 
@@ -71,6 +90,13 @@ def selftest() -> None:
     rows.append(dict(rows[0]))                                       # video lap lai o truy van khac khong dem hai lan
     g = gom(rows, {})
     assert len(g) == 1 and g[0]["n"] == 3 and abs(g[0]["gio"] - 3.0) < 1e-9 and g[0]["vi"] == 1.0 and g[0]["xau"] == 0 and 0 <= g[0]["fold"] < 5
+    assert g[0]["en"] == 0.0
+    assert la_tieng_anh("Weekly lab meeting – March 3rd") and la_tieng_anh("Journal club: “transformers” review")
+    assert not la_tieng_anh("Buổi học trực tuyến số 3") and not la_tieng_anh("线上会议 recording") and not la_tieng_anh("Q&A")
+    import zlib
+    chan = next(f"x{i}" for i in range(100) if zlib.crc32(f"yt:x{i}".encode()) % 2 == 0)
+    le = next(f"x{i}" for i in range(100) if zlib.crc32(f"yt:x{i}".encode()) % 2 == 1)
+    assert not khoa_tieng_anh(chan) and khoa_tieng_anh(le)
     print("selftest dat")
 
 
@@ -79,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("cmd", nargs="?", default="xem", choices=("xem", "selftest"))
     ap.add_argument("--min-video", type=int, default=3)
     ap.add_argument("--top", type=int, default=80)
+    ap.add_argument("--lang", choices=("vi", "en"), default="vi")
     a = ap.parse_args(argv)
     if a.cmd == "selftest":
         selftest()
@@ -86,10 +113,12 @@ def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     from v6.scrape import util as U
     ch = gom(U.read_jsonl(U.SEARCH), U.load_whitelist())
-    vi = [c for c in ch if c["vi"] >= 0.6]
-    print(f"kenh trong ket qua tim: {len(ch)} · tieu de tieng Viet: {len(vi)} · da co trong whitelist: {sum(c['wl'] for c in vi)} · "
-          f"thuoc tap khoa (bo): {sum(c['fold'] == 0 and not c['wl'] for c in vi)}")
-    ok = [c for c in vi if not c["wl"] and c["fold"] != 0 and c["n"] >= a.min_video and c["xau"] <= MAX_BAD]
+    vi = [c for c in ch if c[a.lang] >= 0.6]
+    # tieng Anh: them luat tap khoa ban 1 (nguoi noi tieng Anh crc32 % 2 == 1) — kenh do khong qua duoc lockbox check
+    khoa = (lambda c: c["fold"] == 0 or (a.lang == "en" and c["khoa_en"]))   # noqa: E731
+    print(f"kenh trong ket qua tim: {len(ch)} · tieu de dung ngon ngu ({a.lang}): {len(vi)} · da co trong whitelist: "
+          f"{sum(c['wl'] for c in vi)} · thuoc tap khoa (bo): {sum(khoa(c) and not c['wl'] for c in vi)}")
+    ok = [c for c in vi if not c["wl"] and not khoa(c) and c["n"] >= a.min_video and c["xau"] <= MAX_BAD]
     print(f"con lai sau so loc (>= {a.min_video} video, <= {MAX_BAD:.0%} tieu de vuong luat noi dung): {len(ok)} kenh\n")
     for c in sorted(ok, key=lambda c: -c["n"])[:a.top]:
         print(f"{c['cid']} f{c['fold']} · {c['n']:3d} video · {c['gio']:6.1f} h · co {c['co'] or '-'} · {c['ten']}")

@@ -21,12 +21,34 @@ import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, BASE)
-DS = os.path.join(BASE, "lanes", "P2", "cao", "kenh_chon_*.tsv")
+# Ngon ngu cua dot cao: P2_LANG=vi (mac dinh, danh sach kenh_chon_*.tsv) | en (danh sach kenh_en_*.tsv). Hai danh sach tach rieng de
+# moi buoc chi thay kenh cua dung ngon ngu (bo p2x_caovi khong lan kenh tieng Anh va nguoc lai).
+MAU_DS = {"vi": "kenh_chon_*.tsv", "en": "kenh_en_*.tsv"}
+
+
+def ngon_ngu() -> str:
+    lang = (os.environ.get("P2_LANG") or "vi").strip().lower()      # rong = vi, giong "${P2_LANG:-vi}" ben shell
+    if lang not in MAU_DS:
+        raise SystemExit(f"P2_LANG={lang!r} khong hop le (chi {sorted(MAU_DS)})")
+    return lang
+
+
+def duoi(lang: str | None = None) -> str:
+    """Duoi ten tep trang thai rieng cua P2 theo ngon ngu: '' cho vi (giu ten cu), '_en' cho en."""
+    return "" if (lang or ngon_ngu()) == "vi" else f"_{lang or ngon_ngu()}"
+
+
+def mau_ds(lang: str | None = None) -> str:
+    return os.path.join(BASE, "lanes", "P2", "cao", MAU_DS[lang or ngon_ngu()])
+
+
 # Chi cac buoc nay duoc chay qua lop boc: cong da thu hep ma chay hosts / gate / build_sets se GHI DE trang thai chung bang ban thieu.
 DUOC_CHAY = ("v6.scrape.discover", "v6.scrape.fetch", "v6.scrape.segment")
 
 
-def kenh_chon(pattern: str = DS) -> set[str]:
+def kenh_chon(pattern: str | None = None) -> set[str]:
+    """Kenh da chon cua dot cao theo P2_LANG (doc luc goi, khong luc import)."""
+    pattern = pattern or mau_ds()
     out: set[str] = set()
     for p in sorted(glob.glob(pattern)):
         with open(p, encoding="utf-8", newline="") as fh:
@@ -34,9 +56,14 @@ def kenh_chon(pattern: str = DS) -> set[str]:
     return out
 
 
-def kiem_tap_khoa(ids: set[str]) -> list[str]:
+def kiem_tap_khoa(ids: set[str], lang: str | None = None) -> list[str]:
+    """Kenh thuoc tap khoa: fold 0 cua du lieu cao (crc32 % 5 == 0); voi tieng Anh them luat ban 1 cua v6.common.lockbox_reason
+    (nguoi noi tieng Anh crc32 % 2 == 1 — nguoi noi cua tep cao la khoa kenh 'yt:<kenh>')."""
+    import zlib
     from v6 import common as C
-    return sorted(c for c in ids if C.assign_fold([f"yt:{c}"]) == 0)
+    lang = lang or ngon_ngu()
+    return sorted(c for c in ids if C.assign_fold([f"yt:{c}"]) == 0
+                  or (lang == "en" and zlib.crc32(f"yt:{c}".encode("utf-8")) % 2 == 1))
 
 
 def thu_hep(ids: set[str]) -> None:
@@ -96,7 +123,30 @@ def selftest() -> None:
     from v6 import common as C
     khoa = next(f"UC{n:022d}" for n in range(1000) if C.assign_fold([f"yt:UC{n:022d}"]) == 0)
     mo = next(f"UC{n:022d}" for n in range(1000) if C.assign_fold([f"yt:UC{n:022d}"]) != 0)
-    assert kiem_tap_khoa({khoa, mo}) == [khoa]
+    assert kiem_tap_khoa({khoa, mo}, "vi") == [khoa]
+    giu_env = os.environ.get("P2_LANG")
+    try:
+        for v, mong in (("", "vi"), ("EN", "en"), (" vi ", "vi")):
+            os.environ["P2_LANG"] = v
+            assert ngon_ngu() == mong and duoi() == ("" if mong == "vi" else "_en")
+        os.environ["P2_LANG"] = "fr"
+        try:
+            ngon_ngu()
+            raise AssertionError("P2_LANG=fr phai bi tu choi")
+        except SystemExit:
+            pass
+    finally:
+        os.environ.pop("P2_LANG", None) if giu_env is None else os.environ.__setitem__("P2_LANG", giu_env)
+    assert mau_ds("vi").endswith("kenh_chon_*.tsv") and mau_ds("en").endswith("kenh_en_*.tsv")
+    assert not set(kenh_chon(mau_ds("vi"))) & set(kenh_chon(mau_ds("en"))), "kenh vi va en trung nhau"
+    import zlib
+    le = next(f"UC{n:022d}" for n in range(1000) if C.assign_fold([f"yt:UC{n:022d}"]) != 0
+              and zlib.crc32(f"yt:UC{n:022d}".encode()) % 2 == 1)
+    chan = next(f"UC{n:022d}" for n in range(1000) if C.assign_fold([f"yt:UC{n:022d}"]) != 0
+                and zlib.crc32(f"yt:UC{n:022d}".encode()) % 2 == 0)
+    assert kiem_tap_khoa({khoa, le, chan}, "en") == sorted([khoa, le]) and kiem_tap_khoa({le, chan}, "vi") == []
+    from v6.common import lockbox_reason
+    assert lockbox_reason({"meta": {"lang": "en", "speaker": f"yt:{le}"}}) and not lockbox_reason({"meta": {"lang": "en", "speaker": f"yt:{chan}"}})
     from v6.scrape import gate as G
     from v6.scrape import util as U
     giu = (U.load_whitelist, G.current)
