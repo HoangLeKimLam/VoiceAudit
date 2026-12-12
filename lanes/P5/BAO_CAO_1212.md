@@ -72,9 +72,10 @@ Mọi số đo trên thước hiện hành, áp dụng từ 04/12 (bỏ VSS, nh�
   - Phần lớn do đầu cả tệp; 1–2 tệp do dòng đoạn.
   - Không bật kênh nào làm bớt được tệp.
   - 3/4 tệp vi bị thêm thuộc nguồn celeb.
-- **Vì sao gần như không đạt được:**
-  - Ngưỡng của hai đầu đặt ở phân vị 99,75 % điểm tệp thật thuộc các fold khác. Vì vậy mỗi đầu kỳ vọng gắn cờ khoảng 0,25 % tệp thật của fold chấm, bất kể mô hình tốt đến đâu.
-  - Hai đầu cộng lại ≈ 2,5 tệp vi và 3 tệp en, trong khi "bật ≤ tắt" đòi đúng 0 tệp thêm.
+- **Tệp bị thêm không phải tệp sát ngưỡng (sửa 12/12):**
+  - Hạ `ftts` xuống 0,1 % hay 0,05 %, vi vẫn bị thêm đúng 4 tệp đó; en giảm còn 1.
+  - Cả 9 lượt học độc lập đều xếp 0587, 0457, 0534 (celeb) và vsasv_0113 vào top 1 % tệp thật, và 3/4 tệp thuộc fold 0. Mô hình chấm chúng là máy một cách chắc chắn.
+  - Hướng xử lý: nhờ kiểm nhãn các tệp này; nếu nhãn đúng thì học âm bản khó từ nguồn celeb (ngoài natvi).
 - **Đã thử cổng "VÀ"** cho đầu cả tệp: lấy min của hạng q90 và hạng đỉnh khung (`experts/P5/e3_moi/dau_va.py`).
   - Trên bộ P5: tệp thật bớt bị vu oan (vi 12,1 → 8,4 %), tệp máy vẫn bắt được như cũ.
   - Trên natvi: số tệp thêm không giảm, 8b còn 6/7.
