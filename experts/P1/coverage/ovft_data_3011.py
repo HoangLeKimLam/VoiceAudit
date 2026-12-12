@@ -43,6 +43,7 @@ MIN_LOI_S, TOL_PP = 4.0, 0.025       # lọc nguồn / cặp (chốt TRƯỚC kh
 N_TRAIN, SEED = 2000, 3011
 P_SAME = 0.7
 LOG = os.path.join(ROOT, ".tmp_v6", "results", "q3011_ovft.log")
+TEN_SRC, ID_TR, SALT = "p1_tunhien_v2", "nft", "v3"   # tên bộ nguồn / tiền tố id train-dev / muối chọn tệp (ovft_data_1212 đổi; mặc định = bản 30/11)
 
 
 def log(msg: str) -> None:
@@ -118,7 +119,7 @@ def kenh_nguon() -> dict:
 def cung_cap(e: dict, ch: str) -> list[dict]:
     """Các tệp ứng viên cho đoạn giữa NC_S giây, tất định: ưu tiên tệp ≥ NC_S giây, xoay vòng theo crc32."""
     ok = [f for f in e["files"] if f["dur_s"] >= NC_S] or sorted(e["files"], key=lambda f: -f["dur_s"])
-    k = zlib.crc32((ch + "v3").encode()) % len(ok)
+    k = zlib.crc32((ch + SALT).encode()) % len(ok)
     return ok[k:] + ok[:k]
 
 
@@ -196,7 +197,7 @@ def dung_train(nguon: dict, f0: dict) -> None:
 
     def co_loi(ch: str) -> bool:                                             # kênh có cửa sổ 12 s với ≥ 3 s lời (VAD năng lượng)? Không thì bỏ khỏi train
         fl = [f for f in nguon[ch]["files"] if f["dur_s"] >= 6]
-        return any(loi_s(doc_nguon(f, r2.uniform(0, max(0.0, f["dur_s"] - NC_S)))[0]) >= 3.0 for f in (r2.choice(fl) for _ in range(20)))
+        return bool(fl) and any(loi_s(doc_nguon(f, r2.uniform(0, max(0.0, f["dur_s"] - NC_S)))[0]) >= 3.0 for f in (r2.choice(fl) for _ in range(20)))
     bo = {l: [ch for ch in v if not co_loi(ch)] for l, v in ch_tr.items()}
     ch_tr = {l: [ch for ch in v if ch not in bo[l]] for l, v in ch_tr.items()}
     log(f"train: kênh {{vi: {len(ch_tr['vi'])}, en: {len(ch_tr['en'])}}} (bỏ vì không có cửa sổ ≥ 3 s lời: {bo}), đích {N_TRAIN} hỗn hợp")
@@ -228,7 +229,7 @@ def dung_train(nguon: dict, f0: dict) -> None:
             xs.append(x)
             ss.append(nguon_ghi(f, bd))
         r = tron_mot(xs[0], xs[1], dich)
-        rid = f"nft_tr_{lang}_{i:05d}"
+        rid = f"{ID_TR}_tr_{lang}_{i:05d}"
         p = ghi_mix("train", rid, r)
         man.append(dong_manifest("train", rid, p, r, nguon[fa], nguon[fb], fa, fb, f0, dich, "cung_gioi" if same else "khac_gioi", ss[0], ss[1]))
         rt += rttm(rid, r["segs"])
@@ -279,7 +280,7 @@ def dung_dev(nguon: dict, f0: dict) -> None:
                 ss.append(nguon_ghi(f, bd))
             for muc in MUC_TEST:
                 r = tron_mot(xs[0], xs[1], muc / 100)
-                rid = f"nft_dv_{lang}_{n:05d}"
+                rid = f"{ID_TR}_dv_{lang}_{n:05d}"
                 p = ghi_mix("dev", rid, r)
                 m = dong_manifest("dev", rid, p, r, nguon[fa], nguon[fb], fa, fb, f0, muc / 100, "cung_gioi", ss[0], ss[1])
                 m["ca"] = f"noichong.{muc}pct"
@@ -301,7 +302,7 @@ def dung_test(nguon: dict, f0: dict) -> None:
         for ch in sorted({c for p in cp for c in p}):
             f = tep(nguon, f0, ch)
             x, bd = doc_nguon(f)
-            w = os.path.join(OUT_TEST, "_nguon", f"p1nc3{lang}_{len(gb):02d}.wav")
+            w = os.path.join(OUT_TEST, "_nguon", f"{PRE_TEST}{lang}_{len(gb):02d}.wav")
             sf.write(w, x, SR, subtype="FLOAT")
             e = nguon[ch]
             gb[ch] = {"id": os.path.basename(w)[:-4], "wav": w, "source": "yt", "person": e["person"], "license": f["license"], "lang": lang,
@@ -317,7 +318,7 @@ def dung_test(nguon: dict, f0: dict) -> None:
                 lech, do = B.tim_lech(ma, mb, muc / 100)
                 md = "accept" if do <= 0.10 else "canh_bao"
                 g.them("noichong", f"noichong.{muc}pct", lang, B.tron(a, b, lech), A, md, False,
-                       [B.ent(A["wav"], A["license"], "p1_tunhien_v2"), B.ent(Bb["wav"], Bb["license"], "p1_tunhien_v2")],
+                       [B.ent(A["wav"], A["license"], TEN_SRC), B.ent(Bb["wav"], Bb["license"], TEN_SRC)],
                        {"dich_pct": muc, "lech_b_s": round(lech * HOP / SR, 2), "muc_rms_tung_nguon_dbfs": D.LEVEL_DBFS, "nguoi_b": Bb["person"],
                         "nhom_f0": "cung_gioi", "f0_a_hz": f0[fa]["f0_hz"], "f0_b_hz": f0[fb]["f0_hz"],
                         "delta_f0_hz": round(abs(f0[fa]["f0_hz"] - f0[fb]["f0_hz"]), 1), "doan_giua_s": NC_S,
