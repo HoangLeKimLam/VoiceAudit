@@ -124,5 +124,44 @@ def do() -> None:
     open(os.path.join(HERE, "do_lop.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
+def ghep() -> None:
+    """05/12: do BO SUNG - AUC cua [Gustking lop 4 + lop L cua mo hinh khac] so voi lop 4 mot minh (cap song sinh, 5 fold theo nguoi)."""
+    import glob
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from v6.boundary import detect as D
+    P = pairs()
+    y = np.tile([1, 0], len(P))
+    lang = np.repeat([p["lang"] for p in P], 2)
+    fold = np.repeat([D.person_fold({"person": p["person"]}) for p in P], 2)
+
+    def score(X):
+        oof = np.zeros(len(y))
+        for f in range(5):
+            tr, te = fold != f, fold == f
+            clf = make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=3000))
+            clf.fit(X[tr].astype(np.float32), y[tr]); oof[te] = clf.predict_proba(X[te].astype(np.float32))[:, 1]
+        return {lg: roc_auc_score(y[lang == lg], oof[lang == lg]) for lg in ("vi", "en")}
+
+    G = np.load(os.path.join(OUT, "wav2vec2-large-xlsr-deepfake-audio-classification.npz"))
+    g4 = G["X"][:, 4].astype(np.float32)
+    b = score(g4)
+    lines = ["| ghep voi Gustking L4 | lop | AUC vi | +vi | AUC en | +en |", "|---|---|---|---|---|---|",
+             f"| (L4 mot minh) | - | {b['vi']:.3f} | | {b['en']:.3f} | |"]
+    for f in sorted(glob.glob(os.path.join(OUT, "*.npz"))):
+        Z = np.load(f); tag = os.path.basename(f)[:-4]
+        assert list(Z["ids"]) == list(G["ids"])
+        Ls = [int(x) for x in os.environ.get("LOPS", "").split(",") if x] or range(Z["X"].shape[1])
+        for L in Ls:
+            if "deepfake-audio" in tag and L == 4:
+                continue
+            r = score(np.concatenate([g4, Z["X"][:, L].astype(np.float32)], 1))
+            lines.append(f"| {tag} | {L} | {r['vi']:.3f} | {100 * (r['vi'] - b['vi']):+.1f} | {r['en']:.3f} | {100 * (r['en'] - b['en']):+.1f} |")
+            print(lines[-1], flush=True)
+    open(os.path.join(HERE, "do_lop_ghep.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+
 if __name__ == "__main__":
-    trich(sys.argv[2]) if sys.argv[1] == "trich" else do()
+    {"trich": lambda: trich(sys.argv[2]), "do": do, "ghep": ghep}[sys.argv[1]]()

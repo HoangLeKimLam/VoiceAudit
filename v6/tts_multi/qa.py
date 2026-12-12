@@ -686,7 +686,7 @@ def vc_composite(rows: list[dict]) -> list[float]:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Cham + chon ung vien giong may (WP7b)")
-    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en"])
+    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en", "p5tts4_en"])
     ap.add_argument("--engine", default=None)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--root", default=None)

@@ -1226,5 +1226,22 @@
   "module": "qwen3tts",
   "opts": {},
   "notes": "P5 tu chon 29/11: LM token codec + bo giai ma codec Qwen3-TTS-Tokenizer-12Hz (khac MOSS cua vieneu, khac StyleTTS2/kNN-VC/Resemble-Enhance), 24 kHz, nhai giong ICL can doan mau + loi. vi: ban tinh chinh beyoru; en: Base."
+ },
+ "mms_eng": {
+  "kind": "tts",
+  "langs": [
+   "en"
+  ],
+  "family": "vits",
+  "role": "train",
+  "needs_vc": true,
+  "env_python": ".venv/bin/python",
+  "gpu_overlay": false,
+  "license": "CC-BY-NC-4.0 (facebook/mms-tts-eng) - phi thuong mai, chi noi bo",
+  "module": "mms",
+  "opts": {
+   "model_id": "facebook/mms-tts-eng"
+  },
+  "notes": "P5 tu chon 07/12: VITS (MMS) tieng Anh, mot giong co dinh, 16 kHz - cung ho 'vits' voi mms_vie (da la cong cu hoc). Ly do: tap hoc tieng Anh chua co ho TTS dau-cuoi + vocoder GAN nao (chi co khop dong f5 / zipvoice va LM-codec xtts / spark / qwen3), trong khi cong cu la tieng Anh (ho giu kin kokoro, vieneu en) tut 11-16 diem. Khong cung ho voi cong cu de danh (vieneu / styletts / knnvc / resemble_enhance)."
  }
 }

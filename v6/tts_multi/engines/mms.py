@@ -38,5 +38,5 @@ class Engine(BaseEngine):
         with self._torch.inference_mode():
             y = m(**ids).waveform[0].float().cpu().numpy()
         params = {"noise_scale": m.noise_scale, "noise_scale_duration": m.noise_scale_duration,
-                  "speaking_rate": m.speaking_rate, "cloned": False, "voice": "mms-vie-default"}
+                  "speaking_rate": m.speaking_rate, "cloned": False, "voice": str(self.opts.get("model_id", "facebook/mms-tts-vie")).split("/")[-1].replace("mms-tts-", "mms-") + "-default"}
         return np.asarray(y, np.float32), self.sr, params

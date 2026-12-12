@@ -41,6 +41,10 @@ TAG = os.environ.get("P5_TAG", "")
 EVAL_ONLY = set(filter(None, os.environ.get("P5_E6_CHI_CHAM", "").split(",")))   # bo moi chi cham (vd p5tts2_vi: do cong cu moi nhu chua thay)
 SEED = 0
 W_KHO = float(os.environ.get("P5_E6_W_KHO", "1"))   # 01/12: trong so loss khung AM KHO = that nhung DA SUA (vung sua khong phai may +-0,1 s; tep 02 toan cuc)
+# 05/12 THUOC MOI (quyet dinh 22): P5_E6_BO_NGUON=vss -> tep co meta.source thuoc tap nay (that + sua) KHONG hoc, chi cham (nhu F9.BO_NGUON)
+BO_NGUON = set(filter(None, os.environ.get("P5_E6_BO_NGUON", "").split(",")))
+# 05/12: o doi giong AI (02_giong_toan_cuc) la dieu kien bat kenh -> giu ty le khung am nay cao hon NEG_KEEP (mac dinh = NEG_KEEP = nhu cu)
+VC_KEEP = float(os.environ.get("P5_E6_VC_KEEP", str(NEG_KEEP)))
 torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
 DEV = "cuda" if torch.cuda.is_available() else "cpu"           # 27/11: hoc tren GPU neu co (.venv_gpu)
 
@@ -80,6 +84,11 @@ def load_z(i: str) -> np.ndarray:
 # 30/11: P5_E6_GIU_HO=<ho> (family trong engines.json, vd f5 / xtts / zipvoice / vits / kokoro / cosyvoice / spark_bicodec /
 # qwen3_codec12hz): moi tep co giong may cua ho do -> CHI CHAM (danh gia giu lai tung ho, khong dung cong cu de danh)
 GIU_HO = set(filter(None, os.environ.get("P5_E6_GIU_HO", "").split(",")))   # 01/12: nhieu ho, vd kokoro,xtts
+# 07/12: P5_E6_BO_CONG_CU=<edits.engine,...> -> muc cua cong cu / bo giai ma nay KHONG hoc, chi cham (tach rieng tung codec cua p5_codec_doan)
+BO_CC = set(filter(None, os.environ.get("P5_E6_BO_CONG_CU", "").split(",")))
+# 07/12: P5_E6_BO_ID=<tep van ban, moi dong mot id> -> BO HAN cac muc nay (khong hoc, khong cham); vd loc p5_tts_truot theo cong QA
+# (du_lieu/tts_truot_bo_chat_luong.txt = truot g3_quality / g_dur; du_lieu/tts_truot_bo_vi.txt = muc tieng Viet)
+BO_ID = set(open(os.environ["P5_E6_BO_ID"], encoding="utf-8").read().split()) if os.environ.get("P5_E6_BO_ID") else set()
 
 
 def _ho_cua() -> dict:
@@ -104,15 +113,17 @@ def items() -> dict:
             sp = str(v["meta"].get("speaker") or "")
             if v["set"] == "v4" and sp.startswith("VIVOS") and not os.environ.get("P5_E6_V4_FOLD_CU"):
                 fo = D.person_fold({"person": "vivos:" + sp})
-            out[i] = {"set": v["set"], "meta": v["meta"], "fold": fo, "train": not thuoc_ho(v["meta"]), "wav": None,
+            out[i] = {"set": v["set"], "meta": v["meta"], "fold": fo,
+                      "train": not thuoc_ho(v["meta"]) and str(v["meta"].get("source")) not in BO_NGUON, "wav": None,
                       "lang": "en" if v["set"] == "v6naten" else "vi"}
     held = LB.heldout_engines()
     for s in NEW_SETS + tuple(filter(None, os.environ.get("P5_E6_THEM_BO", "").split(","))):   # 30/11: vd p5_nhoe (tang cuong)
         for e in json.load(open(os.path.join(BASE, "data_labels", "v6", s, "manifest.json"), encoding="utf-8")):
             m = e["meta"]
-            if not all(os.path.exists(os.path.join(d, e["id"] + ".npy")) for d in FRS):
+            if e["id"] in BO_ID or not all(os.path.exists(os.path.join(d, e["id"] + ".npy")) for d in FRS):
                 continue
-            tr = dung_de_hoc(e) and not LB.heldout_role(m) and not (set(LB.engines_of(m)) & held) and s not in EVAL_ONLY and not thuoc_ho(m)
+            tr = dung_de_hoc(e) and str(m.get("source")) not in BO_NGUON and not LB.heldout_role(m) and not (set(LB.engines_of(m)) & held) and s not in EVAL_ONLY and not thuoc_ho(m) \
+                and not ({str(x.get("engine")) for x in m.get("edits", [])} & BO_CC)
             out[e["id"]] = {"set": s, "meta": m, "fold": D.person_fold(m), "train": tr,
                             "wav": os.path.normpath(os.path.join(D.V4, e["wav"])), "lang": m.get("lang", "vi")}
     # 01/12 RO RI: nguoi trung giua cac kho (x-vector, phan_tich/trung_nguoi.py) -> P5_E6_GOP_NGUOI=<json {ma_nguoi: fold}>
@@ -150,6 +161,8 @@ def main() -> None:
                 keep |= vung; kho |= vung
             elif e.get("level2") != TTS and str(e.get("level2", "")).startswith("02"):
                 kho |= (y == 0)                                     # 02 toan cuc (doi giong / nen ca tep)
+                if e.get("level2") == "02_giong_toan_cuc" and VC_KEEP > NEG_KEEP:
+                    keep |= (y == 0) & (rng.random(len(y)) < VC_KEEP)   # 05/12: giu nhieu khung doi giong ca tep hon
         if v["wav"] and y.any():
             keep &= ~(silent(v["wav"], len(z)) & (y > 0))
         Xs.append(z[keep].astype(np.float16)); Ys.append(y[keep]); Fs.append(np.full(int(keep.sum()), v["fold"], np.int8))
@@ -186,6 +199,7 @@ def main() -> None:
             os.makedirs(os.path.join(HERE, "weights"), exist_ok=True)
             torch.save({"net": {k: v.cpu() for k, v in net.state_dict().items()}, "mu": mu, "sd": sd, "fold": f,
                         "cfg": {"FR": [os.path.basename(p) for p in FRS], "NGU_CANH": NGU_CANH, "W_KHO": W_KHO, "EPOCHS": EPOCHS,
+                                "BO_NGUON": sorted(BO_NGUON), "VC_KEEP": VC_KEEP, "GIU_HO": sorted(GIU_HO),
                                 "SEED": SEED, "kien_truc": "Linear(D,256)-GELU-Dropout(0.2)-Linear(256,1); sigmoid"}},
                        os.path.join(HERE, "weights", f"e6{TAG}_f{f}.pt"))
         with torch.inference_mode():

@@ -37,6 +37,7 @@ def main() -> None:
     ap.add_argument("--chi-tep", default="", help="chi tinh tren id co trong tep items nay (vd ../e7_ft/items_e7.json)")
     ap.add_argument("--them", default="", help="them mo hinh: ten=duong_oof (tuong doi thu muc nay)")
     ap.add_argument("--chua-thay", default="", help="them cong cu coi nhu chua thay (vd viettts khi hoc voi P5_E6_CHI_CHAM=p5tts2_vi)")
+    ap.add_argument("--thuoc-moi", action="store_true", help="05/12: nguong bo tep that VSS; dong bat / bao nham CHI tren bo P5 (bo natvi / naten = tap cham)")
     a = ap.parse_args()
     it = json.load(open(os.path.join(HERE, a.e6.replace("oof_", "items_").replace(".pkl", ".json"))))
     if a.chi_tep:
@@ -44,7 +45,7 @@ def main() -> None:
         it = {i: v for i, v in it.items() if i in keep}
     meta, kind = {}, {}
     for s in ("natvi", "naten", "ttsmulti_vi", "ttsmulti_en", "p5_vivos_that", "p5_ghep_that_doi", "p5_libri_that", "p5_xu_ly", "p5tts2_vi",
-              "p5tts2_en", "p5_ami_hop", "p5tts3_vi", "p5tts3_en"):     # 29/11: them p5tts2_en (truoc bi sot), AMI, Qwen3-TTS
+              "p5tts2_en", "p5_ami_hop", "p5tts3_vi", "p5tts3_en", "p5_sua02", "p5_sua02b"):     # 05/12: + p5_sua02 (am tinh 02 cua P5) · 29/11: them p5tts2_en (truoc bi sot), AMI, Qwen3-TTS
         mp = os.path.join(BASE, "data_labels", "v6", s, "manifest.json")
         if not os.path.exists(mp):
             continue
@@ -64,7 +65,8 @@ def main() -> None:
         S = {i: mav(O[i][:, 0]) for i in it if i in O}
         real = defaultdict(list)
         for i, v in it.items():
-            if v["set"] in ("v6natvi", "v6naten") and i in meta and not meta[i].get("level2") and i in S:
+            if v["set"] in ("v6natvi", "v6naten") and i in meta and not meta[i].get("level2") and i in S \
+                    and not (a.thuoc_moi and str(meta[i].get("source")) == "vss"):
                 real[(v["lang"], v["fold"])].append(S[i].max())
         thr = {(lg, f): float(np.quantile(sum((x for (l2, g), x in real.items() if l2 == lg and (a.nguong_chung or g != f)), []), 1 - a.fa))
                for lg in ("vi", "en") for f in range(5)}
@@ -73,6 +75,8 @@ def main() -> None:
             if i not in S or i not in meta:
                 continue
             m, q = meta[i], S[i]
+            if a.thuoc_moi and v["set"] in ("v6natvi", "v6naten"):
+                continue
             t = thr[(v["lang"], v["fold"])]
             eds = [e for e in m.get("edits", []) if e.get("level2") == TTS]
             nat = v["set"] in ("v6natvi", "v6naten")

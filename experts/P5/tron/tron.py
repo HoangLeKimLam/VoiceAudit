@@ -10,6 +10,9 @@ for s in specs:
     p, _, w = s.partition(":"); P.append(pickle.load(open(p, "rb"))); W.append(float(w or 1))
 ids = set(P[0]).intersection(*P[1:])
 W = np.array(W) / sum(W)
-out = {i: sum(w * np.asarray(p[i], np.float32).reshape(len(p[i]), -1)[:, :1] for w, p in zip(W, P)).astype(np.float16) for i in ids}
+def _tron(i):                                     # 05/12: noi dac trung (vd L4 + L12) co the ngan hon 1 khung -> cat theo tep ngan nhat
+    T = min(len(p[i]) for p in P)
+    return sum(w * np.asarray(p[i], np.float32).reshape(len(p[i]), -1)[:T, :1] for w, p in zip(W, P)).astype(np.float16)
+out = {i: _tron(i) for i in ids}
 pickle.dump(out, open(os.path.join(E3, f"oof_e3_{ten}.pkl"), "wb"))
 print(ten, len(out), "tep, trong so", np.round(W, 3))

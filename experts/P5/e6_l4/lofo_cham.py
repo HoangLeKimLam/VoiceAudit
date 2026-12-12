@@ -20,6 +20,7 @@ import numpy as np  # noqa: E402
 from v6.data import lockbox as LB  # noqa: E402
 
 TTS = "03_chen_giong_may"
+BO: set = set()   # 05/12 thuoc moi: --bo-nguon vss -> bo tep (that + sua) co meta.source nay khoi nguong lan cham
 SETS = ("natvi", "naten", "ttsmulti_vi", "ttsmulti_en", "p5_xu_ly", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en")
 
 
@@ -52,7 +53,7 @@ def doan(meta_by_id: dict, HO: dict):
 def cham(O: dict, it: dict, meta_by_id: dict, HO: dict, fa: float, ho: str) -> dict:
     real = C.defaultdict(list)
     for i, (s, m) in meta_by_id.items():
-        if s in ("natvi", "naten") and i in O and i in it and not m.get("edits") and not m.get("level2"):
+        if s in ("natvi", "naten") and i in O and i in it and not m.get("edits") and not m.get("level2") and str(m.get("source")) not in BO:
             real[(it[i]["lang"], it[i]["fold"])].append(float(mav(O[i][:, 0].astype(np.float32)).max()))
     thr = {}
     for (lg, f) in real:
@@ -60,7 +61,7 @@ def cham(O: dict, it: dict, meta_by_id: dict, HO: dict, fa: float, ho: str) -> d
         thr[(lg, f)] = float(np.quantile(pool, 1 - fa))
     r = C.defaultdict(list)
     for i, lang, h, a, b, tier in doan(meta_by_id, HO):
-        if h != ho or i not in O or i not in it or (lang, it[i]["fold"]) not in thr:
+        if h != ho or i not in O or i not in it or (lang, it[i]["fold"]) not in thr or str(meta_by_id[i][1].get("source")) in BO:
             continue
         p = mav(O[i][:, 0].astype(np.float32)); t = (np.arange(len(p)) + 0.5) * 0.02
         seg = p if a is None else p[(t >= a) & (t <= b)]
@@ -79,7 +80,9 @@ def main() -> None:
     ap.add_argument("--items", default="items_e6_q3.json")
     ap.add_argument("--mau", default="oof_e6_lofo_{ho}.pkl", help="mau ten oof giu lai ho")
     ap.add_argument("--fa", type=float, default=0.0025)
+    ap.add_argument("--bo-nguon", default="", help="vd vss (thuoc 04/12)")
     a = ap.parse_args()
+    BO.update(filter(None, a.bo_nguon.split(",")))
     HO = ho_map()
     meta_by_id = {}
     for s in SETS:
@@ -89,7 +92,7 @@ def main() -> None:
                 meta_by_id[e["id"]] = (s, e["meta"])
     it = json.load(open(os.path.join(HERE, a.items)))
     G = pickle.load(open(os.path.join(HERE, a.goc), "rb"))
-    print(f"FA = {a.fa} · bat doan may cua ho khi ho do DA HOC (goc) vs GIU LAI (chua thay); 'nhe' = khong che giau ky\n")
+    print(f"FA = {a.fa} · bo nguon {sorted(BO) or 'khong'} · bat doan may cua ho khi ho do DA HOC (goc) vs GIU LAI (chua thay); 'nhe' = khong che giau ky\n")
     print("| ho | ngon ngu | n | da hoc | giu lai | tut | da hoc (nhe) | giu lai (nhe) |")
     print("|---|---|---|---|---|---|---|---|")
     tong = C.defaultdict(list)

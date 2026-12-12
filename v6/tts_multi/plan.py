@@ -72,7 +72,8 @@ REGISTRY = os.path.join(BASE, "v6", "tts_multi", "engines.json")
 SETS = {"ttsmulti_vi": ("vi", "v6ttsmvi"), "ttsmulti_en": ("en", "v6ttsmen"), "vcmulti": ("vi+en", "v6vcm"),
         # 26/11 P5: bo rieng cho cong cu P5 tu chon (ngoai ke hoach P0) - khong lap lai ke hoach ttsmulti_* da sinh
         "p5tts2_vi": ("vi", "v6p5t2vi"), "p5tts2_en": ("en", "v6p5t2en"),
-        "p5tts3_vi": ("vi", "v6p5t3vi"), "p5tts3_en": ("en", "v6p5t3en")}
+        "p5tts3_vi": ("vi", "v6p5t3vi"), "p5tts3_en": ("en", "v6p5t3en"),
+        "p5tts4_en": ("en", "v6p5t4en")}                           # 07/12 P5: them ho VITS tieng Anh (mms_eng)
 HOST_SOURCES = {"vi": ("vox", "celeb"), "en": ("edacc", "ami", "voxp")}
 FORBIDDEN = ("vss", "vsasv", "vivoice", "viet", "phoaudio", "scrape", "real_pilot", "yt")
 OPS = ("may_thay", "may_chen", "may_ca_file")
@@ -1222,7 +1223,7 @@ def plan_kwargs(a: argparse.Namespace) -> dict:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Ke hoach sinh giong may nhieu may (WP7b)")
-    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en"])
+    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en", "p5tts4_en"])
     ap.add_argument("--per-cell", type=int, default=20)
     ap.add_argument("--n-cand", type=int, default=3)
     ap.add_argument("--refs", type=int, default=1)

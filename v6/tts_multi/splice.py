@@ -599,7 +599,7 @@ def run_splice(set_name: str, root: str | None = None, keep_failed: bool = False
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Ghep giong may vao ban ghi that (WP7b)")
-    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en"])
+    ap.add_argument("--set", required=True, choices=["ttsmulti_vi", "ttsmulti_en", "p5tts2_vi", "p5tts2_en", "p5tts3_vi", "p5tts3_en", "p5tts4_en"])
     ap.add_argument("--root", default=None)
     ap.add_argument("--keep-failed", action="store_true")
     ap.add_argument("--reencode-p", type=float, default=0.5)

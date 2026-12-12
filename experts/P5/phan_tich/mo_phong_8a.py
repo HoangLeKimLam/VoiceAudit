@@ -6,6 +6,7 @@ from v6.natural import req_check as RC
 tag=sys.argv[1] if len(sys.argv)>1 else "gt_p5_e1m_tam"
 ctx=F9.Ctx9(tag,tag,tag,F.NAT_SETS)
 recs=ctx.records(0.005,0.005,0.0025,0.0025)
+recs=ctx.cham(recs) if hasattr(ctx,'cham') else recs   # 05/12: thuoc 04/12 bo VSS khoi chi so (quyet dinh 22)
 def conv(r,drop):
     r=copy.deepcopy(r); rows=r.get("rows") or []
     if not any(x.get("level2")=="03_chen_giong_may" and x.get("kind")=="global" for x in rows): return r
