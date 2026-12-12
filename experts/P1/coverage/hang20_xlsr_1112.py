@@ -160,9 +160,13 @@ def danh_gia(dau, m, fx, L: list, dev: str) -> np.ndarray:
     return np.array(out)
 
 
-def train() -> None:
+def train(seed: int = 1112) -> None:
+    """seed khác 1112: chỉ đo độ ổn định (2.169), lưu dau_1112_s<seed>.pt, KHÔNG dùng để chọn."""
     import torch
-    torch.manual_seed(1112)
+    global CK
+    if seed != 1112:
+        CK = CK.replace(".pt", f"_s{seed}.pt")
+    torch.manual_seed(seed)
     dev, D = "cuda", ds()
     m, fx = nap_xlsr(dev)
     hoc = [(XG.tin_hieu(p), segs) for p, _, _, _, segs in D["hoc"]]
@@ -170,9 +174,9 @@ def train() -> None:
     dau = dau_moi().to(dev)
     opt = torch.optim.AdamW(dau.parameters(), lr=1e-3)
     bce = torch.nn.BCEWithLogitsLoss()
-    rng, best, kem = np.random.default_rng(1112), None, 0
+    rng, best, kem = np.random.default_rng(seed), None, 0
     os.makedirs(WORK, exist_ok=True)
-    log(f"bắt đầu: học {len(hoc)}, dev {len(D['chon'])}")
+    log(f"bắt đầu (seed {seed}): học {len(hoc)}, dev {len(D['chon'])}")
     for ep in range(1, 21):
         dau.train()
         t0, tot, k = time.time(), 0.0, 0
@@ -194,11 +198,11 @@ def train() -> None:
             torch.save({"state_dict": dau.state_dict(), "epoch": ep, "dev": c}, CK)
         else:
             kem += 1
-        log(f"epoch {ep}: loss {tot / k:.4f} · dev {c} {'* tốt nhất' if tot_ else ''} ({time.time() - t0:.0f}s)")
+        log(f"[s{seed}] epoch {ep}: loss {tot / k:.4f} · dev {c} {'* tốt nhất' if tot_ else ''} ({time.time() - t0:.0f}s)")
         if kem >= 5:
-            log("dừng sớm")
+            log(f"[s{seed}] dừng sớm")
             break
-    log(f"xong; tốt nhất epoch {best[0]}: {best[1]}")
+    log(f"[s{seed}] xong; tốt nhất epoch {best[0]}: {best[1]}")
 
 
 def cham() -> None:
@@ -246,4 +250,7 @@ def cham() -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"train": train, "cham": cham}[sys.argv[1]]()
+    if sys.argv[1] == "train":
+        train(int(sys.argv[2]) if len(sys.argv) > 2 else 1112)
+    else:
+        {"cham": cham}[sys.argv[1]]()
