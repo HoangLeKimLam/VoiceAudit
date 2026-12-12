@@ -1,0 +1,21 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_30_cham.job
+# Luong X (BAO_X.md §3), TRONG CAY DU: H6 (ft = oof_ft_w6b2xm3) -> h6w6b2m3x_<s>; MULCQG y nhu luoi_du dung -> h6w6b2m3mulcqgx_<s>; bound gt_p4_w6b2m3mulcqg_x_<s>_ns005
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9h_x_31_dung || exit 1
+L=$C/n1211_x; K=experts/P4/n1211/x; mkdir -p $L $K || exit 1
+cp $G/experts/P4/cache/n1211_x/oof_ft_w6b2xm3.npy $L/ || exit 1
+FT_CD=$L FT_TAG=_w6b2xm3 $PY experts/P4/n1116/vong_1118/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w6b2m3x > $L/h6.log 2>&1 || { tail -20 $L/h6.log; exit 1; }
+for f in luoi_moi.py luoi_du.py; do sed "s#$G#$PWD#g" $G/experts/P4/n1205/luoi_codec/$f > $K/$f || exit 1; done
+sed -e "s#$G#$PWD#g" -e 's/f"h6w6b2m3_{s}.pkl"/f"h6w6b2m3x_{s}.pkl"/' -e 's/h6w6b2m3{tag}_{s}/h6w6b2m3{tag}x_{s}/g' $G/experts/P4/n1205/luoi_codec/cuc_bo.py > $K/cuc_bo.py || exit 1
+grep -c 'h6w6b2m3x_{s}.pkl' $K/cuc_bo.py | grep -q 1 || { echo "sed cuc_bo hong"; exit 1; }
+[ -e $C/n1205_luoimu ] || { echo "thieu n1205_luoimu"; exit 1; }
+$PY $K/luoi_du.py dung > $L/mulc.log 2>&1 || { tail -20 $L/mulc.log; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  test -f $O/h6w6b2m3mulcqgx_$s.pkl || { echo "thieu h6w6b2m3mulcqgx_$s"; exit 1; }
+  gt p4_w6b2m3mulcqg_x_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3mulcqgx_$s.pkl:1 > $L/gt_$s.log 2>&1 || { tail -20 $L/gt_$s.log; exit 1; }
+done
+cat $L/h6.log $L/mulc.log

@@ -1,0 +1,9 @@
+# ETA: 200
+# GPU: 4400
+# DEP: true
+# 11/12 SC W45 (CONTEXT #592): G6 ban cuoi m_g6_f5 = DUNG cong thuc 9e_10..14_g6_hoc_f0..4 (tam_g6.pkl, K6 DOAN6 TAM0.75 ONLINE HOP2, seed 0), chi --fold 5 (fold != 5 = moi hang) -> cache/n1118_vong/ft8/m_g6_f5.pt
+set -uo pipefail
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=4500 FT8_BANG=$PWD/experts/P4/cache/n1122_g6/tam_g6.pkl
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py hoc --fold 5 --tag _g6

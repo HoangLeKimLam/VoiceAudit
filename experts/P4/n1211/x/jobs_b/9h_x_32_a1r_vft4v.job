@@ -1,0 +1,8 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_31_dung.job
+# Luong X (BAO_X.md §3), TRONG CAY DU: A1R hoc lai tren gt_p4_w6b2m3mulcqg_x_vft4v_ns005
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9h_x_32_a1r_vft4v || exit 1
+$PY experts/P4/n1126/kiem/on_dinh.py a1 --bound gt_p4_w6b2m3mulcqg_x_vft4v_ns005 > $C/n1211_x/a1r_vft4v.log 2>&1 || { tail -20 $C/n1211_x/a1r_vft4v.log; exit 1; }

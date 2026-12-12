@@ -1,0 +1,9 @@
+# ETA: 200
+# GPU: 2600
+# DEP: test -f experts/P4/dem/hang/xong/9k_c2_02_ra_cache.job
+# GEM2_C RA (#604 B, BAO_GEM2_C.md muc RA): LoRA bg + nhanh RA, seed 0, 5 fold (cong thuc ft_ben_s hoc --cot ghep) -> ra/m_ra_f*.pt, oof_ra_f*.npz
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1212/gem2/c/ra.py; L=experts/P4/cache/n1212_gem2_c/ra; mkdir -p $L
+FT_SEED=0 $PY $M hoc --tag ra > $L/hoc_ra.log 2>&1 || { tail -20 $L/hoc_ra.log; exit 1; }
+grep -v "^  ep" $L/hoc_ra.log | tail -8

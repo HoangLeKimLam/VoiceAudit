@@ -1,0 +1,9 @@
+# ETA: 8
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a2s2_10_dung.job
+# 06/12 A2S2: A1R hoc lai + gmh.do GOC / A1R tren gt_p4_w6b2m3mulcqs2_vft4vs1_ns005 (cay VA_i8du) -> cache/n1126_gmh/mulcqs2/
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s2_11_a1r_vft4vs1 || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+$PY experts/P4/n1206/a2s2/a2s2.py a1r --s vft4vs1 > $C/n1206_a2s2/a1r_vft4vs1.log 2>&1 || exit 1

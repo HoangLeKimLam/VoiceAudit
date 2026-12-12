@@ -1,0 +1,11 @@
+# ETA: 5
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_vetof_11_gt_a1r_$s.job || exit 1; done
+# 06/12 VETOF: bang thuoc cuoi A2X + A1R + cong nhan + Req 10 phan P4 + giai phau -> dem/N1206_VETOF_DU.md (kho goc)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_vetof_12_bao || exit 1
+L=$C/n1206_vetof_cay
+$PY experts/P4/n1206/vetof/vetof.py bao > $L/BAO.md 2> $L/bao.err || { cat $L/bao.err; exit 1; }
+{ cat $L/BAO.md; echo; echo '```'; cat $L/dung.log; grep -h "A1R ->\|A1R \|rec " $L/a1r_*.log; echo '```'; } > $G/experts/P4/dem/N1206_VETOF_DU.md

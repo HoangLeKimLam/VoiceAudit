@@ -1,0 +1,18 @@
+{
+ "n": {
+  "03_xoa": 14,
+  "01_rut_lang": 438,
+  "01_natural_pause": 786
+ },
+ "emb": {
+  "auc_xoa_vs_rut_lang": 0.6322570123939987,
+  "auc_tat_ca": 0.6838235294117647,
+  "auc_xoa_vs_nghi_tu_nhien": 0.7125590694292985
+ },
+ "chi16": {
+  "auc_xoa_vs_rut_lang": 0.5088062622309197,
+  "auc_tat_ca": 0.595704948646125,
+  "auc_xoa_vs_nghi_tu_nhien": 0.6441294074881861
+ },
+ "QUA_AUC": false
+}

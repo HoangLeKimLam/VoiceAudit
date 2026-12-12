@@ -1,0 +1,9 @@
+# ETA: 2
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_b1e_01_song.job && { test -f experts/P4/dem/hang/xong/9f_a3k_06_gop_vi.job || test -f experts/P4/dem/hang/loi/9f_a3k_06_gop_vi.job; }
+# 06/12 B1E: K1 tu cache luoi (vi: n1206_luoimuk neu co, khong thi n1205_luoimu; en: n1206_luoimuke) + K12 theo tieu chi dat truoc -> cache/n1206_b1e/{luoi.pkl,kb.json}
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1206/b1e/b1e.py luoi > experts/P4/cache/n1206_b1e/luoi.log 2>&1 || exit 1
+$PY experts/P4/n1206/b1e/b1e.py kb > experts/P4/cache/n1206_b1e/kb.log 2>&1 || exit 1

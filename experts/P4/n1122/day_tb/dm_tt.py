@@ -56,7 +56,7 @@ def cong(a) -> None:
     from scipy.stats import binomtest
     VC = os.path.join(KHO, "experts", "P4", "cache", "n1118_vong")
     O_ = ["vi thay", "vi chen", "vi xoa", "vi vu oan", "en thay", "en chen", "en xoa", "en vu oan"]
-    R0 = json.load(open(os.path.join(VC, "tt_rows_w6b2m3.json"))); R1 = json.load(open(os.path.join(VC, f"tt_rows_{a.ra}.json")))
+    R0 = json.load(open(os.path.join(VC, f"tt_rows_{a.nen}.json"))); R1 = json.load(open(os.path.join(VC, f"tt_rows_{a.ra}.json")))  # --nen 05/12, mac dinh w6b2m3
     keys = [k for k in R0 if k.endswith("|FBGE_FTBE") and k in R1]
     cell = lambda k, j: ((R1[k][j], R0[k][j]) if (R0[k][j] and R1[k][j] and R0[k][j][1]) else None)  # noqa: E731
     gop = {}
@@ -88,5 +88,5 @@ def cong(a) -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["gop", "chay", "cong"]); ap.add_argument("--lg", default="vi"); ap.add_argument("--ra", required=True); ap.add_argument("--md"); ap.add_argument("--bo", nargs="+", default=[]); ap.add_argument("--chi_vi", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["gop", "chay", "cong"]); ap.add_argument("--lg", default="vi"); ap.add_argument("--ra", required=True); ap.add_argument("--md"); ap.add_argument("--bo", nargs="+", default=[]); ap.add_argument("--chi_vi", action="store_true"); ap.add_argument("--nen", default="w6b2m3")
     a = ap.parse_args(); {"gop": gop, "chay": chay, "cong": cong}[a.cmd](a)

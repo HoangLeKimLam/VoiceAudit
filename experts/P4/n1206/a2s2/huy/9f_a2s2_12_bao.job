@@ -1,0 +1,12 @@
+# ETA: 3
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_a2s2_11_a1r_$s.job || exit 1; done
+# 06/12 A2S2: bang natvi 3 nhanh + cong natvi dat truoc (BAO_A2S2.md muc 3) -> experts/P4/n1206/a2s2/NAT.md (kho goc)
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s2_12_bao || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+A=experts/P4/n1206/a2s2; L=$C/n1206_a2s2
+$PY $A/a2s2.py bao --dem $L/dem.md > $L/bao0.md 2> $L/bao.err || { cp $L/bao.err $G/$A/; exit 1; }
+sed 's/MULCQS_DU/MULCQS2_DU/g; s/BAO_A2S\.md/BAO_A2S2.md/g; s/a2s\.py bao/a2s2.py bao/g' $L/bao0.md > $L/BAO_NAT.md || exit 1
+{ cat $L/BAO_NAT.md; echo; cat $L/chon.md; echo; cat $L/dem.md; echo; cat $L/TC.md; echo; echo '```'; cat $L/dung.log $L/kiem.log; grep -h "A1R ->\|GOC\|A1R " $L/a1r_*.log; echo '```'; } > $G/$A/NAT.md

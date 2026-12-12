@@ -1,0 +1,12 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_32_a1r_vft4v.job && test -f experts/P4/dem/hang/xong/9h_x_32_a1r_vft4vs1.job && test -f experts/P4/dem/hang/xong/9h_x_32_a1r_vft4vs2.job
+# Luong X (BAO_X.md §3), TRONG CAY DU: records A2X + A1R f03 0,5 % tren bound _x, 3 nen; roi cp ve kho goc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9h_x_33_rec || exit 1
+K=experts/P4/n1211/x; mkdir -p $K; sed "s#$G#$PWD#g" $G/$K/x_bang.py > $K/x_bang.py || exit 1
+$PY $K/x_bang.py rec > $C/n1211_x/rec.log 2>&1 || { tail -20 $C/n1211_x/rec.log; exit 1; }
+cp $C/n1211_x/rec_x_*.pkl $G/experts/P4/cache/n1211_x/ || exit 1
+cat $C/n1211_x/rec.log

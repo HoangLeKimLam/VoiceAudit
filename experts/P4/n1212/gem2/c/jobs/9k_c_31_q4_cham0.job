@@ -1,0 +1,9 @@
+# ETA: 160
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/9k_c_30_q4_bien.job && test -f experts/P4/dem/hang/xong/9k_c_01_emb.job
+# GEM2_C cau 4: snapshot goi 1.2.0 (bo mep, w6_1, w4, g6) score_file fold nguoi noi tren ban bien doi a / b / c, shard 0/2
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1212_gem2_c/q4
+$PY experts/P4/n1212/gem2/c/q4.py cham --shard 0 --nshard 2 > $L/cham_0.log 2>&1 || { tail -20 $L/cham_0.log; exit 1; }
+tail -2 $L/cham_0.log

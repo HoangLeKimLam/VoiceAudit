@@ -1,0 +1,10 @@
+# ETA: 45
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_vetof_10_dung.job
+# 06/12 VETOF: bound gt_p4_w6b2m3vf_vft4v_ns005 + A1R hoc lai + gmh.do A1R (-> cache/n1126_gmh/vetof/) + records thuoc cuoi / nguong (-> cache/n1206_vetof_cay/) (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9f_vetof_11_gt_a1r_vft4v || exit 1
+L=$C/n1206_vetof_cay
+gt p4_w6b2m3vf_vft4v_ns005 $O/fbgme3vf_vft4v.pkl:0 $O/h6w6b2m3vf_vft4v.pkl:1 > $L/gt_vft4v.log 2>&1 || exit 1
+$PY experts/P4/n1206/vetof/vetof.py a1r --s vft4v > $L/a1r_vft4v.log 2>&1 || exit 1

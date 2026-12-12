@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P4 p4_ghep_xoa_v1 1.1.0 — score.py: wav -> {"ghep": (T,), "xoa": (T,)} float32, khung 20 ms (hop dong lanes/CHUNG.md §4).
+"""P4 p4_ghep_xoa_v1 1.2.0 — score.py: wav -> {"ghep": (T,), "xoa": (T,)} float32, khung 20 ms (hop dong lanes/CHUNG.md §4).
 
 ctx (nhu experts/P4/h6i8_v1/score.py):
   "fuse1" (T, 6) BAT BUOC — diem khung he thong P0 (ghep, xoa, khu on, doi giong, doan ghep, giong may);
@@ -20,6 +20,13 @@ MEPD: w2v-BERT ca tep (khuc 30 s chong 4 s khi tep dai hon 30 s; OOF trich ca te
 fold 5 = trong so hoc toan bo du lieu (weights/ cua goi + h6i8_v1/weights); fold k 0-4 = mo hinh fold k trong cache kho (CHI de kiem khop;
 MEPD khong co mo hinh fold -> dung ban cuoi).
 Mo hinh nen HF (P0 tu tai): facebook/w2v-bert-2.0 @ da985ba (HF_HOME); XLS-R 12 tang: h6i8_v1/lay_xlsr12.py.
+1.2.0 (11/12, CONTEXT #589a): + LUOI KHUNG CODEC (luoi.py, khong mo hinh, chay TRUOC khi nap mo hinh): MULCQG cong vao cot xoa vi tai dinh xoa
+(z doi pha 4 gia thuyet, Z0 theo fold, bo neu cot ghep P4 truoc MEPD +-0,5 s >= nguong ghep vi); su kien LEN (vi LEN7V-R1 / en LEN2) tinh o day,
+DONG them SAU giai ma qua luoi.len_dong (P0 goi; README §6). ctx["luoi"] = luoi.truoc(...) da tinh (tuy chon) -> khong tinh lai.
+Cat RAM (khong doi diem): khong nap a2z seed 1-2 (bo "tr" khoi BO), bo XLS-R fp32 12 tang khoi lru_cache sau khi dung dau int8 + nap.
+Ban 1.1 giu o score_v11.py.
+W45 (12/12, CONTEXT #592): cot ghep vi cong g = G_VI = 0 (bo "w4" -> 0,1 = 1.2.0); out["g6"] = G6 day (logit, vi; bo "g6" -> khong tinh) cho
+luoi.mk1 sau len_dong; A1R = weights/a1r_<nen>.pkl hoc tren bound W4 (cu: a1r_<nen>_w6b2m3.pkl).
   python experts/P4/p4_ghep_xoa_v1/score.py <wav> --lang vi --id <id kho de lay fuse1>     python .../score.py selftest"""
 from __future__ import annotations
 
@@ -40,6 +47,8 @@ REPO, REV = "facebook/w2v-bert-2.0", "da985ba0987f70aaeb84a80f2851cfac8c697a7b"
 HUB = os.path.join(os.environ["HF_HOME"], "hub") if os.environ.get("HF_HOME") else None   # chot LUC IMPORT: v6.common.setup_env ghi de HF_HOME
 SR, DT, HW = 16000, 0.02, 25
 LAM, G_CONG = 0.5, 0.1                              # thanh_vien.LAM; cong G1
+G_VI = 0.0                                          # 1.2.0 W45 (CONTEXT #589/#592): W4 = cong gop muon cot ghep VI g = 0 (TR3 + bg); en giu G_CONG
+HOP_G6 = 2 * 16000                                  # G6 day = ssl_ft8.day FT8_HOP=2
 ALPHA, PMIN, DMIN = 0.5, 0.5, 3                     # mep_ghep/doi.py (dat truoc)
 LORA = ("self_attn.linear_q", "self_attn.linear_k", "self_attn.linear_v", "self_attn.linear_out",
         "ffn1.intermediate_dense", "ffn1.output_dense", "ffn2.intermediate_dense", "ffn2.output_dense")
@@ -56,6 +65,7 @@ def _nap_mod(ten: str, p: str):
 
 S = _nap_mod("p4_h6i8_score", os.path.join(KHO, "experts", "P4", "h6i8_v1", "score.py"))   # nen + verify + thanh vien (khong sua)
 P = S.P
+LU = _nap_mod("p4_ghep_xoa_luoi", os.path.join(HERE, "luoi.py"))                         # luoi codec MULCQG + LEN (1.2.0)
 
 
 # ================================================================ ham thuan
@@ -74,14 +84,23 @@ def vi_tri(t: int, n: int, g: dict) -> tuple:
     return s0, min(int((c - s0) / 320), g["FR"] - 1)
 
 
-def cot0_moi(c0: np.ndarray, cu: np.ndarray, w: dict, c: list) -> np.ndarray:
+def cot0_moi(c0: np.ndarray, cu: np.ndarray, w: dict, c: list, g: float = G_CONG) -> np.ndarray:
     """= ket_hop/kh.py cot0_moi: tai dinh(c0) p = sigma(lg cu + 0,5 z(bg)); dinh c0 < 0,1, cu == c0 (TR3 khong doi) hay thieu bg -> giu c0."""
     c0 = np.asarray(c0, np.float32); cu = np.asarray(cu, np.float32); D = P.dinh(c0); add = np.full(len(D), np.nan)
     for j, t in enumerate(D):
-        if c0[t] < G_CONG or cu[t] == c0[t] or int(t) not in w or np.isnan(w[int(t)]):
+        if c0[t] < g or cu[t] == c0[t] or int(t) not in w or np.isnan(w[int(t)]):
             continue
         add[j] = P.lg_x(np.array([cu[t]]))[0] - P.lg_x(np.array([c0[t]]))[0] + LAM * S.zs(w[int(t)], c)
-    return S.gop(c0, D, add, G_CONG)
+    return S.gop(c0, D, add, g)
+
+
+def tr3(v0: np.ndarray, x: np.ndarray, lang: str, Mg: dict, g: float) -> np.ndarray:
+    """h6i8 cot_ghep voi cong g (vi W4: g = 0 -> gop tai MOI dinh; = n1211/wg/w4tt.py cot)."""
+    g0 = S.G_CONG; S.G_CONG = g
+    try:
+        return S.f16(S.cot_ghep(v0, x, lang, Mg))
+    finally:
+        S.G_CONG = g0
 
 
 def mep_ap(c0: np.ndarray, Pm: dict, OFF: list) -> np.ndarray:
@@ -244,6 +263,24 @@ class W2B:
         self.lora(None, 0)
         return out if tung else out.mean(0)
 
+    def day(self, x: np.ndarray, p: str, g: dict = W6, hop: int = HOP_G6, bs: int = 8) -> np.ndarray:
+        """(T,) logit f16 DAY = ssl_ft8.day: doan L buoc hop (+ doan cuoi), moi khung chan cham o doan co tam gan nhat, lap 2 khung."""
+        import torch
+        st_, head = self.dau(p); n = len(x); L, FR = g["L"], g["FR"]
+        st = [0] if n <= L else list(range(0, n - L, hop)) + [n - L]
+        Tn = int(round(n / SR / DT)); gr = np.arange(0, Tn, 2); cen = np.array(st) / 320 + FR / 2; kk = np.abs(gr[:, None] - cen[None]).argmin(1)
+        pp = np.clip(np.round(gr - np.array(st)[kk] / 320).astype(int), 0, FR - 1); sc = np.zeros(len(gr), np.float32)
+        for b in range(0, len(st), bs):
+            self.lora(None, 0); h = self.hs_K([doan(x, s0, L).astype(np.float32) for s0 in st[b:b + bs]], g["K"])
+            self.lora(st_, g["K"]); H = torch.nn.functional.pad(torch.stack(self.tren(h, g["K"]), 1), (0, 0, HW, HW))
+            for j in range(b, min(b + bs, len(st))):
+                w = np.flatnonzero(kk == j)
+                if len(w):
+                    with torch.no_grad():
+                        sc[w] = head(torch.stack([H[j - b, :, q:q + 2 * HW + 1] for q in pp[w]]).float()).float().cpu().numpy()
+        self.lora(None, 0)
+        return np.repeat(sc, 2)[:Tn].astype(np.float16)
+
     def mep(self, x: np.ndarray, ts, p: str) -> dict:
         """{t: softmax (1 + len(OFF),)} MEPD tai dinh ts: hs[6, 10, 14, 18] cua than (LoRA tat), cua so +-25 khung quanh t."""
         import torch
@@ -282,11 +319,23 @@ class W2B:
 def duong(fold: int) -> dict:
     if fold == 5:
         return {"tr": [os.path.join(WD, f"ghep_tr_s{s}_f5.pt") for s in range(3)], "bg": [os.path.join(WD, "ghep_bg_f5.pt")],
-                "w6": [os.path.join(WD, f"xoa_w6b2_s{s}_f5.pt") for s in range(3)], "mep": os.path.join(WD, "ghep_mepd_d24_cuoi.pt")}
+                "w6": [os.path.join(WD, f"xoa_w6b2_s{s}_f5.pt") for s in range(3)], "mep": os.path.join(WD, "ghep_mepd_d24_cuoi.pt"),
+                "g6": os.path.join(WD, "ghep_g6_f5.pt")}
     return {"tr": [os.path.join(CACHE, "n1115_tr_zip", "zc", f"m_s{s}_f{fold}.pt") for s in range(3)],
             "bg": [os.path.join(CACHE, "n1116_ft_ben", f"m_bg_f{fold}.pt")],
             "w6": [os.path.join(CACHE, "n1118_vong", "ft8", f"m_w6b2{t}_f{fold}.pt") for t in ("", "_s1", "_s2")],
-            "mep": os.path.join(WD, "ghep_mepd_d24_cuoi.pt")}
+            "mep": os.path.join(WD, "ghep_mepd_d24_cuoi.pt"), "g6": os.path.join(CACHE, "n1118_vong", "ft8", f"m_g6_f{fold}.pt")}
+
+
+def _tra_ram() -> None:
+    """tra bo nho heap da giai phong ve he dieu hanh (glibc malloc_trim; khong co glibc -> bo qua). Do 11/12: sau nap tra 0,66 GB."""
+    import ctypes
+    import gc
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
 
 
 @functools.lru_cache(maxsize=1)
@@ -295,7 +344,16 @@ def nap(fold: int = 5, dev: str = "cpu") -> dict:
     if fold < 5 and not os.path.exists(S._duong(fold)["ft2"]):        # FT-2 theo fold da xoa 18/11: nap ban cuoi cho du dau; kiem khop phai dua
         g = S._duong                                                    # ctx["ft2"] = FT-2 OOF (.tmp_v6/cache/boundary_oof_ft2_f{k}.pkl)
         S._duong = lambda f, g=g: {**g(f), "ft2": g(5)["ft2"]} if f < 5 else g(f)
-    S.nap.cache_clear(); M = S.nap(fold); d = duong(fold); zt = []
+    g0 = S._duong                                                       # cat RAM 1.2: chi a2z seed 0 (cot_xoa / tv_zf seeds=(0,); TR3 dung Mg["zf"])
+    S._duong = lambda f, g0=g0: {**g0(f), "zf": g0(f)["zf"][:1]}
+    S.dau_xlsr_int8()                                                    # dung dau int8 -> hs[0] TRUOC khi bo ban fp32
+    try:
+        S.nap.cache_clear(); M = S.nap(fold)
+    finally:
+        S._duong = g0
+    S.xlsr.cache_clear()                                                 # cat RAM 1.2: XLS-R fp32 12 tang chi dung de dung dau (nap / dau_xlsr_int8 da chep)
+    _tra_ram()
+    d = duong(fold); zt = []
     for p in d["tr"]:
         z = P.mo_hinh_z("cpu"); z.load_state_dict(torch.load(p, map_location="cpu", weights_only=True)); zt.append(z.eval())
     j = lambda n: json.load(open(os.path.join(WD, n), encoding="utf-8"))  # noqa: E731
@@ -319,7 +377,8 @@ def khung(x: np.ndarray, ctx: dict, M: dict) -> dict:
     return {k: S.HT.FTHead.smooth_cols(np.concatenate(v)) for k, v in acc.items()}
 
 
-BO = ("mep", "bg", "w6", "w6_1", "tr")   # thanh phan tat duoc (do RTF / bang cat 04/12); w6_1 = LoRA xoa chi seed 0 (hang so z van cua TB 3 seed)
+BO = ("mep", "bg", "w6", "w6_1", "luoi", "w4", "g6")   # w4 -> cong vi 0,1 (= cot 0 ban 1.2.0 luoi); g6 -> khong tinh G6 day; thanh phan tat duoc (do RTF / bang cat 04/12); w6_1 = LoRA xoa chi seed 0 (hang so z van cua TB 3 seed)
+BO11 = ("mep", "w6_1")                     # ban 1.1 da do (bo MEPD, 1 seed LoRA xoa); "luoi" -> tat MULCQG (= cot 1.1); "tr" (1.1) bo tu 1.2: a2z s1-2 khong nap
 
 
 def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict | None = None, bo: tuple = ()) -> dict:
@@ -327,9 +386,10 @@ def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict
     bo: thanh phan TAT (trong BO); mac dinh () = ung vien day du (ban nop)."""
     import torch
     assert set(bo) <= set(BO), bo
-    x = S.doc_wav(wav) if isinstance(wav, str) else np.asarray(wav, np.float32)
-    R = nap(fold, dev); M, Mg, W = R["M"], R["Mg"], R["w2b"]; T0 = S.n_frames(len(x)); lang = str(ctx.get("lang") or "")[:2]
-    G = {}; t0 = time.perf_counter()
+    x = S.doc_wav(wav) if isinstance(wav, str) else np.asarray(wav, np.float32); lang = str(ctx.get("lang") or "")[:2]
+    t_l = time.perf_counter(); L = ctx.get("luoi") or LU.truoc(x, lang, fold); t_l = time.perf_counter() - t_l   # luoi TRUOC khi nap mo hinh
+    R = nap(fold, dev); M, Mg, W = R["M"], R["Mg"], R["w2b"]; T0 = S.n_frames(len(x))
+    G = {"luoi": t_l}; t0 = time.perf_counter(); nl = {}
 
     def moc(k):
         nonlocal t0
@@ -347,12 +407,13 @@ def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict
         torch.set_num_threads(nt)
     v0, v1 = v[0], v[1]
     # ---- cot 0 ghep
-    c = S.f16(S.cot_ghep(v0, x, lang, M if "tr" in bo else Mg)); moc("tr3")  # TR3 (vi) / W (en); luu f16 nhu h32tr3; bo tr -> zipwh cua h6i8
+    gv = G_CONG if "w4" in bo else G_VI
+    c = tr3(v0, x, lang, Mg, gv if lang == "vi" else G_CONG); c_tr3 = c; moc("tr3")   # TR3 (vi) / W (en); luu f16 nhu h32tr3
     if "bg" in bo:
         pass
     elif lang == "vi":
-        D = [int(t) for t in P.dinh(v0) if v0[t] >= G_CONG and c[t] != v0[t]]
-        w = dict(zip(D, W.logit_lora(x, D, R["d"]["bg"], BG))); c = S.f16(cot0_moi(v0, c, w, R["bg"]["vi"]))
+        D = [int(t) for t in P.dinh(v0) if v0[t] >= gv and c[t] != v0[t]]
+        w = dict(zip(D, W.logit_lora(x, D, R["d"]["bg"], BG))); c = S.f16(cot0_moi(v0, c, w, R["bg"]["vi"], gv))
     elif lang == "en":
         D = [int(t) for t in P.dinh(c) if c[t] >= G_CONG and v0[min(int(t), len(v0) - 1)] > 2e-4]
         w = W.logit_lora(x, D, R["d"]["bg"], BG); Dall = P.dinh(c); wd = dict(zip(D, w))
@@ -372,17 +433,26 @@ def score_file(wav, ctx: dict, fold: int = 5, dev: str = "cpu", trung_gian: dict
         if w6p:
             Z.append(S.zs(W.logit_lora(x, D, w6p, W6), R["ft"]["vi"]))
         moc("w6"); c1 = S.f16(gop_xoa(v1, D, np.vstack(Z) if len(D) else np.zeros((len(Z), 0))))
+        if "luoi" not in bo:                                              # MULCQG (= luoi_tt.tang, che do bo thuc te): cot ghep P4 truoc MEPD cho bo_ghep
+            c1 = S.f16(LU.mulcqg(c1, D, L, c_bg, R["fold"], nl))
+        moc("luoi_cong")
     elif lang == "en":
         x0 = S.f16(S.cot_xoa(v1, x, "en", M)); D = P.dinh_x(x0); moc("h6")
         c1 = S.f16(gop_xoa(x0, D, np.atleast_2d(S.zs(W.logit_lora(x, D, w6p, W6), R["ft"]["en"])) if len(D) else np.zeros((1, 0)))) if w6p else x0
         moc("w6")
     else:
         c1 = S.f16(v1)
+    g6 = None
+    if lang == "vi" and "g6" not in bo:                                  # G6 day (logit) cho MK1 sau giai ma (luoi.mk1, P0 goi; README §6)
+        g6 = W.day(x, R["d"]["g6"])
+    moc("g6")
     out = {}
     for ten, col in (("ghep", c0), ("xoa", c1)):
         s = np.zeros(T0, np.float32); m = min(T0, len(col)); s[:m] = col[:m]; out[ten] = s
+    if g6 is not None:
+        out["g6"] = g6                                                   # (T,) logit f16, KHONG phai diem [0, 1]: chi cho luoi.mk1
     if trung_gian is not None:
-        trung_gian.update(verify0=v0, verify1=v1, ghep_bg=c_bg, mep=Pm, giay=G)
+        trung_gian.update(verify0=v0, verify1=v1, ghep_tr3=c_tr3, ghep_bg=c_bg, mep=Pm, giay=G, luoi=L, luoi_dem=nl)
     return out
 
 
@@ -394,9 +464,15 @@ def selftest() -> None:
     r = cot0_moi(c0, cu, {10: 1.0}, [2.0, 0.0, 4.0])                                         # add = lg 0,8 - lg 0,6 + 0,5 * 0,5
     want = 1 / (1 + np.exp(-(np.log(0.8 / 0.2) + 0.25))); assert abs(r[10] - want) < 1e-5
     assert cot0_moi(c0, c0, {10: 1.0}, [2.0, 0.0, 4.0])[10] == c0[10]                       # TR3 khong doi -> giu
+    c0[10] = 0.05; cu[10] = 0.08                                                              # W4: dinh < 0,1 chi doi khi g = 0
+    assert cot0_moi(c0, cu, {10: 1.0}, [2.0, 0.0, 4.0])[10] == c0[10] and cot0_moi(c0, cu, {10: 1.0}, [2.0, 0.0, 4.0], G_VI)[10] > c0[10]
+    c0[10] = 0.6; cu[10] = 0.8
     p = np.zeros(1 + len(off()), np.float32); p[1 + off().index(8)] = 0.9; p[0] = 0.1
     m = mep_ap(c0, {10: p}, off()); assert abs(m[18] - 0.3) < 1e-6 and abs(m[17] - 0.21) < 1e-6 and m[10] == c0[10]
     p[0] = 0.6; assert (mep_ap(c0, {10: p}, off()) == c0).all()                               # P(khong) >= 0,5 -> khong doi
+    LU.selftest()                                                                             # luoi: q nb == MDCT truc tiep, tang / bo_ghep, Viterbi LEN
+    L0 = {"z": [], "len": []}; c1 = np.full(20, 0.3, np.float32)
+    assert (LU.mulcqg(c1, [5], L0, c1) == c1).all() and set(BO11) <= set(BO) and "tr" not in BO   # khong co luoi (en / tep ngan) -> cot giu nguyen
     print("p4_ghep_xoa_v1.score selftest dat")
 
 

@@ -1,0 +1,13 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_b1e_02_kb.job
+# 06/12 B1E muc 3 (GIA DINH, khong phai ket qua): nhom dat nguong + thuoc cuoi A2X + A1R cho GOC / K1 / K12 tren gt_p4_w6b2m3_{s}_ns005 (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_b1e_10_gia_du || exit 1
+K=experts/P4/n1206/b1e; mkdir -p $K $C/n1206_b1e || exit 1
+sed "s#$G#$PWD#g" $G/$K/b1e.py > $K/b1e_du.py || exit 1
+cmp -s $G/experts/P4/cache/n1206_b1e/kb.json $C/n1206_b1e/kb.json || cp $G/experts/P4/cache/n1206_b1e/kb.json $C/n1206_b1e/kb.json || exit 1
+$PY $K/b1e_du.py gia --bound gt_p4_w6b2m3_{s}_ns005 --tag du --ref experts/P4/cache/n1126_gmh/cuoi_A1R_{s}.json > $C/n1206_b1e/gia_du.log 2>&1 || exit 1
+cp $C/n1206_b1e/gia_du.json $C/n1206_b1e/gia_du.log $G/experts/P4/cache/n1206_b1e/ || exit 1

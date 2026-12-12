@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 4600
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_01_hoc_s0_f0.job && test -f experts/P4/dem/hang/xong/9h_x_10_hoc_s0_f1.job && test -f experts/P4/dem/hang/xong/9h_x_11_hoc_s0_f2.job && test -f experts/P4/dem/hang/xong/9h_x_12_hoc_s0_f3.job && test -f experts/P4/dem/hang/xong/9h_x_13_hoc_s0_f4.job && test -f experts/P4/dem/hang/xong/9h_x_14_hoc_s1_f0.job && test -f experts/P4/dem/hang/xong/9h_x_15_hoc_s1_f1.job && test -f experts/P4/dem/hang/xong/9h_x_16_hoc_s1_f2.job && test -f experts/P4/dem/hang/xong/9h_x_17_hoc_s1_f3.job && test -f experts/P4/dem/hang/xong/9h_x_18_hoc_s1_f4.job && test -f experts/P4/dem/hang/xong/9h_x_19_hoc_s2_f0.job && test -f experts/P4/dem/hang/xong/9h_x_20_hoc_s2_f1.job && test -f experts/P4/dem/hang/xong/9h_x_21_hoc_s2_f2.job && test -f experts/P4/dem/hang/xong/9h_x_22_hoc_s2_f3.job && test -f experts/P4/dem/hang/xong/9h_x_23_hoc_s2_f4.job && true
+# Luong X (BAO_X.md §3): cham hang (a) tam_b2 cay DU 5 fold x 3 seed bang m_w6b2x*, TB 3 seed -> cache/n1211_x/oof_ft_w6b2xm3.npy
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_BANG=/data/work/longvnm/local/VA_i8du/experts/P4/cache/n1120_b2/tam_b2.pkl
+PY=".venv/bin/python -X utf8 -B -W ignore"; D=experts/P4/cache/n1211_x
+$PY experts/P4/n1211/x/x_cham.py --folds 0,1,2,3,4 --seeds s0,s1,s2 || exit 1
+$PY -c "import numpy as np; d='$D'; X=[np.load(f'{d}/oof_ft_w6b2x{s}.npy') for s in ('','_s1','_s2')]; M=np.nanmean(np.stack(X),0); np.save(f'{d}/oof_ft_w6b2xm3.npy',M); n=int((~np.isnan(X[0])).sum()); print('m3', n, 'hang; corr seed', [round(float(np.corrcoef(X[i][:n],X[j][:n])[0,1]),3) for i,j in ((0,1),(0,2),(1,2))])" || exit 1

@@ -1,133 +1,191 @@
 {
-  "lane": "P4",
-  "name": "p4_ghep_xoa_v1",
-  "version": "1.1.0",
-  "date": "2026-11-30",
-  "changes": "1.1.0 (30/11): co lai MEPD trong cot ghep (oof fbgme3 thay fbge3; A1R hoc tren bound co MEPD); them trong so ban hoc toan bo du lieu cua moi thanh phan + MANIFEST; 1.0.0 (29/11) khong MEPD",
-  "channels": {
-    "frames": [
-      "ghep",
-      "xoa"
-    ]
+ "lane": "P4",
+ "name": "p4_ghep_xoa_v1",
+ "version": "1.2.0",
+ "date": "2026-12-12",
+ "changes": "1.2.0 (11/12, CONTEXT #589a): them luoi khung codec trong score.py (luoi.py): MULCQG cong vao cot xoa vi (truoc khi nap mo hinh, MDCT truot numba cua luong R) + su kien LEN (vi LEN7V-R1, en LEN2) cho P0 them dong sau giai ma (luoi.len_dong); cat RAM khong doi diem: khong nap a2z seed 1-2, bo XLS-R fp32 12 tang khoi lru_cache + malloc_trim; ban 1.1 giu o score_v11.py. 1.1.0 (30/11): co lai MEPD trong cot ghep (oof fbgme3 thay fbge3; A1R hoc tren bound co MEPD); them trong so ban hoc toan bo du lieu cua moi thanh phan + MANIFEST; 1.0.0 (29/11) khong MEPD | 1.2.0 + W45 (12/12, CONTEXT #589b/#592): cot ghep vi cong g = 0 (TR3 + bg moi dinh); MK1 sau LEN (luoi.mk1, G6 day weights/ghep_g6_f5.pt, (W, m) fold 5 = (2, 4) theo luat w5b); A1R hoc tren bound W4 (a1r_<nen>.pkl; cu: a1r_<nen>_w6b2m3.pkl)",
+ "channels": {
+  "frames": [
+   "ghep",
+   "xoa"
+  ]
+ },
+ "files": {
+  "oof": "oof_p4_ghep_xoa_v1.pkl (H3 {id: (T, 2) f16}, cot 0 = ghep, cot 1 = xoa; 9010 id = moi tep natvi / naten goc; nen vft4v) — zip trong so, khong vao git",
+  "oof_them": "oof_p4_ghep_xoa_v1_vft4vs1.pkl, oof_p4_ghep_xoa_v1_vft4vs2.pkl (cung cong thuc, 2 nen con lai: do on dinh)",
+  "giai_ma": "weights/a1r_<nen>.pkl: HGB chon mep dong ghep (A1R); models['khong_ft']['oof'][k] cho OOF, ['full'] cho ban nop",
+  "manifest": "weights/MANIFEST.json: byte, sha256, nguon, vai tro moi tep trong so; goi cu dung lai; mo hinh nen HF (repo + revision)",
+  "hoc_cuoi": "hoc_cuoi/*.job: lenh hoc ban toan bo du lieu dung nhu da chay (kem bien moi truong)",
+  "score": "score.py: score_file(wav, {fuse1 (T,6), lang}, fold=5) -> {ghep: (T,), xoa: (T,)}; kiem khop: tests/kiem_score.py (thanh_phan / dau_cuoi)",
+  "luoi": "luoi.py: truoc(x, lang, fold) -> {z (MULCQG), len (su kien LEN)}; mulcqg(...); len_dong(rows, ev, P, tg, tx, lang) cho P0 sau giai ma; weights/luoi_hang_so.json (Z0, tg_ghep_vi, theta_len theo fold 0-5)",
+  "score_v11": "score_v11.py: score.py ban 1.1 (khong luoi), giu de so",
+  "g6": "weights/ghep_g6_f5.pt",
+  "a1r_truoc_w45": "weights/a1r_<nen>_w6b2m3.pkl"
+ },
+ "method": {
+  "ghep": "cot 0 cua experts/P4/oof/fbgme3_<nen>.pkl: nen P0 vft4v (fuse1 + dau FT-4v) + verify_v1; gop muon tai dinh (cong p >= 0,1): vi = Zipformer TR 3 seed (mau am tieng dot ngot) + whisper A1, en = W (whisper); + LoRA w2v-BERT 2.0 'bg' (r16 tang 13-18, tang cuong vang / on / codec) ca vi va en; + MEPD _d24 (dau do mep kia cua dong ghep, kh.py mep).",
+  "xoa": "cot 1 cua experts/P4/oof/h6w6b2m3_<nen>.pkl: H6 = z-TB a2z (XLS-R a1 + Zipformer), x1x, x1g + TB logit 3 seed LoRA w2v-BERT 2.0 doan 6 s '_w6b2' (am kho B2: ban rut lang lanh tinh + hoi thoai en ngoai mien).",
+  "giai_ma": "A2X (experts/P4/n1111/q02_req10_en/wx.py giai_ma) = decode_file + A1 (chon mep trong ~24 de cu, HGB du doan IoU) + kenh cap dinh dai; A1R = A1 hoc lai tren chinh bound nay (gt_p4_w6b2m3_<nen>_ns005); dat kenh_cap_dai.ZA1_PKL = weights/a1r_<nen>.pkl",
+  "selection": "moi buoc chon tren OOF 5 fold theo nguoi noi, cong dat truoc (lanes/P4/moi_1116/BAO_*.md), xac nhan 3 nen + bo thuc te; khong chon tren tap cham / tap khoa",
+  "luoi": "MULCQG (vi, cot xoa): z doi pha luoi MDCT 4 gia thuyet codec (48k/44,1k x 576/1024, sin); tai dinh xoa d: bo neu cot ghep P4 truoc MEPD +-0,5 s >= nguong ghep vi fold; nguoc lai logit + max(0, z_max(d +-0,5 s) - Z0[fold]). LEN: Viterbi tren do lech luoi (vi LEN7V troi D 12 + R1, en LEN2 KBD 16k/512@128), tep zg >= 10, gia theta[fold] -> dong ghep (doan giua <= 5 s) / xoa (+-0,25 s) them SAU giai ma A2X + A1R.",
+  "w45": "W4: G_VI = 0 cho tr3 + cot0_moi (vi); MK1: luoi.mk1(rows, out['g6'], lang, fold) sau len_dong; A1R W4"
+ },
+ "data": {
+  "train": "natvi / naten goc (5 fold theo nguoi noi) + tap hoc P4 (p4_hoc_*, mau am kho rut lang, p4_hoc_am_mien EdAcc / VoxPopuli validation); tap chi cham khong vao hoc",
+  "folds": "item['fold'] = v6.boundary.detect.person_fold (crc32 % 5)",
+  "seeds": "LoRA cot xoa 3 seed (0, 1, 2); TR 3 seed; nen vft4v (nop chinh) / vft4vs1 / vft4vs2"
+ },
+ "budget": {
+  "ghep": 0.005,
+  "xoa": 0.005
+ },
+ "metrics_thuoc_cuoi": {
+  "source": "experts/P4/p4_ghep_xoa_v1/so_chi_tieu.md (v6/natural/req_check; A2X + A1R, phan vi higher, tach dong xoa; vi = natvi (b) khong VSS; TB 3 nen; P(dat) bootstrap tep 500)",
+  "vi": {
+   "7a": 0.8182,
+   "7b": 0.4693,
+   "Req10_he_thong": 0.4707,
+   "Req10_phan_P4": 0.5823,
+   "Req11_he_thong": 0.8145,
+   "Req11_phan_P4": 0.8332,
+   "Req4": 0.0556,
+   "p_dat": {
+    "7a": 0.97,
+    "7b": 0.0,
+    "Req10_he_thong": 0.0,
+    "Req11_he_thong": 0.98,
+    "Req11_phan_P4": 1.0,
+    "Req4": 0.0
+   }
   },
-  "files": {
-    "oof": "oof_p4_ghep_xoa_v1.pkl (H3 {id: (T, 2) f16}, cot 0 = ghep, cot 1 = xoa; 9010 id = moi tep natvi / naten goc; nen vft4v) — zip trong so, khong vao git",
-    "oof_them": "oof_p4_ghep_xoa_v1_vft4vs1.pkl, oof_p4_ghep_xoa_v1_vft4vs2.pkl (cung cong thuc, 2 nen con lai: do on dinh)",
-    "giai_ma": "weights/a1r_<nen>.pkl: HGB chon mep dong ghep (A1R); models['khong_ft']['oof'][k] cho OOF, ['full'] cho ban nop",
-    "manifest": "weights/MANIFEST.json: byte, sha256, nguon, vai tro moi tep trong so; goi cu dung lai; mo hinh nen HF (repo + revision)",
-    "hoc_cuoi": "hoc_cuoi/*.job: lenh hoc ban toan bo du lieu dung nhu da chay (kem bien moi truong)",
-    "score": "score.py: score_file(wav, {fuse1 (T,6), lang}, fold=5) -> {ghep: (T,), xoa: (T,)}; kiem khop: tests/kiem_score.py (thanh_phan / dau_cuoi)"
+  "en": {
+   "7a": 0.8624,
+   "7b": 0.6783,
+   "Req10_he_thong": 0.6662,
+   "Req10_phan_P4": 0.7613,
+   "Req11_he_thong": 0.859,
+   "Req11_phan_P4": 0.8675,
+   "Req4": 0.0303,
+   "p_dat": {
+    "7a": 1.0,
+    "7b": 0.95,
+    "Req10_phan_P4": 0.03,
+    "Req11_he_thong": 1.0,
+    "Req4": 0.5
+   }
   },
-  "method": {
-    "ghep": "cot 0 cua experts/P4/oof/fbgme3_<nen>.pkl: nen P0 vft4v (fuse1 + dau FT-4v) + verify_v1; gop muon tai dinh (cong p >= 0,1): vi = Zipformer TR 3 seed (mau am tieng dot ngot) + whisper A1, en = W (whisper); + LoRA w2v-BERT 2.0 'bg' (r16 tang 13-18, tang cuong vang / on / codec) ca vi va en; + MEPD _d24 (dau do mep kia cua dong ghep, kh.py mep).",
-    "xoa": "cot 1 cua experts/P4/oof/h6w6b2m3_<nen>.pkl: H6 = z-TB a2z (XLS-R a1 + Zipformer), x1x, x1g + TB logit 3 seed LoRA w2v-BERT 2.0 doan 6 s '_w6b2' (am kho B2: ban rut lang lanh tinh + hoi thoai en ngoai mien).",
-    "giai_ma": "A2X (experts/P4/n1111/q02_req10_en/wx.py giai_ma) = decode_file + A1 (chon mep trong ~24 de cu, HGB du doan IoU) + kenh cap dinh dai; A1R = A1 hoc lai tren chinh bound nay (gt_p4_w6b2m3_<nen>_ns005); dat kenh_cap_dai.ZA1_PKL = weights/a1r_<nen>.pkl",
-    "selection": "moi buoc chon tren OOF 5 fold theo nguoi noi, cong dat truoc (lanes/P4/moi_1116/BAO_*.md), xac nhan 3 nen + bo thuc te; khong chon tren tap cham / tap khoa"
-  },
-  "data": {
-    "train": "natvi / naten goc (5 fold theo nguoi noi) + tap hoc P4 (p4_hoc_*, mau am kho rut lang, p4_hoc_am_mien EdAcc / VoxPopuli validation); tap chi cham khong vao hoc",
-    "folds": "item['fold'] = v6.boundary.detect.person_fold (crc32 % 5)",
-    "seeds": "LoRA cot xoa 3 seed (0, 1, 2); TR 3 seed; nen vft4v (nop chinh) / vft4vs1 / vft4vs2"
-  },
-  "budget": {
-    "ghep": 0.005,
-    "xoa": 0.005
-  },
-  "metrics_thuoc_cuoi": {
-    "source": "experts/P4/p4_ghep_xoa_v1/so_chi_tieu.md (v6/natural/req_check; A2X + A1R, phan vi higher, tach dong xoa; vi = natvi (b) khong VSS; TB 3 nen; P(dat) bootstrap tep 500)",
-    "vi": {
-      "7a": 0.8182,
-      "7b": 0.4693,
-      "Req10_he_thong": 0.4707,
-      "Req10_phan_P4": 0.5823,
-      "Req11_he_thong": 0.8145,
-      "Req11_phan_P4": 0.8332,
-      "Req4": 0.0556,
-      "p_dat": {
-        "7a": 0.97,
-        "7b": 0.0,
-        "Req10_he_thong": 0.0,
-        "Req11_he_thong": 0.98,
-        "Req11_phan_P4": 1.0,
-        "Req4": 0.0
-      }
-    },
-    "en": {
-      "7a": 0.8624,
-      "7b": 0.6783,
-      "Req10_he_thong": 0.6662,
-      "Req10_phan_P4": 0.7613,
-      "Req11_he_thong": 0.859,
-      "Req11_phan_P4": 0.8675,
-      "Req4": 0.0303,
-      "p_dat": {
-        "7a": 1.0,
-        "7b": 0.95,
-        "Req10_phan_P4": 0.03,
-        "Req11_he_thong": 1.0,
-        "Req4": 0.5
-      }
-    },
-    "chan_doan_moc": {
-      "source": "experts/P4/dem/N1126_S5_DO_CHAC.md (ung vien + A1R)",
-      "vi": {
-        "ghep": 0.7186,
-        "xoa": 0.342
-      },
-      "en": {
-        "ghep": 0.8385,
-        "xoa": 0.618
-      }
-    }
-  },
-  "metrics_ghep_thu_mac_dinh": {
-    "source": "ghep_thu_p4_ghep_xoa_v1.md (diem van hanh mac dinh, TINH CA VSS)",
-    "v6natvi": {
-      "Req1": 0.583,
-      "Req2": 0.554,
-      "Req3": 0.964,
-      "Req4": 0.093,
-      "7a": 0.813,
-      "7b": 0.337,
-      "fa_real_kenh03": 0.063
-    },
-    "v6naten": {
-      "Req1": 0.716,
-      "Req2": 0.693,
-      "Req3": 0.99,
-      "Req4": 0.03,
-      "7a": 0.874,
-      "7b": 0.694,
-      "fa_real_kenh03": 0.011
-    },
-    "note": "vu oan kenh 03 vi cao vi moi tep that VSS o fold 0 (nguong fold 0 dat tu fold khong VSS); thuoc (b) bo VSS: Req 4 vi 5,56 % vs nen 5,61 %"
-  },
-  "thuc_te": "lanes/P4/BAO_CAO_3011.md §4 (tep dai, kenh ung dung, vang, tach kenh, sua tay, tep that ngoai mien; do KHONG MEPD)",
-  "rtf": 2.45,
-  "rtf_note": "score.py fold 5, tep 302 s vi, CPU 4 luong (phan int8 1 luong): RTF 2,45-2,60, nap mo hinh 25 s; QUA ngan sach lane 0,06 (lanes/CHUNG.md §3.3). Chia: than XLS-R int8 nen h6i8 54 %, MEPD w2v-BERT ca tep 31 %, LoRA xoa x3 10 %",
-  "memory_mb_est": 11800,
-  "weights": "weights/ (khong vao git, zip trong so goi): xoa_w6b2_s{0,1,2}_f5.pt, ghep_bg_f5.pt, ghep_mepd_d24_cuoi.pt, ghep_tr_s{0,1,2}_f5.pt, a1r_<nen>.pkl, hs_bg.json, hs_tr3.json, hs_ft_w6b2m3.json. Dung lai: experts/P4/h6i8_v1/weights (tru xlsr12/model.pt: P0 dung tu nen HF bang h6i8_v1/lay_xlsr12.py), experts/P4/verify_v1/weights.",
-  "base_models_hf": {
-    "facebook/w2v-bert-2.0": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
-    "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification": "f7050b586236dc910d1157f430def2d0647b02b4",
-    "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d (chi khi hoc lai A1)",
-    "zzasdf/viet_iter3_pseudo_label": "chi khi hoc lai Zipformer; sha256 pretrained.pt trong MANIFEST"
-  },
-  "tests": "python experts/P4/p4_ghep_xoa_v1/tests/test_build.py ; python experts/P4/p4_ghep_xoa_v1/build.py kiem",
-  "bao_cao": "lanes/P4/BAO_CAO_3011.md",
-  "kiem_score": {
-    "thanh_phan_fold0": {
-      "w6b2_tb3_corr": 1.0,
-      "w6b2_max_dlogit": 0.069,
-      "bg_corr": 0.9995,
-      "bg_max_dlogit": 0.445,
-      "mepd_quyet_dinh_trung": 1.0
-    },
-    "dau_cuoi_fold0_18_tep": {
-      "ghep_truoc_mep_max_d": 0.002,
-      "xoa_max_d": 0.041,
-      "ghep_sau_mep_max_d": 0.35,
-      "ghi_chu": "MEPD khong co mo hinh theo fold; chi tep meta.fold == person_fold"
-    }
+  "chan_doan_moc": {
+   "source": "experts/P4/dem/N1126_S5_DO_CHAC.md (ung vien + A1R)",
+   "vi": {
+    "ghep": 0.7186,
+    "xoa": 0.342
+   },
+   "en": {
+    "ghep": 0.8385,
+    "xoa": 0.618
+   }
   }
+ },
+ "metrics_ghep_thu_mac_dinh": {
+  "source": "ghep_thu_p4_ghep_xoa_v1.md (diem van hanh mac dinh, TINH CA VSS)",
+  "v6natvi": {
+   "Req1": 0.583,
+   "Req2": 0.554,
+   "Req3": 0.964,
+   "Req4": 0.093,
+   "7a": 0.813,
+   "7b": 0.337,
+   "fa_real_kenh03": 0.063
+  },
+  "v6naten": {
+   "Req1": 0.716,
+   "Req2": 0.693,
+   "Req3": 0.99,
+   "Req4": 0.03,
+   "7a": 0.874,
+   "7b": 0.694,
+   "fa_real_kenh03": 0.011
+  },
+  "note": "vu oan kenh 03 vi cao vi moi tep that VSS o fold 0 (nguong fold 0 dat tu fold khong VSS); thuoc (b) bo VSS: Req 4 vi 5,56 % vs nen 5,61 %"
+ },
+ "thuc_te": "lanes/P4/BAO_CAO_3011.md §4 (tep dai, kenh ung dung, vang, tach kenh, sua tay, tep that ngoai mien; do KHONG MEPD)",
+ "rtf": 3.01,
+ "rtf_note": "1.2 (11/12, dem/N1211_SC.md): score_file fold 5, bo BO11, tu chay ca than, torch 4 luong, may tai 60-80 (can tren): tep vi 302 s RTF 3,01 (1.1 cung luc 1,88; luoi do lanh trong tien trinh 1,33, do rieng luoi.truoc 0,37 tuong 4 luong / 0,47 1 luong), tep en 119 s 1,89 (1.1 1,79), tep ngan vi 2,38 / en 1,50. Cu: score.py fold 5, tep 302 s vi, CPU 4 luong (phan int8 1 luong): RTF 2,45-2,60, nap mo hinh 25 s; QUA ngan sach lane 0,06 (lanes/CHUNG.md §3.3). Chia: than XLS-R int8 nen h6i8 54 %, MEPD w2v-BERT ca tep 31 %, LoRA xoa x3 10 %",
+ "memory_mb_est": 6140,
+ "weights": "weights/ (khong vao git, zip trong so goi): xoa_w6b2_s{0,1,2}_f5.pt, ghep_bg_f5.pt, ghep_mepd_d24_cuoi.pt, ghep_tr_s{0,1,2}_f5.pt, a1r_<nen>.pkl, hs_bg.json, hs_tr3.json, hs_ft_w6b2m3.json. Dung lai: experts/P4/h6i8_v1/weights (tru xlsr12/model.pt: P0 dung tu nen HF bang h6i8_v1/lay_xlsr12.py), experts/P4/verify_v1/weights.",
+ "base_models_hf": {
+  "facebook/w2v-bert-2.0": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+  "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification": "f7050b586236dc910d1157f430def2d0647b02b4",
+  "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d (chi khi hoc lai A1)",
+  "zzasdf/viet_iter3_pseudo_label": "chi khi hoc lai Zipformer; sha256 pretrained.pt trong MANIFEST"
+ },
+ "tests": "python experts/P4/p4_ghep_xoa_v1/tests/test_build.py ; python experts/P4/p4_ghep_xoa_v1/build.py kiem",
+ "bao_cao": "lanes/P4/BAO_CAO_3011.md",
+ "kiem_score": {
+  "thanh_phan_fold0": {
+   "w6b2_tb3_corr": 1.0,
+   "w6b2_max_dlogit": 0.069,
+   "bg_corr": 0.9995,
+   "bg_max_dlogit": 0.445,
+   "mepd_quyet_dinh_trung": 1.0
+  },
+  "dau_cuoi_fold0_18_tep": {
+   "ghep_truoc_mep_max_d": 0.002,
+   "xoa_max_d": 0.041,
+   "ghep_sau_mep_max_d": 0.35,
+   "ghi_chu": "MEPD khong co mo hinh theo fold; chi tep meta.fold == person_fold"
+  },
+  "luoi_1_2": {
+   "mulcqg_natvi_32tep_3nen": {
+    "ung_vien": 192,
+    "cong_cache_goi": "17/17",
+    "bo_ghep": "13/13",
+    "lat": 0,
+    "phat_lai_oof_max_d": 0.0
+   },
+   "mulcqg_tep_dai_5": {
+    "ung_vien": 15,
+    "cong": "9/9",
+    "lat": 0
+   },
+   "len_vi_40": "40/40",
+   "len_en_40": "40/40",
+   "cot_1_1_trung_bit": "22/22 tep (vi 302 s, en 119 s, 10 vi + 10 en ngan; khong tep nao co luoi cong)"
+  },
+  "w45": {
+   "cot0_vi_ma_mo_hinh_harness_15_tep_tt": {
+    "g0_vs_w4tt_max_d": 0.0,
+    "g01_vs_tr3h_max_d": 0.0
+   },
+   "cot0_vi_mo_hinh_goi_15_tep_tt": {
+    "g0_vs_w4tt_max_d": 0.0352,
+    "nen_1_2_0_g01_vs_tr3h_max_d": 0.0352
+   },
+   "cot0_vi_natvi_30_tep": {
+    "vs_wgfbg0_max_d": 0.4214,
+    "nen_tep_khong_doi_vs_fbg_max_d": 0.2036,
+    "ghi_chu": "OOF natvi dung thanh vien bang ung vien + hang so he_so khac duong san pham"
+   },
+   "mk1_goi_vs_tt_wg": {
+    "luot_tep": 5890,
+    "tep_khac": 0,
+    "dong_ghep": 2300,
+    "doi": 148,
+    "tt_rows_trung_byte": true
+   },
+   "en_trung_bit_1_2_0": true,
+   "dau_cuoi_v6nat_xoa_loi_0059": {
+    "luoi_cong": 3,
+    "xoa_max_d_vs_oof_mulcqg": 0.0005
+   },
+   "g6_cpu_vs_oof_gpu": {
+    "tuong_quan_min": 0.9816,
+    "max_d_logit": 3.98,
+    "ghi_chu": "lech lon chi o tep <= 6 s"
+   }
+  }
+ },
+ "memory_note": "RSS dinh 1.2 (tien trinh lanh, lay mau 10 ms + ru_maxrss): vi 302 s 6,14 GB (1.1: 7,03), en 119 s 5,71 (6,71), 20 tep ngan 6,14 (6,89)",
+ "rtf_w45_note": "chuan hoa tai may: vi 302 s ~6,4 (G6 day ~3,4; TR3+bg moi dinh 0,36), tep ngan vi ~3,2-8,6; en khong doi. Tho (may tai 35-50): 8,18",
+ "memory_mb_est_w45": 6710
 }

@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c2_30_cay_ra.job
+# GEM2_C RA (#604 B, BAO_GEM2_C.md muc RA; chi chay khi buoc 0 QUA): KHO GOC: LEN (vi R1 + pb g2cra, en R0) -> MK1 vi -> bang so W45 + cong #604 B -> out/ra_cong.md
+set -uo pipefail
+export NUMPY_MADVISE_HUGEPAGE=0 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1212_gem2_c/g2cra; mkdir -p $L
+for lg in vi en; do GTAG=g2cra $PY experts/P4/n1212/gem2/c/m4.py chac --lg $lg > $L/chac_$lg.log 2>&1 || { tail -30 $L/chac_$lg.log; exit 1; }; done
+GTAG=g2cra $PY experts/P4/n1212/gem2/c/m4.py bang > $L/bang.log 2>&1 || { tail -30 $L/bang.log; exit 1; }
+$PY experts/P4/n1212/gem2/c/ra.py cong > $L/cong.log 2>&1 || { tail -30 $L/cong.log; exit 1; }
+cat $L/cong.log

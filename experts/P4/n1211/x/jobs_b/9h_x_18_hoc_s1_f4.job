@@ -1,0 +1,8 @@
+# ETA: 140
+# GPU: 4700
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_17_hoc_s1_f3.job
+# Luong X 11/12 (BAO_X.md §3): A3 ban du — LoRA W6B2 BCE + 0,2 l_top, seed 1 fold 4, tag _w6b2x (checkpoint 200 buoc, tu chay tiep)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=4500 FT8_BANG=$PWD/experts/P4/cache/n1120_b2/tam_b2.pkl FT_SEED=1
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/x/ssl_ft8x.py hoc --fold 4 --tag _w6b2x

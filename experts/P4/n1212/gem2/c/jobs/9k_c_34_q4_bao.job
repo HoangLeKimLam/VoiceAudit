@@ -1,0 +1,9 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c_31_q4_cham0.job && test -f experts/P4/dem/hang/xong/9k_c_32_q4_cham1.job
+# GEM2_C cau 4: ti so giu vet thay / xoa theo bien doi (tau PP7) -> q4/bao.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1212_gem2_c/q4
+$PY experts/P4/n1212/gem2/c/q4.py bao --nshard 2 > $L/bao.log 2>&1 || { tail -20 $L/bao.log; exit 1; }
+cat $L/bao.log

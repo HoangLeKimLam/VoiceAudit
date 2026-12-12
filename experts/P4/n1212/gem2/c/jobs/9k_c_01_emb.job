@@ -1,0 +1,13 @@
+# ETA: 25
+# GPU: 4500
+# DEP: true
+# GEM2_C M4 (BAO_GEM2_C.md): TRONG CAY — than w2v-BERT 2.0 + LoRA-soup W6B2 3 seed (fold cua hang) -> embedding 4 lat hang (a) tam_b2 -> cache/n1212_gem2_c/emb.npz
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_c_01_emb || exit 1
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+mkdir -p experts/P4/n1212/gem2/c $C/n1212_gem2_c $G/experts/P4/cache/n1212_gem2_c
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/experts/P4/n1212/gem2/c/m4.py > experts/P4/n1212/gem2/c/m4.py || exit 1
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_BANG=$PWD/$C/n1120_b2/tam_b2.pkl PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+$PY experts/P4/n1212/gem2/c/m4.py emb > $C/n1212_gem2_c/emb.log 2>&1 || { tail -20 $C/n1212_gem2_c/emb.log; exit 1; }
+cp $C/n1212_gem2_c/emb.log $G/experts/P4/cache/n1212_gem2_c/; tail -8 $C/n1212_gem2_c/emb.log

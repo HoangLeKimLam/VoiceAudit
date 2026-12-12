@@ -1,0 +1,31 @@
+{
+ "nguong": 80.0857910156248,
+ "n_op_khong_luoi": 421,
+ "n_mep": 691,
+ "op_pp8_bat": 1,
+ "mep_bat": 2,
+ "tep01_vuot": [
+  "v6nat_nen_toan_cuc_0175",
+  "v6nat_nguyen_ban_0373",
+  "v6nat_nguyen_ban_0419"
+ ],
+ "theo_nen": {
+  "vft4v": {
+   "rong": 0,
+   "nen_bat_tren_tap": 225,
+   "tep01_moi": 3
+  },
+  "vft4vs1": {
+   "rong": 0,
+   "nen_bat_tren_tap": 218,
+   "tep01_moi": 3
+  },
+  "vft4vs2": {
+   "rong": 0,
+   "nen_bat_tren_tap": 222,
+   "tep01_moi": 3
+  }
+ },
+ "rong_TB": 0.0,
+ "QUA": false
+}

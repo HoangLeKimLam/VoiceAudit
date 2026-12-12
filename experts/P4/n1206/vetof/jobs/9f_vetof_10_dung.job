@@ -1,0 +1,13 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1206_vetof/QUA_vi -o -f experts/P4/cache/n1206_vetof/QUA_en
+# 06/12 VETOF (lanes/P4/moi_0612/BAO_VETOF.md): phu quyet CA TEP (tep lien mach => -5 logit moi khung > 0,5 cot xoa / ghep), chi ngon ngu qua VF1 / VF2
+# -> oof h6w6b2m3vf_<s> (tu MULCQG_DU) / fbgme3vf_<s> (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_vetof_10_dung || exit 1
+L=$C/n1206_vetof_cay; mkdir -p $L experts/P4/n1206/vetof || exit 1
+sed "s#$G#$PWD#g" $G/experts/P4/n1206/vetof/vetof.py > experts/P4/n1206/vetof/vetof.py || exit 1
+[ -e $C/n1206_vetof ] || ln -s $G/experts/P4/cache/n1206_vetof $C/n1206_vetof || exit 1
+$PY experts/P4/n1206/vetof/vetof.py dung > $L/dung.log 2>&1 || exit 1

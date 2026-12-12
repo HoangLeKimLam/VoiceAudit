@@ -1,0 +1,12 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c_01_emb.job
+# GEM2_C M4 (BAO_GEM2_C.md): TRONG CAY — dau co chai + Mixup duoi 01 hoc trong fold (vi, en bao kem) -> cache/n1212_gem2_c/ft/oof_ft_m4.npy + hoc.json
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_c_02_hoc || exit 1
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/experts/P4/n1212/gem2/c/m4.py > experts/P4/n1212/gem2/c/m4.py || exit 1
+$PY experts/P4/n1212/gem2/c/m4.py hoc > $C/n1212_gem2_c/hoc.log 2>&1 || { tail -20 $C/n1212_gem2_c/hoc.log; exit 1; }
+cp $C/n1212_gem2_c/hoc.log $C/n1212_gem2_c/hoc.json $G/experts/P4/cache/n1212_gem2_c/; grep -v "^vi {'fold\|^en {'fold" $C/n1212_gem2_c/hoc.log | tail -6

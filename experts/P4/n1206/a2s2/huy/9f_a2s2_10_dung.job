@@ -1,0 +1,18 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a2s2_03_chon.job && grep -q '"qua": true' experts/P4/n1206/a2s2/chon.json
+# 06/12 A2S2 (chi khi cong dinh gia QUA): kiem rho None == MULCQG, MULCQS2_DU -> oof h6w6b2m3mulcqs2_<s>, bound gt_p4_w6b2m3mulcqs2_<s>_ns005, thuoc cuoi 3 nhanh, dem (cay VA_i8du)
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s2_10_dung || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+A=experts/P4/n1206/a2s2; L=$C/n1206_a2s2
+sed "s#$G#$PWD#g" $G/$A/a2s2.py > $A/a2s2.py || exit 1
+$PY $A/a2s2.py kiem > $L/kiem.log 2>&1 || { cp $L/kiem.log $G/$A/; exit 1; }
+$PY $A/a2s2.py dung > $L/dung.log 2>&1 || { cp $L/dung.log $G/$A/; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3mulcqs2_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3mulcqs2_$s.pkl:1 > $L/gt_$s.log 2>&1 || exit 1
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_DU=gt_p4_w6b2m3_{s}_ns005 MULCQG_DU=gt_p4_w6b2m3mulcqg_{s}_ns005 MULCQS2_DU=gt_p4_w6b2m3mulcqs2_{s}_ns005 --thuoc cuoi --md $L/TC.md > $L/tc.log 2>&1 || exit 1
+$PY $A/a2s2.py dem > $L/dem.md 2> $L/dem.err || exit 1
+cp $L/kiem.log $L/dung.log $L/TC.md $L/dem.md $G/$A/

@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_33_rec.job
+# Luong X (BAO_X.md §3): them LEN (vi LEN7V-R1, en LEN2) + bang cong chung G1-G4
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; D=experts/P4/cache/n1211_x
+for lg in vi en; do $PY experts/P4/n1211/x/x_bang.py cham --lg $lg > $D/cham_$lg.log 2>&1 || { tail -30 $D/cham_$lg.log; exit 1; }; done
+$PY experts/P4/n1211/x/x_bang.py bang --B 500 > $D/bang.log 2>&1 || { tail -30 $D/bang.log; exit 1; }
+cat experts/P4/n1211/x/out/bang_x.md

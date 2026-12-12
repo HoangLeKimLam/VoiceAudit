@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c_11_bound_m4.job
+# GEM2_C M4 (BAO_GEM2_C.md): KHO GOC — LEN (vi LEN7V-R1 + pb tag, en LEN2) tren records cay g2cm4, roi MK1 vi + bang so nen W45 -> n1212/gem2/c/out/m4_g2cm4.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1212_gem2_c/g2cm4; mkdir -p $L
+for lg in vi en; do GTAG=g2cm4 $PY experts/P4/n1212/gem2/c/m4.py chac --lg $lg > $L/chac_$lg.log 2>&1 || { tail -30 $L/chac_$lg.log; exit 1; }; done
+GTAG=g2cm4 $PY experts/P4/n1212/gem2/c/m4.py bang > $L/bang.log 2>&1 || { tail -30 $L/bang.log; exit 1; }
+cat $L/bang.log
