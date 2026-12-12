@@ -13,7 +13,8 @@ Người làm: Long (P4). Kho: nhánh `lane/p4`. Báo cáo này thay `BAO_CAO_30
 | tệp | nội dung |
 |---|---|
 | `p4_checkpoints_1212.zip` | Trọng số gói 1.2.0 + W45, trọng số gói cũ còn dùng lại, OOF 3 nền (§8). |
-| `p4_data_ngoai_1212.zip` | Chỉ dữ liệu P4 tự cào hoặc tự tải từ nguồn ngoài. Không có dữ liệu P0 giao, không có kho HF P0 giao (§2.4). |
+| `p4_data_dung_1212.zip` (8,9 GB) | Chỉ dữ liệu ngoài P4 tự cào / tự tải mà **mô hình trong gói thực sự học**, cộng vài bộ nhỏ đo chỉ tiêu ngoài đời; chỉ phần CC / CC0 (§2.5). Không có dữ liệu P0 giao, không có kho HF P0 giao. |
+| `p4_data_khongcc_1212.zip` (3,2 GB) | Phần YouTube không CC theo ngoại lệ P0 13/11 mà `bg` đã học. **Chỉ nội bộ, không phát tán.** |
 
 ---
 
@@ -112,7 +113,7 @@ Nhãn luôn đến từ **cách tạo ra tệp**, không đến từ việc nghe
 7. **Kiểm máy:** `python -m v6.data.kiem_bo <manifest> --moi` và `python -m v6.data.lockbox check <manifest>`. Mã học dùng `v6.data.kiem_bo.dung_de_hoc` để bỏ bản ghi có cờ.
 8. **Thẻ bộ** `data_labels/v6/<bộ>/README.md`: nguồn, giấy phép, ngày, người làm, công cụ / phiên bản / tham số, số tệp và số người.
 
-### 2.4. Nguồn P4 tự cào / tự tải (nằm trong `p4_data_ngoai_1212.zip`)
+### 2.4. Toàn bộ nguồn P4 đã tự cào / tự tải (để tra cứu; không phải tất cả đều vào gói, xem §2.5)
 
 | thư mục | nội dung | nguồn | giấy phép | cách lấy |
 |---|---|---|---|---|
@@ -140,6 +141,22 @@ Nhãn luôn đến từ **cách tạo ra tệp**, không đến từ việc nghe
 - dữ liệu P0 giao: natvi / naten, amilong, `hosts_*` 21/10, MIST, VSS;
 - mô hình nền HF P0 dùng (§8);
 - các bộ `p4_*` đã sửa. Chúng dựng lại được từ bản gốc bằng mã trong `experts/P4/**`, xem thẻ bộ của từng bộ.
+
+### 2.5. Dữ liệu ngoài mà gói thực sự dùng (`p4_data_dung_1212.zip`)
+
+Truy từ bảng học của từng thành phần trong gói (`tam_b2.pkl`, `tam_g6.pkl`, `n1116_ssl_ghep/tam.pkl`, khối `moi` của `ft_ben.py`, `n1115/hn/tr_fb.py`):
+
+| bộ | thành phần gói học trên nó | vai trò |
+|---|---|---|
+| `p4_hoc_am_mien` (EdAcc, VoxPopuli en validation; người nói ngoài naten) | LoRA xoá × 3, G6 | 4 660 hàng âm cứng |
+| `p4_that_ngoai_{cvvi,datahive,yodas2,vlsp,fosd,vlsp2,fosd2}` (gộp `p4_hn_vi`) | Zipformer TR × 3, LoRA ghép `bg` | âm khó tệp thật vi ngoài; nền chèn «tiếng động đột ngột» |
+| `p4_cao_vi_dai`, `p4_cao_vi_hoithoai(_dz)`, `p4_cao_en_dai_d5` (+ bản gốc ở `data/scrape`) | LoRA ghép `bg` (khối `moi`, 6 123 hàng) | âm cứng + mẫu dương tệp dài / hội thoại |
+| `data/musan_noise` | TR × 3, `bg` | tăng cường ồn / tiếng động |
+| `p4_that_ngoai_cven`, `p4_that_ngoai_icsi`, `p4_hoc_am_ngoai`, `p4_tepdai_dev_vi` | — (chỉ chấm) | đo vu oan ngoài đời, sửa trong tệp dài |
+
+Phần `youtube_standard` của `p4_cao_vi_dai` (132), `p4_cao_en_dai_d5` (77) và cả `p4_cao_vi_hoithoai_ngoaile` (179) cũng vào khối `moi` của `bg`, nằm riêng ở `p4_data_khongcc_1212.zip`.
+
+Không mô hình nào trong gói học trên: `cao_dd_*` / `p4_dd_*`, VOiCES, AMI hai micro, MUSAN nhạc, RIR OpenSLR 28 / BUT ReverbDB (RIR của gói là RIR mô phỏng `experts/P4/rir_day.py`). Chúng chỉ phục vụ thí nghiệm đã đóng hoặc bộ đo phủ.
 
 ---
 
@@ -289,7 +306,7 @@ python experts/P4/p4_ghep_xoa_v1/build.py kiem
 python -c "import sys; sys.path.insert(0,'experts/P4/p4_ghep_xoa_v1'); import score; score.selftest()"
 ```
 
-**`p4_data_ngoai_1212.zip`:** giải nén vào gốc kho. Giấy phép và nguồn của từng tệp nằm trong `hosts.jsonl`, `meta/` và thẻ bộ `README.md` của từng thư mục.
+**`p4_data_dung_1212.zip` / `p4_data_khongcc_1212.zip`:** giải nén vào gốc kho (`README_DATA_P4.md` ở gốc zip). Giấy phép và nguồn của từng tệp nằm trong `hosts.jsonl`, `meta/` và thẻ bộ `README.md` của từng thư mục.
 
 **Lưu ý:** dữ liệu YouTube «theo ngoại lệ P0 13/11» chỉ dùng nội bộ, không phát tán (`lanes/P4/cao_1113/NGOAI_LE_GIAY_PHEP_1311.md`). Gồm:
 - `cao_vi_dai` từ lô 2;
