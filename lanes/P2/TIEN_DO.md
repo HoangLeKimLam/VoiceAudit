@@ -4,7 +4,7 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 
 ## Tóm tắt
 
-- **Đã có:** bộ âm cứng v2 (245 tệp, 03/12, thay v1), kho phân vị tệp thật ngoài đời v2 (1 983 tệp, 03/12, thay v1; không có nhóm giữ riêng), bộ lành tính ghép cặp (1 860 tệp, 31 điều kiện), bộ ghi âm thật tiếng Việt mới `p2x_caovi` (273 tệp, 37 nhóm kênh mới). Mọi bộ đều qua `kiem_bo --moi` và `lockbox check`.
+- **Đã có:** bộ âm cứng v3 (319 tệp, 13/12, thay v2; thêm `p2x_caoen`), kho phân vị tệp thật ngoài đời v3 (2 174 tệp, 13/12, thay v2; thêm `p2x_caoen`; không có nhóm giữ riêng), bộ lành tính ghép cặp (1 860 tệp, 31 điều kiện), bộ ghi âm thật tiếng Việt mới `p2x_caovi` (273 tệp, 37 nhóm kênh mới). Mọi bộ đều qua `kiem_bo --moi` và `lockbox check`.
 - **Ghi âm thật tiếng Việt:** từ 8 lên **45 nhóm kênh** (đích ≥ 30). Đã tải hết các kênh đã chọn.
 - **Ghi âm thật tiếng Anh (12/12):** thêm bộ `p2x_caoen`, 47 nhóm kênh mới (379 tệp, dựng lại 13/12 sau lô tải cuối; ngoài 12 nhóm `scrapeen` dùng được). Đưa vào quần thể ngưỡng «max» thì ở ns3 vu oan `scrapeen` ngoài đời còn 1,3 %, Req 4 naten 1,1 %, nhưng Req 2 naten mất 12,1 điểm.
 - **Hiểu được vu oan tới đâu:** vu oan trên ghi âm thật chủ yếu thuộc về chính bản ghi gốc, không do biến đổi lành tính. Nó tập trung ở các nguồn mô hình chưa thấy (VSS trong natvi, ghi âm cào). Bốn cách xử lý sau khi các kênh đã chấm điểm đều đổi vu oan lấy phát hiện với tỷ giá xấu. Hai cách có lợi là cho mô hình học thêm tệp thật ngoài đời, và đặt ngưỡng kênh đoạn có tính cả tệp thật ngoài đời.
@@ -18,8 +18,8 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 | Req 4 ≤ 3 % trên natvi / naten (ngân sách 3 %) | nhãn cũ: vi 7,0 % · en 3,8 % (baseline tái tạo khớp tài liệu). Nhãn đã sửa (câu 7), ns3: vi 4,9 % · en 3,2 %; ngưỡng «max»: vi 4,2 % · en **1,6 %**; «max» bỏ VSS: vi **1,0 %** (06/12, `lanes/P2/tham_do/KET_QUA_NATVI_MAX.md`). Vu oan vi còn lại: 30 / 35 tệp là VSS, cùng một người nói, chủ yếu do kênh ghép | en đạt với «max»; vi chưa đạt (vướng VSS). 13/12: «max» + `p2x_caoen`, ns3: en **1,1 %** |
 | Vu oan ghi âm thật ngoài đời, mỗi cơ chế ≤ 8 % | bộ cào cũ 13,2 % (GPU fp32); 45 nhóm tiếng Việt gộp 9,1 % (khoảng 95 %: 5,4–13,0). 12/12, tiếng Anh `scrapeen` với «max» + `p2x_caoen`: ns3 **1,3 %** (0,0–3,7), F **7,0 %** | en đạt ở ns3 (12 nhóm, dao động lớn); vi và F chưa đạt |
 | Cổng 01: AUC ≥ 0,98, ≤ 10 % tệp thật bị báo, Req 2 tụt ≤ 5 điểm | bản 1 (02/12, biến thể C): AUC 0,848 (vi) / 0,936 (en) trên tập tự nhiên, 0,861 / 0,909 ngoài đời; tệp thật tự nhiên bị báo vi 18,6 % (fold VSS) / en 10,3 %; ở cùng vu oan, en bắt nhiều hơn không cổng, vi tự nhiên kém khoảng 4 điểm | chưa đạt AUC; đã đóng gói `experts/P2/cong01_v1/` (02/12) |
-| Kho phân vị tệp thật thay kho VIVOS, mỗi hàng ≥ 10 tệp, ≥ 5 người nói | `experts/P2/kho_that_v2/` (03/12): vi 492 tệp / 35 nhóm kênh; mọi hàng đạt trừ khử ồn ứng dụng en (7 tệp) | gần đạt; chưa gắn vào sản phẩm (cần chấm lại bằng int8) |
-| Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v2/` (03/12): 245 tệp (75 bị báo nhầm, 170 sát ngưỡng), 36 nhóm kênh (P3 236, P4 11, P5 0), kèm vector và fold | đã dựng; thư gửi P3 / P4 đã viết; chưa gửi âm thanh |
+| Kho phân vị tệp thật thay kho VIVOS, mỗi hàng ≥ 10 tệp, ≥ 5 người nói | `experts/P2/kho_that_v3/` (13/12): vi 492 tệp / 35 nhóm kênh, en 341 / 35; mọi hàng đạt trừ khử ồn ứng dụng en (7 tệp) | gần đạt; chưa gắn vào sản phẩm (cần chấm lại bằng int8) |
+| Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v3/` (13/12): 319 tệp (99 bị báo nhầm, 220 sát ngưỡng), 58 nhóm kênh (P3 302, P4 23, P5 0), kèm vector và fold; v2 (245 tệp) còn nguyên trong v3 | đã dựng; thư gửi P3 / P4 (viết cho v2) chưa gửi; chưa gửi âm thanh |
 | Ghi âm thật tiếng Việt ≥ 30 nhóm kênh | 45 nhóm (8 trong `scrapevi` + 37 trong `p2x_caovi`) | đạt |
 
 Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật ngoài đời (cào cũ và 37 nhóm mới, đo 30/11): `lanes/P2/tham_do/KET_QUA_CONSTRAINT.md`. Không chỉ tiêu nào đạt chắc trên tiếng Việt; trên 37 nhóm mới vu oan 5,5 % (3,4–8,9), bắt tệp sửa 52,6 %.
@@ -102,6 +102,8 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 - **Phễu:** 2 119 kênh → bỏ 761 kênh tập khoá → chọn tay 68 kênh không chuyên → 5 lô tải, 126 tệp / 64 kênh, hết kế hoạch, không bị chặn → **66 tệp / 49 kênh qua lọc nội dung** (37,3 h).
 - **Bộ `p2x_caoen`** (dựng lại 13/12 sau lô 5; bản 251 và 337 tệp đã chuyển sang `_quarantine`): 379 tệp bản gốc, 47 nhóm kênh, 64 video, 1,29 giờ, fold 1–4; ĐẠT `kiem_bo --moi` và `lockbox check`. Chưa có luật nhóm giữ riêng.
 - **Ngưỡng «max» có thêm bộ này:** ns3 — vu oan `scrapeen` 5,7 → 1,3 %, Req 4 naten 1,6 → 1,1 %, Req 2 naten −4,4 điểm. F — vu oan 10,2 → 7,0 %, Req 4 naten 2,7 → 4,2 %: số 2,7 % cũ do 4–5 tệp FOSDEM đẩy ngưỡng kênh `den` lên 0,96, quần thể lớn thì mất. Kết luận: chốt «max» ở ns3.
+- **Kho phân vị v3** `experts/P2/kho_that_v3/` (13/12): thêm `p2x_caoen`, bỏ 23 / 46 nhóm giữ riêng theo cùng luật crc32 → en 341 tệp / 35 nhóm kênh (v2: 150 / 12), tổng 2 174 thành viên. Với kho tự nhiên hiện tại, khoảng 11 % tệp thật tiếng Anh ngoài đời có điểm `giong` / `voi` ≥ p99 (kỳ vọng 1 %).
+- **Bộ âm cứng v3** `data_labels/v6/p2xamcung3/` (13/12, mã `lanes/P2/am_cung/dung_am_cung_v3.py`): 319 tệp = 245 của v2 + 74 tệp `p2x_caoen` (24 bị báo nhầm, 50 sát ngưỡng, 22 nhóm kênh); nhãn `p2x_caoen` giải mã lại bằng cùng ngưỡng F đã lưu (kiểm trên tệp cũ khớp 100 %); bỏ 24 / 47 nhóm giữ riêng (tính cả nhóm chỉ có tệp K1 04; kho phân vị đếm 23 / 46 vì chỉ xét tệp được chấm); đạt `kiem_bo --moi` và `lockbox check`.
 
 ## 3. Đang chờ nhóm trưởng (P0)
 

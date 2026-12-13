@@ -26,6 +26,9 @@ RES = os.path.join(BASE, ".tmp_v6", "results")
 E2E = os.path.join(BASE, ".tmp_v6", "e2e9")
 NGUON = (("_p2_scrape_all_gpu", ("scrapevi", "scrapeen")), ("_p2_lanh_gpu", ("p2xlanhvi", "p2xlanhen")))
 NGUON_V2 = NGUON + (("_p2_caovi2_gpu", ("p2x_caovi",)),)                 # v2: them 37 nhom kenh tieng Viet moi
+NGUON_V3 = NGUON_V2 + (("_p2_caoen3_gpu", ("p2x_caoen",)),)              # v3: them 46 nhom kenh tieng Anh moi (bo 379 tep, 13/12)
+NGUON_THEO_BAN = {"v1": NGUON, "v2": NGUON_V2, "v3": NGUON_V3}
+BO_GIU_THEM = ("p2x_caoen",)  # chua co trong giu_rieng.BO_GIU (cho P0 chot); kho van bo nhom giu rieng theo cung luat crc32 cho chac
 BO_GOC = {"p2xlanhvi": "scrapevi", "p2xlanhen": "scrapeen"}                # bo lanh tinh ghep cap -> bo cao goc (de ap luat giu rieng)
 C04 = ("04", "tu_choi")
 HANG = {"0_goc": "tệp thật nguyên bản (cào, kênh không chuyên)", "1_nen_khi_ghi": "nén khi ghi (MP3, AAC, Opus, AMR)", "2_nen_lai": "nén lại nhiều lần",
@@ -54,7 +57,9 @@ def thanh_vien(nguon: tuple = NGUON, bo_giu_rieng: bool = False) -> list[dict]:
                 r = rows.get(e["id"])
                 if r is None or r.get("k1") in C04 or r["exp"] != "01":
                     continue
-                if bo_giu_rieng and GR.giu_rieng_cua(BO_GOC.get(s, s), str(e["meta"].get("person"))):
+                bo = BO_GOC.get(s, s)
+                nhom = str(e["meta"].get("person"))
+                if bo_giu_rieng and (GR.giu_rieng_cua(bo, nhom) or (bo in BO_GIU_THEM and GR.la_giu_rieng(nhom))):
                     continue
                 km = e["meta"].get("kenh_meta") or {}
                 hang = km.get("hang") if s in BO_GOC else "0_goc" if e["kind"] == "nguyen_ban" else "6_khu_on_ung_dung"
@@ -170,7 +175,7 @@ def viet(out: str, ten: str, obj) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?", default="dung", choices=("dung", "selftest"))
-    ap.add_argument("--phien-ban", default="v1")
+    ap.add_argument("--phien-ban", default="v1", choices=sorted(NGUON_THEO_BAN))
     ap.add_argument("--seed", type=int, default=4)
     ap.add_argument("--gpu", action="store_true", help="chay mo hinh nhan dang loi cua K1 tren GPU (CPU: ~1,3 s / tep; GPU: ~0,1 s). Can PYTHONPATH toi .cache/gpu_lib")
     a = ap.parse_args(argv)
@@ -186,7 +191,8 @@ def main(argv: list[str] | None = None) -> int:
     out = os.path.join(BASE, "experts", "P2", f"kho_that_{a.phien_ban}")
     os.makedirs(out, exist_ok=True)
     v1 = a.phien_ban == "v1"
-    recs, hong, t0 = thanh_vien(NGUON if v1 else NGUON_V2, bo_giu_rieng=not v1), [], time.time()
+    nguon = NGUON_THEO_BAN[a.phien_ban]
+    recs, hong, t0 = thanh_vien(nguon, bo_giu_rieng=not v1), [], time.time()
     print(f"{len(recs)} thanh vien", flush=True)
     for n, r in enumerate(recs, 1):
         ck = k1.check(r["wav"], extended=False)
@@ -204,15 +210,16 @@ def main(argv: list[str] | None = None) -> int:
         s, d = bang_theo_ngon_ngu([r for r in recs if r["hang"] == h])
         theo_hang[h] = {"mo_ta": HANG[h], "so_do": s, "diem": d}
     phu = do_phu(recs)
-    nguon = (f"{len(goc)} tệp thật ngoài đời («01 có khả năng»: cào kênh không chuyên, vi + en), 3 đoạn ngẫu nhiên mỗi tệp"
-             f"{'' if v1 else ', không gồm nhóm giữ riêng'} — experts/P2/kho_that_{a.phien_ban}")
-    viet(out, "refbank_signals.json", {"nguon": nguon, "tables": sig})
+    mo_ta_nguon = (f"{len(goc)} tệp thật ngoài đời («01 có khả năng»: cào kênh không chuyên, vi + en), 3 đoạn ngẫu nhiên mỗi tệp"
+                   f"{'' if v1 else ', không gồm nhóm giữ riêng'} — experts/P2/kho_that_{a.phien_ban}")
+    viet(out, "refbank_signals.json", {"nguon": mo_ta_nguon, "tables": sig})
     viet(out, "refs_diem.json", ref)
     viet(out, "theo_hang.json", theo_hang)
     viet(out, "thanh_vien.json", [{k: r[k] for k in ("id", "lang", "hang", "dieu_kien", "nhom", "goc", "fold", "nhan_he_thong")} for r in recs])
     viet(out, "card.json", {"ten": f"kho_that_{a.phien_ban}", "lane": "P2", "ngay": time.strftime("%Y-%m-%d"), "so_thanh_vien": len(recs), "bo_qua": hong,
-                            "nguon_e2e": [t for t, _ in (NGUON if v1 else NGUON_V2)],
-                            "bo_nhom_giu_rieng": (not v1) and "10 nhóm vi + 12 nhóm en (lanes/P2/nguong_gop/GIU_RIENG.md), cả bản lành tính ghép cặp của chúng",
+                            "nguon_e2e": [t for t, _ in nguon],
+                            "bo_nhom_giu_rieng": (not v1) and ("10 nhóm vi + 12 nhóm en (lanes/P2/nguong_gop/GIU_RIENG.md), cả bản lành tính ghép cặp của chúng"
+                                                               + ("; p2x_caoen: bỏ nhóm có crc32('giu_rieng:<nhom>') % 3 == 0 (cùng luật, chờ P0 chốt)" if a.phien_ban == "v3" else "")),
                             "so_tep_goc": {lg: sum(r["lang"] == lg for r in goc) for lg in ("vi", "en")},
                             "so_nhom_kenh_goc": {lg: len({r["nhom"] for r in goc if r["lang"] == lg}) for lg in ("vi", "en")},
                             "fold_goc": {lg: sorted({r["fold"] for r in goc if r["lang"] == lg}) for lg in ("vi", "en")},

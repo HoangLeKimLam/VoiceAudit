@@ -89,8 +89,8 @@ Cách đo:
    - nên chốt ở ns3;
    - ở F, «max» không giữ được Req 4 naten khi quần thể ngoài đời lớn.
 2. ~~Tải nốt 46 tệp còn lại~~ — lô 4 và lô 5 đã tải hết kế hoạch, bộ dựng lại hai lần (các mục bổ sung cuối tệp). Còn lại: tải bù cho các kênh chưa có tệp.
-3. Thêm `p2x_caoen` vào kho phân vị tệp thật (bản v3) để có thêm nhóm tiếng Anh. Hàng «khử ồn ứng dụng en» (7 tệp) thì bộ này không lấp được: vẫn cần cài `webrtc-noise-gain` hoặc xin P0 tệp `v6/phone`.
-4. Thêm `p2x_caoen` vào bộ âm cứng v3, theo fold nhóm kênh.
+3. ~~Thêm `p2x_caoen` vào kho phân vị tệp thật (bản v3)~~ — xong 13/12: `experts/P2/kho_that_v3/`, en 341 tệp / 35 nhóm kênh (v2: 150 / 12). Hàng «khử ồn ứng dụng en» (7 tệp) thì bộ này không lấp được: vẫn cần cài `webrtc-noise-gain` hoặc xin P0 tệp `v6/phone`.
+4. ~~Thêm `p2x_caoen` vào bộ âm cứng v3~~ — xong 13/12: `data_labels/v6/p2xamcung3/` (319 tệp = 245 của v2 + 74 của `p2x_caoen`; bỏ nhóm giữ riêng theo luật crc32), ĐẠT `kiem_bo --moi` và `lockbox check`.
 
 ## Bổ sung 12/12 tối — lô tải 4 và dựng lại `p2x_caoen`
 
