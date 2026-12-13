@@ -28,7 +28,7 @@ sys.path.insert(0, BASE)
 sys.path.insert(0, os.path.join(BASE, "lanes", "P2", "nguong_gop"))
 import mo_phong as MP  # noqa: E402
 
-TAG_MOI = "_p2_caoen_gpu"
+TAG_MOI = "_p2_caoen2_gpu"                      # bo dung lai 12/12 sau lo 4 (337 tep); ban 251 tep o _quarantine/p2x_caoen_1212, tag _p2_caoen_gpu
 BO_MOI = "p2x_caoen"
 OUT_MD = os.path.join(HERE, "KET_QUA_VU_OAN_EN_CAOEN.md")
 ED = ("02", "03")

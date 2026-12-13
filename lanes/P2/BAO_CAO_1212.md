@@ -88,6 +88,26 @@ Cách đo:
    - «max» phải áp cả cho đầu cả tệp;
    - nên chốt ở ns3;
    - ở F, «max» không giữ được Req 4 naten khi quần thể ngoài đời lớn.
-2. Tải nốt 46 tệp còn lại (khoảng 2 lô) và tải bù cho các kênh chưa có tệp. Muốn dựng lại `p2x_caoen` thì phải chuyển bộ hiện tại sang `_quarantine` trước, nên cần hỏi Nhật.
+2. ~~Tải nốt 46 tệp còn lại~~ — lô 4 đã tải và dựng lại bộ (mục bổ sung cuối tệp); còn khoảng 17 tệp và tải bù cho các kênh chưa có tệp.
 3. Thêm `p2x_caoen` vào kho phân vị tệp thật (bản v3) để có thêm nhóm tiếng Anh. Hàng «khử ồn ứng dụng en» (7 tệp) thì bộ này không lấp được: vẫn cần cài `webrtc-noise-gain` hoặc xin P0 tệp `v6/phone`.
 4. Thêm `p2x_caoen` vào bộ âm cứng v3, theo fold nhóm kênh.
+
+## Bổ sung 12/12 tối — lô tải 4 và dựng lại `p2x_caoen`
+
+Các phần trên giữ số của bộ 251 tệp. Nhật đồng ý dựng lại; bộ cũ, host và tệp trùng lặp chuyển sang `_quarantine/*_1212` (nhật ký `data/scrape/_quarantine/moved.jsonl`), điểm cũ vẫn ở tag `_p2_caoen_gpu`.
+
+- **Lô 4** (22:14–22:44): tải 29 tệp, không bị chặn; 29/29 qua kiểm định dạng, 15 video qua lọc nội dung. Cộng dồn: 118 tệp / 60 kênh tải về, 59 tệp / 45 kênh qua lọc (34,0 h); còn khoảng 17 tệp trong kế hoạch.
+- Nhận dạng ngôn ngữ: 106/479 đoạn mới dưới ngưỡng tiếng Anh, tập trung ở 5 video nói tiếng Pháp, Hà Lan, Mã Lai, Phần Lan, xứ Wales; bước dựng host bỏ từng đoạn đó (`lid_lech`). Gom giọng: không kênh mới nào bị hợp; một cặp kênh mới cần nghe (độ giống 0,93, dưới ngưỡng hợp).
+- **Bộ mới:** 337 tệp, 43 nhóm, 57 video, 1,15 giờ; ĐẠT `kiem_bo --moi`, `lockbox check` ok; thẻ bộ viết lại. E2e GPU fp32 tag `_p2_caoen2_gpu` 337/337 tệp, không lỗi.
+- **Đo lại** (`KET_QUA_VU_OAN_EN_CAOEN.md`, `KET_QUA_DIEM_VAN_HANH.md` đã sinh lại):
+
+| Chỉ số | Bộ 251 tệp | Bộ 337 tệp |
+|---|---|---|
+| ns3, «max» 4 bộ: vu oan `scrapeen` | 1,9 % (0,0–4,8) | 1,3 % (0,0–3,7) |
+| ns3, «max» 4 bộ: Req 4 naten | 1,3 % | 1,3 % (0,4–2,4) |
+| ns3, «max» 4 bộ: Req 2 naten | 51,5 % | 50,3 % |
+| ns3: `p2x_caoen` khi là nguồn chưa thấy, tự nhiên → «max» 3 bộ | 7,4 → 4,1 % | 6,7 → 4,5 % |
+| F, «max» 4 bộ: Req 4 naten | 4,2 % | 3,4 % (2,0–4,9) |
+| F, «max» 4 bộ: vu oan `scrapeen` | 8,3 % | 8,9 % |
+
+Kết luận không đổi: chốt «max» ở ns3. Bằng chứng nguồn chưa thấy ở ns3 yếu đi (giảm 2,2 điểm, hai khoảng chồng nhau); ở F nó rõ (19,1 → 6,7 %). Thư `lanes/DE_XUAT/1212_P2_chot-nguong-max-o-ns3.md` đã dùng số mới. Nếu áp luật giữ riêng `giu_rieng.py` cho bộ này thì 20 / 42 nhóm có tệp đo bị giữ riêng.

@@ -1,0 +1,60 @@
+# 1212 · P2 · Đề nghị chốt ngưỡng ngoài đời «max» ở ngân sách ns3
+
+Thư này thay phần «chờ P0 chốt luật ngưỡng ngoài đời» trong `3011_P2_cau-hoi-tong-hop.md` câu 2 và phần bổ sung 06/12 của `0312_P2_goi-cong01-v1-va-cau-hoi.md`. Số mới có thêm 42 nhóm kênh tiếng Anh (`p2x_caoen`, 337 tệp, dựng lại 12/12 sau lô tải 4).
+
+**Cách trả lời:** ghi vào dòng «P0 trả lời» dưới mỗi câu; chỉ cần chọn (a / b / …) hoặc một câu ngắn.
+
+- **Lane / người đề xuất:** P2 / Nhật
+- **Muốn đổi gì:** ngưỡng của 6 kênh (ghép, xoá, đổi giọng đoạn, giọng máy, khử ồn cả tệp, đổi giọng cả tệp) = **max(ngưỡng tự nhiên, ngưỡng chỉ trên tệp thật ngoài đời)**, mỗi kênh, mỗi ngôn ngữ, fold khác; điểm vận hành **ns3** (f03 0,005 · freg 0,005 · fh 0,0025).
+- **Số đầy đủ:** `lanes/P2/tham_do/KET_QUA_DIEM_VAN_HANH.md` (mã: `lanes/P2/tham_do/diem_van_hanh.py`). Báo cáo: `lanes/P2/BAO_CAO_0212.md`, `lanes/P2/BAO_CAO_1212.md`.
+- **Cấu hình đo:** GPU fp32, giải mã lại bằng `lanes/P2/nguong_gop` (khớp nhãn e2e 3 717 / 3 718 tệp). Quần thể ngoài đời: `scrapevi`, `scrapeen`, `p2x_caovi`, `p2x_caoen`, trừ nhóm giữ riêng. Dữ liệu cào là tập kiểm thử chung, nên đây là **số thăm dò**; số nộp cần P0 chạy int8.
+
+## Số chính (ns3)
+
+| | tự nhiên | «max» |
+|---|---|---|
+| Req 4 naten OOF | 3,2 % (1,8–4,8) | **1,3 %** (0,4–2,4) |
+| Req 4 natvi OOF | 4,9 % (0,9–7,6) | 4,2 % (0,4–7,0) |
+| Req 4 natvi bỏ VSS | 1,8 % | **1,0 %** (0,2–2,1) |
+| Req 2 naten / natvi OOF | 60,0 % / 44,8 % | 50,3 % / 37,9 % |
+| Vu oan ngoài đời vi (`scrapevi` · `p2x_caovi`) | 9,2 % · 10,1 % | **2,3 %** · **1,9 %** |
+| Vu oan ngoài đời en (`scrapeen` · `p2x_caoen`) | 10,8 % · 6,7 % | **1,3 %** · **2,4 %** |
+| Bắt bản sửa ngoài đời vi / en | 46,0 % / 69,3 % | 35,4 % / 59,8 % |
+
+**Đọc các hàng ngoài đời cho đúng:** ở cột «max», cả bốn bộ cào đều nằm trong quần thể đặt ngưỡng (chấm bằng ngưỡng có chính nguồn đó ở fold khác), còn ở cột «tự nhiên» chúng là nguồn chưa thấy. Vì vậy mức giảm ở các hàng này một phần là do cùng nguồn, và lạc quan hơn những gì một nguồn hoàn toàn mới sẽ gặp. Hai phép so sạch là các hàng tập tự nhiên, và phép so dưới đây.
+
+**Bằng chứng «max» không chỉ khớp dữ liệu đã dùng:** khi quần thể chỉ có 3 bộ cũ, `p2x_caoen` (42 nhóm kênh tiếng Anh) là nguồn hoàn toàn chưa thấy, và «max» vẫn hạ vu oan của nó ở ns3 từ 6,7 % xuống 4,5 % (2,3–7,2); ở F từ 19,1 % xuống 6,7 % (3,7–10,3). Ở ns3 mức giảm nhỏ và hai khoảng chồng nhau, nên bằng chứng này yếu hơn ở F.
+
+## Vì sao ns3, không phải F
+
+- Ở F, «max» với 3 bộ cũ cho Req 4 naten 2,7 %. Thêm `p2x_caoen` thì thành 3,4 % (2,0–4,9). Số 2,7 % cũ là nhờ 4–5 tệp `scrapeen` (hai phòng FOSDEM) đẩy ngưỡng kênh đổi giọng đoạn tiếng Anh lên 0,96. Quần thể lớn hơn thì ngưỡng rơi về 0,73–0,76, gần mức tự nhiên. Tức là ở F, «max» không giữ Req 4 naten một cách ổn định.
+- Ở ns3, thêm 42 nhóm mới không làm số Req 4 hay vu oan nào xấu đi: Req 4 naten 1,6 → 1,3 %, vu oan `scrapeen` 5,7 → 1,3 %. Req 2 naten giảm thêm 2 điểm (52,3 → 50,3 %).
+
+## Cái giá (P0 cần cân)
+
+- Req 2 natvi giảm 6,9 điểm so với ngưỡng tự nhiên cùng ns3, naten 9,7 điểm. Bắt bản sửa ngoài đời vi giảm 10,6 điểm.
+- Req 4 natvi vẫn 4,2 %: gần như toàn bộ là VSS (một người nói, kênh ghép), ngưỡng không chạm được — xem `0312_P2_goi-cong01-v1-va-cau-hoi.md` câu 3.
+- `scrapevi` 8 nhóm, `scrapeen` 12 nhóm: khoảng tin cậy rộng.
+
+## Câu hỏi
+
+**Câu 1.** Chốt luật ngưỡng ngoài đời nào?
+- (a) «max» ở ns3 (P2 đề nghị).
+- (b) «max» ở F.
+- (c) Giữ ngưỡng tự nhiên.
+- (d) Khác.
+
+P0 trả lời:
+
+**Câu 2.** Hai đầu cả tệp (khử ồn cả tệp, đổi giọng cả tệp) đang báo theo xác suất đã hiệu chỉnh ≥ 0,6. Mức đó đã chặt hơn ngưỡng điểm tự nhiên, nên «max» chỉ có tác dụng nếu hai đầu này dùng luật điểm thô (`BAO_CAO_0212.md` mục 4). Số trên đều đo với luật điểm thô. P0 chọn:
+- (a) Chuyển hai đầu cả tệp sang luật điểm thô với ngưỡng «max».
+- (b) Giữ xác suất, dời mức 0,6 lên bằng xác suất của ngưỡng «max».
+- (c) Không áp «max» cho đầu cả tệp (khi đó số trên không còn đúng; P2 đo lại).
+
+P0 trả lời:
+
+**Câu 3.** `p2x_caoen` chưa có nhóm giữ riêng (`giu_rieng.BO_GIU` chỉ có `p2x_caovi`, `scrapeen`). Có cần định nhóm giữ riêng cho bộ này trước khi dùng nó đặt ngưỡng sản phẩm không?
+- (a) Có — P2 áp đúng luật đã đặt trước của `giu_rieng.py` (crc32('giu_rieng:<nhóm>') % 3 == 0, khoảng 1/3 số nhóm), rồi đo lại.
+- (b) Không — cả bộ dùng để đặt ngưỡng.
+
+P0 trả lời:

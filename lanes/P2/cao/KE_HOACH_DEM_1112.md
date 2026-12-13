@@ -66,3 +66,5 @@ Mọi lệnh đều chạy với `P2_LANG=en` và từ `D:/AI002/VoiceAudit`.
 - 12/12: e2e GPU fp32 `_p2_caoen_gpu` 251/251 tệp, không lỗi. **Bước 8 xong.**
 - 12/12: đo lại bằng `lanes/P2/tham_do/vu_oan_en_caoen.py` (review: APPROVE có góp ý, đã sửa). ns3: vu oan `scrapeen` 1,9 %, Req 4 naten 1,3 %. F: 8,3 % và Req 4 naten 4,2 %. **Bước 9 xong.**
 - 12/12: viết `lanes/P2/BAO_CAO_1212.md`, cập nhật `TIEN_DO.md`. **Bước 10 xong.** Dừng để Nhật xem.
+- 22:14–22:44 12/12 (Nhật đồng ý chạy lô 4 và dựng lại bộ): lô 4 tải 29 tệp, không bị chặn. Cộng dồn 118 tệp / 60 kênh, 59 tệp / 45 kênh qua lọc (34,0 h). Bước 5 cho phần mới: 15 video, 479 đoạn, 106 đoạn dưới ngưỡng LID (5 video không phải tiếng Anh), không kênh mới bị hợp giọng.
+- 12/12 tối: bộ cũ, host, tệp trùng lặp → `_quarantine/*_1212` (ghi `moved.jsonl`). Dựng lại `p2x_caoen`: 337 tệp, 43 nhóm, 1,15 h; `kiem_bo --moi` ĐẠT, `lockbox check` ok, thẻ bộ viết lại. E2e `_p2_caoen2_gpu` 337/337. Đo lại hai bài thăm dò; ns3 vu oan `scrapeen` 1,3 %, Req 4 naten 1,3 %.
