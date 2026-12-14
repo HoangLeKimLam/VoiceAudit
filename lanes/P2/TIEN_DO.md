@@ -132,6 +132,24 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 - «max» gần như không giúp Req 4 natvi (4,9 → 4,2–4,7 % ở ns3); phần còn lại là VSS, đúng như các báo cáo trước.
 - Hệ quả cho thư `1212_P2_chot-nguong-max-o-ns3.md`: P0 chọn một điểm trên đường đánh đổi, không phải chọn «max» hay không. Đã thêm vào thư (chưa gửi). Không chọn k trên số này (tập kiểm thử).
 
+### 14/12 — Cổng 01 trên 47 nhóm kênh tiếng Anh mới (`lanes/P2/cong01/cong_v2.py` → `KET_QUA_CONG_V2.md`)
+- Biến thể C của bản 1 (điểm kênh, mạng hai lớp), học lại: **v1** = tự nhiên + bộ cào cũ; **v2** = thêm `p2x_caoen` + `p2x_caoensua` trừ 24 nhóm luật crc32 sẽ giữ (tập đo sạch của v2). Reviewer: không rò rỉ; bản sửa và bản gốc cùng nhóm, cùng fold, cùng phía giữ riêng.
+- **Cổng bản 1 giữ được trên nguồn chưa thấy:** AUC 0,884 trên 47 nhóm mới (ngoài đời cũ en 0,909). Nhưng báo 18,8 % tệp thật mới (đích ≤ 10 %), bắt 80,1 % bản sửa.
+- **Cắm cổng tốt hơn «max» nhiều trên tiếng Anh ngoài đời** (ngưỡng kênh tự nhiên, mọi nhóm mới, nguồn chưa thấy với v1):
+
+| | Vu oan `p2x_caoen` | Bắt `p2x_caoensua` | Req 4 / Req 2 naten | Req 4 / Req 2 natvi |
+|---|---|---|---|---|
+| ns3, không cổng | 8,0 % | 57,1 % | 3,2 / 60,0 % | 4,9 / 44,8 % |
+| ns3, cổng v1 | 5,4 % | 55,5 % | 2,7 / 59,3 % | 4,2 / 39,9 % |
+| ns3, «max» cũ (để so) | 4,6 % | 48,7 % | 1,6 / 52,3 % | 4,2 / 37,9 % |
+| F, không cổng | 15,8 % | 71,0 % | 7,1 / 71,2 % | 9,6 / 56,1 % |
+| F, cổng v1 | 8,8 % | 66,0 % | 4,0 / 69,2 % | 7,3 / 48,6 % |
+| F, «max» cũ (để so) | 7,2 % | 57,6 % | 2,7 / 60,8 % | 7,5 / 51,4 % |
+
+  Tỷ giá của cổng trên tiếng Anh: khoảng 0,6–0,7 điểm bắt cho mỗi điểm vu oan ngoài đời, so với 2,5 của «max». Trên naten cổng gần như miễn phí (Req 2 −0,7 điểm ở ns3). **Tiếng Việt thì không:** Req 2 natvi mất 4,9 điểm (ns3) và 7,5 điểm (F) để đổi 0,7–2,3 điểm Req 4 — như bản 1 đã thấy.
+- **Học thêm nhóm mới không giúp:** v2 trên 24 nhóm giữ AUC 0,896 so với v1 0,890; vu oan / bắt sau khi cắm gần như trùng. Nút thắt của cổng là đặc trưng (chỉ dùng lại điểm kênh), không phải thiếu dữ liệu ngoài đời tiếng Anh. Không cần đóng gói lại `cong01_v1`.
+- Hệ quả cho câu 1 của thư `0312_P2_goi-cong01-v1-va-cau-hoi.md` (bật cổng cả hai ngôn ngữ hay chỉ en): số mới ủng hộ **bật cổng cho en**, và dùng cổng thay «max» cho en. Thư 0312 đã gửi nên không sửa; số này ghi vào thư `1212_P2_chot-nguong-max-o-ns3.md` (chưa gửi).
+
 ## 3. Đang chờ nhóm trưởng (P0)
 
 **P0 đã trả lời toàn bộ 21 câu ngày 01/12** (thư `P2_tra_loi_3011.md`, ngoài git; việc đã làm theo: `BAO_CAO_0212.md` mục 1). Còn chờ P0:
