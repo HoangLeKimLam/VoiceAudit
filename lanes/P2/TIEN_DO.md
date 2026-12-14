@@ -150,6 +150,21 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 - **Học thêm nhóm mới không giúp:** v2 trên 24 nhóm giữ AUC 0,896 so với v1 0,890; vu oan / bắt sau khi cắm gần như trùng. Nút thắt của cổng là đặc trưng (chỉ dùng lại điểm kênh), không phải thiếu dữ liệu ngoài đời tiếng Anh. Không cần đóng gói lại `cong01_v1`.
 - Hệ quả cho câu 1 của thư `0312_P2_goi-cong01-v1-va-cau-hoi.md` (bật cổng cả hai ngôn ngữ hay chỉ en): số mới ủng hộ **bật cổng cho en**, và dùng cổng thay «max» cho en. Thư 0312 đã gửi nên không sửa; số này ghi vào thư `1212_P2_chot-nguong-max-o-ns3.md` (chưa gửi).
 
+### 14/12 — Đường đánh đổi của cổng 01 (`lanes/P2/cong01/cong_quet_v2.py` → `KET_QUA_CONG_QUET_V2.md`)
+- Quét ngưỡng cổng v1 (phân vị Q trên tệp thật, Q cao = cổng gỡ nhiều hơn), hai quần thể đặt ngưỡng: chỉ tự nhiên («tn») và thêm tệp thật ngoài đời bộ cũ («gop», câu 2 của thư 0312). Đo trên 47 nhóm tiếng Anh mới, nguồn chưa thấy ở mọi hàng. Reviewer: không lỗi.
+
+| Cùng mức vu oan | Vu oan `p2x_caoen` | Bắt `p2x_caoensua` | Req 4 / Req 2 naten | Req 4 / Req 2 natvi |
+|---|---|---|---|---|
+| ns3, «max» cũ | 4,6 % | 48,7 % | 1,6 / 52,3 % | 4,2 / 37,9 % |
+| ns3, cổng tn 95 % | 4,3 % | 53,0 % | 2,4 / 56,9 % | 3,3 / 35,2 % |
+| F, «max» cũ | 7,2 % | 57,6 % | 2,7 / 60,8 % | 7,5 / 51,4 % |
+| F, cổng tn 95 % | 6,2 % | 61,2 % | 3,2 / 64,9 % | 4,6 / 41,0 % |
+
+- **Tiếng Anh: ở cùng mức vu oan ngoài đời, cổng bắt hơn «max» khoảng 4 điểm** (ns3 53,0 so với 48,7 %; F 61,2 so với 57,6 %) và Req 2 naten hơn 4–5 điểm. Đổi lại Req 4 naten cao hơn «max» (2,4 so với 1,6 % ở ns3; ở F 3,2 % vượt đích 3 %).
+- **Tiếng Việt: cổng kém «max» về Req 2** (ns3 35,2 so với 37,9 %; F 41,0 so với 51,4 %), nhưng Req 4 natvi thấp hơn (3,3 so với 4,2 % ở ns3).
+- **Ngưỡng cổng tính thêm tệp ngoài đời («gop») chỉ là một điểm khác trên cùng đường**: gop 95 % cho 3,5 % / 51,5 % ở ns3, tỉ giá vẫn khoảng 1; không có lợi riêng. Trả lời câu 2 của thư 0312: không cần.
+- **Ngưỡng cổng không giữ được «≤ 10 % tệp thật bị báo» trên nguồn chưa thấy**: Q 90 % báo 18,8 % tệp thật mới, Q 95 % báo 9,9 % — gấp đôi mức danh nghĩa.
+
 ## 3. Đang chờ nhóm trưởng (P0)
 
 **P0 đã trả lời toàn bộ 21 câu ngày 01/12** (thư `P2_tra_loi_3011.md`, ngoài git; việc đã làm theo: `BAO_CAO_0212.md` mục 1). Còn chờ P0:
