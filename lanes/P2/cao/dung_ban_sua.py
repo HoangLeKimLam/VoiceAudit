@@ -14,6 +14,7 @@ bang lanes/P2/cao/cong_cu_02.py (cung thu vien, tham so theo meta.edits cua scra
 Khong co TTS / nhai giong (cam voi nguoi trong du lieu cao). Ca hai bo la du lieu cao: tap kiem thu, khong chon nguong tren do.
 
   python lanes/P2/cao/dung_ban_sua.py moi [--per-video 3] [--seed 0]
+  P2_LANG=en python lanes/P2/cao/dung_ban_sua.py moi      (-> data_labels/v6/p2x_caoensua/, host p2x_hosts_en)
   python lanes/P2/cao/dung_ban_sua.py doi_chung [--seed 0]
   python lanes/P2/cao/dung_ban_sua.py selftest"""
 from __future__ import annotations
@@ -31,8 +32,10 @@ BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 sys.path.insert(0, BASE)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-LANG = "vi"
-BO_MOI, BO_DC = "p2x_caovisua", "p2x_doichung02"
+import chi_kenh_moi as M  # noqa: E402  (ngon ngu: P2_LANG = vi (mac dinh) | en)
+
+LANG = M.ngon_ngu()
+BO_MOI, BO_DC = f"p2x_cao{LANG}sua", "p2x_doichung02"     # vi: p2x_caovisua (30/11) · en: p2x_caoensua (14/12)
 LOAI_03 = ("xoa_loi", "ghep_thay", "ghep_chen")
 LOAI_02 = ("giong_toan_cuc", "giong_cuc_bo", "nen_toan_cuc", "nen_cuc_bo")
 LOAI_DC = ("giong_toan_cuc", "nen_toan_cuc")
@@ -137,9 +140,15 @@ def buoc_moi(per_video: int, seed: int) -> None:
     from v6.natural import build_natural as BN
     from v6.scrape import util as U
     G = BoGhi(BO_MOI)
-    hosts, info = nap_host(os.path.join(U.SCRAPE, "p2x_hosts_vi", "hosts.jsonl"))
+    hosts, info = nap_host(os.path.join(U.SCRAPE, f"p2x_hosts_{LANG}", "hosts.jsonl"))
     if not hosts:
-        raise SystemExit("DUNG: p2x_hosts_vi/hosts.jsonl rong (chay dung_bo.py host truoc)")
+        raise SystemExit(f"DUNG: p2x_hosts_{LANG}/hosts.jsonl rong (chay dung_bo.py host truoc)")
+    nhom = {str(info[h.file].get("group") or h.person) for h in hosts}       # 'group' la khoa ma lockbox_reason xet (qua _meta_fix)
+    if any(not g.startswith("yt:") for g in nhom):
+        raise SystemExit(f"DUNG: nhom khong phai yt:<kenh>, luat khoa chua kiem cho dang nay: {sorted(g for g in nhom if not g.startswith('yt:'))[:5]}")
+    khoa = M.kiem_tap_khoa({g.split(":", 1)[1] for g in nhom}, LANG)
+    if khoa:
+        raise SystemExit(f"DUNG: host co nhom thuoc tap khoa: {khoa[:5]}")
     va_cong_cu()
     theo_file = {h.file: h for h in hosts}
     by_cluster, by_person = collections.defaultdict(list), collections.defaultdict(list)
@@ -179,6 +188,8 @@ def buoc_doi_chung(seed: int) -> None:
     import cong_cu_02 as C2
     from v6.natural import build_natural as BN
     from v6.scrape import util as U
+    if LANG != "vi":
+        raise SystemExit("DUNG: bo doi chung chi lam cho tieng Viet (so voi scrapevi); chay khong dat P2_LANG")
     G = BoGhi(BO_DC)
     hosts, info = nap_host(os.path.join(U.hosts_dir(LANG), "hosts.jsonl"))
     theo_file = {h.file: h for h in hosts}

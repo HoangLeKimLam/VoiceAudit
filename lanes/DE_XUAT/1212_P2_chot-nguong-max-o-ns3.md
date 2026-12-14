@@ -33,6 +33,7 @@ Thư này thay phần «chờ P0 chốt luật ngưỡng ngoài đời» trong `
 ## Cái giá (P0 cần cân)
 
 - Req 2 natvi giảm 6,9 điểm so với ngưỡng tự nhiên cùng ns3, naten 12,1 điểm; bắt bản sửa ngoài đời en giảm 13,1 điểm. Quần thể ngoài đời tiếng Anh càng lớn thì ngưỡng càng cao: P0 nên cân mức này trước khi chốt. Bắt bản sửa ngoài đời vi giảm 10,6 điểm.
+- **Bổ sung 14/12 — kiểm trên 47 nhóm kênh tiếng Anh mới** (`p2x_caoensua`, 1 298 bản sửa 7 loại từ host `p2x_caoen`; `lanes/P2/tham_do/KET_QUA_BAT_SUA_EN.md`). Mức giảm vẫn như trên: ns3, bắt bản sửa 57,1 % (tự nhiên) → 48,7 % («max», 3 bộ, nguồn chưa thấy) → 44,2 % («max», 4 bộ), tức −12,9 điểm. Riêng phép so sạch tự nhiên → «max», 3 bộ đã mất 8,4 điểm. Ngoài ra, ở mọi cách đặt ngưỡng, nhóm mới bị bắt ít hơn `scrapeen` khoảng 11–12 điểm, kể cả các loại 03 dựng bằng đúng hàm của nhóm. Vì vậy số «bắt bản sửa en» trên `scrapeen` (12 nhóm) có lẽ lạc quan hơn thực tế.
 - Req 4 natvi vẫn 4,2 %: gần như toàn bộ là VSS (một người nói, kênh ghép), ngưỡng không chạm được — xem `0312_P2_goi-cong01-v1-va-cau-hoi.md` câu 3.
 - `scrapevi` 8 nhóm, `scrapeen` 12 nhóm: khoảng tin cậy rộng.
 

@@ -105,6 +105,18 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 - **Kho phân vị v3** `experts/P2/kho_that_v3/` (13/12): thêm `p2x_caoen`, bỏ 23 / 46 nhóm giữ riêng theo cùng luật crc32 → en 341 tệp / 35 nhóm kênh (v2: 150 / 12), tổng 2 174 thành viên. Với kho tự nhiên hiện tại, khoảng 11 % tệp thật tiếng Anh ngoài đời có điểm `giong` / `voi` ≥ p99 (kỳ vọng 1 %).
 - **Bộ âm cứng v3** `data_labels/v6/p2xamcung3/` (13/12, mã `lanes/P2/am_cung/dung_am_cung_v3.py`): 319 tệp = 245 của v2 + 74 tệp `p2x_caoen` (24 bị báo nhầm, 50 sát ngưỡng, 22 nhóm kênh); nhãn `p2x_caoen` giải mã lại bằng cùng ngưỡng F đã lưu (kiểm trên tệp cũ khớp 100 %); bỏ 24 / 47 nhóm giữ riêng (tính cả nhóm chỉ có tệp K1 04; kho phân vị đếm 23 / 46 vì chỉ xét tệp được chấm); đạt `kiem_bo --moi` và `lockbox check`.
 
+### 14/12 — Bản sửa 02 / 03 trên 47 nhóm kênh tiếng Anh mới (`p2x_caoensua`)
+- `lanes/P2/cao/dung_ban_sua.py` nhận `P2_LANG=en` (mặc định vi không đổi; thêm chốt tập khoá trên nhóm host). Bộ `data_labels/v6/p2x_caoensua/`: 1 337 tệp = 7 loại × 191, 47 nhóm, 64 video; ĐẠT `kiem_bo --moi`, `lockbox check` ok. E2e GPU fp32 tag `_p2_caoensua_gpu` 1 337/1 337, không lỗi.
+- **Đo** (`lanes/P2/tham_do/bat_sua_en.py` → `KET_QUA_BAT_SUA_EN.md`; 1 298 tệp tính, bỏ 30 K1 04 và 9 tệp LID ra vi):
+
+| ns3 | `scrapeen` cũ (12 nhóm, 251 tệp) | `p2x_caoensua` (47 nhóm) |
+|---|---|---|
+| tự nhiên | 69,3 % | 57,1 % (53,3–60,8) |
+| «max», 3 bộ | 61,4 % | 48,7 % (45,3–52,3) |
+| «max», 4 bộ | 56,2 % | 44,2 % (41,1–47,8) |
+
+  Nhóm mới bị bắt ít hơn khoảng 12 điểm ở mọi cách đặt ngưỡng, cả loại 03 (cùng hàm của nhóm), nên `scrapeen` làm số Req 2 ngoài đời tiếng Anh trông khá hơn thực tế. Cái giá của «max» ở ns3 trên nguồn chưa thấy: −8,4 điểm (3 bộ), −12,9 điểm (4 bộ). Đã thêm vào thư `1212_P2_chot-nguong-max-o-ns3.md` (chưa gửi).
+
 ## 3. Đang chờ nhóm trưởng (P0)
 
 **P0 đã trả lời toàn bộ 21 câu ngày 01/12** (thư `P2_tra_loi_3011.md`, ngoài git; việc đã làm theo: `BAO_CAO_0212.md` mục 1). Còn chờ P0:
