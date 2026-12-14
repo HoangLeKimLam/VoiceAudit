@@ -117,6 +117,21 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 
   Nhóm mới bị bắt ít hơn khoảng 12 điểm ở mọi cách đặt ngưỡng, cả loại 03 (cùng hàm của nhóm), nên `scrapeen` làm số Req 2 ngoài đời tiếng Anh trông khá hơn thực tế. Cái giá của «max» ở ns3 trên nguồn chưa thấy: −8,4 điểm (3 bộ), −12,9 điểm (4 bộ). Đã thêm vào thư `1212_P2_chot-nguong-max-o-ns3.md` (chưa gửi).
 
+### 14/12 — «max» nới ngân sách phía ngoài đời (hệ số k)
+- Ý: «max» dùng cùng ngân sách mỗi kênh cho tệp ngoài đời như tập tự nhiên (ns3 ≈ 2,5 % tổng), chặt hơn đích ≤ 8 %. Thử phân vị phía ngoài đời ở k·q, k = 0 (tự nhiên), 1 («max», 3 bộ cũ), 1,5, 2, 3, 4. Đo sạch trên `p2x_caoen` (vu oan) và `p2x_caoensua` (bắt bản sửa), không nằm trong quần thể ở mọi k (`lanes/P2/tham_do/max_noi.py` → `KET_QUA_MAX_NOI.md`; reviewer: không lỗi, 3 góp ý nhỏ đã sửa).
+
+| ns3 | Vu oan `p2x_caoen` | Bắt `p2x_caoensua` | Req 4 natvi | Req 4 naten | Req 2 naten |
+|---|---|---|---|---|---|
+| tự nhiên | 8,0 % (4,9–11,5) | 57,1 % | 4,9 % | 3,2 % | 60,0 % |
+| k = 1 («max» cũ) | 4,6 % | 48,7 % | 4,2 % | 1,6 % | 52,3 % |
+| k = 2 | 5,4 % | 50,4 % | 4,7 % | 1,8 % | 54,6 % |
+| k = 3 | 5,9 % | 51,7 % | 4,7 % | 2,7 % | 56,5 % |
+
+- **Nới không cho điểm tốt hơn, chỉ trượt dọc cùng một đường đánh đổi.** Mỗi điểm vu oan ngoài đời giảm được tốn khoảng 2,5 điểm bắt bản sửa ở mọi k (tự nhiên → k = 1: −3,4 / −8,4; → k = 3: −2,1 / −5,4). «max» là một điểm trên đường đó, không phải luật tốt hơn.
+- Ở ns3, **ngưỡng tự nhiên đã cho vu oan 8,0 % trên nguồn tiếng Anh chưa thấy** — đúng mức đích (khoảng tới 11,5 %), Req 4 naten 3,2 %. Ở F thì không: tự nhiên 15,8 %, chỉ k = 1 xuống dưới 8 % (7,2 %).
+- «max» gần như không giúp Req 4 natvi (4,9 → 4,2–4,7 % ở ns3); phần còn lại là VSS, đúng như các báo cáo trước.
+- Hệ quả cho thư `1212_P2_chot-nguong-max-o-ns3.md`: P0 chọn một điểm trên đường đánh đổi, không phải chọn «max» hay không. Đã thêm vào thư (chưa gửi). Không chọn k trên số này (tập kiểm thử).
+
 ## 3. Đang chờ nhóm trưởng (P0)
 
 **P0 đã trả lời toàn bộ 21 câu ngày 01/12** (thư `P2_tra_loi_3011.md`, ngoài git; việc đã làm theo: `BAO_CAO_0212.md` mục 1). Còn chờ P0:
