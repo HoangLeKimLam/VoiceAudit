@@ -4,6 +4,7 @@ v6.product.e2e_test (contract_metrics: mau so chi gom tep duoc cham; 04 phan tic
 
 Bo do (deu la tap kiem thu cua nhom -> chi bao cao):
   cao cu   scrapevi + scrapeen (tag _p2_scrape_all_gpu): 8 nhom vi + 20 nhom en
+  cao moi en  p2x_caoen + p2x_caoensua (tag _p2_caoen3_gpu + _p2_caoensua_gpu): 47 nhom en chua thay (them 14/12)
   cao moi  p2x_caovi (ban goc) + p2x_caovisua (ban sua) (tag _p2_caovi2_gpu + _p2_caovisua2_gpu): 37 nhom vi chua mo hinh nao thay;
            ban sua 02 dung cong cu P2 dung lai (da doi chung, lanes/P2/cao/KET_QUA_BAN_SUA.md)
 Req 5 (khu on vo hai khong bi ket toi): tep khu on WebRTC muc <= 2 cua ung dung (nhan 01, kind nen_toan_cuc) khong bi gan 02 / 03.
@@ -94,8 +95,10 @@ def main() -> int:
         return 0
     cu = doc("_p2_scrape_all_gpu")
     moi = doc("_p2_caovi2_gpu") + doc("_p2_caovisua2_gpu")
+    moi_en = doc("_p2_caoen3_gpu") + doc("_p2_caoensua_gpu")          # 14/12: 47 nhom en chua thay (p2x_caoen + p2x_caoensua)
     bo = {"Cào cũ, vi (8 nhóm)": [r for r in cu if r["set"] == "scrapevi"], "Cào cũ, en (20 nhóm)": [r for r in cu if r["set"] == "scrapeen"],
-          "Cào cũ, chung": cu, "**Cào mới, vi (37 nhóm chưa thấy)**": moi, "Cào vi, cũ + mới (45 nhóm)": [r for r in cu if r["set"] == "scrapevi"] + moi}
+          "Cào cũ, chung": cu, "**Cào mới, vi (37 nhóm chưa thấy)**": moi, "Cào vi, cũ + mới (45 nhóm)": [r for r in cu if r["set"] == "scrapevi"] + moi,
+          "**Cào mới, en (47 nhóm chưa thấy)**": moi_en}
     L = ["# Mức đạt chỉ tiêu của hệ thống hiện tại trên ghi âm thật ngoài đời — THĂM DÒ\n",
          "Sinh bởi `lanes/P2/tham_do/do_constraint.py`; hàm chỉ tiêu của `v6.product.e2e_test`. v9F, điểm F, ngưỡng theo độ dài, GPU fp32. "
          "«ĐẠT» chỉ khi cả khoảng 95 % nằm bên đúng của chỉ tiêu. Khoảng: Wilson (tỉ lệ), bootstrap theo người nói (macro-F1). "

@@ -1,4 +1,4 @@
-# P2 — Tóm tắt tiến độ (cập nhật 12/12/2026)
+# P2 — Tóm tắt tiến độ (cập nhật 14/12/2026)
 
 Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`, `BAO_CAO_3011.md`, `BAO_CAO_0212.md`, `BAO_CAO_0312.md`, `BAO_CAO_1212.md`.
 
@@ -22,7 +22,7 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 | Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v3/` (13/12): 319 tệp (99 bị báo nhầm, 220 sát ngưỡng), 58 nhóm kênh (P3 302, P4 23, P5 0), kèm vector và fold; v2 (245 tệp) còn nguyên trong v3 | đã dựng; thư gửi P3 / P4 (viết cho v2) chưa gửi; chưa gửi âm thanh |
 | Ghi âm thật tiếng Việt ≥ 30 nhóm kênh | 45 nhóm (8 trong `scrapevi` + 37 trong `p2x_caovi`) | đạt |
 
-Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật ngoài đời (cào cũ và 37 nhóm mới, đo 30/11): `lanes/P2/tham_do/KET_QUA_CONSTRAINT.md`. Không chỉ tiêu nào đạt chắc trên tiếng Việt; trên 37 nhóm mới vu oan 5,5 % (3,4–8,9), bắt tệp sửa 52,6 %.
+Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật ngoài đời (cào cũ và 37 nhóm mới, đo 30/11): `lanes/P2/tham_do/KET_QUA_CONSTRAINT.md`. Không chỉ tiêu nào đạt chắc trên tiếng Việt; trên 37 nhóm mới vu oan 5,5 % (3,4–8,9), bắt tệp sửa 52,6 %. Thêm 14/12, 47 nhóm tiếng Anh mới (`p2x_caoen` + `p2x_caoensua`): macro-F1 0,695, bắt tệp sửa 67,0 %, đáng tin 95,4 %, vu oan 11,3 % (8,4–14,9), ra 04 9,7 % — không chỉ tiêu nào đạt.
 
 ## 2. Các đợt đã làm
 
