@@ -1,5 +1,7 @@
 # 0312 · P2 → P3, P4 (bản cho P0) · Bộ âm cứng v2
 
+> **Đã thay bằng thư v3** (`1712_P2_gui-P3-P4-am-cung-v3.md`, 17/12).
+
 Bộ âm cứng v2 đã sẵn sàng, thay cho v1 (26/11). Đây là tệp thật (nhãn 01) của ghi âm ngoài đời mà hệ thống báo nhầm hoặc chấm sát ngưỡng, để các bạn học tránh vu oan. Không cần P0 duyệt (P0 câu 21: trao đổi dữ liệu giữa lane gửi thẳng, kèm bản cho P0).
 
 **Ở đâu:**

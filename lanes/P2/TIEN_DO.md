@@ -1,4 +1,4 @@
-# P2 — Tóm tắt tiến độ (cập nhật 14/12/2026)
+# P2 — Tóm tắt tiến độ (cập nhật 17/12/2026)
 
 Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`, `BAO_CAO_3011.md`, `BAO_CAO_0212.md`, `BAO_CAO_0312.md`, `BAO_CAO_1212.md`.
 
@@ -19,7 +19,7 @@ Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật,
 | Vu oan ghi âm thật ngoài đời, mỗi cơ chế ≤ 8 % | bộ cào cũ 13,2 % (GPU fp32); 45 nhóm tiếng Việt gộp 9,1 % (khoảng 95 %: 5,4–13,0). 12/12, tiếng Anh `scrapeen` với «max» + `p2x_caoen`: ns3 **1,3 %** (0,0–3,7), F **7,0 %** | en đạt ở ns3 (12 nhóm, dao động lớn); vi và F chưa đạt |
 | Cổng 01: AUC ≥ 0,98, ≤ 10 % tệp thật bị báo, Req 2 tụt ≤ 5 điểm | bản 1 (02/12, biến thể C): AUC 0,848 (vi) / 0,936 (en) trên tập tự nhiên, 0,861 / 0,909 ngoài đời; tệp thật tự nhiên bị báo vi 18,6 % (fold VSS) / en 10,3 %; ở cùng vu oan, en bắt nhiều hơn không cổng, vi tự nhiên kém khoảng 4 điểm | chưa đạt AUC; đã đóng gói `experts/P2/cong01_v1/` (02/12) |
 | Kho phân vị tệp thật thay kho VIVOS, mỗi hàng ≥ 10 tệp, ≥ 5 người nói | `experts/P2/kho_that_v3/` (13/12): vi 492 tệp / 35 nhóm kênh, en 341 / 35; mọi hàng đạt trừ khử ồn ứng dụng en (7 tệp) | gần đạt; chưa gắn vào sản phẩm (cần chấm lại bằng int8) |
-| Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v3/` (13/12): 319 tệp (99 bị báo nhầm, 220 sát ngưỡng), 58 nhóm kênh (P3 302, P4 23, P5 0), kèm vector và fold; v2 (245 tệp) còn nguyên trong v3 | đã dựng; thư gửi P3 / P4 (viết cho v2) chưa gửi; chưa gửi âm thanh |
+| Bộ âm cứng cấp cho P3 / P4 / P5 | `experts/P2/am_cung_v3/` (13/12): 319 tệp (99 bị báo nhầm, 220 sát ngưỡng), 58 nhóm kênh (P3 302, P4 23, P5 0), kèm vector và fold; v2 (245 tệp) còn nguyên trong v3 | đã dựng; thư v3 đã viết (`lanes/DE_XUAT/1712_P2_gui-P3-P4-am-cung-v3.md`), chưa gửi; chưa gửi âm thanh |
 | Ghi âm thật tiếng Việt ≥ 30 nhóm kênh | 45 nhóm (8 trong `scrapevi` + 37 trong `p2x_caovi`) | đạt |
 
 Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật ngoài đời (cào cũ và 37 nhóm mới, đo 30/11): `lanes/P2/tham_do/KET_QUA_CONSTRAINT.md`. Không chỉ tiêu nào đạt chắc trên tiếng Việt; trên 37 nhóm mới vu oan 5,5 % (3,4–8,9), bắt tệp sửa 52,6 %. Thêm 14/12, 47 nhóm tiếng Anh mới (`p2x_caoen` + `p2x_caoensua`): macro-F1 0,695, bắt tệp sửa 67,0 %, đáng tin 95,4 %, vu oan 11,3 % (8,4–14,9), ra 04 9,7 % — không chỉ tiêu nào đạt.
@@ -164,6 +164,30 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 - **Tiếng Việt: cổng kém «max» về Req 2** (ns3 35,2 so với 37,9 %; F 41,0 so với 51,4 %), nhưng Req 4 natvi thấp hơn (3,3 so với 4,2 % ở ns3).
 - **Ngưỡng cổng tính thêm tệp ngoài đời («gop») chỉ là một điểm khác trên cùng đường**: gop 95 % cho 3,5 % / 51,5 % ở ns3, tỉ giá vẫn khoảng 1; không có lợi riêng. Trả lời câu 2 của thư 0312: không cần.
 - **Ngưỡng cổng không giữ được «≤ 10 % tệp thật bị báo» trên nguồn chưa thấy**: Q 90 % báo 18,8 % tệp thật mới, Q 95 % báo 9,9 % — gấp đôi mức danh nghĩa.
+
+### 15/12 — Nới kênh rồi lọc bằng cổng chặt (`lanes/P2/cong01/noi_kenh.py` → `KET_QUA_NOI_KENH.md`)
+- Ý: nới ngân sách sáu kênh để có nhiều ứng viên, rồi cổng 01 (v1, không học 47 nhóm mới) lọc chặt. Điểm vận hành chọn chỉ trên OOF tự nhiên: Req 4 ≤ 3 %, Req 2 cao nhất; bên «không cổng» được 30 ngân sách, bên «có cổng» 24 cấu hình.
+
+| Điểm chọn, tiếng Anh | Req 4 / Req 2 naten | Vu oan `p2x_caoen` | Bắt `p2x_caoensua` | Đúng cả nhãn 02 / 03 |
+|---|---|---|---|---|
+| không cổng («mịn 14», gần ns3) | 2,9 / 58,4 % | 7,5 % | 56,2 % | 54,6 % |
+| 8 × F + cổng 97 % | 2,9 / 66,7 % | 6,2 % | 60,9 % | 56,9 % |
+
+- **Tiếng Anh: bắt thêm 4,6 điểm (+1,2 đến +8,0)** trên 47 nhóm chưa thấy; vu oan −1,3 điểm (−4,7 đến +1,8, chưa chắc). Naten Req 2 +8,3 điểm ở cùng Req 4. Đúng cả nhãn chỉ +2,3 điểm.
+- **Lợi nằm ở loại 03, loại 02 bị mất:** xoá lời 24,6 → 51,3 %, ghép thay 66,8 → 85,3 %, ghép chèn 66,0 → 82,4 %; nhưng khử ồn cả tệp 34,3 → 15,5 %, đổi giọng một đoạn 86,6 → 76,9 %, đổi giọng cả tệp 43,8 → 38,9 %.
+- Trên 47 nhóm mới, nới quá F không thêm gì ở mức vu oan 6,2 %: F + cổng 95 % bắt 61,2 %, 4 × F + cổng 97 % bắt 60,9 %.
+- **Tiếng Việt không lợi:** natvi có cổng 32,3 %, không cổng 36,9 % ở cùng Req 4 ≤ 3 %.
+- Giới hạn: không mù (cổng và một phần lưới đã xem trên 47 nhóm này 14/12); lượt đầu cho +10,1 điểm vì bên không cổng chỉ có 6 ngân sách, số đó đã bỏ. Reviewer xem bản đầu; phần bổ sung sau đó chưa review lại.
+- **Hướng kế tiếp:** chỉ cho cổng lọc các kênh 03 đã nới, giữ kênh 02 ở ngưỡng chặt không qua cổng; vẫn chọn điểm trên OOF tự nhiên.
+
+### 17/12 — Ghép đầu học cặp với cổng 01; số đo âm thanh mới; thư âm cứng v3
+- **Tiếng Anh: đầu cả tệp học cặp + cổng 01 trên mọi kênh là cấu hình tốt nhất tới nay** (`lanes/P2/he_de_nghi/KET_QUA_HE.md`). Điểm vận hành chọn trên tập dev, đo trên 47 nhóm kênh chưa thấy: vu oan 6,4 %, bắt bản sửa 65,9 %, Req 1 0,698, Req 3 97,3 %. Mốc chọn cùng luật (đầu cũ, không cổng): 7,0 % / 54,6 % / 0,636 / 96,5 %. Bắt thêm 11,2 điểm (8,0–14,5), vu oan không đổi rõ (−0,5; −4,3 đến +2,8). So với điểm F hiện tại (11,3 % / 67,0 %): gần bằng mức bắt, vu oan bớt gần một nửa. Req 4 naten 2,9 %, Req 2 naten 68,3 %.
+- **Tiếng Việt: không cấu hình nào hơn mốc.** Chọn lồng theo fold, Req 4 natvi vẫn 6,8–13,1 %.
+- **Bác: cổng chỉ lọc kênh 03.** Ở cùng trần vu oan, nó không hơn cổng trên mọi kênh.
+- **Bác: số đo âm thanh mới cho cổng** (`lanes/P2/he_de_nghi/KET_QUA_AM_HOC.md`). 83 số đo (nền ồn, vết codec, phổ khoảng lặng) chỉ tăng AUC 0,873 → 0,884 (khoảng tăng 0,000–0,021). Có ích cho khử ồn cả tệp (0,636 → 0,778), hơi có hại cho loại 03.
+- **Vu oan theo cơ chế lành tính** (31 điều kiện, tối đa 36 tệp mỗi ô): số điều kiện đạt ≤ 8 % là 5 ở mốc, 21 với đầu cũ + cổng, 15 với đầu mới + cổng. Chưa đạt ở rớt gói 5 %, tạm dừng, AAC 32, MP3 32, đổi tốc độ.
+- **Sửa sai sót của đợt 30/11:** đầu `cap_3t` hồi đó đã học trên các nhóm tiếng Anh giữ riêng (luật cho tiếng Anh có từ 01/12) và nhãn khử ồn trước khi sửa câu 7. Đã học lại sạch (`lanes/P2/he_de_nghi/dau_moi.py`). **Không dùng bản 30/11 để đo trên tập giữ riêng tiếng Anh.**
+- **Giới hạn:** tập 47 nhóm đã xem nhiều lần nên không mù; cổng và đầu mới học trên bản sửa cùng bộ công cụ với tập đo, nên mức bắt có thể lạc quan với công cụ lạ; điểm GPU fp32.
 
 ## 3. Đang chờ nhóm trưởng (P0)
 
