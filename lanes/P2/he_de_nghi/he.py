@@ -44,7 +44,8 @@ Q_CONG = (0.90, 0.95, 0.97)
 KIEU = ("tn", "max")
 DAU = ("goc", "cap_3t")
 HO = {"mốc: đầu cũ, không cổng": ("goc", "khong"), "đầu cũ, cổng mọi kênh": ("goc", "moi"), "đầu cũ, cổng riêng 03": ("goc", "03"),
-      "đầu mới, không cổng": ("cap_3t", "khong"), "đầu mới, cổng mọi kênh": ("cap_3t", "moi"), "đầu mới, cổng riêng 03": ("cap_3t", "03")}
+      "đầu mới, không cổng": ("cap_3t", "khong"), "đầu mới, cổng mọi kênh": ("cap_3t", "moi"), "đầu mới, cổng riêng 03": ("cap_3t", "03"),
+      "đầu cũ, cổng kênh đoạn": ("goc", "doan"), "đầu mới, cổng kênh đoạn": ("cap_3t", "doan")}
 MOC = next(iter(HO))
 DICH4, DICH_NGOAI = 0.03, 0.08
 TRAN = (0.045, 0.065, 0.08, 0.10)
@@ -57,6 +58,8 @@ def co_tep(c03, c2, cdau, qua, pham_vi: str):
         return c03 | c2 | cdau
     if pham_vi == "03":
         return (c03 & qua) | c2 | cdau
+    if pham_vi == "doan":
+        return ((c03 | c2) & qua) | cdau
     if pham_vi == "moi":
         return (c03 | c2 | cdau) & qua
     raise ValueError(pham_vi)
@@ -87,11 +90,13 @@ def thay_dau(teps: list, diem: dict) -> list:
 
 
 def chi_phan(t, phan: str):
-    """Ban sao tep chi con mot nhom kenh: '03' (ghep, xoa) · '02' (den, voi) · 'bo03' (tat ghep / xoa, giu phan con lai)."""
+    """Ban sao tep chi con mot nhom kenh: '03' (ghep, xoa) · '02' (den, voi) · 'bo03' (tat ghep / xoa, giu phan con lai) · 'dau' (chi hai dau ca tep)."""
     def mot(c):
         if phan == "03":
             return {**c, "pr": np.zeros_like(c["pr"]), "head": {k: -1.0 for k in c["head"]}}
         o = {**c, "pb": np.zeros_like(c["pb"])}
+        if phan == "dau":
+            return {**o, "pr": np.zeros_like(c["pr"])}
         return o if phan == "bo03" else {**o, "head": {k: -1.0 for k in c["head"]}}
     return replace(t, kenh=[mot(c) for c in t.kenh])
 
@@ -108,7 +113,8 @@ def ngan(f03=0.01, freg=0.01, fh=0.01) -> dict:
 class Kho:
     """Moi co thanh phan cho mot loai dau: tu nhien (theo tn.ids) va ngoai doi (theo ng.teps)."""
 
-    def __init__(self, ctx, tn, ng, lencal, calib, HP):
+    def __init__(self, ctx, tn, ng, lencal, calib, HP, y_nguong=None):
+        """y_nguong: nhan dung dat nguong cong (mac dinh tn.y); gan 1 cho tep that khong muon tinh vao quan the nguong."""
         self.ctx, self.HP, self.tn, self.ng, self.lencal, self.calib = ctx, HP, tn, ng, lencal, calib
         ctx.HP = HP
         self.quan_the = MP.quan_the_cao([t for t in ng.teps if t.bo in MP.BO_THAT], lencal)
@@ -116,7 +122,7 @@ class Kho:
         self.s = (s_tn, s_ng)
         self.qua = {}
         for q in Q_CONG:
-            th = CQ.nguong_cong_q(tn.y, tn.lang, tn.fold, s_tn, q)
+            th = CQ.nguong_cong_q(tn.y if y_nguong is None else y_nguong, tn.lang, tn.fold, s_tn, q)
             self.qua[q] = (CQ.cong_bao(th, tn.lang, tn.fold, s_tn), CQ.cong_bao(th, ng.lang, ng.fold, s_ng))
         self.co: dict = {}
         t3, t2 = [chi_phan(t, "03") for t in ng.teps], [chi_phan(t, "02") for t in ng.teps]
@@ -152,7 +158,8 @@ class Kho:
         """Giai ma day du bo ngoai doi cho mot diem: {id: (nhan, dong)}."""
         T = self.nguong(c)
         qua = self.qua[c[3]][1] if c[3] else np.ones(len(self.ng.teps), bool)
-        ts = [chi_phan(t, "bo03") if c[0] == "03" and not q else t for t, q in zip(self.ng.teps, qua)]
+        con = {"03": "bo03", "doan": "dau"}.get(c[0])                              # phan con lai cua tep bi cong chan
+        ts = [chi_phan(t, con) if con and not q else t for t, q in zip(self.ng.teps, qua)]
         nh = MP.cham_het(ts, lambda t, _: T[(t.lang, t.fold)], False, self.lencal, self.calib)
         return HC.ap_cong_nhan(nh, {t.id: bool(q) for t, q in zip(self.ng.teps, qua)} if c[0] == "moi" else None)
 
@@ -160,13 +167,16 @@ class Kho:
         """Chi so req_check day du tren OOF tu nhien cho mot diem."""
         self.nguong(c)
         ctx, qua = self.ctx, dict(zip(self.tn.ids, self.qua[c[3]][0])) if c[3] else {}
-        PB = ctx.PB
-        if c[0] == "03":
-            ctx.PB = {i: (p if qua.get(i, True) else np.zeros_like(p)) for i, p in PB.items()}      # PR la tham chieu rieng: kenh 02 khong doi
+        PB, PR = ctx.PB, ctx.PR
+        che = lambda P: {i: (p if qua.get(i, True) else np.zeros_like(p)) for i, p in P.items()}     # noqa: E731
+        if c[0] in ("03", "doan"):
+            ctx.PB = che(PB)                                                        # PR la tham chieu rieng: kenh 02 khong doi
+        if c[0] == "doan":
+            ctx.PR = che(PR)
         try:
             recs = ctx.records(c[2], c[4], c[5], 0.0)
         finally:
-            ctx.PB = PB
+            ctx.PB, ctx.PR = PB, PR
             ctx._r3.clear()
             ctx._rr.clear()
         return NK.tu_nhien(ctx, recs, {i: bool(q) for i, q in qua.items()} if c[0] == "moi" else None)
@@ -182,7 +192,7 @@ pc, ty = NK.pc, NK.ty
 
 
 def ten_c(c: tuple) -> str:
-    g = {"khong": "", "03": " + cổng 03 ", "moi": " + cổng "}[c[0]] + (CQ.ten_q(c[3]) if c[3] else "")
+    g = {"khong": "", "03": " + cổng 03 ", "doan": " + cổng kênh đoạn ", "moi": " + cổng "}[c[0]] + (CQ.ten_q(c[3]) if c[3] else "")
     return CV.phay(f"f03 {100 * c[2]:g} % · freg {100 * c[4]:g} % · fh {100 * c[5]:g} % · ngưỡng {'tự nhiên' if c[1] == 'tn' else '«max»'}{g}")
 
 
@@ -194,7 +204,7 @@ def bao_cao(kq: dict, tap: dict, lanh: list) -> list[str]:
     L = ["# Hệ đề nghị của P2: cổng riêng kênh 03 + đầu cả tệp học cặp — THĂM DÒ (GPU fp32)", "",
          "Sinh bởi `lanes/P2/he_de_nghi/he.py`. Mọi điểm chọn theo luật đặt trước, chỉ trên tập dev (OOF tự nhiên + bộ cào cũ không giữ riêng): "
          "Req 4 tự nhiên ≤ 3 % và vu oan bộ cào cũ ≤ 8 %, lấy trung bình Req 2 của hai tập cao nhất.",
-         "**Không mù:** ý «cổng chỉ lọc kênh 03» rút ra từ chính 47 nhóm này hôm 15/12. Các mô hình và ngưỡng chưa từng thấy 47 **nhóm kênh** này.",
+         "**Không mù:** ý «cổng chỉ lọc kênh 03» rút ra từ chính 47 nhóm này hôm 15/12; ý «cổng kênh đoạn» thêm ngày 18/12, sau khi xem kết quả lượt 17/12 và `KET_QUA_CONG_CU_LA.md`. Các mô hình và ngưỡng chưa từng thấy 47 **nhóm kênh** này.",
          "",
          "**Đọc số cho đúng:**",
          "- Cổng và đầu mới học trên bản sửa làm bằng **cùng bộ công cụ** P2 đã dùng để làm bản sửa của 47 nhóm; đầu cũ thì không. Phần tăng «bắt bản sửa» vì vậy có thể lạc quan với công cụ lạ.",
@@ -364,12 +374,14 @@ def chon_long(co: dict, do, a, b, f_tn, f_ng, y_tn, y_ng) -> tuple[tuple, str]:
 def selftest() -> None:
     T, F_ = np.array([True]), np.array([False])
     assert co_tep(T, F_, F_, F_, "03")[0] == False and co_tep(T, T, F_, F_, "03")[0] == True and co_tep(T, T, T, F_, "moi")[0] == False   # noqa: E712
+    assert co_tep(T, T, F_, F_, "doan")[0] == False and co_tep(F_, F_, T, F_, "doan")[0] == True                                            # noqa: E712
     assert co_tep(T, F_, F_, None, "khong")[0] == True                                                                                    # noqa: E712
     assert luat((0.031, 1, 0, 1)) is None and luat((0.03, 1, 0.09, 1)) is None and luat((0.03, 0.5, 0.08, 0.7)) == (0.6, -0.03)
     assert tot_nhat({"a": (0.01, 0.5, 0, 0.5), "b": (0.02, 0.6, 0, 0.6), "c": (0.2, 1, 0, 1)}) == "b" and tot_nhat({"c": (0.2, 1, 0, 1)}) is None
     assert dieu_kien("p2x_lanhen_aac_32_000") == "aac_32" and dieu_kien("p2x_lanhvi_goc_011") == "goc"
     t = MP.Tep("i", "p2x_caoen", "01", "x", "g", 1, "en", "01", False, False, [{"pb": np.ones((3, 2)), "pr": np.ones((3, 4)), "head": {"nen": 0.5, "giong": 0.5}}])
     assert chi_phan(t, "03").kenh[0]["pr"].sum() == 0 and chi_phan(t, "bo03").kenh[0]["head"]["nen"] == 0.5 and chi_phan(t, "02").kenh[0]["head"]["nen"] < 0
+    assert chi_phan(t, "dau").kenh[0]["pr"].sum() == 0 and chi_phan(t, "dau").kenh[0]["head"]["nen"] == 0.5
     assert t.kenh[0]["pr"].sum() == 12 and thay_dau([t], {"nen": {"i": 0.9}, "giong": {"i": 0.1}})[0].kenh[0]["head"]["nen"] == 0.9 and t.kenh[0]["head"]["nen"] == 0.5
     assert len(luoi("khong")) == 2 * 8 * 36 and len(luoi("03")) == 2 * 12 * 36
     print("he selftest dat")

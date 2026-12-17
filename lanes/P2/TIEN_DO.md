@@ -1,4 +1,4 @@
-# P2 — Tóm tắt tiến độ (cập nhật 17/12/2026)
+# P2 — Tóm tắt tiến độ (cập nhật 18/12/2026)
 
 Người làm: Nhật (P2) cùng Claude. Lane P2 giữ nhãn 01: ghi âm thật, truyền tải qua ứng dụng, cổng 01, kho tệp thật, bộ âm cứng. Tệp này gom lại toàn bộ tiến độ từ 12/11 tới nay. Số liệu và cách đo chi tiết nằm trong các báo cáo theo đợt: `BAO_CAO_1211.md`, `BAO_CAO_2611.md`, `BAO_CAO_2711.md`, `BAO_CAO_2811.md`, `BAO_CAO_2911.md`, `BAO_CAO_3011.md`, `BAO_CAO_0212.md`, `BAO_CAO_0312.md`, `BAO_CAO_1212.md`.
 
@@ -188,6 +188,16 @@ Mức đạt Req 1–5, 9 của hệ thống hiện tại trên ghi âm thật n
 - **Vu oan theo cơ chế lành tính** (31 điều kiện, tối đa 36 tệp mỗi ô): số điều kiện đạt ≤ 8 % là 5 ở mốc, 21 với đầu cũ + cổng, 15 với đầu mới + cổng. Chưa đạt ở rớt gói 5 %, tạm dừng, AAC 32, MP3 32, đổi tốc độ.
 - **Sửa sai sót của đợt 30/11:** đầu `cap_3t` hồi đó đã học trên các nhóm tiếng Anh giữ riêng (luật cho tiếng Anh có từ 01/12) và nhãn khử ồn trước khi sửa câu 7. Đã học lại sạch (`lanes/P2/he_de_nghi/dau_moi.py`). **Không dùng bản 30/11 để đo trên tập giữ riêng tiếng Anh.**
 - **Giới hạn:** tập 47 nhóm đã xem nhiều lần nên không mù; cổng và đầu mới học trên bản sửa cùng bộ công cụ với tập đo, nên mức bắt có thể lạc quan với công cụ lạ; điểm GPU fp32.
+
+### 18/12 — Thử công cụ lạ; tách VSS cho tiếng Việt
+- **Với công cụ lạ, cấu hình 17/12 (đầu học cặp + cổng mọi kênh) không hơn mốc rõ ở loại 02** (`lanes/P2/he_de_nghi/KET_QUA_CONG_CU_LA.md`). Giấu từng nhóm họ công cụ khỏi dữ liệu học rồi đo trên đúng họ đó, 47 nhóm tiếng Anh mới; mốc cũng bị giấu như vậy:
+  - Bền: sửa một đoạn (đổi giọng 59,1 → 78,0 %, khử ồn 65,8 → 73,8 %).
+  - Không bền: sửa cả tệp, kém mốc (đổi giọng 27,6 → 15,7 %, khử ồn 23,2 → 12,7 %).
+  - Cộng mọi loại 02: 44,1 → 45,3 %, +1,2 điểm (−2,4 đến +4,6); với công cụ đã học là 50,7 → 59,3 %. Vu oan 5,6 → 5,8 %.
+  - Loại 03 không có họ công cụ để giấu nên **chưa được thử với công cụ lạ**. Chỉ biết lợi ở loại 03 (60,0 → 73,9 %) không mất khi cổng học thiếu dữ liệu 02.
+- **Đầu cả tệp nói chung yếu với công cụ lạ**, kể cả công thức của đầu sản phẩm (đổi giọng cả tệp: đầu sản phẩm đã học 45,9 %, bản sao cùng công thức bị giấu 27,6 %). Muốn tăng phải thêm họ công cụ vào dữ liệu học; đây là việc của P3.
+- **Bác: cổng chỉ lọc kênh đoạn, thả hai đầu cả tệp.** Giữ được sửa cả tệp nhưng mất phần lợi ở sửa một đoạn, cộng lại không hơn mốc ở loại 02 với công cụ lạ (44,2 so với 44,1 %), vu oan 7,1 so với 5,6 %. Với công cụ đã học nó hơn mốc 5,2 điểm, chủ yếu nhờ loại 03, nhưng kém cổng mọi kênh.
+- **Tiếng Việt: tách VSS nới được ràng buộc, không làm mô hình tách giỏi hơn** (`lanes/P2/he_de_nghi/KET_QUA_TACH_VSS.md`). Không tính VSS vào ngưỡng và ràng buộc Req 4 thì mốc có Req 2 natvi 41,1 → 48,2 % (cả bộ), bắt bản sửa cào 39,4 → 50,8 %, vu oan cào 3,9 → 7,6 %. Cái giá: Req 4 cả bộ 2,9 → 4,7 %, vu oan VSS 8,6 %. Chọn lồng: Req 4 bỏ VSS vẫn 3,5 %, chưa đạt 3 %. Hệ mới vẫn không hơn mốc ở tiếng Việt. Quyết định tách là của P0.
 
 ## 3. Đang chờ nhóm trưởng (P0)
 
