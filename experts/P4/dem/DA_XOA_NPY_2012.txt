@@ -1,0 +1,24 @@
+# DA_XOA_NPY_2012 — 20/12/2026 17:53, Long duyet 20/12. Xem lanes/P4/SO_NPY_2012.md
+17918361728	VoiceAudit_longvnm/experts/P4/cache/n1116_ssl_ft/f12.npy
+17918361728	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/f12_au_xoa.npy
+13251944576	VA_i8du/experts/P4/cache/n1116_ssl_ghep/f_w2vbert.npy
+13219356800	VoiceAudit_longvnm/experts/P4/cache/n1116_ssl_ghep/f_w2vbert.npy
+9744076928	VA_i8du/experts/P4/cache/n1116_ft_ben/f12_cl_ghep.npy
+9720115328	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/f12_cl_ghep.npy
+9720115328	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/f12_au_ghep.npy
+5627485568	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/au_xoa.npy
+3358592128	VoiceAudit_longvnm/experts/P4/cache/n1111_m01_nen_vi/mel_w40.npy
+3060249248	VA_i8du/experts/P4/cache/n1116_ft_ben/cl_ghep.npy
+3052723808	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/cl_ghep.npy
+3052723808	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/au_ghep.npy
+1880985728	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/f12_cl_moi.npy
+1880985728	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/f12_au_moi.npy
+1679296128	VoiceAudit_longvnm/experts/P4/cache/n1111_m01_nen_vi/mel_w20.npy
+590747168	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/cl_moi.npy
+590747168	VoiceAudit_longvnm/experts/P4/cache/n1116_ft_ben/au_moi.npy
+503788928	VoiceAudit_longvnm/experts/P4/cache/n1111_m01_nen_vi/mel.npy
+# symlink:
+VA_i8du/experts/P4/cache/n1116_ssl_ft/f12.npy
+VA_i8du/experts/P4/cache/n1111_m01_nen_vi/mel.npy
+VA_i8du/experts/P4/cache/n1111_m01_nen_vi/mel_w20.npy
+VA_i8du/experts/P4/cache/n1111_m01_nen_vi/mel_w40.npy
