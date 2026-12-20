@@ -1,0 +1,11 @@
+# ETA: 3
+# GPU: 0
+# DEP: for j in 14_bao 22_tc_n 23_a1r_n_vft4v 23_a1r_n_vft4vs1 23_a1r_n_vft4vs2; do test -f /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/dem/hang/xong/9f_a3e2_$j.job || exit 1; done
+# 06/12 A3E2: bang lai co cot ban PHU -> experts/P4/n1206/a3e2/out/BAO_TU_SINH_N.md (kho goc)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a3e2_24_bao_n || exit 1
+L=$C/n1206_a3e2
+$PY experts/P4/n1206/a3e2/du.py bao > $L/BAO_TU_SINH_N.md 2> $L/bao_n.err || { cat $L/bao_n.err; exit 1; }
+cp $L/BAO_TU_SINH_N.md $L/TC_n.md $L/tom_*.json $L/dung_n.log $G/experts/P4/n1206/a3e2/out/

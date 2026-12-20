@@ -1,0 +1,8 @@
+# ETA: 10
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k10_nguong_ft_smoke2.job ]
+# k10_nguong: tap hoc am kho YouTube vi cho FT = cua so 12 s (<= 6 / tep) cua 60 tep THAT p4_hoc_tepdai_vi (CC BY, chi de hoc) + kiem
+set -euo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k10_nguong; S=experts/P4/cache/n1011_k10_nguong
+$PY -X utf8 $K/dung_am.py --n 6 --out hoc_am
+K10_AM=$S/hoc_am/manifest.json FT4_BANK=rir_bank_day.npz CUDA_VISIBLE_DEVICES= $PY -X utf8 $K/ft_kiem.py --fold 0

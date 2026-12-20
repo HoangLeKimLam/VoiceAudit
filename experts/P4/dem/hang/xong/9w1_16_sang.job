@@ -1,0 +1,17 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9w1_15_day.job
+# H1 sang loc (CPU): bao AUC -> h6 cong thuc FTBE voi LoRA _h1 (3 nen) -> ghep_thu 3 nen (cot 0 fbgme3) -> thuoc cuoi so FBGME3_FTBE3 -> CONG sang -> experts/P4/cache/n1118_h1/QUA|TRUOT
+#   -> experts/P4/dem/N1118_H1_AUC.md, experts/P4/dem/N1118_H1_SANG.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; H=experts/P4/n1118/h1_sinh_doi/h1.py
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; O=experts/P4/oof
+$PY $H bao --tag _h1 > experts/P4/dem/N1118_H1_AUC.md || exit 1
+FT_CD=experts/P4/cache/n1118_h1 FT_TAG=_h1 $PY experts/P4/n1116/vong_1118/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6h1be || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_h1be_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6h1be_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 H1BE=gt_p4_h1be_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1118_H1_SANG.md || exit 1
+$PY experts/P4/n1118/h1_sinh_doi/cong.py sang --ref gt_p4_ge_fbgme3f3_{s}_ns005 --moi gt_p4_h1be_{s}_ns005 --md experts/P4/dem/N1118_H1_SANG.md

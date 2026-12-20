@@ -1,0 +1,5 @@
+# ETA: 30
+# GPU: 2000
+# q03 X0 (Long 11/11 ~22:40 «day ngay»): SUY LUAN (khong hoc) A1 whisper + A2Z Zipformer cua m01 (5 fold, gom fold 4 A2Z) tren dinh cot XOA cua 3 nen STACK -> gop muon lam 0,5 -> experts/P4/oof/q03x0_<nen>.pkl
+CD=experts/P4/cache/n1111_q03_xoa_tvien; mkdir -p $CD
+bash experts/P4/n1111/q03_xoa_tvien/run_suy.sh > $CD/suy.log 2>&1; rc=$?; cat $CD/suy.log; exit $rc

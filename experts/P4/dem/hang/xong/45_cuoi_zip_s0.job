@@ -1,0 +1,8 @@
+# ETA: 40
+# GPU: 4000
+# Ban CUOI: Zipformer seed 0 hoc TOAN BO du lieu (fold 5) cho C4 (CONTEXT #249)
+set -euo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1
+CD=experts/P4/cache/n1111_m01_nen_vi/a2z
+.venv/bin/python -W ignore -m experts.P4.n1111.m01_nen_vi.a2z hoc --fold 5 --seed 0 --tag "" > $CD/hoc_f5.log 2>&1; tail -1 $CD/hoc_f5.log
+test -f $CD/m_f5.pt

@@ -1,0 +1,5 @@
+# ETA: 15
+# GPU: 0
+# r4_suatay (n1112) buoc 2: thong ke MO TA moi noi 03 (dev natvi/naten 150 tep moi kind, mophong, claude) — chi mo ta, khong chon
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1112/r4_suatay/mo_ta.py --n 150 --out experts/P4/cache/n1112_r4_suatay/mo_ta.pkl

@@ -1,0 +1,7 @@
+# ETA: 15
+# GPU: 2300
+# DEP: test -f experts/P4/dem/hang/xong/9t_01_ft_day.job
+# thuc_te: cham DAY ft (ssl_ft) tren tep nguon natvi / naten cua p4_dieukien_kenh (goc cho FTBE) -> cache/n1116_thuc_te/ft/day_ft_p4_dieukien_kenh__goc.pkl; VRAM nhu 9t_01
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/thuc_te/ft.py day --bo p4_dieukien_kenh__goc

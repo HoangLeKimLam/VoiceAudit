@@ -1,0 +1,6 @@
+# ETA: 90
+# GPU: 3000
+# 05/12 (P0 04/12 viec 4 huong (i)): dinh gia LoRA xoa W6B2 (3 seed, dung fold) cham tai MOI khoang giua tu CTC, vi goc khong VSS, manh 0/2 -> cache/n1205_khe_w6
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/xoa_vi/khe_w6.py trich --shard 0 --nshard 2 --dev cuda

@@ -1,0 +1,14 @@
+# ETA: 60
+# GPU: 0
+# ghep_khac: sinh p4_dd_khacbg_{vi,en} (ghep khac ban ghi, cat giua lang) + kiem_bo --moi + lockbox check
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+rc=0
+for L in vi en; do
+  $PY -m experts.P4.n1116.ghep_khac.sinh_kb --lang $L --k 4 || exit 1
+  M=data_labels/v6/p4_dd_khacbg_$L/manifest.json
+  { date; $PY -m v6.data.kiem_bo $M --moi; r1=$?; echo "== lockbox"; $PY -m v6.data.lockbox check $M; r2=$?; echo "rc kiem_bo=$r1 lockbox=$r2"; } 2>&1 | tee data_labels/v6/p4_dd_khacbg_$L/kiem_bo.txt
+  grep -q "=> DAT" data_labels/v6/p4_dd_khacbg_$L/kiem_bo.txt && grep -q "rc kiem_bo=0 lockbox=0" data_labels/v6/p4_dd_khacbg_$L/kiem_bo.txt || rc=1
+done
+exit $rc

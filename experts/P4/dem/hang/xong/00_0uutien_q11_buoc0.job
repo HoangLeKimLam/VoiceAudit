@@ -1,0 +1,6 @@
+# ETA: 3
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_m01_nen_vi/pred_dst_f0.npy && test -f experts/P4/cache/n1111_m01_nen_vi/a2z/pred_dst_f0.npy
+# P4 q11_distill 12/11: cong buoc 0 (fold 0, do nhu cong A-0) -> N1112_DISTILL.md + cache/n1111_q11_distill/buoc0.txt
+set -euo pipefail
+.venv/bin/python -X utf8 -B -W ignore -m experts.P4.n1111.q11_distill.dst buoc0 --md experts/P4/dem/N1112_DISTILL.md | tee experts/P4/cache/n1111_q11_distill/buoc0.txt

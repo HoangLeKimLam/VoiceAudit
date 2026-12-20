@@ -1,0 +1,11 @@
+# ETA: 70
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_a_02_dac.job && test -f experts/P4/dem/hang/xong/9j_a_01b_kiem.job
+# 11/12 GEM-A PP3 (kho goc, chi doc OOF cay): tu kiem tai lap cot nen, roi cot xoa LEN noi tuyen + nen duoi (vi / en tien trinh rieng) -> cache/n1211_gema/gemp3x_<s>.pkl
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1211/gem/a; L=experts/P4/cache/n1211_gema
+for lg in vi en; do $PY $K/ga.py thu --lg $lg > $L/p3_thu_$lg.log 2>&1 || { tail -20 $L/p3_thu_$lg.log; exit 1; }; done
+for lg in vi en; do $PY $K/ga.py p3 --lg $lg > $L/p3_$lg.log 2>&1 || { tail -20 $L/p3_$lg.log; exit 1; }; done
+$PY $K/ga.py p3gop > $L/p3gop.log 2>&1 || { tail -20 $L/p3gop.log; exit 1; }

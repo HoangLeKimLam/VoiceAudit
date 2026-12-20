@@ -1,0 +1,11 @@
+# ETA: 180
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_r_01_luoi_rtf.job
+# 11/12 luong R, R1: thanh phan score.py ban 1.1 = do_rtf.py NGUYEN BAN (#487), chi doi thu muc ra (RTF_OD) va nhan ghim 20-23; cho may yen <= 60 s
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= RTF_CHO=60
+export RTF_OD=experts/P4/cache/n1211_r/rtf
+PY="taskset -c 20-23 .venv/bin/python -X utf8 -B -W ignore"; R=experts/P4/n1205/rtf/do_rtf.py; L=$RTF_OD; mkdir -p $L
+$PY $R tep --lg vi --lap 3 > $L/tep_vi.log 2>&1 || exit 1
+$PY $R tep --lg en --lap 3 > $L/tep_en.log 2>&1 || exit 1
+$PY $R ngan --n 10 --lap 3 > $L/ngan.log 2>&1 || exit 1

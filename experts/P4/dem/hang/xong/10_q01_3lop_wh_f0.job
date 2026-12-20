@@ -1,0 +1,7 @@
+# ETA: 15
+# GPU: 2500
+# DEP: test -f experts/P4/cache/n1111_q01_7a_vi/smoke.xong
+# q01 de xuat 2: dau 3 lop whisper A1, fold 0 (cong A-0)
+set -euo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -W ignore -m experts.P4.n1111.q01_7a_vi.lop3 hoc --tv wh --fold 0 > experts/P4/cache/n1111_q01_7a_vi/hoc_wh_f0.log 2>&1; tail -1 experts/P4/cache/n1111_q01_7a_vi/hoc_wh_f0.log

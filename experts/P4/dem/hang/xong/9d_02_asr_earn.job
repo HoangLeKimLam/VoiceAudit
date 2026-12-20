@@ -1,0 +1,12 @@
+# ETA: 60
+# GPU: 3500
+# DEP: ( test -f experts/P4/dem/hang/xong/9d_01_earn_cat.job || ( [ $(cat data/scrape/cao_dd_en_earn/meta/loc*.jsonl | wc -l) -ge 44 ] && test -s data/scrape/cao_dd_en_earn/meta/cat.jsonl ) ) && ! grep -qsa "CDD_OUT=/data/work/longvnm/local/VoiceAudit_longvnm/data/scrape/cao_dd_en_earn" /proc/[0-9]*/environ
+# cao_da_dang (P4 16/11): ASR moc tu + LID + nhac AST + hosts cho Earnings-21. GPU: chua co dinh do -> 3500 = dinh do cua job ASR cu lon hon (15_cao_cao_en_dai_asr: 2578 MiB, whisper-large-v3-turbo) + lề; dinh that ghi o log (VRAM_DINH_MiB) de chinh cac job sau
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+for spec in en:earnings21:cao_dd_en_earn; do
+  IFS=: read L SRC O <<< "$spec"
+  export CDD_LANG=$L CDD_SRC=$SRC CDD_OUT=$K/data/scrape/$O
+  ( cd $D && nice -n 10 $K/.venv/bin/python -X utf8 -B -W ignore asr.py && nice -n 10 $K/.venv/bin/python -X utf8 -B -W ignore nhac.py && $K/.venv/bin/python -X utf8 -B -W ignore hosts.py ) || exit 1
+done

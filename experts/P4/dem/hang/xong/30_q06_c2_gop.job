@@ -1,0 +1,20 @@
+# ETA: 20
+# GPU: 0
+# DEP: f=experts/P4/cache/n1111_q06; test -f $f/c1.xong && [ $(ls $f/whq_f*.xong 2>/dev/null | wc -l) -eq 5 ]
+# q06 G1/G2: gop thanh vien (cong p nen >= 0,1; whisper int8) tren nen fp vft4v va nen int8 vft4vq; Zipformer neu du 5 fold; dlogit; ti le ung vien sau cong
+set -uo pipefail
+cd /data/work/longvnm/local/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+: > $CDQ/gop.log
+$PY $Q/thanh_vien.py gop --nen vft4v  --mem wh  --g 0.1 --ra q06_A1g_vft4v   >> $CDQ/gop.log 2>&1 || exit 1
+$PY $Q/thanh_vien.py gop --nen vft4v  --mem whq --g 0.1 --ra q06_A1qg_vft4v  >> $CDQ/gop.log 2>&1 || exit 1
+$PY $Q/thanh_vien.py gop --nen vft4vq --mem wh  --g 0   --ra q06_A1_vft4vq   >> $CDQ/gop.log 2>&1 || exit 1
+$PY $Q/thanh_vien.py gop --nen vft4vq --mem whq --g 0.1 --ra q06_A1qg_vft4vq >> $CDQ/gop.log 2>&1 || exit 1
+if [ $(ls experts/P4/cache/n1111_m01_nen_vi/a2z/pred_f[0-4].npy 2>/dev/null | wc -l) -eq 5 ]; then
+  $PY $Q/thanh_vien.py gop --nen vft4vq --mem whq zf --g 0.1 --ra q06_ZAqg_vft4vq >> $CDQ/gop.log 2>&1 || exit 1
+else echo "Zipformer chua du 5 fold -> bo q06_ZAqg_vft4vq" >> $CDQ/gop.log; fi
+grep -v -i warn $CDQ/gop.log | grep "^gop\|Zipformer"
+$PY $Q/thanh_vien.py dlogit > $CDQ/dlogit.txt 2>&1 || exit 1
+{ $PY $Q/thanh_vien.py tile --nen vft4v --g 0.1; $PY $Q/thanh_vien.py tile --nen vft4vq --g 0.1; } > $CDQ/tile.txt 2>&1 || exit 1
+cat $CDQ/dlogit.txt $CDQ/tile.txt; touch $CDQ/c2.xong

@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 3500
+# DEP: ! pgrep -f "cao_en_dai.kie[m]" >/dev/null && [ "$(nvidia-smi -i 0 --query-gpu=memory.free --format=csv,noheader,nounits | tr -d " ")" -ge 4800 ]
+# cao_en_dai dot 4a (agent cao 13/11), shard 0/2: moc tu CTC wav2vec2-base-960h + loi / LID whisper-large-v3-turbo cho khuc dai tieng Anh (meta/khuc.jsonl -> meta/asr_s0of2.jsonl). Dinh do thuc te asr3: 2578 MiB. Khong hoc, khong cham.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+nice -n 10 .venv/bin/python -X utf8 -B -W ignore -m experts.P4.cao_1113.cao_en_dai.asr --shard 0/2

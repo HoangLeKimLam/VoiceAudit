@@ -1,0 +1,8 @@
+# ETA: 60
+# GPU: 3800
+# DEP: [ "$(nvidia-smi -i 0 --query-gpu=memory.free --format=csv,noheader,nounits | tr -d " ")" -ge 5000 ]
+# cao_en_dai: KIEM MAY THAY NGHE TAY (whisper-large-v3-turbo cua so +-3 s quanh moi cho sua, AST nhac, WavLM-SV so nguoi) tren data_labels/v6/p4_cao_en_dai (2730 ban ghi). Khong hoc, khong cham.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+cp data_labels/v6/p4_cao_en_dai/manifest.json data/scrape/cao_en_dai/meta/manifest_kiemmay_dauvao.json
+nice -n 10 .venv/bin/python -X utf8 -B -W ignore -m experts.P4.cao_1113.cao_en_dai.kiem_may chay data/scrape/cao_en_dai/meta/manifest_kiemmay_dauvao.json

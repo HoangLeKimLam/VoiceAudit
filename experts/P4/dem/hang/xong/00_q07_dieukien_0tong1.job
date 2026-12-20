@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# q07_dieukien (n1111b, CPU, khong hoc): tong hop T4.5 vft vs m01 A1 tren tep dieu kien da cham (vang03/vang06/on10). Ket qua: /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/out/tong.md
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/q07.py tong > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/out_tong1.log 2>&1

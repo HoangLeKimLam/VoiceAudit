@@ -1,0 +1,15 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9m_01_doi_hoc.job
+# mep_ghep (n1116): cot 0 = TR3 + dinh phu mep kia (doi.py day) -> ghep_thu 3 seed (xoa TR3 h6i8f; phu: xoa FTBE h6ftbe) -> thuoc cuoi -> experts/P4/dem/N1116_MEP.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof
+grep -qx chay experts/P4/cache/n1116_mep_ghep/QUYET || { echo "QUYET = dung -> bo qua"; exit 0; }
+$PY experts/P4/n1116/mep_ghep/doi.py day --tag _d24 --ra mepd || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_mepd_${s}_ns005 --col ghep=$O/mepd_$s.pkl:0 --col xoa=$O/h6i8f_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+  $RS $PY -m v6.product.ghep_thu --name p4_mepdf_${s}_ns005 --col ghep=$O/mepd_$s.pkl:0 --col xoa=$O/h6ftbe_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 MEPD=gt_p4_mepd_{s}_ns005 FTBE=gt_p4_ftbe_{s}_ns005 MEPD_FTBE=gt_p4_mepdf_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1116_MEP_tc.md || exit 1
+$PY experts/P4/n1116/mep_ghep/bang.py --arms TR3=gt_p4_tr3_{s}_ns005 MEPD=gt_p4_mepd_{s}_ns005 FTBE=gt_p4_ftbe_{s}_ns005 MEPD_FTBE=gt_p4_mepdf_{s}_ns005 --cong MEPD --md experts/P4/dem/N1116_MEP.md

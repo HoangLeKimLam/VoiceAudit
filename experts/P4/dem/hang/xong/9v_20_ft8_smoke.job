@@ -1,0 +1,14 @@
+# ETA: 25
+# GPU: 7000
+# DEP: test -f experts/P4/dem/hang/xong/9v_02_bg_day_s12.job || test -f experts/P4/dem/hang/loi/9v_02_bg_day_s12.job
+# vong_1118 viec 2 SMOKE: ssl_ft8 doan 8 s (tam giua +-1 s), LoRA tang 7-18 (K 6), than chay moi buoc (khong cache), 600 hang, 20 buoc bs 32 -> VRAM dinh + s/buoc;
+# roi K 12 (tang 13-18) de co phuong an du phong; roi cham day 4 tep. VRAM chua do -> khai 7000 (card 11 GB, cuda1 rieng hang doi nay)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/vong_1118/ssl_ft8.py
+export FT8_DOAN=8 FT8_TAM=1 FT8_ONLINE=1 FT8_HOP=2
+FT8_K=6 $PY $S hoc --fold 0 --lim 600 --steps 20 --tag _smk6 || exit 1
+FT8_K=12 $PY $S hoc --fold 0 --lim 600 --steps 20 --tag _smk12 || exit 1
+cp experts/P4/cache/n1118_vong/ft8/m_smk6_f0.pt experts/P4/cache/n1118_vong/ft8/m_smk6_f1.pt
+FT8_K=6 $PY $S day --lim 4 --tag _smk6 || exit 1
+rm -f experts/P4/cache/n1118_vong/ft8/*_smk*

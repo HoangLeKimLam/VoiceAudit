@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d4_01_khe_trich_vi.job && test -f experts/P4/dem/hang/xong/9d4_02_khe_trich_en.job
+# 04/12 viec 4 huong i: bang dinh gia (moi xoa khong ung vien co nam o khoang giua tu? khoang / giay tren tep that) -> experts/P4/n1204/khe_asr/DINH_GIA_KHE.md
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1204/khe_asr/khe.py phan_tich

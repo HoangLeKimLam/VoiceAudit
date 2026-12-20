@@ -1,0 +1,12 @@
+# ETA: 7
+# GPU: 2000
+# k05_xoa_vi smoke: selftest + trich whisper GPU 20 tep (scratch) + tai lap thuoc tren vft4v (phai ra 7b vi (b) 0,347) + cong thu 30 tep
+set -euo pipefail
+PY=.venv/bin/python; M=experts/P4/n1011/k05_xoa_vi/k05.py; SM=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1011/k05_xoa_vi/smoke
+mkdir -p $SM; rm -f $SM/wh_*.pkl $SM/SMOKE.md $SM/cong.txt
+$PY -X utf8 -B $M selftest
+K05_CDIR=$SM K05_LIM=20 $PY -X utf8 -B $M ext --bo nat
+$PY -X utf8 -B $M kiem
+K05_CDIR=$SM K05_LIM=30 K05_MD=$SM/SMOKE.md $PY -X utf8 -B $M cong
+cat $SM/SMOKE.md
+echo SMOKE_XANH

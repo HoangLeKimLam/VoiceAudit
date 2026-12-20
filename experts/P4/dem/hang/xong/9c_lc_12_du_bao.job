@@ -1,0 +1,11 @@
+# ETA: 3
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9c_lc_11_du_a1r_$s.job || exit 1; done
+# 05/12 toi: bang MULCQG DU vs W6B2M3_DU + cong natvi dat truoc (N1205_LUOI_DU.md muc 2a) -> dem/N1205_LUOI_DU_NAT.md (kho goc)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9c_lc_12_du_bao || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1205/luoi_codec/luoi_du.py bao --dem $L/luoi_du_dem.md > $L/BAO_LUOI_DU.md 2> $L/bao_luoi_du.err || { cat $L/bao_luoi_du.err; exit 1; }
+{ cat $L/BAO_LUOI_DU.md; echo; cat $L/luoi_du_dem.md; echo; cat $L/TC_LUOI_DU.md; echo; echo '```'; cat $L/luoi_du_dung.log; grep -h "A1R ->\|GOC\|A1R " $L/luoi_du_a1r_*.log; echo '```'; } > $G/experts/P4/dem/N1205_LUOI_DU_NAT.md

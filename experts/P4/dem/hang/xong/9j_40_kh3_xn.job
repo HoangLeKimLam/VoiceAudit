@@ -1,0 +1,18 @@
+# ETA: 60
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9j_30_bg_s1_xn.job && test -f $X/9j_31_bg_s2_xn.job
+# dieu phoi 18/11 00:35: 3 seed (chuoi xac nhan khi G-nat 1 seed hut +0,02 dung 0,00004; nhan CHI KHI 3 seed qua CUNG cong cu + G-tt). Ban goc: 3 seed LoRA bg THAT (nen vft4v<->bg, vft4vs1<->bg_s1, vft4vs2<->bg_s2) -> fbg3 -> MEPD -> ghep_thu (cot 1 h6ftbe3) -> thuoc cuoi + G-nat -> experts/P4/dem/N1117_KET_HOP3.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; K=experts/P4/n1116/ket_hop/kh.py; D=experts/P4/dem; CK=experts/P4/cache/n1117_ket_hop
+grep -qx qua $CK/CONG && { echo "CONG = qua -> chuoi 9j_10..20 lo, bo qua"; exit 0; }
+for t in bg_s1 bg_s2; do $PY $K oof --tag $t || exit 1; done
+$PY $K fbg --tag bg --s vft4v --ra fbg3 || exit 1
+$PY $K fbg --tag bg_s1 --s vft4vs1 --ra fbg3 || exit 1
+$PY $K fbg --tag bg_s2 --s vft4vs2 --ra fbg3 || exit 1
+$PY $K mep --vao fbg3 --ra fbgm3 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_kh_fbgm3f3_${s}_ns005 --col ghep=$O/fbgm3_$s.pkl:0 --col xoa=$O/h6ftbe3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 MEPD_FTBE3=gt_p4_kh_mepdf3_{s}_ns005 FBGM_FTBE3=gt_p4_kh_fbgmf3_{s}_ns005 FBGM3_FTBE3=gt_p4_kh_fbgm3f3_{s}_ns005 --thuoc cuoi --md $D/N1117_KET_HOP3_tc.md || exit 1
+$PY $K bang --arms TR3=gt_p4_tr3_{s}_ns005 MEPD_FTBE3=gt_p4_kh_mepdf3_{s}_ns005 FBGM_FTBE3=gt_p4_kh_fbgmf3_{s}_ns005 FBGM3_FTBE3=gt_p4_kh_fbgm3f3_{s}_ns005 --moi FBGM3_FTBE3 --ref MEPD_FTBE3 --tag 3 --tieu_de "N1117 KẾT HỢP — FBG 3 seed LoRA thật + MEPD + FTBE3" --md $D/N1117_KET_HOP3.md

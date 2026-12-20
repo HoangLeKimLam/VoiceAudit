@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_01_vf_ft4vs2q.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# REF int8 day (nen vft4vs2q, bang M01 cu nhu goc) -> oof/q06i8d_vft4vs2 + q06i8d_zw_vft4vs2q + ghep_thu (nhu 30_q06_i8d_c2)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_10_q06i8d_vft4vs2 || exit 1
+L=$C/n1205_i8du
+$PY -m experts.P4.n1111.q06_i8_day.day day --nen vft4vs2q --ra q06i8d_vft4vs2 --g 0.1 > $L/day_q06i8d_vft4vs2.txt 2>&1 || exit 1
+gt p4_q06i8d_vft4vs2_ns005 $O/q06i8d_vft4vs2.pkl:0 $O/q06i8d_vft4vs2.pkl:1 > $L/gt_q06i8d_vft4vs2.log 2>&1 || exit 1

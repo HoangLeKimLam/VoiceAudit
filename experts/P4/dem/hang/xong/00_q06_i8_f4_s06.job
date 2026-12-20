@@ -1,0 +1,9 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q06/smoke.xong
+# q06 int8: diem khung FT-4v int8 (than int8 -> hs[0] -> 12 tang int8) tep natvi/naten fold 4 phan 6/16, 1 luong
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+$PY $Q/int8_ft4v.py trich --fold 4 --shard 6 --nshard 16 && touch $CDQ/ft4vq_f4_s6of16.xong

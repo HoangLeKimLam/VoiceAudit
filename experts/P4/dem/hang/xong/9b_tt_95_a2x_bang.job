@@ -1,0 +1,12 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_tt_93_a2x_cuthay.job && test -f experts/P4/dem/hang/xong/9b_tt_94_a2x_du.job
+# 05/12 tt_du A2X (thu P0 05/12 §5: moi so 1.1 ke ca bo thuc te theo giai ma A2X + A1R, thuoc cuoi PHAN_VI higher): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, decode_file thay bang Ctx9 tay + wx.giai_ma("A2X") (experts/P4/n1205/tt_du/du.py, a2x_harness). Ghim nhan 20-22.
+# BANG A2X: CU (A2X + A1R CU) -> DU (A2X + A1R DU), moi bo + muc 6b (#480); dieu kien kenh: CU' -> DU (cung dau FT-2 thay) -> noi vao experts/P4/dem/N1205_TT_DU.md
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_95_a2x_bang || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; CU=$G/experts/P4/cache/n1205_tt_du
+rm -f $L/BANG_a2x.md
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_lt0_a2x.json --cu_bat $CU/bat_cu_lt0_a2x.json --du_rows $L/tt_rows_w6b2m3du_a2x.json --du_bat $L/bat_w6b2m3du_a2x.json --nhan "giải mã A2X + A1R, thước cuối: CU → DU" --md $L/BANG_a2x.md > $L/bang_a2x.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_thay_a2x.json --cu_bat $CU/bat_cu_thay_a2x.json --du_rows $L/tt_rows_w6b2m3du_a2x.json --du_bat $L/bat_w6b2m3du_a2x.json --bo_loc p4_dieukien_kenh --nhan "giải mã A2X + A1R, điều kiện kênh, CÙNG đầu FT-2 thay: CU' → DU" --md $L/BANG_a2x.md >> $L/bang_a2x.log 2>&1 || exit 1
+cat $L/tt_rows_w6b2m3du_a2x.json > $CU/tt_rows_w6b2m3du_a2x.json; cat $L/BANG_a2x.md >> $G/experts/P4/dem/N1205_TT_DU.md

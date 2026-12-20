@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_a_05_m1_chuoi.job
+# 12/12 GEM2-A M1: LEN (vi R1 / en R0) + MK1 + bang + cong #600 -> n1212/gem2/a/out/m1.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/a; L=experts/P4/cache/n1212_gem2a
+$PY $K/cham2a.py len --tag m1 --lg vi > $L/m1_len_vi.log 2>&1 || { tail -20 $L/m1_len_vi.log; exit 1; }
+$PY $K/cham2a.py len --tag m1 --lg en > $L/m1_len_en.log 2>&1 || { tail -20 $L/m1_len_en.log; exit 1; }
+$PY $K/m1.py bang > $L/m1_bang.log 2>&1 || { tail -20 $L/m1_bang.log; exit 1; }
+tail -30 $L/m1_bang.log

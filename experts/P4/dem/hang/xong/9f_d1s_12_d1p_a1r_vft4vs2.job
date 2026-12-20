@@ -1,0 +1,8 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_d1s_11_d1p_dung.job
+# 06/12 D1S ban PHU D1P: A1R hoc lai + gmh.do GOC / A1R tren gt_p4_w6b2m3d1p_vft4vs2_ns005 -> cache/n1126_gmh/d1p/
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9f_d1s_12_d1p_a1r_vft4vs2 || exit 1
+$PY experts/P4/n1206/d1s/d1p.py a1r --s vft4vs2 > $C/n1206_d1p/a1r_vft4vs2.log 2>&1 || exit 1

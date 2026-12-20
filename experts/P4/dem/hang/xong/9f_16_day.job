@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 2000
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9f_12_hoc_f1.job && test -f $X/9f_13_hoc_f2.job && test -f $X/9f_14_hoc_f3.job && test -f $X/9f_15_hoc_f4.job
+# ssl_ft (n1116): cham DAY (dau fold cua tep) tep that + tep co moc xoa natvi / naten, roi tep vang03/06/10 co moc xoa cua p4_dieukien; smoke: reserved 1296 + ngu canh ~400 + le 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_ft/ssl_ft.py
+$PY $S day && $PY $S day --bo p4_dieukien

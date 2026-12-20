@@ -1,0 +1,9 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_15_tr3_bag_day.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# ssl_ghep tam: bang cot ghep moi = ung vien TR3 moi (h32_bag3/ung.pkl) + moc ghep that
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_40_sg_tam || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1116/ssl_ghep/ssl_ghep.py tam > $L/sg_tam.log 2>&1 || exit 1

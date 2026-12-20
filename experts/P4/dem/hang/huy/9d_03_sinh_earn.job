@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d_02_asr_earn.job
+# cao_da_dang (P4 16/11): sinh p4_dd_tepdai_en_earn (3 cho sua / tep, ghep cung + khac ban ghi) + kiem_bo + lockbox (CPU 1)
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+$PY -m experts.P4.n1116.cao_da_dang.sinh_dd --nguon cao_dd_en_earn --ten p4_dd_tepdai_en_earn --tien-to p4ddea
+bash $D/kiem.sh p4_dd_tepdai_en_earn

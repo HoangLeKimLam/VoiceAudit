@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 7000
+# DocTamper (olpai26): U-Net ResNet50 + AMP + clip grad 1.0, batch 32, 15 epoch (job 70 ra nan o epoch 9)
+set -uo pipefail
+cd "/data/work/longvnm/local/olpai26_finalround?/doctamper/data" || exit 1
+python3 -u ../baseline_unet_r50.py

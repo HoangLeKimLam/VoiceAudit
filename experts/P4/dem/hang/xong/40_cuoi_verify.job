@@ -1,0 +1,6 @@
+# ETA: 120
+# GPU: 0
+# Ban CUOI verify_v1 hoc toan bo du lieu: nen fp (ft4v) va nen H32 (ft4vh) (CONTEXT #253)
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for p in ft4vh ft4v; do bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/cuoi/verify_cuoi.py --p6-tron $p --ra v$p --jobs 4 || exit 1; done

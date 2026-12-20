@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k7_01_trich.job
+# 26/11 S3 bo xac nhan p4_xacnhan_ngoai (HUONG_FABLE_2611.md, CONTEXT #423): FT-2 fp (ft3.py chambo, fold 0-4)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 FT_MEM_FRAC=0.30
+echo "26/11: khong con checkpoint FT-2 fp theo fold (ca local lan NAS) -> bo buoc nay; tt.py cham tu tinh FT-2 int8 (h6i8_v1)"

@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; for j in 9l_03_ftday 9l_11_cham_f1 9l_12_cham_f2 9l_13_cham_f3 9l_14_cham_f4; do test -f $X/$j.job || exit 1; done
+# nen_cuc_bo/tep_dai V1 (X1HN): mau am = cua so 2 s tai gai gia cot xoa FTBE >= 0,3 tren tep THAT p4_dd_tepdai_vi (fold nguoi noi) -> cache/n1118_nen_cuc_bo/x1hn
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1116/nen_cuc_bo/tep_dai; D=experts/P4/cache/n1118_nen_cuc_bo/x1hn; CK=experts/P4/cache/n1118_nen_cuc_bo; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+$PY $T/am_hn.py --ra $D --san 0.3 || exit 1

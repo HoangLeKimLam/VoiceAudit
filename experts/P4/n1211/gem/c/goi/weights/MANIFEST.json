@@ -1,0 +1,260 @@
+{
+ "goi": "p4_ghep_xoa_v1",
+ "trong_goi": [
+  {
+   "tep": "weights/a1r_vft4v.pkl",
+   "byte": 35694352,
+   "sha256": "a0f17050a0f0d9e0408940229797f2fa1fee2bf259079e31e410a23006e8c1ff",
+   "nguon": "experts/P4/cache/giai_ma_hoc_w6b2m3_vft4v_ns005.pkl",
+   "vai_tro": "giai ma: A1R nen vft4v (models['khong_ft']['full'] cho ban nop)"
+  },
+  {
+   "tep": "weights/a1r_vft4vs1.pkl",
+   "byte": 35669297,
+   "sha256": "0a0dd3c0f48bf60da4dc8178ca5b3cb474168787b0131c4b1bd301ec5eb27fdf",
+   "nguon": "experts/P4/cache/giai_ma_hoc_w6b2m3_vft4vs1_ns005.pkl",
+   "vai_tro": "giai ma: A1R nen vft4vs1 (models['khong_ft']['full'] cho ban nop)"
+  },
+  {
+   "tep": "weights/a1r_vft4vs2.pkl",
+   "byte": 35680525,
+   "sha256": "45d84edeeb6293091b470bee765d716c44e76492c5a8d6e51d37566cef3c46c7",
+   "nguon": "experts/P4/cache/giai_ma_hoc_w6b2m3_vft4vs2_ns005.pkl",
+   "vai_tro": "giai ma: A1R nen vft4vs2 (models['khong_ft']['full'] cho ban nop)"
+  },
+  {
+   "tep": "weights/ghep_bg_f5.pt",
+   "byte": 12233701,
+   "sha256": "36892a132ea192ba8b3c7c44f7e2affd9079f166a6ae78eb5a3bda6d7ee680e3",
+   "nguon": "experts/P4/cache/n1116_ft_ben/m_bg_f5.pt",
+   "vai_tro": "cot ghep: LoRA w2v-BERT 2.0 'bg' (n1129/cuoi/bg_cuoi.py hoc --cot ghep --tag bg --folds 5)"
+  },
+  {
+   "tep": "weights/ghep_mepd_d24_cuoi.pt",
+   "byte": 1197534,
+   "sha256": "b3f3f81bcc25a3946c68adaf2fc2eeb559226fcdabefc3e5f06a683694c4b3c6",
+   "nguon": "experts/P4/cache/n1129_cuoi/mep_d24_cuoi.pt",
+   "vai_tro": "cot ghep: MEPD _d24, dau tren 4 tang w2v-BERT dong bang (n1129/cuoi/mep_cuoi.py cuoi)"
+  },
+  {
+   "tep": "weights/ghep_tr_s0_f5.pt",
+   "byte": 257966721,
+   "sha256": "a2a57f6e584aa36d531d66f66ecc5d7d2c84adb9248f504f6314c1a1c033c48e",
+   "nguon": "experts/P4/cache/n1115_tr_zip/zc/m_s0_f5.pt",
+   "vai_tro": "cot ghep vi: Zipformer TR seed 0 (n1115/tr_zip)"
+  },
+  {
+   "tep": "weights/ghep_tr_s1_f5.pt",
+   "byte": 257966721,
+   "sha256": "0823793964f5beb19a2ccda1d97a9652ba36d93ea6075dd916db5fa6f0ea2f81",
+   "nguon": "experts/P4/cache/n1115_tr_zip/zc/m_s1_f5.pt",
+   "vai_tro": "cot ghep vi: Zipformer TR seed 1 (n1115/tr_zip)"
+  },
+  {
+   "tep": "weights/ghep_tr_s2_f5.pt",
+   "byte": 257966721,
+   "sha256": "96f5692b33daba182d5b5ba002ffe51328f725e48325a83d3d4c0d250ac93460",
+   "nguon": "experts/P4/cache/n1115_tr_zip/zc/m_s2_f5.pt",
+   "vai_tro": "cot ghep vi: Zipformer TR seed 2 (n1115/tr_zip)"
+  },
+  {
+   "tep": "weights/hs_bg.json",
+   "byte": 1043,
+   "sha256": "5e99ef78363017b3e6f22463894b03c3f9763e684622a89bb0fb2fa4f8f60e23",
+   "nguon": "build.py trong_so",
+   "vai_tro": "hang so LoRA ghep bg vi / en theo fold 0-5 (build.py trong_so)"
+  },
+  {
+   "tep": "weights/hs_ft_w6b2m3.json",
+   "byte": 973,
+   "sha256": "9de72f8234067acec31b530b3a4b291a95210d742f2551f88a3c7020e455db28",
+   "nguon": "build.py trong_so",
+   "vai_tro": "hang so LoRA xoa W6B2 x 3 seed vi / en theo fold 0-5 (build.py hs_ft; 0-4 trung cache/n1116_thuc_te/hs_ft_w6b2m3.json)"
+  },
+  {
+   "tep": "weights/hs_tr3.json",
+   "byte": 1043,
+   "sha256": "e7a625dcfe11f575a24cdbe49a736c6ac13815ad366ea3db9654d63d15aac95f",
+   "nguon": "experts/P4/cache/n1116_thuc_te/hs_tr3.json",
+   "vai_tro": "hang so G6 TR3 theo fold 0-5 (5 = san pham; n1116/thuc_te/tt.py hs)"
+  },
+  {
+   "tep": "weights/xoa_w6b2_s0_f5.pt",
+   "byte": 23273931,
+   "sha256": "292341af543fc56dcae6868952adb2a8c1d06307bd9c2a6cad511e3f6a9b6d6e",
+   "nguon": "experts/P4/cache/n1118_vong/ft8/m_w6b2_f5.pt",
+   "vai_tro": "cot xoa: LoRA w2v-BERT 2.0 doan 6 s '_w6b2' seed 0 (n1118/vong/ssl_ft8.py --fold 5)"
+  },
+  {
+   "tep": "weights/xoa_w6b2_s1_f5.pt",
+   "byte": 23274628,
+   "sha256": "f82956f3a4cb79356a3538461cbfeb59b8b3ea037b2aaef22f7a2b6ae3221b4c",
+   "nguon": "experts/P4/cache/n1118_vong/ft8/m_w6b2_s1_f5.pt",
+   "vai_tro": "cot xoa: LoRA w2v-BERT 2.0 doan 6 s '_w6b2' seed 1 (n1118/vong/ssl_ft8.py --fold 5)"
+  },
+  {
+   "tep": "weights/xoa_w6b2_s2_f5.pt",
+   "byte": 23274628,
+   "sha256": "4850258006b49ce4ab19368afc8c989e605e14b29e3c65a893257ff5d64ec3ec",
+   "nguon": "experts/P4/cache/n1118_vong/ft8/m_w6b2_s2_f5.pt",
+   "vai_tro": "cot xoa: LoRA w2v-BERT 2.0 doan 6 s '_w6b2' seed 2 (n1118/vong/ssl_ft8.py --fold 5)"
+  }
+ ],
+ "goi_cu_dung_lai": [
+  {
+   "tep": "experts/P4/h6i8_v1/weights/a1_m_f5.pt",
+   "byte": 180486399,
+   "sha256": "d0263494d63c22e4e3b9fb6acf26e634a116accabca3246bed13e4eaf7e1fd32"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/a1_m_s1_f5.pt",
+   "byte": 180492410,
+   "sha256": "806c1376e0e202d11ffa287391989c3bad1494129b98cf33b6d1660dc2713e0c"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/a1_m_s2_f5.pt",
+   "byte": 180492410,
+   "sha256": "44ea1dc7a741cdf4cc882bebd54d6308c9fb2ddca216a5c872cb402b221d6349"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/a2z_m_f5.pt",
+   "byte": 257919570,
+   "sha256": "0540798436e3b057d9ccfc999ac99b632e7c4e15fbf052c225df5ec4bcc0e46d"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/a2z_m_s1_f5.pt",
+   "byte": 257966721,
+   "sha256": "94d92006f0586c48850de2a325c9dca347ad95508ab140db2198a79522359c4a"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/a2z_m_s2_f5.pt",
+   "byte": 257966721,
+   "sha256": "6999db18ed929a6f30ca459748f19f3c6594726984ea21a0313814df79259095"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/ft_ft2_cuoi.pt",
+   "byte": 8554667,
+   "sha256": "03937dd88e4cd5f59e705a19c3971df2229fbaadde3a55c4758f8834c01edb41"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/ft_ft4v_f5.pt",
+   "byte": 15657259,
+   "sha256": "28a5af1f5df38683b6bb1a9dcbc9f8905885fa307d2c29cc7390e587d29c9d0c"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/hang_so.json",
+   "byte": 4846,
+   "sha256": "ed3b9fe36213d24349ecbc6c436d9ab46efc2d34f042269c0effde5f5c4a6211"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/pca64.npz",
+   "byte": 262894,
+   "sha256": "eb2912fd8590da08bc60717047fe84926be64ab131b74cbdb0759691fd618488"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/verify_vft4vh.pkl",
+   "byte": 2863022,
+   "sha256": "0c92cb591652558718ab6f3233ec26d5202f5850d9451ef57d0993558a0ba344"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/verify_vft4vq.pkl",
+   "byte": 3308122,
+   "sha256": "05155f0007e0cd4a0f70002660bb31bd9967ead375921ef830faa8a476c5b889"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/x1_m_f5.pt",
+   "byte": 257920594,
+   "sha256": "73803b6315d22c984948b811ea9d570901133283004b9bc65a3b48c272dd1697"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/whisper_small/config.json",
+   "byte": 1967,
+   "sha256": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/whisper_small/preprocessor_config.json",
+   "byte": 184990,
+   "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/xlsr12/config.json",
+   "byte": 2339,
+   "sha256": "bc86d455d78aa7c256844038e342e2beea9399bf0efc48e1748fdd918ddf3934"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/xlsr12/model.pt",
+   "byte": 657194651,
+   "sha256": "462ad712465f287e485e20b968e1ba64315d5186126f81aa3465787e9e058266",
+   "trong_zip": false,
+   "dung": "python experts/P4/h6i8_v1/lay_xlsr12.py",
+   "kiem": "MA_TENSOR trong lay_xlsr12.py (sha256 tep se khac: torch.save ghi ten tep)"
+  },
+  {
+   "tep": "experts/P4/h6i8_v1/weights/xlsr12/preprocessor_config.json",
+   "byte": 212,
+   "sha256": "a2254a5b58f72cd4de3632f8eee64f3f098b7c1402128d2f419e7d00ae13e335"
+  },
+  {
+   "tep": "experts/P4/verify_v1/weights/meta.json",
+   "byte": 556,
+   "sha256": "c8b19a9abce191e06938573805fa1f05c92616747f2dd49823e1c3cd5d325335"
+  },
+  {
+   "tep": "experts/P4/verify_v1/weights/model_ghep.joblib",
+   "byte": 637490,
+   "sha256": "31ad508994f4b0a8c67d2fa762d649dbdc614bda908a76734aac3c3cbb0e317b"
+  },
+  {
+   "tep": "experts/P4/verify_v1/weights/model_xoa.joblib",
+   "byte": 489370,
+   "sha256": "a66c87197281be28c789993c1bc6a2cf8df5096fb7aceb522150a9b2c470555e"
+  },
+  {
+   "tep": "experts/P4/verify_v1/weights/surprise_ridge.joblib",
+   "byte": 61932,
+   "sha256": "5a0927182fabc97290dc8cbea77dc4edd6c8a72b4ad4e0b35df9f87bc8b0ca27"
+  },
+  {
+   "tep": "experts/P4/verify_v1/weights/xoa_dai.json",
+   "byte": 8493,
+   "sha256": "0848ffbc7055317fe73186e42c7410195f2eb97ad9ba7c6245200d8be0ba159c"
+  }
+ ],
+ "nen_hf": [
+  {
+   "repo": "facebook/w2v-bert-2.0",
+   "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+   "license": "MIT",
+   "dung_cho": "LoRA xoa _w6b2 x 3, LoRA ghep bg, dac trung MEPD (tang 6/10/14/18 dong bang)",
+   "cach": "AutoModel.from_pretrained(repo, revision=..., cache_dir=$HF_HOME/hub)"
+  },
+  {
+   "repo": "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification",
+   "revision": "f7050b586236dc910d1157f430def2d0647b02b4",
+   "license": "Apache-2.0",
+   "dung_cho": "XLS-R 12 tang dau (h6i8_v1/weights/xlsr12/model.pt): nen FT-4v / FT-2 / verify / H6",
+   "cach": "python experts/P4/h6i8_v1/lay_xlsr12.py (tensor trung ban da dung, script tu kiem MA_TENSOR)"
+  },
+  {
+   "repo": "openai/whisper-small",
+   "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+   "license": "Apache-2.0",
+   "dung_cho": "chi khi HOC LAI A1 (n1111/m01_nen_vi/a1.py); luc cham, config da o h6i8_v1/weights/whisper_small, trong so A1 nam trong a1_m*_f5.pt",
+   "cach": "khong can de cham"
+  },
+  {
+   "repo": "zzasdf/viet_iter3_pseudo_label (VietASR Zipformer-vi)",
+   "revision": "pretrained.pt sha256 trong 'nen_hoc_lai'",
+   "license": "Apache-2.0",
+   "dung_cho": "chi khi HOC LAI Zipformer (a2z / x1 / TR); trong so tinh chinh day du da o a2z_m*_f5 / x1_m_f5 / ghep_tr_s*_f5",
+   "cach": "khong can de cham"
+  }
+ ],
+ "nen_hoc_lai": [
+  {
+   "tep": "experts/P4/cache/n1111_m01_nen_vi/a2z/pretrained.pt",
+   "byte": 274912229,
+   "sha256": "b81cf36432463fed2b3615dfec955fa54f64eed45981729c35d8ccde98ddeef2"
+  }
+ ]
+}

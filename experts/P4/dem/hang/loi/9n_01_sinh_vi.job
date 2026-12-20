@@ -1,0 +1,9 @@
+# ETA: 60
+# GPU: 0
+# sua_nguoi: sinh bo HOC p4_dd_nguoi_vi (mo phong kieu nguoi sua) + the bo + kiem_bo --moi + lockbox check
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/sua_nguoi; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+$PY $S/sinh_nguoi.py --lang vi --n-nat 1800 || exit 1
+bash $S/kiem.sh p4_dd_nguoi_vi

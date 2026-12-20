@@ -1,0 +1,8 @@
+# ETA: 2
+# GPU: 0
+# DEP: test -e experts/P4/dem/hang/xong/00_m03_xoa_tinhieu_A.job && test -e experts/P4/dem/hang/xong/00_m03_xoa_tinhieu_B.job
+# m03_xoa_tinhieu: AUC muc ung vien (LR / HGB theo fold nguoi noi) cho ho A+C (moi ung vien) va B (CTC, tap danh gia vi). CPU 1 luong.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+SC=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m03_xoa_tinhieu
+nice -n 19 .venv/bin/python -I $SC/danh_gia.py B 2>&1 | tee $SC/danh_gia_B.out

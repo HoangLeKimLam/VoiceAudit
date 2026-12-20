@@ -1,0 +1,12 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 12/12 GEM2-B (cay VA_i8du): cau 5 — tep that vi chi do cot ghep (W4) + phan ra thanh vien gop muon tai dinh
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_b_03_q5r || exit 1
+K=experts/P4/n1212/gem2/b; L=$C/n1212_gem2b; mkdir -p $K $L/out || exit 1
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/$K/cay.py > $K/cay_q5.py && mv $K/cay_q5.py $K/cay.py || exit 1
+$PY $K/cay.py q5 > $L/q5.log 2>&1 || { tail -20 $L/q5.log; exit 1; }
+mkdir -p $G/$K/out && cp $L/out/q5.md $L/q5.log $G/$K/out/ || exit 1

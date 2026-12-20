@@ -1,0 +1,11 @@
+# ETA: 60
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9j_02_bg_day.job && test -f $X/9j_01_kh_nat.job
+# ket_hop (n1116): kiem khoi phuc cot 0 + bang thuc te TR3 / FTBE / FBG_FTBE + cong G-tt -> experts/P4/dem/N1117_THUC_TE_KH.md; cong chung -> cache/n1117_ket_hop/CONG
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; K=experts/P4/n1116/ket_hop/kh.py; D=experts/P4/dem; CK=experts/P4/cache/n1117_ket_hop
+export CUDA_VISIBLE_DEVICES=
+$PY $K kiem || exit 1
+$PY $K tt --md $D/N1117_THUC_TE_KH.md --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh || exit 1
+$PY $K cong

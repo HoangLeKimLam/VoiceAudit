@@ -1,0 +1,5 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q03_xoa_tvien/gop.xong
+# q03 X0 cham: ghep_thu @ 0,5 % x 3 nen + bao (b)/(b1) f03 0,2-2 % so dung seed nen STACK + kenh_cap_dai (Req 10/11 STACK) -> cong §7 -> experts/P4/dem/N1111_Q03_X0.md + CONTEXT (tu ghi). ETA = chay ~60 phut + cho khoa run_serial.
+bash experts/P4/n1111/q03_xoa_tvien/run_cham.sh

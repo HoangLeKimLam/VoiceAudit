@@ -1,0 +1,8 @@
+# ETA: 90
+# GPU: 2500
+# DEP: X=experts/P4/dem/hang/xong; for f in 0 1 2 3 4; do test -f $X/9v_3${f}_w8_hoc_f$f.job || exit 1; done
+# dieu phoi 18/11: cham day ban _w8 (tep that + tep co moc xoa natvi / naten) cho cong bat o tau muc tep; smoke day reserved 2222 + 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export FT8_K=6 FT8_DOAN=8 FT8_TAM=1 FT8_ONLINE=1 FT8_HOP=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py day --tag _w8

@@ -1,0 +1,14 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/91_lc_90_tt_trich_s0.job && test -f experts/P4/dem/hang/xong/91_lc_91_tt_trich_s1.job
+# 05/12 (CONTEXT #461): MULCQG bo thuc te, cong DAT TRUOC muc 5-7 BAO_DAY_TB (= DM3L, dm_tt.py cong --lg vi) so W6B2M3 CHAY LAI cung ma (w6b2m3lt0, kiem == tt_rows_w6b2m3 luu 22/11)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2m3
+PY=".venv/bin/python -X utf8 -B -W ignore"; LT=experts/P4/n1205/luoi_codec/luoi_tt.py; M=experts/P4/dem/N1205_LUOI_THUC_TE.md; M0=experts/P4/dem/N1205_LUOI_THUC_TE_NEN.md
+$PY $LT chay --ten w6b2m3lt0 --nat h6w6b2m3_vft4v --md $M0 || exit 1
+$PY $LT chay --ten mulcqg --nat h6w6b2m3mulcqg_vft4v --luoi --md $M > experts/P4/cache/n1205_luoimu_tt/chay_mulcqg.log 2>&1 || exit 1
+{ echo; echo "## Kiểm"; echo; echo '```'; grep -E "Z0|luoi p4" experts/P4/cache/n1205_luoimu_tt/chay_mulcqg.log; $PY $LT kiem; cat experts/P4/dem/hang/log/91_lc_90_tt_trich_s0.log experts/P4/dem/hang/log/91_lc_91_tt_trich_s1.log | tail -4
+  $PY -c "import json; d='experts/P4/cache/n1118_vong/tt_rows_'; a, b = json.load(open(d + 'w6b2m3.json')), json.load(open(d + 'w6b2m3lt0.json')); k = [x for x in a if x.endswith('|FBGE_FTBE')]; l = [x for x in k if a[x] != b.get(x)]; print(f'nen chay lai == tt_rows_w6b2m3 luu 22/11: {len(k) - len(l)}/{len(k)} bo khop; lech: {l}')"
+  echo '```'; } >> $M
+$PY experts/P4/n1122/day_tb/dm_tt.py cong --ra mulcqg --lg vi --nen w6b2m3lt0 --md $M || exit 1

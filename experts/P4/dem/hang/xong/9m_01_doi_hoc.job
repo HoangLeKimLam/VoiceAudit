@@ -1,0 +1,8 @@
+# ETA: 45
+# GPU: 1800
+# DEP: test -f experts/P4/cache/n1116_mep_ghep/QUYET && ! ps -eo args | grep -q "^.venv/bin/python.*[d]oi.py hoc --lim"
+# mep_ghep (n1116): bo doan mep kia (bien the _d24) cho dinh cot ghep, w2v-BERT dong bang (dac trung ssl_ghep), OOF 5 fold; dau nhu ssl_ghep (allocated 939 MiB + ngu canh ~400 + le 300)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+grep -qx chay experts/P4/cache/n1116_mep_ghep/QUYET || { echo "QUYET = dung (luat 2a) -> bo qua"; exit 0; }
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/mep_ghep/doi.py hoc --bien _d24

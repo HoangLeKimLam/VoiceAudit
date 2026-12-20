@@ -1,0 +1,9 @@
+# ETA: 110
+# GPU: 5000
+# DEP: test -f experts/P4/cache/n1118_h2/QUA || test -f experts/P4/cache/n1118_h2/TRUOT
+# H2 XAC NHAN: hoc seed 2 (chua xem) -> cache/n1118_h2/m_s2.pt. Bo neu cong cuoi sang loc TRUOT.
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; F=experts/P4/n1118/h2_lien_mach/h2.py; O=experts/P4/oof; D=experts/P4/dem; CDH=experts/P4/cache/n1118_h2
+test -f $CDH/TRUOT && { echo "bo: sang loc truot"; exit 0; }
+$PY $F hoc --seed 2

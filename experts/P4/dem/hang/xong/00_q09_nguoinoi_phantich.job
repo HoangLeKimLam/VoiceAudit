@@ -1,0 +1,11 @@
+# ETA: 15
+# GPU: 0
+# DEP: for f in experts/P4/cache/n1111_q09_dulieu_vi/emb_nat_0.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_nat_1.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_0.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_1.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_2.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_3.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_4.npz ; do [ -f $f ]; done
+# q09 buoc B + C (phan khong can tap khoa): hieu chuan nguong tren CV vi, ro FOSD / VLSP hoc<->cham, cap id natvi khac fold cung giong, YODAS2 <-> natvi, tac dong OOF 7a vi (b) @ 0,5 % (Ctx9, ~1 phut / tag). Ghi experts/P4/dem/N1111_Q09_NGUOINOI.md + tu ghi CONTEXT.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+OUT=experts/P4/dem/N1111_Q09_NGUOINOI.md
+nice -n 19 .venv/bin/python -u experts/P4/n1111/q09_dulieu_vi/nguoinoi.py phan_tich --nat experts/P4/cache/n1111_q09_dulieu_vi/emb_nat_0.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_nat_1.npz --ngoai experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_0.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_1.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_2.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_3.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_4.npz  --out $OUT \
+  --tags gt_p4_vft4v_ns005 gt_p4_vft4vs1_ns005 gt_p4_vft4vs2_ns005 gt_p4_m01_nen_vi_vft4v_ns005 gt_p4_m01_nen_vi_vft4vs1_ns005 gt_p4_m01_nen_vi_vft4vs2_ns005
+{ echo "q09 bước B/C kiểm rò người nói (do job tự ghi, Claude chưa đọc lại) — $OUT:"; grep -E "^\| (vlsp|fosd|cvvi) \||^[0-9]+ cặp|^\| gt_p4|^\| p4_|^Dùng ngưỡng|^τC" $OUT || true; } | \
+  .venv/bin/python experts/P4/dem/ghi_context.py "§35 q09_dulieu_vi kiểm rò người nói (tự ghi)" "ECAPA CPU: FOSD/VLSP học↔chấm, id natvi khác fold cùng giọng, YODAS2↔natvi, Δ 7a vi (b) — xem N1111_Q09_NGUOINOI.md"

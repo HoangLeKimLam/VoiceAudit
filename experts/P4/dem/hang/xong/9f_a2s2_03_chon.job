@@ -1,0 +1,13 @@
+# ETA: 12
+# GPU: 0
+# DEP: true
+# 06/12 A2S2: chon rho long theo fold + cong dinh gia (BAO_A2S2.md muc 2, dat truoc 20:22) tren natvi moi xoa duoc cong + 1741 ban rut lang B2 -> cache/n1206_a2s2/chon.json (cay)
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s2_03_chon || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+A=experts/P4/n1206/a2s2; L=$C/n1206_a2s2; mkdir -p $A $L || exit 1
+sed "s#$G#$PWD#g" $G/$A/a2s2.py > $A/a2s2.py || exit 1
+$PY $A/a2s2.py tu_kiem > $L/tu_kiem.log 2>&1 || { cp $L/tu_kiem.log $G/$A/; exit 1; }
+$PY $A/a2s2.py chon > $L/chon.md 2> $L/chon.err || { cp $L/chon.err $L/chon.md $G/$A/; exit 1; }
+cp $L/chon.md $L/chon.json $G/$A/

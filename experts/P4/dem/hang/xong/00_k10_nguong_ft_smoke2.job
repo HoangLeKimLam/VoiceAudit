@@ -1,0 +1,11 @@
+# ETA: 4
+# GPU: 0
+# k10_nguong smoke nhanh FT (lan 2): bien dich, ft4_am selftest, dung_am 2 tep (thu muc smoke), ft_kiem (tap am vao HOC, khong vao CHAM)
+set -euo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k10_nguong; S=experts/P4/cache/n1011_k10_nguong
+export FT4_BANK=rir_bank_day.npz CUDA_VISIBLE_DEVICES=
+for f in cham_ngoai ft_cong0 dung_am ft_kiem ft4_am am_vi danh_gia; do $PY -c "compile(open('$K/$f.py').read(),'$f','exec')"; done
+for f in ft_fold ft_cong0 ft_cham t45 cong cham; do bash -n $K/$f.sh; done
+$PY $K/ft4_am.py selftest
+$PY -X utf8 $K/dung_am.py --max-tep 2 --out smoke_am
+K10_AM=$S/smoke_am/manifest.json $PY -X utf8 $K/ft_kiem.py --fold 0

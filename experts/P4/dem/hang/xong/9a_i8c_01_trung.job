@@ -1,0 +1,8 @@
+# ETA: 80
+# GPU: 0
+# 05/12 23:15 i8c (sau #481 I8G khong nhan: G2 10g vi -0,0117, G3 vg en +1): SANG LOC KHONG NHAN — dau GHEP FT-4v int8 bien the nao bam fp32 sat nhat (q theo tensor / c theo kenh / q_attn / q_fc1 / q_fc2 / q_l2 giu fp32 mot phan). 60 vi + 30 en (cache/n1112_h1/ds.pkl), 3 seed fold 0, CPU 1 luong ghim 20-24.
+# Tieu chi dat truoc trong experts/P4/n1205/i8c/trung.py (S(v) <= 0,5 S(q), RTF dau <= 0,30) -> bien the chon chay chuoi I8C day du + cong #468.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+L=experts/P4/cache/n1205_i8c; mkdir -p $L
+taskset -c 20-24 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/i8c/trung.py --nvi 60 --nen 30 > $L/trung.log 2>&1 || exit 1

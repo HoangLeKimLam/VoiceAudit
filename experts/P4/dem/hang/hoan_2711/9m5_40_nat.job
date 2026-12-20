@@ -1,0 +1,14 @@
+# ETA: 90
+# GPU: 0
+# DEP: for s in 3 4; do for f in 0 1 2 3 4; do test -f experts/P4/dem/hang/xong/9m5_3${s}${f}_hoc_s${s}_f$f.job || exit 1; done; done
+# M5 27/11 (lanes/P4/moi_1116/BAO_M5.md, CONTEXT #429): OOF seed 3/4 -> gop M5 -> h6ft8 -> ghep_thu 3 nen -> thuoc cuoi -> cong natvi
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_BANG=$PWD/experts/P4/cache/n1120_b2/tam_b2.pkl
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; O=experts/P4/oof; M=experts/P4/n1116/vong_1118; MD=experts/P4/dem/N1127_M5_TC.md; FC=experts/P4/cache/n1118_vong/ft8
+for t in _w6b2_s3 _w6b2_s4; do $PY $M/ssl_ft8.py bao --tag $t > experts/P4/dem/N1127_M5_AUC$t.md || exit 1; done
+$PY experts/P4/n1126/b4v/b4v.py gop_oof --tags _w6b2 _w6b2_s1 _w6b2_s2 _w6b2_s3 _w6b2_s4 --ra _w6b2m5 || exit 1
+FT_CD=$FC FT_TAG=_w6b2m5 $PY $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w6b2m5 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do $RS $PY -m v6.product.ghep_thu --name p4_w6b2m5_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6w6b2m5_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1; done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 W6B2M5=gt_p4_w6b2m5_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+$PY experts/P4/n1126/kiem/cong_m5.py nat --md $MD

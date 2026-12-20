@@ -1,0 +1,11 @@
+# ETA: 150
+# GPU: 0
+# DEP: true
+# 11/12 GEM_B (CONTEXT #593, cong BAO_GEM_B.md): PP4 kiem LPC + trich 24 dac trung manh 0/2
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+G=".venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/b/gemb.py"
+export CUDA_VISIBLE_DEVICES=
+$G kiem || exit 1
+$G pp4_trich --shard 0 --n 2 || exit 1

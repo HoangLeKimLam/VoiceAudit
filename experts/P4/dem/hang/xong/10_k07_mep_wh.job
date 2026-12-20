@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 2600
+# DEP: [ -f experts/P4/cache/n1011_k07_req10/khung.xong ]
+# k07 mep: vector whisper-small L4 W06 CHI cho khung mep chua co trong cache k01 (ma k01 wh.py them, ghi vao cache k07)
+set -euo pipefail
+O=experts/P4/cache/n1011_k07_req10
+.venv/bin/python -X utf8 -B -m experts.P4.n1011.k01_whisper.wh them --ts $O/ts_moi.pkl --out $O --dev cuda
+touch $O/wh.xong

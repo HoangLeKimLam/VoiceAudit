@@ -1,0 +1,13 @@
+# ETA: 25
+# GPU: 0
+# DEP: true
+# 11/12 WG ve (iii) W45: cot 0 W4 (wh + zf tai moi dinh, g = 0) cho tep vi bo thuc te fold 0 (kiem g 0,1 vs tr3_h) — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9i_w_10_w4tt_f0 || exit 1
+export TT_CAY=$PWD
+K=experts/P4/n1211/wg; L=$C/n1211_wg
+cmp -s $G/$K/w4tt.py $K/w4tt.py || exit 1
+$PY $K/w4tt.py cot --fold 0 --nshard 1 > $L/cot_f0.log 2>&1 || { tail -20 $L/cot_f0.log; exit 1; }
+tail -1 $L/cot_f0.log

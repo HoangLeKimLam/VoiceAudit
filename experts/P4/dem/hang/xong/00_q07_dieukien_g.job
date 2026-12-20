@@ -1,0 +1,4 @@
+# ETA: 18
+# GPU: 0
+# q07_dieukien (n1111b, chi suy luan CPU, khong hoc): cham Zipformer A2 (m01, fold 0) tren tep dieu kien vi app_zalo_tin_nhan,app_goi_ghi_lai (p4_dieukien_kenh). Ket qua: /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/out/
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/q07.py diemz --bo p4_dieukien_kenh --conds app_zalo_tin_nhan,app_goi_ghi_lai --nf 1 > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/out_g.log 2>&1

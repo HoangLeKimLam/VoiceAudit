@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 1800
+# DEP: test -f experts/P4/dem/hang/xong/9g_01_trich.job
+# ssl_ghep (n1116): dau w2v-BERT cho cot ghep, OOF 5 fold, 1 seed; ssl_lon hoc do allocated 939 MiB + ngu canh ~400 + le 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_ghep/ssl_ghep.py
+$PY $S hoc || exit 1
+$PY $S bao

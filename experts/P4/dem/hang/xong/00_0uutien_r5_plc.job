@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# r5_vuoan H1 buoc 0: dau vo goi / PLC tai dinh ghep tep that en bi bao (fold 4) vs doi chung ngau nhien (CPU, doc wav)
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.r5_vuoan.plc

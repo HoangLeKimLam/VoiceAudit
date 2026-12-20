@@ -1,0 +1,7 @@
+# ETA: 40
+# GPU: 2500
+# DEP: test -f experts/P4/cache/n1122_loai/QUA_NAT
+# LOAI buoc 2: (chi khi natvi QUA) cham day _loai tren 18 bo thuc te
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 FT8_GIU_MB=2000 FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_loai
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ft8_tt.py day --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

@@ -1,0 +1,5 @@
+# ETA: 240
+# GPU: 0
+# 04/12 toi (P0 tra loi §1): int8 cho tep OOF FT-4v con diem fp32 (bo loc meta.fold) — fold 0 manh 3/4, 6 dau (3 nen x q / h) -> cache/n1204_int8
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1204/int8_du/trich.py trich --fold 0 --shard 3 --nshard 4

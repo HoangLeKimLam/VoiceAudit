@@ -1,0 +1,8 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1204/rtf_tang.json || ! ps -p 3026930 > /dev/null
+# 04/12 viec 3 (P0 §2.5): thoi gian tung tang score.py fold 5 tep 302 s (bang cat thanh phan). Ban chay tu phien (pid 3026930) xong -> bo qua.
+set -uo pipefail
+[ -f experts/P4/cache/n1204/rtf_tang.json ] && { echo "da co experts/P4/cache/n1204/rtf_tang.json"; exit 0; }
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+.venv/bin/python -X utf8 -B -W ignore experts/P4/cache/n1204/rtf_tang.py

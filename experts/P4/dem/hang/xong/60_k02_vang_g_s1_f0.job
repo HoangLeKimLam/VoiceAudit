@@ -1,0 +1,7 @@
+# ETA: 90
+# GPU: 0   # Claude 23:28: cong k02vr da BAI (gate_k02vr.bai) -> job tu thoat 0, khong can GPU
+# DEP: [ -f experts/P4/cache/n1011_k02_vang/gate_k02vr.ok ] || [ -f experts/P4/cache/n1011_k02_vang/gate_k02vr.bai ]
+# k02_vang K1 SEED 2 (tag k02vrs1: FT3_SEED 1, hoc tiep tu FT-4v seed 1 ft4vs1) fold 0 — chi khi cong fold 0 cua k02vr DAT; BAI -> thoat 0
+set -euo pipefail
+[ -f experts/P4/cache/n1011_k02_vang/gate_k02vr.ok ] || { echo "cong fold 0 k02vr BAI -> khong chay seed 2"; exit 0; }
+K02_GPU_OK=1 FT3_SEED=1 INIT=ft4vs1 bash experts/P4/n1011/k02_vang/run_fold_k02.sh 0 k02vrs1

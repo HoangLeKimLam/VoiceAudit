@@ -1,0 +1,5 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q07_dieukien/smoke.xong
+# q07_dieukien Y1: bang ung vien nhan doi (goc + 1 ban dieu kien / tep: on m08 on/train SNR 5-20 hoac kenh k04) + mel A1 + fbank A2 -> experts/P4/cache/n1111_q07_dieukien/{hoc,hocz}
+set -o pipefail; mkdir -p experts/P4/cache/n1111_q07_dieukien; OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf .venv/bin/python -W ignore -m experts.P4.n1111.q07_dieukien.aug sinh > experts/P4/cache/n1111_q07_dieukien/sinh.log 2>&1 && touch experts/P4/cache/n1111_q07_dieukien/sinh.xong

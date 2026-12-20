@@ -1,0 +1,16 @@
+# ETA: 150
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/99_dcd_s3_suy.job
+# de_cu_day vong 2 buoc 3 (CPU): H6 voi X1 moi (dcdx1) ; + de cu day vi (dcdn) ; + ca en (dcdne) ; luat HOAC anh xa phan vi (dcdq) -> ghep_thu 3 seed -> thuoc cuoi so TR3
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; O=experts/P4/oof
+D=experts/P4/cache/n1116_de_cu_day; export DCD_X1=$D/x1d Q03X1_CD=$D/x1d/h6i8
+Q03_CD=experts/P4/cache/n1113_h6i8 $PY experts/P4/n1113/h6_i8/h6i8.py --g 0.0 --ra dcdx1 || exit 1
+$PY experts/P4/n1116/de_cu_day/de.py gop --tag _x1d --base dcdx1 --ra dcdn || exit 1
+$PY experts/P4/n1116/de_cu_day/de.py gop --tag _x1d --base dcdx1 --ra dcdne --en || exit 1
+$PY experts/P4/n1116/de_cu_day/de.py gopq --tag _x1d --base dcdx1 --ra dcdq || exit 1
+for r in dcdx1 dcdn dcdne dcdq; do for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_${r}_${s}_ns005 --col ghep=$O/h32tr3_$s.pkl:0 --col xoa=$O/${r}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done; done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 X1D=gt_p4_dcdx1_{s}_ns005 DCD=gt_p4_dcdn_{s}_ns005 DCDE=gt_p4_dcdne_{s}_ns005 DCDQ=gt_p4_dcdq_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1116_DCD.md

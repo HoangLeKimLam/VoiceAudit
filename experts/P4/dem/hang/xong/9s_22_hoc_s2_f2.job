@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 2400
+# dieu phoi 16/11: xac nhan FTBE seed 2 (LoRA w2v-BERT ssl_ft, FT_SEED=2), fold 2; do ssl_ft reserved 1638 + 400 + 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 FT_SEED=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/ssl_ft/ssl_ft.py hoc --fold 2

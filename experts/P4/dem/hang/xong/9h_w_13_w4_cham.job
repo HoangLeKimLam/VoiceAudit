@@ -1,0 +1,11 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_w_12_w4_rec.job
+# 11/12 luong W4: them LEN (chac.cham) + bang G1-G4 (kho goc, chi doc records cay)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+cd $G || exit 1
+mkdir -p experts/P4/cache/n1211_w
+for lg in vi en; do .venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/w/w4b.py cham --lg $lg || exit 1; done
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/w/w4b.py bang || exit 1

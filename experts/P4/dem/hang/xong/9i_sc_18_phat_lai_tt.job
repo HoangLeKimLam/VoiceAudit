@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# 11/12 SC W45: cot 0 vi W4 — ham tr3 cua goi voi Mg CUA HARNESS (du.nap) vs w4tt (phai trung bit) — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$G/experts/P4/cache/n1211_sc
+. experts/P4/n1205/i8du/mt.sh 9i_sc_18_phat_lai_tt || exit 1
+$PY $G/experts/P4/n1211/sc/phat_lai_w4.py tt 3 > $L/phat_lai_tt.log 2>&1 || { tail -20 $L/phat_lai_tt.log; exit 1; }
+tail -1 $L/phat_lai_tt.log

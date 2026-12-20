@@ -1,0 +1,12 @@
+# ETA: 6
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_luc_11_a1r_vft4v.job
+# 06/12 toi luong LUC: CHAN DOAN (khong phai cong, khong chon): nguong kenh xoa vi MULCQG_DU -> LUC_DU, moi xoa duoc / mat, dong xoa sai gan cho ghi mo coi (nen vft4v, A2X + A1R)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_luc_13_soi_vft4v || exit 1
+L=$C/n1206_luc; K=experts/P4/n1206/luc
+sed "s#$G#$PWD#g" $G/$K/luc.py > $K/luc.py.moi && mv $K/luc.py.moi $K/luc.py || exit 1
+$PY $K/luc.py soi --s vft4v > $L/soi_vft4v.log 2>&1 || { tail -20 $L/soi_vft4v.log; exit 1; }
+cp $L/soi_vft4v.log $G/experts/P4/cache/n1206_luc/

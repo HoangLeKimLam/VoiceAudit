@@ -1,0 +1,16 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g_02_hoc.job
+# ssl_ghep (n1116) buoc 3: cot ghep + w2b -> ghep_thu 3 seed -> tc thuoc cuoi (W2G chinh g 0,1; W2G0 + doi chung G0 g 0, dat truoc)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; S=experts/P4/n1116/ssl_ghep/ssl_ghep.py
+$PY $S day --ra sgw --g 0.1 || exit 1
+$PY $S day --ra sgw0 --g 0.0 || exit 1
+$PY $S day --ra sg0 --g 0.0 --bo || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  for x in sgw sgw0 sg0; do
+    $RS $PY -m v6.product.ghep_thu --name p4_${x}_${s}_ns005 --col ghep=$O/${x}_$s.pkl:0 --col xoa=$O/h6i8f_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+  done
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 W2G=gt_p4_sgw_{s}_ns005 W2G0=gt_p4_sgw0_{s}_ns005 G0=gt_p4_sg0_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1116_SSL_GHEP.md

@@ -1,0 +1,4 @@
+# ETA: 5
+# GPU: 0
+# q01_7a_vi C vft4vs1 (CPU, chi doc): phan ra dong ghep sai tren tep sua + bo sot theo sub / fade, STACK vs W0+Z @ 0,5 %; ra scratchpad
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python -W ignore /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/q01.py C vft4vs1 > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/C_vft4vs1.out 2>&1

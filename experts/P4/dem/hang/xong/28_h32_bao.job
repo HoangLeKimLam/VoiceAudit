@@ -1,0 +1,7 @@
+# ETA: 30
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/27_h32_d_$s.job || exit 1; done
+# H32 bao -> N1112_H32.md
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -W ignore -X utf8 -m experts.P4.n1112.h2_int8.h32 bao > experts/P4/cache/n1112_h32/bao.log 2>&1

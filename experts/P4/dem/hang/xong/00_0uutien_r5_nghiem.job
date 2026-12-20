@@ -1,0 +1,4 @@
+# ETA: 20
+# GPU: 0
+# r5_vuoan 12/11 buoc 0: REF A2X o f03 0,5/0,4/0,3/0,25 % + phan vi 'higher' (cau A4) -> gia de Req 4 en <= 3 % (CPU, chi doc OOF)
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -m experts.P4.n1112.r5_vuoan.nghiem --seeds vft4v vft4vs1 vft4vs2

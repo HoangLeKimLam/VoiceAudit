@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/dem/hang/xong/9f_a3e2_11_gt.job
+# 06/12 A3E2: thuoc cuoi A2X (tc.py) nen DU / MULCQKE / MULCQE2
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a3e2_12_tc || exit 1
+L=$C/n1206_a3e2
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_DU=gt_p4_w6b2m3_{s}_ns005 MULCQKE_DU=gt_p4_w6b2m3mulcqke_{s}_ns005 MULCQE2_DU=gt_p4_w6b2m3mulcqe2_{s}_ns005 --thuoc cuoi --md $L/TC.md > $L/tc.log 2>&1 || exit 1

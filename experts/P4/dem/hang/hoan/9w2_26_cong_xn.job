@@ -1,0 +1,10 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9w2_24_gop_tc_xn.job && test -f experts/P4/dem/hang/xong/9w2_25_tt_xn.job
+# H2 CONG XAC NHAN (dat truoc, BAO §3): TB 3 seed H2 qua cong cuoi + lai 7b > 0 o tung seed chua xem 1, 2 -> experts/P4/dem/N1118_H2_XN.md, cache/n1118_h2/QUA_xn | TRUOT_xn
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; F=experts/P4/n1118/h2_lien_mach/h2.py; O=experts/P4/oof; D=experts/P4/dem; CDH=experts/P4/cache/n1118_h2
+export CUDA_VISIBLE_DEVICES=
+test -f $CDH/TRUOT && { echo "bo: sang loc truot"; exit 0; }
+$PY $F cong --arms "H2BE3X=gt_p4_h2be3x_{s}_ns005" "H2S1=gt_p4_h2be3s1_{s}_ns005" "H2S2=gt_p4_h2be3s2_{s}_ns005" --tag _xn --md experts/P4/dem/N1118_H2_XN.md --md_tt experts/P4/dem/N1118_H2_XN_THUC_TE.md --tieu_de "N1118 H2 — xác nhận (TB 3 seed H2; seed 1, 2 chưa xem)"

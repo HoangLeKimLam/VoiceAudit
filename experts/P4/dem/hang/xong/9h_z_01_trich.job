@@ -1,0 +1,7 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# Z 11/12 (lanes/P4/moi_0612/BAO_Z.md): ranh gioi CTC + dac trung am tiet vi -> cache/n1211_z/feat.pkl
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_z
+$PY experts/P4/n1211/z/z.py trich > $L/trich.log 2>&1 || exit 1

@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 0
+# H1 buoc 1: chuan bi danh sach tep + fuse1 (process rieng, v6 cua kho)
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.h1_cascade.b1 --chuan_bi --n 300

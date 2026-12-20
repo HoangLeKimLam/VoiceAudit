@@ -1,0 +1,9 @@
+# ETA: 5
+# DEP: [ -f experts/P4/dem/hang/log/00_0uutien_q09naten_bonghe6cap_b.rc ]
+# GPU: 0
+# P0 B1 (lan 3: bo cap khong co ban goc, du 4 doi chung): bo nghe mu 6 cap nghi natvi + 4 doi chung (tu embedding q09 co san, khong tinh lai) -> gui_P0_1211/bo_nghe_6cap/ (+ .zip) va gui_P0_1211/KHOA_bo_nghe_6cap.md. Chi cat wav; cham vi I/O NAS.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+nice -n 19 .venv/bin/python -u experts/P4/n1112/q09_naten/q09_naten.py bo_nghe --bo natvi --emb experts/P4/cache/n1111_q09_dulieu_vi/emb_nat_0.npz experts/P4/cache/n1111_q09_dulieu_vi/emb_nat_1.npz \
+  --cap vox:id00036,vox:id00100 celeb:id00882,celeb:id00888 celeb:id00926,celeb:id00938 vsasv:id00408,vsasv:id01138 celeb:id00911,vox:id00040 celeb:id00926,vox:id00085 \
+  --out gui_P0_1211/bo_nghe_6cap --khoa gui_P0_1211/KHOA_bo_nghe_6cap.md

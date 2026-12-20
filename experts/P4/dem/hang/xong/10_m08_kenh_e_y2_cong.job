@@ -1,0 +1,4 @@
+# ETA: 150
+# GPU: 4500
+# m08_kenh y 2 CONG fold 0: FT-4v + ngan hang on rong (m08on, seed 0) hoc + eval + chambo fold 0 -> cong_on.py (dev rieng) -> DAT: xep 50_ (fold 1-4 seed 0, fold 0-4 seed 1) + 30_ cham; TRUOT: ghi CONTEXT, rc 0
+bash experts/P4/n1111/m08_kenh/run_y2_cong.sh

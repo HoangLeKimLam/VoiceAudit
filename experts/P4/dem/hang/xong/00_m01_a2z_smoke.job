@@ -1,0 +1,4 @@
+# ETA: 15
+# GPU: 0
+# m01 A2 Zipformer-vi smoke (CPU): selftest nap trong so + backward, fbank 60 tep, hoc 5 fold x 3 buoc, gop zip / zipwh, kiem en / cot xoa
+bash experts/P4/n1111/m01_nen_vi/run_a2z_smoke.sh

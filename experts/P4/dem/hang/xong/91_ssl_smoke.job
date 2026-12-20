@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 4500
+# ssl_lon (n1116): smoke GPU - 15 tep DAI NHAT moi backbone (w2v-bert-2.0, xls-r-1b, gust 300M) -> do VRAM dinh / RTF
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for b in w2vbert xlsr1b gust; do .venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/ssl_lon/ssl_lon.py trich --bb $b --lim 15 || exit 1; done

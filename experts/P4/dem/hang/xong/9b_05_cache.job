@@ -1,0 +1,8 @@
+# ETA: 55
+# GPU: 2600
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9b_02_tang_xoa.job && test -f $X/9b_04_dao_tang.job
+# ft_ben (n1116): hs[12] cua am doan tang cuong (bang xoa) + sach / tang cuong (hang moi); doi chung ssl_ft cham ban tang cuong; smoke hoc 20 buoc. Khai: hoc ssl_ft do reserved 1674 + ngu canh ~400 + le 500
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ft_ben/ft_ben.py
+$PY $S cache --src au_xoa && $PY $S cache --src cl_moi && $PY $S cache --src au_moi && $PY $S oof --mo ssl_ft --cot xoa && $PY $S hoc --cot xoa --tag smoke --folds 0 --steps 20

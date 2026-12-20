@@ -1,0 +1,8 @@
+# ETA: 2
+# GPU: 0
+# k02_vang K2 smoke: selftest fu_ghep_w + kiem tep dau vao cho 30_k02_vang_k2
+set -euo pipefail
+.venv/bin/python experts/P4/n1011/k02_vang/fu_ghep_w.py selftest
+for b in p4_dieukien p4_dieukien_kenh p4_that_ngoai_icsi amilong; do ls experts/P4/oof/fuse1_$b.pkl experts/P4/oof/ft_ft4v_f0_$b.pkl experts/P4/oof/ft_ft2_f0_$b.pkl; done
+bash -n experts/P4/n1011/k02_vang/cham_k02.sh
+echo "SMOKE XANH"

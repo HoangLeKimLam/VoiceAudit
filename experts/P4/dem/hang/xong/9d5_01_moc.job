@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 0
+# 04/12 toi: NHAN MOI cua P0 (manifest 01/12): moc goi p4_ghep_xoa_v1 bang ghep_thu 04/12 (bo VSS) + bao 3 dong vi — dong nen phai khop P0 (vi Req 4 2,7 %)
+set -uo pipefail
+bash experts/P4/cache/n1204/moc.sh

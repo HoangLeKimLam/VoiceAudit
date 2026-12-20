@@ -1,0 +1,13 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# 12/12 GEM2-A (#600): tai lap nen W45 (records W4 + MK1) + bang de cu 3 nen + cau hoi 3 / M6 A + cau hoi 1 -> experts/P4/n1212/gem2/a/out/{nen,cau3,cau1}.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/a; L=experts/P4/cache/n1212_gem2a; mkdir -p $L
+$PY $K/cau13.py nen > $L/nen.log 2>&1 || { tail -20 $L/nen.log; exit 1; }
+$PY -c "import sys; sys.path.insert(0,'$K'); import du; [print(s, len(du.bang_de_cu(s)), flush=True) for s in du.S3]; [du.cong_dir(s) for s in du.S3]" > $L/bang.log 2>&1 || { tail -20 $L/bang.log; exit 1; }
+$PY $K/cau13.py cau3 > $L/cau3.log 2>&1 || { tail -20 $L/cau3.log; exit 1; }
+$PY $K/cau13.py cau1 > $L/cau1.log 2>&1 || { tail -20 $L/cau1.log; exit 1; }
+tail -30 $L/nen.log

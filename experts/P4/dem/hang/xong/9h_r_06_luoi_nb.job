@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_r_04_r3_rtf.job
+# 11/12 luong R, R1 + R3: luoi codec nen hien hanh voi cach cai nhanh nhat (sin = mdct_nb numba, KBD = FFT fp64): 1 luong 3 lan (so chinh = CPU), 4 luong 1 lan (tuong)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= RTF_CHO=30
+PY="taskset -c 20-23 .venv/bin/python -X utf8 -B -W ignore"; R=experts/P4/n1211/r/luoi_rtf.py; L=experts/P4/cache/n1211_r
+NUMBA_NUM_THREADS=1 $PY $R --impl nb --lap 3 > $L/luoi_nb.log 2>&1 || exit 1
+HAU=_4luong NUMBA_NUM_THREADS=4 OMP_NUM_THREADS=4 $PY $R --impl nb --lap 1 > $L/luoi_nb_4luong.log 2>&1 || exit 1

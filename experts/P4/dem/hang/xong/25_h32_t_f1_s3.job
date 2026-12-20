@@ -1,0 +1,6 @@
+# ETA: 60
+# GPU: 0
+# H32 trich fold 1 shard 3/8: than int8 + dau FT-4v fp32 x 3 seed (CONTEXT #246)
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -W ignore -X utf8 -m experts.P4.n1112.h2_int8.h32 trich --fold 1 --shard 3 --nshard 8

@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 11/12 SC: RTF luoi.truoc theo khau, tep vi 302 s (1 luong va 4 luong numba) — giai thich luoi 403 s trong 9i_sc_02
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_sc
+NUMBA_NUM_THREADS=1 $PY experts/P4/n1211/sc/luoi_tg.py > $L/luoi_tg_1.log 2>&1 || exit 1
+NUMBA_NUM_THREADS=4 $PY experts/P4/n1211/sc/luoi_tg.py > $L/luoi_tg_4.log 2>&1 || exit 1

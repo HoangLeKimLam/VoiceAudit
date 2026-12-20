@@ -1,0 +1,12 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d_15_asr_vi_d2.job && test -f experts/P4/dem/hang/xong/9d_08_dk_vi.job
+# cao_da_dang (P4 16/11): dot 2 vi — NOI THEM vao p4_dd_tepdai_vi + p4_dd_dk_vi (giu nguyen ban ghi dot 1) + kiem (CPU <= 3)
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+$PY -m experts.P4.n1116.cao_da_dang.sinh_dd --nguon cao_dd_vi --ten p4_dd_tepdai_vi --tien-to p4ddv
+bash $D/kiem.sh p4_dd_tepdai_vi
+export PATH=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/ffmpeg_static/ffmpeg-7.0.2-amd64-static:$PATH
+$PY -m experts.P4.n1116.cao_da_dang.sinh_dk_dd --vao p4_dd_tepdai_vi --ten p4_dd_dk_vi --tien-to p4ddkv --jobs 3
+bash $D/kiem.sh p4_dd_dk_vi

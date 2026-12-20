@@ -1,0 +1,14 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_14_day_ghep.job
+# ft_ben cot ghep (B): bang cong + sg_fb day (fbg) -> ghep_thu 3 seed -> thuoc cuoi so TR3 / W2G
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof
+$PY experts/P4/n1116/ft_ben/ft_ben.py bao --cot ghep --mo bg > experts/P4/dem/N1116_FT_BEN_B.md
+$PY experts/P4/n1116/ft_ben/sg_fb.py bao --tag bg >> experts/P4/dem/N1116_FT_BEN_B.md
+$PY experts/P4/n1116/ft_ben/sg_fb.py day --tag bg --ra fbg || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_fbg_${s}_ns005 --col ghep=$O/fbg_$s.pkl:0 --col xoa=$O/h6i8f_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 W2G=gt_p4_sgw_{s}_ns005 FBG=gt_p4_fbg_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1116_FT_BEN_B_TC.md

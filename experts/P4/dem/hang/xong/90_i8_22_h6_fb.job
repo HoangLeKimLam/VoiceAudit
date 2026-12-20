@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_20_h6_ung.job
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# H6: fbank 2 s cho bang moi (X1) (nhu 11_h6i8_fb)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_22_h6_fb || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1113/h6_i8/day_du.py fb > $L/h6_fb.log 2>&1 || exit 1

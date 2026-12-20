@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: [ $(cat data/scrape/cao_dd_en_earn/meta/loc*.jsonl | wc -l) -ge 44 ] && ! grep -qsa "CDD_OUT=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm/data/scrape/cao_dd_en_earn" /proc/[0-9]*/environ
+# cao_da_dang (P4 16/11): Earnings-21: loc P2 phan con lai (chay lai an toan) + cat khuc <= 3 / cuoc goi (CPU 1 tien trinh)
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+export CDD_LANG=en CDD_SRC=earnings21 CDD_OUT=$K/data/scrape/cao_dd_en_earn
+cd $D && taskset -c 33-39 nice -n 10 $K/.venv/bin/python -X utf8 -B loc.py && taskset -c 33-39 nice -n 10 $K/.venv/bin/python -X utf8 -B cat.py

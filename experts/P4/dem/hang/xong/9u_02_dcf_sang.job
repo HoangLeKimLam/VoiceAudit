@@ -1,0 +1,15 @@
+# ETA: 45
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9u_01_dcf_day0.job
+# de_cu_ft (n1116) SANG LOC 1 seed: diem day seed 0 cho ca 3 nen; dang o (chinh), k (phu), n (doi chung nen) -> ghep_thu 3 nen -> thuoc cuoi -> cong natvi (BAO_de_cu_ft §0)
+#   -> experts/P4/dem/N1118_DCF_SANG.md + cache/n1118_de_cu_ft/CONG_sang.json, kiem_0.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; F=experts/P4/n1116/de_cu_ft/dcf.py; D=experts/P4/dem; X=experts/P4/dem/hang/xong; CD=experts/P4/cache/n1118_de_cu_ft
+GT() { $RS $PY -m v6.product.ghep_thu --name p4_dcf$1_$2_ns005 --col ghep=$O/fbgme3_$2.pkl:0 --col xoa=$O/dcf$1_$2.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025; }
+export CUDA_VISIBLE_DEVICES=
+$PY $F nat --sd 0 --dang o k n || exit 1
+for s in vft4v vft4vs1 vft4vs2; do for d in o0 k0 n0; do GT $d $s || exit 1; done; done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 DCFo0=gt_p4_dcfo0_{s}_ns005 DCFk0=gt_p4_dcfk0_{s}_ns005 DCFn0=gt_p4_dcfn0_{s}_ns005 --thuoc cuoi --md $D/N1118_DCF_SANG_tc.md || exit 1
+$PY $F bang --tag sang --arms DCFo0=gt_p4_dcfo0_{s}_ns005 DCFk0=gt_p4_dcfk0_{s}_ns005 DCFn0=gt_p4_dcfn0_{s}_ns005 --khong_cong DCFn0 \
+  --tieu_de "N1118 DE_CU_FT sang loc (diem day seed 0, 3 nen) — cot xoa HOAC FTBE3 / LoRA day" --md $D/N1118_DCF_SANG.md

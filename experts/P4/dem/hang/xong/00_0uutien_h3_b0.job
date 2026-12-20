@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 0
+# H3 buoc 0: tran khi bo N tep that vi dau duoi (HUONG_FABLE_1211; CONTEXT #239)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B experts/P4/n1112/h3_duoi/b0.py --md experts/P4/dem/N1112_H3_B0.md

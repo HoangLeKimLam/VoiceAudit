@@ -1,0 +1,12 @@
+# ETA: 15
+# GPU: 3113
+# P4 q11_distill 12/11 smoke: nhan mem fold 0 (thay s0/s1/s2 cua fold 0, chi dong fold != 0) cho A1 + Zip, roi hoc tro 20 buoc (ra cache/n1111_q11_distill/smoke)
+set -euo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=$PWD/experts/P4/cache/n1111_q11_distill; D1=$PWD/experts/P4/cache/n1111_m01_nen_vi
+$PY -m experts.P4.n1111.q11_distill.dst selftest
+for kt in a1 zip; do [ -f $O/${kt}_f0/ung.pkl ] || $PY -m experts.P4.n1111.q11_distill.dst nhan --kt $kt --fold 0; done
+M01_CD=$O/smoke $PY -m experts.P4.n1111.m01_nen_vi.a1 hoc --fold 0 --steps 20 --tag _smoke --ung $O/a1_f0/ung.pkl --mel $D1/mel.npy
+cp $O/zip_f0/ung.pkl $O/smoke/ung.pkl
+M01_CD=$O/smoke M01Z_CD=$O/smoke $PY -m experts.P4.n1111.m01_nen_vi.a2z hoc --fold 0 --steps 20 --tag _smoke
+touch $O/smoke.xong

@@ -1,0 +1,7 @@
+# ETA: 100
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k02_vang_k2smoke.job ]
+# k02_vang K2 (0 GPU): fuse1' nghieng FT-4v a = 0,8 -> verify hoc lai -> ghep_thu 0,4 % / 1 % + T4.5 -> bang_k02_vang_a8.md -> N1011_K02_VANG.md + CONTEXT
+set -uo pipefail
+.venv/bin/python experts/P4/n1011/k02_vang/fu_ghep_w.py --ft ft4v --a 0.8 --out k02a8 || exit 1
+bash experts/P4/n1011/k02_vang/cham_k02.sh k02a8 k02_vang_a8 "K2: fuse1' nghiêng FT-4v (a 0,8) + verify học lại, 0 GPU"

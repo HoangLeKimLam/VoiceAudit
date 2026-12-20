@@ -1,0 +1,8 @@
+# ETA: 8
+# GPU: 3500
+# k02_vang K3 (bo dinh tuyen theo vang, de xuat k03) smoke: selftest + cham 10 tep that + dung 30 tep moi nhom (ten smoke, khong ghi oof/)
+set -euo pipefail
+.venv/bin/python experts/P4/n1011/k02_vang/dinh_tuyen.py selftest
+FT_MEM_FRAC=0.30 .venv/bin/python experts/P4/n1011/k02_vang/dinh_tuyen.py cham --limit 10 --ten smoke
+.venv/bin/python experts/P4/n1011/k02_vang/dinh_tuyen.py dung --limit 30 --ten smoke
+echo "SMOKE XANH"

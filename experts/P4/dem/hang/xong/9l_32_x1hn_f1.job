@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 2900
+# DEP: test -f experts/P4/dem/hang/xong/9l_31_x1hn_f0.job
+# nen_cuc_bo/tep_dai V1 (X1HN): hoc X1 (x1c_fold.py = x1c + fold nguoi noi cho hang them) fold 1 voi mau am gai gia tep dai (VRAM nhu 67_x1tr: dinh 2522 MiB)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1116/nen_cuc_bo/tep_dai; D=experts/P4/cache/n1118_nen_cuc_bo/x1hn; CK=experts/P4/cache/n1118_nen_cuc_bo; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"
+HN_D=$D $PY $T/x1c_fold.py hoc --fold 1 || exit 1

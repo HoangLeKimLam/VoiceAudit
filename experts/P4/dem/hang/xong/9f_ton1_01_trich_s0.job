@@ -1,0 +1,9 @@
+# ETA: 8
+# GPU: 0
+# DEP: true
+# 06/12 TON1 buoc 1-2 (lanes/P4/moi_0612/BAO_TON1.md): vach pho on dinh + z buoc nhay pha, manh 0/4: natvi goc khong VSS (that + sua) + naten that; sim tren tep that vi co vach
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+mkdir -p experts/P4/cache/n1206_ton1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1206/ton1/ton1.py trich --shard 0 --nshard 4 > experts/P4/cache/n1206_ton1/trich_s0.log 2>&1 || exit 1

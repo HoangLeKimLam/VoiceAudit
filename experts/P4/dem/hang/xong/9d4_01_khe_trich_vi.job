@@ -1,0 +1,6 @@
+# ETA: 20
+# GPU: 1800
+# 04/12 viec 4 (P0 tra loi 04/12 §5, huong i): DINH GIA ung vien xoa tu khoang giua tu — can chinh CTC wav2vec2 (vi) tren moi tep goc natvi -> cache/n1204_khe/ctc_vi.pkl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1204/khe_asr/khe.py trich --lang vi

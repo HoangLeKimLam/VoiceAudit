@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# GEM2_C RA (#604 B, BAO_GEM2_C.md muc RA): ban RIR + AGC (q4 c) moi hang bang ghep -> ra/ra_ghep.npy
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1212/gem2/c/ra.py; L=experts/P4/cache/n1212_gem2_c/ra; mkdir -p $L
+export CUDA_VISIBLE_DEVICES=
+$PY $M tang --jobs 4 > $L/tang.log 2>&1 || { tail -20 $L/tang.log; exit 1; }
+tail -2 $L/tang.log

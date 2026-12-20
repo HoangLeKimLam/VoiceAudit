@@ -1,0 +1,10 @@
+# ETA: 6
+# GPU: 3500
+# m03ctc smoke: selftest; hoc 1 luot tren 24 cau + CER 24 cau CV test; trich 5 tep (nen ft4v/ft4vs1). Ghi vao cache n1111_m03_xoa_tinhieu (job hoc ghi de).
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf
+P="nice -n 19 .venv/bin/python -X utf8 -B experts/P4/n1111/m03_xoa_tinhieu"
+$P/ctc.py selftest
+M03C_LIM=24 $P/ctc.py hoc --epochs 1
+M03C_LIM=5 $P/ctc.py trich

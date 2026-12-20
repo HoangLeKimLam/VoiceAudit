@@ -1,0 +1,8 @@
+# ETA: 200
+# GPU: 2300
+# DEP: H=experts/P4/dem/hang; for j in 9d_21_sinh_vi_d3 9d_12b_dk_en; do test -f $H/xong/$j.job -o -f $H/loi/$j.job || exit 1; done
+# dd_hoc (n1116): cham DAY LoRA ssl_ft seed 0 (thanh vien FTBE, fold = person_fold) tren tep THAT cua p4_dd_* (bo DAT kiem_bo luc chay; cho dot 3 vi + dk_en sinh xong) -> cache/n1116_dd_hoc/day_ssl_ft_<bo>.pkl (de dao am cung). VRAM nhu ft_ben 9b_03 / thuc_te 9t_01 (reserved 1284-1520 + 400 + 300)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+$PY $M/dd_hoc.py day --mo ssl_ft

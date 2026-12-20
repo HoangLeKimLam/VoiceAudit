@@ -1,0 +1,12 @@
+# ETA: 800
+# GPU: 0
+# thuc_te (n1116): TR3 seed 0 che do san pham fold k (1 luong torch, int8 nhu OOF) tren bo thu thuc te, phan 4/5 moi fold; nhom theo uu tien (a) tep dai, (b)(c)(d) vang / that ngoai / sua tay, kenh ung dung, (e) con lai. CPU ~100 %, RAM ~6 GB.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1116/thuc_te/tt.py
+for G in p4_tepdai_dev_vi,p4_tepdai_dev_en \
+         p4_vangtruoc,p4_that_ngoai_icsi,p4_that_ngoai_cven,p4_that_ngoai_vlsp,p4_that_ngoai_vlsp2,p4_that_ngoai_fosd,p4_that_ngoai_fosd2,p4_that_ngoai_yodas2,p4_that_ngoai_cvvi,p4_that_ngoai_datahive,p4_suatay_claude,p4_suatay_mophong \
+         p4_dieukien_kenh,p4_dieukien_kenh:goc \
+         p4_catlang_B,p4_xoakhop_mophong,p4_tachkenh; do
+  for k in 0 1 2 3 4; do $PY $T cham --bo $G --fold $k --shard 4 --nshard 5 || echo "LOI $G f$k"; done
+done

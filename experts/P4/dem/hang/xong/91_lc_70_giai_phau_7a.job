@@ -1,0 +1,6 @@
+# ETA: 20
+# GPU: 0
+# 05/12 (Long «giai phau tep mat 7a di, chay luon»): so tung tep vi nen w6b2m3re vs luoi MULCQ99 / MULCQL -> kieu mat moc ghep (doi loai / lech / mat dong), nguong doi?
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; G=experts/P4/n1205/luoi_codec/giai_phau_7a.py; MD=experts/P4/dem/N1205_GIAI_PHAU_7A.md
+{ $PY $G --ban mulcq; echo; echo "---"; echo; $PY $G --ban mulcql; } > $MD 2> experts/P4/cache/n1205_giai_phau_7a.err || exit 1

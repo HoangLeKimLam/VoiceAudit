@@ -1,0 +1,9 @@
+# ETA: 100
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/00_k04_kenh_smoke.job
+# k04_kenh: sinh truoc 1 ban kenh RIENG (kenh_k04.py, khac tham so bo cham) cho 5350 tep goc natvi / naten (ghep / xoa / nguyen_ban / da_), 1 nhan CPU, tiep tuc duoc
+set -euo pipefail
+C=experts/P4/cache/n1011_k04_kenh
+export PATH=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/ffmpeg_static/ffmpeg-7.0.2-amd64-static:$PATH
+nice -n 10 .venv/bin/python experts/P4/n1011/k04_kenh/kenh_k04.py sinh
+touch $C/sinh.xong

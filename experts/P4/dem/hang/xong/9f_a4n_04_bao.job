@@ -1,0 +1,14 @@
+# ETA: 15
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_a4n_03_a1r_$s.job || exit 1; done
+# 06/12 toi A4N: bang thuoc cuoi + cong G1-G4, roi giai phau -> kho goc cache/n1206_a4n/
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a4n_04_bao || exit 1
+L=$C/n1206_a4n; K=experts/P4/n1206/a4n
+grep -q '^CONG_DINH_GIA QUA' $L/dinh_gia.md || { echo "cong dinh gia TRUOT"; exit 0; }
+$PY $K/a4n.py bao > $L/BAO.md 2> $L/bao.err || { tail -20 $L/bao.err; exit 1; }
+cp $L/BAO.md $G/experts/P4/cache/n1206_a4n/BAO.md; grep -h "A1R ->\|GOC\|A1R " $L/a1r_*.log > $G/experts/P4/cache/n1206_a4n/a1r_tom.log
+$PY $K/a4n.py giai_phau > $L/giai_phau.md 2> $L/giai_phau.err || { tail -20 $L/giai_phau.err; exit 1; }
+cp $L/giai_phau.md $G/experts/P4/cache/n1206_a4n/giai_phau.md

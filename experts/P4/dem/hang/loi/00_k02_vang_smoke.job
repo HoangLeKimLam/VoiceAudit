@@ -1,0 +1,14 @@
+# ETA: 10
+# GPU: 3500
+# k02_vang smoke: sinh ngan hang RIR rir_k02 (800, CPU ~2 phut) + selftest ft4k + hoc 3 buoc (init ft4v) + probe 6 tep + cham_ngoai 3 tep + gate (CPU, ft4vs1 vs ft4v)
+set -euo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k02_vang; OD=experts/P4/cache/n1011_k02_vang
+$PY $K/rir_k02.py selftest
+[ -f $OD/rir_k02.npz ] || $PY $K/rir_k02.py --n 800
+$PY $K/ft4k.py selftest
+MAXSTEP=3 bash $K/run_fold_k02.sh 0 k02smoke
+FT_MEM_FRAC=0.30 $PY $K/probe_k02.py --n 6 --tag ft4v --ten probe_smoke
+FT_MEM_FRAC=0.30 $PY $K/cham_ngoai.py --tags ft4v --limit 3
+$PY $K/gate_k02.py --tag ft4vs1 --ref ft4v
+rm -f $OD/gate_ft4vs1.* $OD/probe_smoke.ok $OD/probe_smoke.bai
+echo "SMOKE XANH"

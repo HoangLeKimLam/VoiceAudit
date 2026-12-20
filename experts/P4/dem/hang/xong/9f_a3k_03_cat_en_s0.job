@@ -1,0 +1,8 @@
+# ETA: 12
+# GPU: 900
+# DEP: true
+# 06/12 A3K buoc 1 en (chi tep THAT voxp + vet cat TU TAO): 48k/1024 sin cu + Vorbis 16k/512 (thuong / gap mod 128) x 4 bien the, shard 0/3
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1206/a3k/aac.py cat_tt --lg en --tag a --shard 0 --nshard 3 --dev cuda --h 48000/1024/sin,16000/512/vorbis,16000/512/vorbis@128,16000/512/kbd@128 > experts/P4/cache/n1206_a3k/cat_en_s0.log 2>&1 || exit 1

@@ -1,0 +1,17 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/91_lc_50_mu_q99.job
+# 05/12 (Long «chay het di»): MULCQ99 con 7a vi -0,008 / 10g -0,010 -> co che: cong vao cot xoa tai moc GHEP lam doi loai dong (76 khung xoa vuot ghep).
+# DAT TRUOC (CONTEXT #457): --loai = diem luoi cong vao cot DANG CAO HON tai dinh (ghep = fbgme3 cot 0 / xoa = h6 cot 1). Chinh: MULCQL (Z0 p99 theo fold); phu: MULCL (Z0 3).
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts/P4/n1205/luoi_codec/cuc_bo.py; MD=experts/P4/dem/N1205_LUOI_CUC_BO_LOAI.md
+$PY $K dung --mu --z0q 0.99 --loai --lam 1 || exit 1
+$PY $K dung --mu --loai --lam 1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  for v in mulcql mulcl; do
+    $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3${v}_${s}_ns005 --col ghep=$O/fbgme3${v}_$s.pkl:0 --col xoa=$O/h6w6b2m3${v}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+  done
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_RE=gt_p4_w6b2m3re_{s}_ns005 MULCQ99=gt_p4_w6b2m3mulcq_{s}_ns005 MULCQL=gt_p4_w6b2m3mulcql_{s}_ns005 MULCL=gt_p4_w6b2m3mulcl_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+B=""; for s in vft4v vft4vs1 vft4vs2; do for v in re mulcq mulcql mulcl; do B="$B gt_p4_w6b2m3${v}_${s}_ns005"; done; done
+{ echo; echo "## Đếm trên đúng tập định giá lưới (natvi gốc không VSS)"; echo; $PY $K dem --mu --bound $B; } >> $MD || exit 1

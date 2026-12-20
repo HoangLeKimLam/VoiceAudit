@@ -1,0 +1,10 @@
+# ETA: 12
+# GPU: 0
+# q06 int8: smoke lan 2 (sua hs[0]: giu 1 tang than) — FT-4v int8 12 tang 3 tep fold 0 vs OOF fp + kiem gop
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+$PY $Q/int8_ft4v.py smoke | tee $CDQ/smoke.txt
+$PY $Q/thanh_vien.py kiem | tee $CDQ/kiem.txt
+grep -q SMOKE_Q06_I8_XANH $CDQ/smoke.txt && grep -q KIEM_GOP_DAT $CDQ/kiem.txt && touch $CDQ/smoke.xong

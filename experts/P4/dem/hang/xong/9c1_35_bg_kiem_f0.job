@@ -1,0 +1,14 @@
+# ETA: 40
+# GPU: 2600
+# DEP: test -f experts/P4/dem/hang/xong/9c1_33_bg_cache_sslft.job && test -f experts/P4/dem/hang/xong/9c1_34_bg_cache.job
+# 29/11 ban HOC TOAN BO DU LIEU cho goi p4_ghep_xoa_v1 (CONTEXT #438; Long: «chay nhung gi can chay, co checkpoint hoac weight, chay luon MEPD»): bg: KIEM dac trung dung lai — hoc lai fold 0 (tag bgk), so OOF voi oof_bg_f0.npz goc
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1129/cuoi/bg_cuoi.py hoc --cot ghep --tag bgk --folds 0 || exit 1
+.venv/bin/python -X utf8 -B -W ignore - <<'PYEOF'
+import numpy as np
+a=np.load('experts/P4/cache/n1116_ft_ben/oof_bg_f0.npz'); b=np.load('experts/P4/cache/n1116_ft_ben/oof_bgk_f0.npz')
+assert (a['kb']==b['kb']).all() and (a['kr']==b['kr']).all(), 'hang khac nhau'
+for k in ('sach','tang'):
+    x,y=a[k],b[k]; m=~np.isnan(x)&~np.isnan(y); print(k, 'tuong quan', round(float(np.corrcoef(x[m],y[m])[0,1]),4), 'max|d|', round(float(np.abs(x[m]-y[m]).max()),4), 'n', int(m.sum()))
+PYEOF

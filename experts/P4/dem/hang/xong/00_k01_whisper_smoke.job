@@ -1,0 +1,17 @@
+# ETA: 5
+# GPU: 2500
+# k01_whisper smoke: selftest 3 tep + ung vien khop file_feats + trich GPU 20 tep + RTF CPU 10 s
+set -euo pipefail
+PY=.venv/bin/python; K=experts.P4.n1011.k01_whisper
+SM=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1011/k01_whisper/smoke
+mkdir -p $SM; rm -f $SM/wh_*.pkl
+$PY -m $K.cham_wh selftest
+$PY -m $K.duoi selftest
+$PY -m $K.wh selftest
+$PY -m $K.kiem_ung_vien p4_catlang_B ft4v 6
+$PY -m $K.kiem_ung_vien p4_tepdai_dev_vi ft4v 2
+time $PY -m $K.wh ext --base ft4v ft4vs1 --bo p4_catlang_B --lim 40 --dev cuda --out $SM
+time $PY -m $K.wh ext --base ft4v --bo p4_tepdai_dev_vi --lim 3 --dev cuda --out $SM
+$PY -c "import pickle; W=pickle.load(open('$SM/wh_p4_catlang_B.pkl','rb')); o=next(iter(W.values())); print(len(W), o['t'][:5], o['W'].shape, o['W'].dtype, float(abs(o['W'].astype('f4')).mean()))"
+$PY -m $K.wh rtf --sec 10
+echo SMOKE_XANH

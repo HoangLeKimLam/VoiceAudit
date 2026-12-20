@@ -1,0 +1,6 @@
+# ETA: 4
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k08_tepdai_smoke2.job ]
+# k08_tepdai viec 1: T4.6 dev vi / en / amilong tren fcombo / vft4v / vft4vs1, nguong (a) / (b), amilong theo fold, de cu -> N1011_K08_TEPDAI.md
+set -euo pipefail
+.venv/bin/python -X utf8 -m experts.P4.n1011.k08_tepdai.k08 viec1

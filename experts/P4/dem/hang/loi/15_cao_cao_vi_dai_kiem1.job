@@ -1,0 +1,8 @@
+# ETA: 25
+# GPU: 3500
+# cao_vi_dai: KIEM MAY THAY NGHE TAY (PhoWhisper-small ASR quanh cho sua + ECAPA so nguoi + do vet cat / nhac tep that) cho data_labels/v6/p4_cao_vi_dai. Khong hoc, khong cham.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/cao_1113/cao_vi_dai/kiem_may.py --chi p4cvd_xoa_loi_yt_vox3FjNYCiQ_l00,p4cvd_ghep_thay_yt_RKvqDqudkTI_l00,p4cvd_that_yt_UWN3grdS4Ww_l00
+cp data_labels/v6/p4_cao_vi_dai/kiem_may.jsonl data_labels/v6/p4_cao_vi_dai/kiem_may_thu.jsonl
+.venv/bin/python -X utf8 -B -W ignore experts/P4/cao_1113/cao_vi_dai/kiem_may.py

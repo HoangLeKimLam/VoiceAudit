@@ -1,0 +1,4 @@
+# ETA: 15
+# GPU: 0
+# r5_vuoan 12/11: max diem / nguong (b) muc tep tren cot REF (q02_zwx:0, q03x0:1), 3 seed -> out/tep_<s>.pkl (CPU, chi doc OOF)
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.r5_vuoan.phan_ra --seeds vft4v vft4vs1 vft4vs2

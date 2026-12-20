@@ -1,0 +1,6 @@
+# ETA: 30
+# GPU: 0
+# DEP: C=experts/P4/cache/n1011_k06_xoa_en; [ -f $C/sp2w.xong ] && [ -f $C/sp3.xong ] && [ -f experts/P4/dem/hang/xong/10_k06_xoa_en_dai1.job ] && { { grep -qs HET experts/P4/dem/log/run_ssoup_cham.log && grep -qs HET experts/P4/dem/log/run_ft4v2_cham.log; } || [ $(date +%s) -gt $(date -d '2026-11-11 05:00' +%s) ]; }
+# k06_xoa_en KET 1 (cong): them vft4vsp / vft4v2 vao dai duoi -> luat chon dinh truoc -> tron theo ngon ngu -> N1011_K06_XOA_EN.md + CONTEXT; dat thi tu xep 50_k06_xoa_en_ft4ws1
+set -euo pipefail
+bash experts/P4/n1011/k06_xoa_en/ket.sh ket1

@@ -1,0 +1,14 @@
+# ETA: 60
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_m05_req10_dai_smoke.job ]
+# m05_req10 (pha chay n1111, luat BAI m05 §8 / CONTEXT #162): A2 kenh cap CHI tep <= 20 s tren nen A1, vft4v 3 seed @ 0,5 % — Req 10/11 (req_check) + duoi 0,2-2 % + 3 dong + tep dai + T4.5
+#  -> experts/P4/dem/N1111_M05_REQ10.md; cong m05 §8 tu kiem; DAT hay BAI deu tu ghi CONTEXT va dung (do MOT lan, khong job tiep).
+set -uo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; D=experts/P4/dem; O=experts/P4/cache/n1111_m05_req10
+mkdir -p $O; rm -f $O/cong.txt
+OMP_NUM_THREADS=1 $RS $PY -X utf8 -B -m experts.P4.n1111.m05_req10.kenh_cap_dai bao --out $D/N1111_M05_REQ10.md --dat $O/cong.txt || exit 1
+KQ=$(cat $O/cong.txt)
+{ echo "m05: A2 kênh cặp CHỈ tệp ≤ 20 s trên nền A1, vft4v 3 seed @ 0,5 % (do script tự ghi, Claude chưa đọc lại) — cổng m05 §8: $KQ — experts/P4/dem/N1111_M05_REQ10.md:"
+  grep -E '^## |^\| (vi|en) \| A1|^- (vi|en): Δ|^[1-4]\. |^5[ab]\. |CỔNG' $D/N1111_M05_REQ10.md; } \
+  | $PY $D/ghi_context.py "§34 m05 A2 ≤ 20 s trên A1 (tự ghi)" "cổng $KQ — Req 10 / 11, đuôi, 3 dòng, tệp dài, T4.5 — xem N1111_M05_REQ10.md" > /dev/null
+echo "cong $KQ -> da ghi CONTEXT"

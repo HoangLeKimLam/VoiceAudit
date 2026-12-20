@@ -1,0 +1,11 @@
+# ETA: 40
+# GPU: 0
+# Claude 11/11 19:55: m01 A1 cong A-2 BAI chi vi vu oan (seed 0: 6 -> 9). Do 7a vi O CUNG SO VU OAN: duong 7a vi theo vu oan (b) cho m01 vs vft4v, 3 seed, f03 0,2-1 %
+set -uo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; C=experts/P4/cache/n1111_m01_nen_vi; OUT=experts/P4/dem/N1111_M01_DONGVUOAN.md
+echo "# m01 A1 vs nền: 7a vi theo vu oan (b) — $(date '+%d/%m %H:%M')" > $OUT; echo "Mỗi dòng: f03 · bản · (b) vu oan · 7a · 7b. So 7a ở cùng / ít hơn số vu oan." >> $OUT
+for s in vft4v vft4vs1 vft4vs2; do for arm in $s m01_nen_vi_$s; do for q in 0.002 0.003 0.004 0.005 0.0075 0.01; do
+  r=$($RS $PY -X utf8 -B experts/P4/bao_3_dong.py --bound gt_p4_${arm}_ns005 --f03 $q 2>/dev/null | grep -E "^\| \(b\) ")
+  echo "| $s | $q | $arm | $r" >> $OUT
+done; done; done
+{ echo "m01 đường 7a vi theo vu oan (do script tự ghi, Claude chưa đọc lại) — experts/P4/dem/N1111_M01_DONGVUOAN.md"; } | $PY experts/P4/dem/ghi_context.py "§34 m01 đường 7a vi theo vu oan (tự ghi)" "so m01 vs vft4v ở cùng số vu oan (b), 3 seed" > /dev/null

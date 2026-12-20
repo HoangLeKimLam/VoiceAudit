@@ -1,0 +1,16 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9u_04_dcf_day12.job
+# de_cu_ft (n1116) XAC NHAN 3 seed that (nen vft4vsk <-> diem day seed k) cho dang qua sang loc -> ghep_thu -> thuoc cuoi -> cong natvi
+#   -> experts/P4/dem/N1118_DCF_XN3.md + cache/CONG_xn3.json ; khong dang nao qua sang loc -> thoat rc 0
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; F=experts/P4/n1116/de_cu_ft/dcf.py; D=experts/P4/dem; X=experts/P4/dem/hang/xong; CD=experts/P4/cache/n1118_de_cu_ft
+GT() { $RS $PY -m v6.product.ghep_thu --name p4_dcf$1_$2_ns005 --col ghep=$O/fbgme3_$2.pkl:0 --col xoa=$O/dcf$1_$2.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025; }
+export CUDA_VISIBLE_DEVICES=
+Q=$($PY $F qua --tag sang) || exit 1
+if [ -z "$Q" ]; then echo "sang loc: khong dang nao qua -> DUNG"; exit 0; fi
+$PY $F nat --sd 3 --dang $Q || exit 1
+A=""; for d in $Q; do for s in vft4v vft4vs1 vft4vs2; do GT ${d}3 $s || exit 1; done; A="$A DCF${d}3=gt_p4_dcf${d}3_{s}_ns005"; done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 $A --thuoc cuoi --md $D/N1118_DCF_XN3_tc.md || exit 1
+$PY $F bang --tag xn3 --arms $A --tieu_de "N1118 DE_CU_FT xac nhan 3 seed that" --md $D/N1118_DCF_XN3.md

@@ -1,0 +1,15 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 11/12 SC W45 cong MK1: harness bo thuc te W45 (= 9i_w_30_tt_w45) voi luoi.mk1 cua goi, so tung dong voi tt_wg.mk1; tt_rows phai trung wgw45 — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$G/experts/P4/cache/n1211_sc
+. experts/P4/n1205/i8du/mt.sh 9i_sc_15_mk1 || exit 1
+export TT_CAY=$PWD
+K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du; Z=$PWD/$C/giai_ma_hoc_w6b2m3mulcqgw4_vft4v_ns005.pkl
+cmp -s $G/experts/P4/n1211/wg/tt_wg.py $K/tt_wg.py || exit 1
+cmp -s $G/experts/P4/n1210/chac/tt_cur.py $K/tt_cur_wg.py || exit 1
+$PY $G/experts/P4/n1211/sc/mk1_goi.py --ung w45 --za1 $Z --ten wgw45pk --md $PWD/$T/tt_wgw45pk.md > $L/mk1_goi.log 2>&1 || { tail -30 $L/mk1_goi.log; exit 1; }
+grep -E "^w45|^mk1_goi" $L/mk1_goi.log
+cmp $T/tt_rows_wgw45.json $T/tt_rows_wgw45pk.json && echo "tt_rows TRUNG"; cmp $T/bat_wgw45.json $T/bat_wgw45pk.json && echo "bat TRUNG"

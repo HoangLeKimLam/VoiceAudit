@@ -1,0 +1,5 @@
+# ETA: 75
+# GPU: 0
+# DEP: for d in experts/P4/cache/n1111_m01_nen_vi experts/P4/cache/n1111_m01_nen_vi/a2z; do for f in 0 1 2 3 4; do test -f $d/pred_s2_f$f.npy || exit 1; done; done
+# Coordinator 12/11: bagging 3 seed (s0+s1+s2) whisper + Zipformer -> chong day du -> experts/P4/dem/N1112_BAG_bag3.md
+bash experts/P4/n1111/bag/run_bag.sh _bag3 "" _s1 _s2

@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/oof/vft4vh.pkl
+# H32 day (zipwh + W + X0 tren nen int8+fp32) + ghep_thu cho vft4v
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -W ignore -X utf8 -m experts.P4.n1112.h2_int8.h32 day --seed vft4v > experts/P4/cache/n1112_h32/day_vft4v.txt 2>&1 || exit 1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -W ignore -X utf8 -m v6.product.ghep_thu --name p4_h32_vft4v_ns005 --col ghep=experts/P4/oof/h32_vft4v.pkl:0 --col xoa=experts/P4/oof/h32_vft4v.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > experts/P4/cache/n1112_h32/gt_vft4v.log 2>&1

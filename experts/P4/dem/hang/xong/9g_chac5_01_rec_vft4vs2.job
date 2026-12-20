@@ -1,0 +1,11 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# 10/12 CHAC5 (#575) buoc 1: records MULCQG 15 cap (fg, fx) nang cot xoa, nen vft4vs2 (cay VA_i8du)
+set -uo pipefail
+export CHAC_V=5 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9g_chac5_01_rec_vft4vs2 || exit 1
+K=experts/P4/n1210/chac; mkdir -p $K $C/n1210_chac5 || exit 1
+for f in chac.py chac2.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+$PY $K/chac2.py rec --s vft4vs2 > $C/n1210_chac5/01_rec_vft4vs2.log 2>&1 || { tail -30 $C/n1210_chac5/01_rec_vft4vs2.log; exit 1; }

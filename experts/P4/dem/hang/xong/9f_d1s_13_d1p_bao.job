@@ -1,0 +1,12 @@
+# ETA: 12
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_d1s_12_d1p_a1r_$s.job || exit 1; done
+# 06/12 D1S ban PHU D1P: giai phau + bang (khong dung de chon) -> kho goc experts/P4/cache/n1206_d1p_bao.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_d1s_13_d1p_bao || exit 1
+L=$C/n1206_d1p
+$PY experts/P4/n1206/d1s/d1p.py giai_phau > $L/giai_phau.log 2>&1 || exit 1
+$PY experts/P4/n1206/d1s/d1p.py bao > $L/bao.md 2> $L/bao.err || { cat $L/bao.err; exit 1; }
+{ cat $L/bao.md; echo; echo '```'; cat $L/giai_phau.log; grep -h "A1R ->\|GOC\|A1R " $L/a1r_*.log; echo '```'; } > $G/experts/P4/cache/n1206_d1p_bao.md

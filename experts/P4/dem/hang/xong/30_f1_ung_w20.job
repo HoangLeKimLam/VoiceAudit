@@ -1,0 +1,7 @@
+# ETA: 90
+# GPU: 0
+# F1: bang ung vien + mel cua so 2.0 s cho whisper (CONTEXT #252)
+set -euo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= A1_WIN=2.0
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/f1_rong/a1w.py ung
+.venv/bin/python -X utf8 -B -W ignore -c "import pickle,numpy as np,sys; a=pickle.load(open('experts/P4/cache/n1111_m01_nen_vi/ung.pkl','rb')); b=pickle.load(open('experts/P4/cache/n1111_m01_nen_vi/ung_w20.pkl','rb')); ok=np.array_equal(a['id'],b['id']) and np.array_equal(a['t'],b['t']) and np.array_equal(a['y'],b['y']); print('BANG_TRUNG' if ok else 'BANG_LECH'); sys.exit(0 if ok else 1)"

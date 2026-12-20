@@ -1,0 +1,6 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_70_bao.job && test -f experts/P4/dem/hang/xong/92_fp_60_gt_tc.job && for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/92_fp_61_a1r_$s.job || exit 1; done
+# 05/12 A/B sach (Long «chay het di, cu chay neu co ich, dung hoi»): DU (int8 du tep, VA_i8du) vs FP (nen cu, VA_fpdu), cung ma + nhan + hoc lai -> dem/N1205_AB_INT8.md
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/i8du/ab.py > experts/P4/dem/N1205_AB_INT8.md || exit 1

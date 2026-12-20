@@ -1,0 +1,12 @@
+# ETA: 45
+# GPU: 4500
+# DEP: test -f experts/P4/dem/hang/xong/9h_y_223_hoc_s2_f3.job && test -f experts/P4/dem/hang/xong/9h_y_224_hoc_s2_f4.job
+# Y 11/12 (BAO_Y.md §3): TRONG CAY VA_i8du — W6B2Y 3 seed cham lai hang (a) tam_b2 cay DU -> oof_ft_w6b2y{,_s1,_s2}.npy + oof_ft_w6b2ym3.npy
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9h_y_30_cham_a || exit 1
+mkdir -p experts/P4/n1211/y $C/n1211_y
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/experts/P4/n1211/y/y_bound.py > experts/P4/n1211/y/y_bound.py || exit 1
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_BANG=$PWD/$C/n1120_b2/tam_b2.pkl PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+$PY experts/P4/n1211/y/y_bound.py cham > $C/n1211_y/cham_a.log 2>&1 || { tail -20 $C/n1211_y/cham_a.log; exit 1; }
+tail -6 $C/n1211_y/cham_a.log

@@ -1,0 +1,5 @@
+# ETA: 100
+# GPU: 0
+# DEP: test -f experts/P4/oof/q02_wx_vft4vs2.pkl && test -f experts/P4/oof/q03x0_vft4vs2.pkl
+# q02 + q03 X0 (coordinator 12/11): cham chong STACK + X0 (cot xoa q03x0) + W + X, 3 seed @ 0,5 % — ghep_thu x6 (run_serial) + bao -> experts/P4/dem/N1111_Q02_WX_X0.md; noi vao N1111_Q02_WX.md + CONTEXT o job _noi. ETA thuc ~90 phut + cho khoa run_serial
+bash experts/P4/n1111/q02_req10_en/run_x0.sh

@@ -1,0 +1,4 @@
+# ETA: 60
+# GPU: 0
+# Coordinator 12/11 03:00: chong DAY DU = Zipformer+whisper (vi) + W (en) + X0 (xoa) + giai ma A1/A2 + X, 3 seed @ 0,5 % -> experts/P4/dem/N1111_CHONG_DAYDU.md (ghep_thu x3 qua run_serial)
+bash experts/P4/n1111/q02_req10_en/run_zw.sh

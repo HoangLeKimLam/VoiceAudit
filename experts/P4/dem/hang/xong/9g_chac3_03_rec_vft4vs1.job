@@ -1,0 +1,12 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g_chac3_02_a1r_vft4vs1.job
+# 10/12 CHAC3 (#570): records 10 cap (fg, fx), nen vft4vs1 (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9g_chac3_03_rec_vft4vs1 || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+K=experts/P4/n1210/chac; mkdir -p $K $C/n1210_chac3 || exit 1
+for f in chac.py chac2.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+export CHAC_V=3
+$PY $K/chac2.py rec --s vft4vs1 > $C/n1210_chac3/03_rec_vft4vs1.log 2>&1 || { tail -20 $C/n1210_chac3/03_rec_vft4vs1.log; exit 1; }

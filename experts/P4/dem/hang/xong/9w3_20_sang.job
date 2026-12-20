@@ -1,0 +1,17 @@
+# ETA: 30
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; for f in 0 1 2 3 4; do test -f $X/9w3_1${f}_h3_f$f.job || exit 1; done; test -f $X/9w3_01_kiem.job
+# H3 SAL: CONG SANG LOC (seed LoRA 0, 3 nen) — oof -> cot0 salm0 (vi FBGM3, en FBGME3, 0,5 z, g 0,1) -> ghep_thu 3 nen (xoa h6ftbe3) -> tc so FBGME3_FTBE3 -> experts/P4/dem/N1118_H3_SANG.md + cache/n1118_h3/QUA|TRUOT
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; H=experts/P4/n1118/h3_sal/h3_sal.py; D=experts/P4/dem; CK=experts/P4/cache/n1118_h3; X=experts/P4/dem/hang/xong
+export CUDA_VISIBLE_DEVICES=
+$PY $H oof --tag h3 || exit 1
+$PY $H cot0 --tags h3 h3 h3 --s vft4v vft4vs1 vft4vs2 --ra 0 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_sal_m0f3_${s}_ns005 --col ghep=$O/salm0_$s.pkl:0 --col xoa=$O/h6ftbe3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 H3S0_FTBE3=gt_p4_sal_m0f3_{s}_ns005 --thuoc cuoi --md $D/N1118_H3_SANG_tc.md || exit 1
+$PY $H bang --arms TR3=gt_p4_tr3_{s}_ns005 FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 H3S0_FTBE3=gt_p4_sal_m0f3_{s}_ns005 --moi H3S0_FTBE3 --ref FBGME3_FTBE3 --cong sang --tieu_de "N1118 H3 SAL — sàng lọc (LoRA seed 0, 3 nền)" --md $D/N1118_H3_SANG.md || exit 1
+test -f $CK/TRUOT && { cp $D/N1118_H3_SANG.md $D/N1118_H3_TC.md; printf '\n**Dừng ở cổng sàng lọc** (trượt: %s). Không học seed 1, 2; không chạy bộ thực tế.\n' "$(cat $CK/TRUOT)" >> $D/N1118_H3_TC.md; }
+exit 0

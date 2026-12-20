@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# 11/12 SC W45 cong cot 0 vi bo thuc te (tr3 g 0 cua goi vs w4tt) — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMBA_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$G/experts/P4/cache/n1211_sc; S=$G/experts/P4/n1211/sc
+. experts/P4/n1205/i8du/mt.sh 9i_sc_13b_kiem_tt || exit 1
+$PY $S/kiem_w45.py tt --n 3 > $L/kiem_w45_tt.log 2>&1 || { tail -20 $L/kiem_w45_tt.log; exit 1; }
+tail -2 $L/kiem_w45_tt.log

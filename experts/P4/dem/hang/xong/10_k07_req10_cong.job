@@ -1,0 +1,25 @@
+# ETA: 25
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k07_req10_smoke.job ]
+# k07_req10 cong (CPU): hoc P(Req 10) tren de cu A1 (vft4v) -> bao 6 giai ma + phan ra ton that -> N1011_K07_REQ10.md.
+# DAT -> tu xep 30_k07_req10_3dong (3 dong chinh thuc qua run_serial + tu ghi CONTEXT); KHONG -> tu ghi CONTEXT va dung.
+set -uo pipefail
+PY=.venv/bin/python; M=experts.P4.n1011.k07_req10.req10; O=experts/P4/cache/n1011_k07_req10; OUT=experts/P4/dem/N1011_K07_REQ10.md; H=experts/P4/dem/hang
+mkdir -p $O; rm -f $O/cong.txt
+$PY -X utf8 -B -m $M hoc || exit 1
+$PY -X utf8 -B -m $M bao --out $OUT --dat $O/cong.txt || exit 1
+if grep -q '^DAT' $O/cong.txt; then
+  cat > $H/cho/30_k07_req10_3dong.job <<'EOJ'
+# ETA: 20
+# GPU: 0
+# k07_req10: 3 dong vi (b) / en (b1) duoi giai ma k07 g (bao_3_dong qua run_serial) -> noi vao N1011_K07_REQ10.md + tu ghi CONTEXT
+set -uo pipefail
+PY=.venv/bin/python; OUT=experts/P4/dem/N1011_K07_REQ10.md
+bash .tmp_v6/wf/run_serial.sh $PY -X utf8 -B -m experts.P4.n1011.k07_req10.req10 bao3 --out $OUT || exit 1
+{ echo "k07 Req 10: cổng ĐẠT + 3 dòng (do script tự ghi, Claude chưa đọc lại) — $OUT:"; grep -E '^\| (v3|A1|k07)|→|^\| \((b|b1)\)' $OUT; } | $PY experts/P4/dem/ghi_context.py "§32 k07_req10 Req 10 mốc (tự ghi)" "giải mã Req 10 k07 ĐẠT cổng — xem N1011_K07_REQ10.md" > /dev/null
+EOJ
+  echo "cong DAT -> da xep 30_k07_req10_3dong"
+else
+  { echo "k07 Req 10: cổng KHÔNG đạt (do script tự ghi, Claude chưa đọc lại) — $OUT:"; grep -E '^\| (v3|A1|k07)|→' $OUT; } | $PY experts/P4/dem/ghi_context.py "§32 k07_req10 Req 10 mốc (tự ghi)" "giải mã Req 10 k07 KHÔNG đạt cổng; phân rã tổn thất — xem N1011_K07_REQ10.md" > /dev/null
+  echo "cong KHONG -> dung, da ghi CONTEXT"
+fi

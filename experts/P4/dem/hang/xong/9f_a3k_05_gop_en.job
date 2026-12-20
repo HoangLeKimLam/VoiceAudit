@@ -1,0 +1,11 @@
+# ETA: 15
+# GPU: 900
+# DEP: true
+# 06/12 A3K buoc 2 en: z ban CHOT (16k/512 KBD gap mod 128, th25; BAO_A3K.md) cho MOI tep naten goc (voxp / edacc / ami) -> dinh gia P2 DUNG MOT LAN (chi voxp, nhu DINH_GIA_LUOI_EN)
+# + cache san pham cache/n1206_luoimuke/all.pkl (chi gia thuyet nay)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3k
+$PY experts/P4/n1206/a3k/aac.py trich --lg en --tat --h 16000/512/kbd@128 --b th25 --dev cuda > $O/trich_en_tat.log 2>&1 || exit 1
+$PY experts/P4/n1206/a3k/aac.py dinh_gia --lg en --pkl $O/trich_en_tat.pkl > $O/dinh_gia_en.log 2>&1 || exit 1
+$PY experts/P4/n1206/a3k/aac.py gop --lg en > $O/gop_en.log 2>&1 || exit 1

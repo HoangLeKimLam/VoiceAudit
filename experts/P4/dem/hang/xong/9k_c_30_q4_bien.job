@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 0
+# DEP: true
+# GEM2_C cau 4 (BAO_GEM2_C.md): 300 tep phan VoIP cua ds.json PP7 -> 3 bien doi rieng (a afftdn / b 300-3400 Hz G.711 / c RIR + AGC) -> cache/n1212_gem2_c/q4/<b>
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1212_gem2_c/q4; mkdir -p $L
+$PY experts/P4/n1212/gem2/c/q4.py bien > $L/bien.log 2>&1 || { tail $L/bien.log; exit 1; }
+cat $L/bien.log

@@ -1,0 +1,42 @@
+{
+ "nguon": "experts/P4/cache/verify_feats.pkl",
+ "so_tep": 9010,
+ "hgb": {
+  "max_iter": 300,
+  "learning_rate": 0.06
+ },
+ "seeds_ghep": [
+  0,
+  1,
+  2
+ ],
+ "ghep": {
+  "n": 14667,
+  "duong": 4159,
+  "iters": [
+   91,
+   140,
+   116
+  ]
+ },
+ "xoa": {
+  "n": 7170,
+  "duong": 1088,
+  "iters": 300,
+  "balanced": true,
+  "mix_p6_col1": true
+ },
+ "surprise": {
+  "K": 4,
+  "c": 4.0,
+  "alpha": 10.0,
+  "tep_that": 1618,
+  "khung": 231814
+ },
+ "giay_hoc": 19.5,
+ "kich_co_byte": {
+  "model_ghep": 637490,
+  "model_xoa": 489370,
+  "surprise_ridge": 61932
+ }
+}

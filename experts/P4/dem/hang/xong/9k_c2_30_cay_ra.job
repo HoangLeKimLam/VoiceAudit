@@ -1,0 +1,23 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c2_21_hoc_ra_s1.job -a -f experts/P4/dem/hang/xong/9k_c2_22_hoc_ra_s2.job
+# GEM2_C RA (#604 B, BAO_GEM2_C.md muc RA; chi chay khi buoc 0 QUA): TRONG CAY tag g2cra: w4ra (w4b.dung g 0, w2b = oof_ft_ra*) -> bound gt_p4_w6b2m3mulcqgw4_g2cra_<s>_ns005 -> A1R -> pb (cot0 nen) -> rec -> kho goc
+set -uo pipefail
+export NUMPY_MADVISE_HUGEPAGE=0 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_c2_30_cay_ra || exit 1
+T=g2cra; L=$C/n1212_gem2_c/$T; R=$C/n1212_gem2_c/ra; mkdir -p $L $R experts/P4/n1212/gem2/c || exit 1
+cp $G/$R/oof_ft_ra.npy $G/$R/oof_ft_ra_s1.npy $G/$R/oof_ft_ra_s2.npy $R/ || exit 1
+for f in m4.py ra_cay.py; do sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/experts/P4/n1212/gem2/c/$f > experts/P4/n1212/gem2/c/$f || exit 1; done
+sed "s#$G#$PWD#g" $G/experts/P4/n1211/w/w4b.py > experts/P4/n1211/w/w4b.py || exit 1
+export GTAG=$T
+$PY experts/P4/n1212/gem2/c/ra_cay.py w4 > $L/w4.log 2>&1 || { tail -20 $L/w4.log; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3mulcqgw4_${T}_${s}_ns005 $O/w4ra_$s.pkl:0 $O/h6w6b2m3mulcqg_$s.pkl:1 > $L/gt_$s.log 2>&1 || { tail -20 $L/gt_$s.log; exit 1; }
+  $PY experts/P4/n1212/gem2/c/m4.py a1r --s $s > $L/a1r_$s.log 2>&1 || { tail -20 $L/a1r_$s.log; exit 1; }
+done
+$PY experts/P4/n1212/gem2/c/m4.py pb > $L/pb.log 2>&1 || { tail -20 $L/pb.log; exit 1; }
+$PY experts/P4/n1212/gem2/c/m4.py rec > $L/rec.log 2>&1 || { tail -20 $L/rec.log; exit 1; }
+mkdir -p $G/experts/P4/cache/n1212_gem2_c/$T; cp $L/*.log $G/experts/P4/cache/n1212_gem2_c/$T/ || exit 1
+cat $L/w4.log; tail -3 $L/pb.log

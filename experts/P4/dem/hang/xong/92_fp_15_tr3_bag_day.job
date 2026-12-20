@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_13_f3_bag_day.job && for k in 0 1 2 3 4; do test -f experts/P4/dem/hang/xong/92_fp_14_tr3_suy_f$k.job || exit 1; done
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# TR3: bag + day h32tr3 3 nen (nhu 63_tr3_bao)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_15_tr3_bag_day || exit 1
+L=$C/n1205_i8du
+HN_XC=$C/n1115_tr_zip HN_D=$C/n1115_tr_zip/zc ZC_SEEDS=0,1,2 $PY experts/P4/n1113/zip_cao/zc.py bag > $L/tr3_bag.log 2>&1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do M01_CD=$C/n1115_tr_zip/zc/h32_bag3 $PY -m experts.P4.n1111.q06_i8_day.day day --nen ${s}h --ra h32tr3_$s --g 0.1 > $L/day_h32tr3_$s.txt 2>&1 || exit 1; done

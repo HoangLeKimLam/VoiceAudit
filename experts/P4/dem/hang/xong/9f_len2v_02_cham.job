@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_len2v_01_trich.job
+# 09/12 LEN2V (#550): cham mot lan vi tren nen MULCQG
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1209/len2/len2.py cham --lg vi --ten len2v > experts/P4/cache/n1209_len2/cham_vi.log 2>&1 || exit 1

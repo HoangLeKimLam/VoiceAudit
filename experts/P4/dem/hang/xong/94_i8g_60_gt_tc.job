@@ -1,0 +1,13 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/94_i8g_46_kh_ge.job && test -f experts/P4/dem/hang/xong/90_i8_52_h6ft8.job
+# i8g 05/12 (thu P0 05/12 muc 2: do lai gia DAU GHEP FT-4v INT8) — chay trong cay VA_i8g (nen h = dau int8 cua VA_i8du; experts/P4/n1205/ft_i8/mt_i8g.sh)
+# cot 0 = fbgme3 MOI (qua dau ghep int8), cot 1 = h6w6b2m3 cua VA_i8du (giong het DU) -> ghep_thu + thuoc cuoi
+set -uo pipefail
+. experts/P4/n1205/ft_i8/mt_i8g.sh 94_i8g_60_gt_tc || exit 1
+L=$C/n1205_i8du; I=/data/work/longvnm/local/VA_i8du/experts/P4/oof
+for s in vft4v vft4vs1 vft4vs2; do
+  test -f $I/h6w6b2m3_$s.pkl || { echo "thieu $I/h6w6b2m3_$s.pkl"; exit 1; }
+  gt p4_w6b2m3_${s}_ns005 $O/fbgme3_$s.pkl:0 $I/h6w6b2m3_$s.pkl:1 > $L/gt_w6b2m3_$s.log 2>&1 || exit 1
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_I8G=gt_p4_w6b2m3_{s}_ns005 --thuoc cuoi --md $L/TC_I8G.md > $L/tc_i8g.log 2>&1 || exit 1

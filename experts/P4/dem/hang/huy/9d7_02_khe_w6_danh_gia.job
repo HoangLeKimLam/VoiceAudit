@@ -1,0 +1,7 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d7_00_khe_w6_s0.job && test -f experts/P4/dem/hang/xong/9d7_01_khe_w6_s1.job
+# 05/12: tong hop dinh gia W6B2 tai khoang giua tu -> experts/P4/n1205/xoa_vi/DINH_GIA_KHE_W6.md
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/xoa_vi/khe_w6.py danh_gia

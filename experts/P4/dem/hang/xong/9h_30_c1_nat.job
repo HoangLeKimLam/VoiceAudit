@@ -1,0 +1,16 @@
+# ETA: 100
+# GPU: 0
+# DEP: for f in 0 1 2 3 4; do test -f experts/P4/dem/hang/xong/9h_2${f}_c1_hoc_f$f.job || exit 1; done
+# C1 (BAO_C1.md): cot 0 G6NT / G6NG -> ghep_thu 3 nen (cot xoa h6w6b2m3) -> thuoc cuoi -> cong natvi -> N1123_C1_TC.md -> giai phau
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; MD=experts/P4/dem/N1123_C1_TC.md; G=experts/P4/n1122/g6/g6.py
+for b in g6nt g6ng; do
+  $PY $G nat --ban $b || exit 1
+  for s in vft4v vft4vs1 vft4vs2; do
+    $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3_${b}_${s}_ns005 --col ghep=$O/fbgme3_${b}_$s.pkl:0 --col xoa=$O/h6w6b2m3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+  done
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 G6T=gt_p4_w6b2m3_g6t_{s}_ns005 G6NT=gt_p4_w6b2m3_g6nt_{s}_ns005 G6NG=gt_p4_w6b2m3_g6ng_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+$PY $G cong --ban g6nt g6ng --md $MD || exit 1
+for b in g6nt g6ng; do for s in vft4v vft4vs1 vft4vs2; do $PY experts/P4/n1116/giai_phau_1118/gp_nat.py thu --bound gt_p4_w6b2m3_${b}_${s}_ns005 > /dev/null || exit 1; done; done

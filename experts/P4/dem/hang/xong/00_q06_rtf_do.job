@@ -1,0 +1,11 @@
+# ETA: 18
+# GPU: 0
+# q06_rtf (lanes/P4/nghien_cuu_1111b/q06_rtf.md): RTF CPU 1 luong + chenh diem int8/fp32 — than XLS-R + nhanh FT-2 / FT-4v (5 tep natvi that), A1 whisper (500 ung vien), A2 Zipformer (300). Chi doc, ghi scratchpad.
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+S=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q06_rtf
+nice -n 19 timeout 600 .venv/bin/python $S/rtf_probe.py xlsr 2>&1 | grep -v -i warn | tee $S/xlsr.txt
+nice -n 19 timeout 300 .venv/bin/python $S/rtf_probe.py wh 500 2>&1 | grep -E '^wh' | tee $S/wh.txt
+nice -n 19 timeout 300 .venv/bin/python $S/rtf_probe.py zf 300 2>&1 | grep -E '^(zf|Zip)' | tee $S/zf.txt
+echo Q06_RTF_XONG

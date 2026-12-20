@@ -1,0 +1,26 @@
+# ETA: 2
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q01_7a_vi/wh/pred_f0.npy -a -f experts/P4/cache/n1111_q01_7a_vi/zf/pred_f0.npy
+# q01 de xuat 2: cong A-0 (AUC ghep >= 0,84, AUC ghep-vs-xoa gan moc >= 0,75, ca 2 thanh vien). DAT -> xep 50_ (fold 1-4 moi thanh vien) + 30_ cham; BAI -> CONTEXT, dung
+set -uo pipefail
+export OMP_NUM_THREADS=1
+CD=experts/P4/cache/n1111_q01_7a_vi; K=experts.P4.n1111.q01_7a_vi.lop3; H=experts/P4/dem/hang/cho; OUT=experts/P4/dem/N1111_Q01_3LOP.md
+R=$(.venv/bin/python -W ignore -m $K cong); echo "$R"
+{ echo "# N1111 q01 — đầu 3 lớp: cổng A-0 ($(date '+%d/%m %H:%M'), job tự ghi)"; tail -1 $CD/hoc_wh_f0.log; tail -1 $CD/hoc_zf_f0.log; echo "$R" | grep '^|'; } > $OUT.cong
+if echo "$R" | grep -q CONG_OK; then
+  for tv in wh zf; do
+    if [ $tv = wh ]; then G=2500; E=45; else G=3200; E=60; fi
+    cat > $H/50_q01_3lop_${tv}_du.job <<J
+# ETA: $E
+# GPU: $G
+# q01 de xuat 2: dau 3 lop $tv fold 1-4 (cong A-0 DAT)
+set -euo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for f in 1 2 3 4; do .venv/bin/python -W ignore -m $K hoc --tv $tv --fold \$f > $CD/hoc_${tv}_f\$f.log 2>&1; tail -1 $CD/hoc_${tv}_f\$f.log; done
+touch $CD/$tv/du.xong
+J
+  done
+  cp experts/P4/n1111/q01_7a_vi/30_q01_3lop_cham.job.mau $H/30_q01_3lop_cham.job
+else
+  { cat $OUT.cong; } | .venv/bin/python experts/P4/dem/ghi_context.py "§35 q01 đầu 3 lớp cổng A-0 BẠI (tự ghi)" "đầu 3 lớp whisper / Zipformer: cổng A-0 bại, dừng" > /dev/null
+fi

@@ -1,0 +1,10 @@
+# ETA: 1
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/00_0uutien_q02_wx_cham.job && test -f experts/P4/dem/hang/xong/00_0uutien_q02_wx_x0.job
+# q02: noi phu luc X0 vao experts/P4/dem/N1111_Q02_WX.md (sau khi job wx_cham da ghi tep) + tu ghi CONTEXT
+set -uo pipefail
+F=experts/P4/dem/N1111_Q02_WX_X0.md; O=experts/P4/dem/N1111_Q02_WX.md
+test -f $F || exit 1
+{ echo; cat $F; } >> $O
+{ echo "q02 phụ lục X0: chồng STACK + X0 (cột xoá q03x0) + W + X, 3 seed @ 0,5 % (do job tự ghi, Claude chưa đọc lại) — $O (mục «Phụ lục X0»):"; sed -n '/^## Tổng hợp/,$p' $F; } \
+  | .venv/bin/python experts/P4/dem/ghi_context.py "§35 q02 + X0 chồng (tự ghi)" "STACK + X0 + W + X: Req 10 ghép en, 7b vi / en, vu oan (b) / en thô, Req 11 — xem $O" > /dev/null

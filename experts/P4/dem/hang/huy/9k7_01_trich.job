@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 3500
+# 26/11 S3 bo xac nhan p4_xacnhan_ngoai (HUONG_FABLE_2611.md, CONTEXT #423): khung XLS-R + fuse1 (trich_khung, mo hinh fold nguoi noi)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/trich_khung.py chay --bo p4_xacnhan_ngoai --gpu --threads 4 || exit 1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/trich_khung.py gop --bo p4_xacnhan_ngoai

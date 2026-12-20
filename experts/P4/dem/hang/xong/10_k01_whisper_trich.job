@@ -1,0 +1,10 @@
+# ETA: 25
+# GPU: 2500
+# DEP: test -f experts/P4/dem/hang/xong/00_k01_whisper_smoke.job
+# k01_whisper: trich whisper-small L4 W06 tai moi ung vien vi (nat: nen ft4v + ft4vs1; bo cham: nen ft4v) -> cache/n1011_k01_whisper/wh_<bo>.pkl
+set -euo pipefail
+PY=.venv/bin/python; K=experts.P4.n1011.k01_whisper; CD=experts/P4/cache/n1011_k01_whisper; . experts/P4/n1011/k01_whisper/bo.sh
+mkdir -p $CD
+$PY -X utf8 -m $K.wh ext --base ft4v ft4vs1 --bo nat --dev cuda
+$PY -X utf8 -m $K.wh ext --base ft4v --bo $BO --dev cuda
+touch $CD/trich.xong

@@ -1,0 +1,8 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_r_06_luoi_nb.job
+# 11/12 luong R, R2: SmoothQuant dau FT-4v, sang loc khong nhan khung #488 (90 tep fold 0, 3 seed; hieu chuan 40 tep tap hoc), CPU 1 luong
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY="taskset -c 24 .venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_r
+$PY experts/P4/n1211/r/sq.py --nvi 60 --nen 30 > $L/sq.log 2>&1 || exit 1

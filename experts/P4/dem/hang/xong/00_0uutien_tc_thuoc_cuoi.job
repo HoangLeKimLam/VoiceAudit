@@ -1,0 +1,6 @@
+# ETA: 90
+# GPU: 0
+# Thuoc ghep cuoi (higher + tach-xoa) cho REF / C4 fp, REF / ZB int8 (CONTEXT #248)
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_fp=gt_p4_q02_zwxx0_{s}_ns005 C4_fp=gt_p4_q14_c4_{s}_ns005 REF_i8=gt_p4_q06i8d_{s}_ns005 ZB_i8=gt_p4_i8zb_{s}_ns005 --md experts/P4/dem/N1113_THUOC_CUOI.md

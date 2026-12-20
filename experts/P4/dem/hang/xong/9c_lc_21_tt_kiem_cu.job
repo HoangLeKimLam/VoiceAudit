@@ -1,0 +1,8 @@
+# ETA: 6
+# GPU: 0
+# 05/12 toi (N1205_LUOI_DU.md muc 4): kiem driver luoi_tt_du.py (du.py tt + luoi) tren CU (TT_CAY = kho goc, du.py --cu): tt_rows phai trung tt_rows_mulcqg cua 91_lc_92 (18 bo)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1205_luoi_du_kiem; mkdir -p $L
+$PY experts/P4/n1205/luoi_codec/luoi_tt_du.py --cu --out $L --ten mulcqgcu --md $L/LUOI_TT_CU.md > $L/kiem_cu.log 2>&1 || { tail -5 $L/kiem_cu.log; exit 1; }
+tail -1 $L/kiem_cu.log

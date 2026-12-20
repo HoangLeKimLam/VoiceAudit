@@ -1,0 +1,8 @@
+# ETA: 45
+# GPU: 4600
+# DEP: test -f experts/P4/dem/hang/xong/9h_y_01_sinh.job
+# Y 11/12 (BAO_Y.md §1): hoc tiep W6B2 seed 0 fold 0, 600 buoc, lo 28 tam_b2 + 4 y -> cache/n1211_y/m_w6b2y_f0.pt
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_GIU_MB=4500 FT_SEED=0
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y.py hoc --fold 0 > experts/P4/cache/n1211_y/hoc_s0_f0.log 2>&1 || { tail -20 experts/P4/cache/n1211_y/hoc_s0_f0.log; exit 1; }
+tail -2 experts/P4/cache/n1211_y/hoc_s0_f0.log

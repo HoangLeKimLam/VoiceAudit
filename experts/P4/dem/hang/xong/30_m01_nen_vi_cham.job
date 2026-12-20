@@ -1,0 +1,5 @@
+# ETA: 70
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_m01_nen_vi/du.xong && test -f experts/P4/dem/hang/xong/00_m01_nen_vi_gopsmoke.job
+# m01_nen_vi A1 cham: gop 3 seed, dai duoi, ghep_thu @ 0,5 % so dung seed nen, RTF, N1111 + CONTEXT
+bash experts/P4/n1111/m01_nen_vi/run_cham.sh

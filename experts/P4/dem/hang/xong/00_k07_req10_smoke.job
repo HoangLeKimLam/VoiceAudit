@@ -1,0 +1,8 @@
+# ETA: 6
+# GPU: 0
+# k07_req10 smoke: selftest + hoc/bao tren 300 tep moi ngon ngu (CPU) -> experts/P4/cache/n1011_k07_req10/SMOKE.md
+set -euo pipefail
+PY=.venv/bin/python; M=experts.P4.n1011.k07_req10.req10; O=experts/P4/cache/n1011_k07_req10
+mkdir -p $O
+$PY -X utf8 -B -m $M selftest
+$PY -X utf8 -B -m $M bao --limit 300 --out $O/SMOKE.md

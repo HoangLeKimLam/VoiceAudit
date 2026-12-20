@@ -1,0 +1,9 @@
+# ETA: 3
+# GPU: 0
+# k03_chong: chan doan T4.5 chong theo tang vft4v (0 GPU, chi doc OOF) -> experts/P4/dem/N1011_K03_CHONG.md + tu ghi CONTEXT
+set -euo pipefail
+OUT=experts/P4/dem/N1011_K03_CHONG.md
+PYTHONPATH=$PWD .venv/bin/python -X utf8 experts/P4/n1011/k03_chong/chan_doan.py --out $OUT
+{ echo "chong = vang06 (RT60 đo 0,807 s) + ồn 25 dB + Opus 24k; on25 / opus24 riêng ×0,9+ ⇒ chong ≈ vang06 ở mọi tầng. Chẩn đoán theo tầng (do job tự ghi, Claude chưa đọc lại) — $OUT; kế hoạch lanes/P4/nghien_cuu_1011/k03_chong.md:"; grep -E "^\| (ft4v|tcn|fu|vft4v) \| (goc|vang06|chong) " $OUT | head -24; } \
+  | .venv/bin/python experts/P4/dem/ghi_context.py "§32 k03_chong chẩn đoán (tự ghi)" "chong ≈ vang06; không có đường riêng trong khung — xem N1011_K03_CHONG.md" > /dev/null
+echo HET

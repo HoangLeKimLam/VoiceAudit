@@ -1,0 +1,4 @@
+# ETA: 160
+# GPU: 3000   # Claude 23:27: do that ft4 hoc 2,1-2,2 GB (khai 5400 qua tay)
+# FT-4v seed 2 fold 2 (Claude 23:08; nguoi dung: them 2 job GPU)
+bash experts/P4/dem/run_ft4vs2_fold.sh 2 $G

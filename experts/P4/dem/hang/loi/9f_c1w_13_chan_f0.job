@@ -1,0 +1,7 @@
+# ETA: 3
+# GPU: 2000
+# DEP: true
+# C1W 06/12 bao them (KHONG dat truoc): AUC CNN fold 0 tren bang hoc (B1 vs sinh doi / khe / that; nat vs that) ngoai mau va trong mau
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1206_c1w
+$PY experts/P4/n1206/c1w/c1w.py chan --k 0 > $L/chan_f0.md 2> $L/chan_f0.err || exit 1

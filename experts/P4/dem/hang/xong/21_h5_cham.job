@@ -1,0 +1,7 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/20_h5_dac.job
+# H5 buoc 0b: cham nguong tang hep (CONTEXT #241)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -m experts.P4.n1112.h5_bangthong.b0 cham --md experts/P4/dem/N1112_H5_B0.md

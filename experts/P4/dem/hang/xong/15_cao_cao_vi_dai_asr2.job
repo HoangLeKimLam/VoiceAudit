@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 3000
+# cao_vi_dai (agent cao 13/11): moc tu wav2vec2-base-vi + LID whisper-small cho data/scrape/cao_vi_dai/wav/ (lo 2a khong CC, 20 tep). Khong hoc, khong cham.
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B experts/P4/cao_1113/cao_vi_dai/asr.py

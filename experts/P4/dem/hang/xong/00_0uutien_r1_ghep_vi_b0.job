@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 4000
+# DEP: test -f experts/P4/cache/n1112_r1_ghep_vi/wav.npy
+# Agent r1_ghep_vi 12/11 (lan 3, 18:46: tat SpecAugment + nap cache vao RAM; lan 1 loi masked_spec_embed, lan 2 treo IO mmap NAS): H2 smoke (50 buoc) + buoc 0 fold 0 WavLM-base-plus 6 tang (cong dat truoc lanes/P4/nghien_cuu_1112/r1_ghep_vi.md §3)
+set -euo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts.P4.n1112.r1_ghep_vi.wl
+$PY -m $M hoc --fold 0 --steps 50 --tag _smoke
+$PY -m $M hoc --fold 0
+$PY -m $M buoc0

@@ -1,0 +1,10 @@
+# ETA: 4
+# GPU: 0
+# q12_rtf_bag smoke: 1 tep (xlsr) / 1 tep (tv), 1 luong, 1 vong
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; D=experts/P4/n1111/q12_rtf_bag/do.py
+uptime
+Q12_N=1 taskset -c 35 $PY $D xlsr 1 1 _smoke || exit 1
+Q12_N=1 taskset -c 35 $PY $D tv 1 1 _smoke || exit 1

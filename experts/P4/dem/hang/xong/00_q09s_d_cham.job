@@ -1,0 +1,15 @@
+# ETA: 70
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q09_sach/b2_trich.xong -a -f experts/P4/cache/n1111_q09_sach/c_ft_a.xong -a -f experts/P4/cache/n1111_q09_sach/c_ft_b.xong
+# q09_sach buoc 4 (CPU): fu_<ft4v*>_<bo> roi cham_bo_moi (qua run_serial) vft4v / vft4vs1 / vft4vs2 tren 4 bo + fcombo tren 2 bo sach
+set -euo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8"; CQ=experts/P4/cache/n1111_q09_sach; RS="bash .tmp_v6/wf/run_serial.sh"
+BO4="p4_that_ngoai_vlsp p4_that_ngoai_fosd p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2"
+$PY experts/P4/n1111/q09_sach/buoc.py fu
+for p in "vft4v ft4v" "vft4vs1 ft4vs1" "vft4vs2 ft4vs2"; do set -- $p
+  $RS $PY -m experts.P4.cham_bo_moi --ban $1 --p6-tron $2 --bo $BO4 --jobs 3
+done
+$RS $PY -m experts.P4.cham_bo_moi --ban fcombo --bo p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2 --jobs 3
+touch $CQ/d_cham.xong

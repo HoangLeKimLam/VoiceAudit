@@ -1,0 +1,12 @@
+# ETA: 12
+# GPU: 0
+# DEP: true
+# 06/12 toi luong KY1 (lanes/P4/moi_0612/BAO_KY1.md, cong dat truoc): dinh cao nhat cot xoa cua tep co trung moi xoa that khong; CPU, chi doc OOF / bound / A1R cua cay DU.
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_ky1_01_dinh_gia || exit 1
+K=experts/P4/n1206/ky1; mkdir -p $K $C/n1206_ky1 || exit 1
+sed "s#$G#$PWD#g" $G/$K/ky1.py > $K/ky1.py || exit 1
+$PY $K/ky1.py > $C/n1206_ky1/bang.md 2> $C/n1206_ky1/ky1.err || { tail -30 $C/n1206_ky1/ky1.err; exit 1; }
+cp $C/n1206_ky1/bang.md $G/$K/bang.md; cp $C/n1206_ky1/ky1.err $G/$K/ky1.err

@@ -1,0 +1,13 @@
+# ETA: 60
+# GPU: 0
+# i8_zb 12/11 (P0 A3: cham chinh thuc int8): kiem tai lap (ZB tren nen fp == n1112_r3_dieukien_zb; REF int8 zw == q06i8d_zw) -> oof i8zb_<s> (ZB tren nen int8, g 0,1, nhu day.py) -> ghep_thu 3 seed @ 0,5 % -> gt_p4_i8zb_<s>_ns005
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8 -B"; K="-m experts.P4.n1112.i8_zb.i8zb"; L=experts/P4/cache/n1112_i8_zb; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $L
+$PY $K kiem > $L/kiem.log 2>&1 || { echo "kiem BAI / LOI"; tail -5 $L/kiem.log; exit 1; }
+$PY $K dung > $L/dung.log 2>&1 || { echo "dung LOI"; tail -5 $L/dung.log; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_i8zb_${s}_ns005 --col ghep=$O/i8zb_$s.pkl:0 --col xoa=$O/i8zb_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > $L/gt_$s.log 2>&1 || { echo "ghep_thu $s LOI"; exit 1; }
+done
+touch $L/a.xong

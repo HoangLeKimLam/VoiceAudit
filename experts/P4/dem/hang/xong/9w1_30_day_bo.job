@@ -1,0 +1,11 @@
+# ETA: 150
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1118_h1/QUA || test -f experts/P4/cache/n1118_h1/TRUOT
+# dieu phoi 19/11 07:20: sang loc TRUOT -> job chi thoat 0, doi GPU 0 de khong cho slot GPU. H1: cham day bo thuc te bang LoRA _h1 seed 0 (thuc_te/ft.py, FT_CD/FT_TAG) + hang so z (ft.py hs) -> cache/n1116_thuc_te/ft/day_ft_h1_<bo>.pkl, hs_ft_h1.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; H=experts/P4/n1118/h1_sinh_doi/h1.py
+test -f experts/P4/cache/n1118_h1/TRUOT && { echo 'bo: sang loc TRUOT'; exit 0; }
+export FT_CD=$PWD/experts/P4/cache/n1118_h1 FT_TAG=_h1
+$PY experts/P4/n1116/thuc_te/ft.py day --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dieukien_kenh__goc p4_dd_tepdai_vi || exit 1
+CUDA_VISIBLE_DEVICES= $PY experts/P4/n1116/thuc_te/ft.py hs

@@ -1,0 +1,27 @@
+# ETA: 30
+# GPU: 0
+# DEP: [ -f experts/P4/cache/n1011_k07_req10/wh.xong ]
+# k07 mep cong (CPU): probe whisper OOF -> hoc g / w / ww -> bao 6 giai ma (2 mau so) -> noi vao N1011_K07_REQ10.md.
+# Cong khoa truoc (ww so A1): Δ R10 ghep [req_check] - 2SE > 0 ca vi / en; xao nhan sap; 7a ±0,005, dong + vu oan y nguyen; R11 >= 0,816 / 0,817.
+# DAT -> tu xep 30_k07_mep_3dong; KHONG -> tu ghi CONTEXT, dung.
+set -uo pipefail
+PY=.venv/bin/python; M=experts.P4.n1011.k07_req10.mep; O=experts/P4/cache/n1011_k07_req10; OUT=experts/P4/dem/N1011_K07_REQ10.md; H=experts/P4/dem/hang
+rm -f $O/cong_mep.txt
+$PY -X utf8 -B -m $M probe || exit 1
+$PY -X utf8 -B -m $M hoc || exit 1
+$PY -X utf8 -B -m $M bao --out $OUT --dat $O/cong_mep.txt || exit 1
+if grep -q '^DAT' $O/cong_mep.txt; then
+  cat > $H/cho/30_k07_mep_3dong.job <<'EOJ'
+# ETA: 25
+# GPU: 0
+# k07 mep: 3 dong vi (b) / en (b1) duoi k07m ww (bao_3_dong qua run_serial) -> noi vao N1011_K07_REQ10.md + tu ghi CONTEXT
+set -uo pipefail
+PY=.venv/bin/python; OUT=experts/P4/dem/N1011_K07_REQ10.md
+bash .tmp_v6/wf/run_serial.sh $PY -X utf8 -B -m experts.P4.n1011.k07_req10.mep bao3 --out $OUT || exit 1
+{ echo "k07 bộ chọn mép wav+whisper: cổng ĐẠT + 3 dòng (do script tự ghi, Claude chưa đọc lại) — $OUT. Req 10 báo 2 mẫu số [req_check] (bỏ tệp 04) / [1011]:"; grep -E '^\| (v3|A1|k07m)|→|^\| \((b|b1)\)' $OUT | tail -14; } | $PY experts/P4/dem/ghi_context.py "§32 k07_req10 bộ chọn mép (tự ghi)" "k07m ww ĐẠT cổng — xem N1011_K07_REQ10.md" > /dev/null
+EOJ
+  echo "cong DAT -> da xep 30_k07_mep_3dong"
+else
+  { echo "k07 bộ chọn mép wav+whisper: cổng KHÔNG đạt (do script tự ghi, Claude chưa đọc lại) — $OUT. Req 10 báo 2 mẫu số [req_check] (bỏ tệp 04) / [1011]:"; grep -E '^\| (v3|A1|k07m)|→' $OUT | tail -8; } | $PY experts/P4/dem/ghi_context.py "§32 k07_req10 bộ chọn mép (tự ghi)" "k07m wav+whisper KHÔNG đạt cổng — xem N1011_K07_REQ10.md" > /dev/null
+  echo "cong KHONG -> dung, da ghi CONTEXT"
+fi

@@ -1,0 +1,13 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a2s_01_trich_rl.job && test -f experts/P4/dem/hang/xong/9f_a2s_02_kiem.job
+# 06/12 A2S: chon X long theo fold (BAO_A2S.md muc 2, dat truoc 19:22) tren natvi moi xoa duoc cong (giu >= 98 %) + 1741 ban rut lang B2 -> cache/n1206_a2s/chon.json (cay)
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s_03_chon || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+A=experts/P4/n1206/a2s; L=$C/n1206_a2s; mkdir -p $A $L || exit 1
+sed "s#$G#$PWD#g" $G/$A/a2s.py > $A/a2s.py || exit 1
+[ -e $C/n1206_a2s_luoi ] || ln -s $G/experts/P4/cache/n1206_a2s_luoi $C/n1206_a2s_luoi || exit 1
+$PY $A/a2s.py chon > $L/chon.md 2> $L/chon.err || { cp $L/chon.err $G/$A/; exit 1; }
+cp $L/chon.md $L/chon.json $G/$A/

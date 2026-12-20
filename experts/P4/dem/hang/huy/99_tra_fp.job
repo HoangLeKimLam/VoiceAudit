@@ -1,0 +1,5 @@
+# ETA: 1
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_70_bao.job
+# 05/12 16:00: tra nhanh FP (A/B int8) ve hang SAU khi chuoi ung vien i8du xong (FP chiem cuda0 truoc vi uu tien VRAM lon)
+mv experts/P4/dem/hang/hoan_0512fp/*.job experts/P4/dem/hang/cho/ && rmdir experts/P4/dem/hang/hoan_0512fp

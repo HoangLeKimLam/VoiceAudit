@@ -1,0 +1,15 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_44_bg_cham.job && test -f experts/P4/dem/hang/xong/92_fp_45_doi_hoc.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# cot 0: sg_fb day (fbg) -> kh fbg 3 seed (fbg3) -> kh mep (fbgm3) -> ge nat (fbgme3) (nhu 9b_15 / 9j_40 / 9e_01)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_46_kh_ge || exit 1
+L=$C/n1205_i8du
+K=experts/P4/n1116/ket_hop/kh.py
+$PY experts/P4/n1116/ft_ben/sg_fb.py day --tag bg --ra fbg > $L/sg_fb_day.log 2>&1 || exit 1
+$PY $K fbg --tag bg --s vft4v --ra fbg3 > $L/kh_fbg3.log 2>&1 || exit 1
+$PY $K fbg --tag bg_s1 --s vft4vs1 --ra fbg3 >> $L/kh_fbg3.log 2>&1 || exit 1
+$PY $K fbg --tag bg_s2 --s vft4vs2 --ra fbg3 >> $L/kh_fbg3.log 2>&1 || exit 1
+$PY $K mep --vao fbg3 --ra fbgm3 > $L/kh_mep.log 2>&1 || exit 1
+$PY experts/P4/n1116/ghep_en/ge.py nat > $L/ge_nat.log 2>&1 || exit 1

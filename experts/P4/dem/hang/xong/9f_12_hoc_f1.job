@@ -1,0 +1,8 @@
+# ETA: 40
+# GPU: 2400
+# DEP: test -f experts/P4/dem/hang/xong/9f_11_hoc_f0.job
+# ssl_ft (n1116): LoRA tang 13-18 + dau, fold 1 (hoc fold != 1, OOF fold 1), 2 epoch, checkpoint moi epoch; smoke: reserved 1674 + ngu canh ~400 + le 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_ft/ssl_ft.py
+$PY $S hoc --fold 1

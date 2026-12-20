@@ -1,0 +1,24 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f /data/work/longvnm/local/VA_i8du/experts/P4/cache/n1205_tt_du/bat_w6b2m3du.json && test -f experts/P4/dem/hang/xong/9c_lc_12_du_bao.job && test -f experts/P4/dem/hang/xong/9c_lc_21_tt_kiem_cu.job
+# 05/12 toi (N1205_LUOI_DU.md muc 4): MULCQG DU tren 18 bo thuc te, so nen DU cham CUNG manifest + CUNG driver (experts/P4/n1205/tt_du/du.py tt).
+# Cong DAT TRUOC: muc 5 / 6a / 7 (dm_tt.py cong, khong doi) + 6b MOI (#480: vu oan moi ngon ngu tang <= 1 diem %, va khong bo nao >= 3 tep that bi bao THEM; cong_6b.py).
+# Nen DU = du.py tt --ten w6b2m3du (job 9b_tt_90 cua agent bo thuc te DU, --ghep mac dinh h) -> VA_i8du/experts/P4/cache/n1205_tt_du/{tt_rows,bat}_w6b2m3du.json; cho them 9c_lc_21 (kiem driver tren CU) qua.
+# Luat luoi giu nguyen (luoi_tt_du.py = du.py tt + 2 thay doi cua luoi_tt.chay --luoi: nat h6w6b2m3mulcqg_vft4v + cong luoi tai dinh H6).
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9c_lc_20_tt_du || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD
+K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du; V=experts/P4/cache/n1118_vong; NEN=w6b2m3du
+for f in luoi_tt.py cuc_bo.py luoi.py luoi_gpu.py luoi_moi.py cong_6b.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+sed "s#$G#$PWD#g" $G/experts/P4/n1122/day_tb/dm_tt.py > $K/dm_tt.py || exit 1        # ban co --nen (#462); khong ghi de ban sao cu trong cay
+cp $G/$K/luoi_tt_du.py $K/luoi_tt_du.py || exit 1        # KHONG sed: GOC trong file = noi co du.py (kho goc), cay khong co n1205/tt_du
+for d in n1205_luoimu n1205_luoimu_tt; do [ -e $C/$d ] || ln -s $G/experts/P4/cache/$d $C/$d || exit 1; done
+M=$T/LUOI_TT_DU.md
+$PY $K/luoi_tt_du.py --ten mulcqg_du --md $M --ghep h > $T/chay_mulcqg_du.log 2>&1 || exit 1
+{ echo; echo '```'; grep -E "Z0|luoi p4|CANH BAO|driver" $T/chay_mulcqg_du.log; echo '```'; } >> $M
+[ -e $V/tt_rows_$NEN.json ] || ln -s $PWD/$T/tt_rows_$NEN.json $V/tt_rows_$NEN.json || exit 1   # 9b_tt_90 tu chep ban nay vao n1118_vong; khong ghi de
+ln -sfn $PWD/$T/tt_rows_mulcqg_du.json $V/tt_rows_mulcqg_du.json || exit 1   # dm_tt.cong doc tt_rows tu n1118_vong
+$PY $K/dm_tt.py cong --ra mulcqg_du --lg vi --nen $NEN --md $M || exit 1      # muc 5 / 6a / 7 (dong 6b no in la 6b CU — thay bang dong duoi)
+$PY $K/cong_6b.py --nen $T/tt_rows_$NEN.json --ra $T/tt_rows_mulcqg_du.json --bat0 $T/bat_$NEN.json --bat1 $T/bat_mulcqg_du.json --md $M || exit 1
+cp $M $G/experts/P4/dem/N1205_LUOI_TT_DU.md

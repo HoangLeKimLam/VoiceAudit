@@ -1,0 +1,6 @@
+# ETA: 30
+# GPU: 3000
+# Thu MOSS-Transcribe-Diarize-Vi (hynt, CC BY-NC-SA) tach nguoi tren DataHive (6 cuoc, bo tap khoa), 200 s dau / cuoc, cua so 25 s (CONTEXT #275)
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1115/moss_thu/thu.py --win 25 --max-s 200

@@ -1,0 +1,9 @@
+# ETA: 5
+# GPU: 3500
+# m07_vang K3b smoke: selftest + FT-4v cham 8 tep that ⊛ rir_k02 (GPU) + dung tren 8 tep (chi chay ma) -> log "SMOKE XANH"
+set -euo pipefail
+.venv/bin/python experts/P4/n1111/m07_vang/k3b.py selftest
+FT_MEM_FRAC=0.30 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py cham --tag ft4v --limit 8 --ten smoke
+OMP_NUM_THREADS=1 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py dung --tag ft4v --ten smoke | tail -5
+bash -n experts/P4/n1111/m07_vang/ghepthu.sh
+echo "SMOKE XANH"

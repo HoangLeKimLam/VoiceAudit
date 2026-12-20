@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_a_05_tai_lap.job
+# 11/12 GEM-A PP1 (kho goc, chi doc OOF cay): router (L, M, R) cot xoa vi, LR hoc tung fold -> cache/n1211_gema/gemp1x_<s>.pkl
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/a/ga.py p1 > experts/P4/cache/n1211_gema/p1.log 2>&1 || { tail -20 experts/P4/cache/n1211_gema/p1.log; exit 1; }
+tail -8 experts/P4/cache/n1211_gema/p1.log

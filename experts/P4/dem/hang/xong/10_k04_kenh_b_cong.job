@@ -1,0 +1,23 @@
+# ETA: 80
+# GPU: 3500   # Claude 23:27: ha tu 5200, do that FT-4 hoc ~2,2 GB
+# DEP: test -f experts/P4/cache/n1011_k04_kenh/sinh.xong
+# k04_kenh CONG fold 0: hoc k04kenh f0 (khoi tao ft4v, thay ft3d sach, tro nghe ban kenh rieng p 0,8 / vang, 2 epoch) -> cong_k04 (dev cap app_* natvi/naten
+# fold 0 ngoai nguon p4_dieukien + vang rir_bank) so voi ft4v. DAT -> tu xep 50_ (4 fold + cham f0) + 30_ cham; TRUOT -> ghi ly do, dung.
+set -uo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k04_kenh; C=experts/P4/cache/n1011_k04_kenh; H=experts/P4/dem/hang/cho; OUT=experts/P4/dem/N1011_K04_KENH.md
+bash $K/run_k04_fold.sh 0 hoc || exit 1
+[ -f $OUT ] || echo "# N1011 k04_kenh — chưng cất kênh ứng dụng (T4.5 Zalo / gọi / VoLTE), do job tự ghi" > $OUT
+FT_MEM_FRAC=0.30 $PY $K/cong_k04.py --ref ft4v --tag k04kenh --out $OUT > $C/cong.log 2>&1; rc=$?
+cat $C/cong.log
+if [ $rc = 0 ]; then
+  printf '# ETA: 30\n# GPU: 3000\n# k04_kenh f0: eval + chambo (da hoc o cong)\nbash experts/P4/n1011/k04_kenh/run_k04_fold.sh 0 cham\n' > $H/50_k04_kenh_f0.job
+  for f in 1 2 3 4; do printf '# ETA: 85\n# GPU: 5200\n# k04_kenh f%s: hoc 2 epoch + eval + chambo\nbash experts/P4/n1011/k04_kenh/run_k04_fold.sh %s ca\n' $f $f > $H/50_k04_kenh_f$f.job; done
+  printf '# ETA: 90\n# GPU: 0\n# DEP: for f in 0 1 2 3 4; do [ -f experts/P4/cache/n1011_k04_kenh/fold_f$f.xong ] || exit 1; done\n# k04_kenh cham: ft3_ghep -> cham_bo_moi k04vk -> 3 dong 0,2/0,4/1 %% + T4.5 -> N1011_K04_KENH.md + CONTEXT\nbash experts/P4/n1011/k04_kenh/run_k04_cham.sh\n' > $H/30_k04_kenh_cham.job
+  echo "CONG DAT -> da xep 50_k04_kenh_f0..f4 + 30_k04_kenh_cham"
+elif [ $rc = 3 ]; then
+  { echo "k04_kenh cổng fold 0 TRƯỢT (do job tự ghi, Claude chưa đọc lại) — dừng, không chạy 5 fold. experts/P4/dem/N1011_K04_KENH.md:"; tail -30 $C/cong.log; } \
+    | $PY experts/P4/dem/ghi_context.py "§32 k04_kenh cổng TRƯỢT (tự ghi)" "chưng cất kênh riêng fold 0 không qua cổng — xem N1011_K04_KENH.md" > /dev/null
+  echo "CONG TRUOT -> dung"
+else
+  exit $rc
+fi

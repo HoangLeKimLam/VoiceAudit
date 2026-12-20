@@ -1,0 +1,8 @@
+# ETA: 20
+# GPU: 1500
+# DEP: true
+# 09/12 LEN2 (#544): q luoi 16000/512/kbd@128 moi tep naten (A3K ds tat) -> cache/n1209_len2/q_en.pkl
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1209/len2/len2.py trich --dev cuda > experts/P4/cache/n1209_len2/trich.log 2>&1 || exit 1

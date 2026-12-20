@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# Y 11/12: kiem tai lap duong chac cua y_bound.py tren records / pb NEN (phai trung n1210/chac/out/chac.json f5 R1 vi / R0 en)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= Y_KIEM=1
+L=experts/P4/cache/n1211_y
+for lg in vi en; do Y_LG=$lg .venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y_bound.py chac > $L/chac_kiem_$lg.log 2>&1 || exit 1; done
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y_bound.py chac > $L/chac_kiem.log 2>&1 || { tail -30 $L/chac_kiem.log; exit 1; }
+tail -20 $L/chac_kiem.log

@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_60_gt_tc.job
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# A1R (gmh hoc + do, nhu 9g4_1x / 9g4_2x) tren ung vien DU, nen vft4v
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_61_a1r_vft4v || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1126/gmh/gmh.py hoc --s vft4v > $L/gmh_hoc_vft4v.log 2>&1 || exit 1
+$PY experts/P4/n1126/gmh/gmh.py do --s vft4v > $L/gmh_do_vft4v.log 2>&1 || exit 1

@@ -1,0 +1,6 @@
+# ETA: 60
+# GPU: 3500
+# cao_en_dai (agent cao 13/11): moc tu CTC wav2vec2-base-960h + loi / LID whisper-large-v3-turbo (sdpa) cho khuc dai tieng Anh (meta/khuc.jsonl -> asr.jsonl). Khong hoc, khong cham. Ban 1 (asr1) OOM vi word-timestamp giu attention.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+nice -n 10 .venv/bin/python -X utf8 -B -W ignore -m experts.P4.cao_1113.cao_en_dai.asr

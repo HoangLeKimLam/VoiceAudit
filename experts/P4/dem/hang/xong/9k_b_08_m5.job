@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_b_01_nen_q2a.job
+# 12/12 GEM2-B (kho goc): M5 phan dinh ghep-xoa (cm_twin TAT theo cau 2a) tren W45 -> cong #600 M5
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/b
+$PY $K/b.py m5 > $K/out/m5.log 2>&1 || { tail -20 $K/out/m5.log; exit 1; }

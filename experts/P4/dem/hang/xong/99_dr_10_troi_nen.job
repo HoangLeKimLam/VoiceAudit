@@ -1,0 +1,23 @@
+# ETA: 15
+# GPU: 0
+# 05/12 (CONTEXT #474 (i)): troi vu oan vi bo thuc te nen W6B2M3 43 -> 51 / 1590: chay lai harness voi manifest natvi / naten 20/10 (sao luu) vs hien tai (01/12), ghi tung tep that
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2m3
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1205/troi_nen/tn.py; L=experts/P4/cache/n1205_troi_nen
+mkdir -p $L
+$PY $T nguong > $L/nguong.log 2>&1 || exit 1
+$PY $T chay --man 2010 --ten tn_m2010 --md $L/tn_m2010.md > $L/m2010.log 2>&1 || exit 1
+$PY $T chay --man nay --ten tn_mnay --md $L/tn_mnay.md > $L/mnay.log 2>&1 || exit 1
+$PY $T so > $L/so.log 2>&1 || exit 1
+$PY - <<'P' >> $L/so.log 2>&1
+import json
+d = "experts/P4/cache/n1118_vong/tt_rows_"
+a, b, c, e = (json.load(open(d + n + ".json")) for n in ("w6b2m3", "tn_m2010", "w6b2m3lt0", "tn_mnay"))
+k = [x for x in a if x.endswith("|FBGE_FTBE")]
+vu = lambda R, j: (sum(R[x][j][0] for x in k if R.get(x) and R[x][j]), sum(R[x][j][1] for x in k if R.get(x) and R[x][j]))
+print("m2010 == 22/11:", sum(a[x] == b.get(x) for x in k), "/", len(k), [x for x in k if a[x] != b.get(x)])
+print("mnay == lt0 (05/12):", sum(c[x] == e.get(x) for x in k), "/", len(k), [x for x in k if c[x] != e.get(x)])
+for n, R in (("22/11", a), ("m2010", b), ("lt0", c), ("mnay", e)):
+    print(n, "vu oan vi", vu(R, 3), "en", vu(R, 7))
+P

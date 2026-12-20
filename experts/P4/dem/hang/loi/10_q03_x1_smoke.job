@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 3200
+# q03 X1 smoke (Long 11/11 «xep TOAN BO job GPU len cuda0»): fbank + nhan bang X0, hoc fold 0 10 buoc, cong chi bao, gop thu. VRAM: a2z do 2 520 MiB dinh + le.
+bash experts/P4/n1111/q03_xoa_tvien/run_x1_smoke.sh

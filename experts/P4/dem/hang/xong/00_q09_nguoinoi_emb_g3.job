@@ -1,0 +1,7 @@
+# ETA: 20
+# GPU: 0
+# q09 buoc B: embedding nguoi noi ECAPA (Apache-2.0) CPU 1 luong, nhom ngoai shard 3/5 -> experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_3.npz. Chi doc wav; khong hoc mang.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+export PYTHONPATH=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q09_dulieu_vi/pylib
+nice -n 19 .venv/bin/python -u experts/P4/n1111/q09_dulieu_vi/nguoinoi.py emb --nhom ngoai --shard 3 --n 5 --out experts/P4/cache/n1111_q09_dulieu_vi/emb_ngoai_3.npz

@@ -1,0 +1,15 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9l_37_x1hn_sang.job
+# nen_cuc_bo/tep_dai V1 (X1HN) XAC NHAN 3 SEED — chi khi CONG_x1hn_1 = qua (luat dung): h6ft seed vft4vs1 / vft4vs2 (LoRA ft _s1 / _s2) -> ghep_thu -> cong 3 seed -> CONG_x1hn_3 + experts/P4/dem/N1118_X1HN.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1116/nen_cuc_bo/tep_dai; D=experts/P4/cache/n1118_nen_cuc_bo/x1hn; CK=experts/P4/cache/n1118_nen_cuc_bo; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+grep -qx qua $CK/CONG_x1hn_1 || { echo "CONG_x1hn_1 = $(cat $CK/CONG_x1hn_1) -> dung, khong xac nhan"; cp $CK/kv_x1hn.md experts/P4/dem/N1118_X1HN.md; exit 0; }
+Q03X1_CD=$D/h6i8 FT_TAG=_s1 $PY experts/P4/n1116/ssl_ft/h6ft.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6x1hn --seeds vft4vs1 || exit 1
+Q03X1_CD=$D/h6i8 FT_TAG=_s2 $PY experts/P4/n1116/ssl_ft/h6ft.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6x1hn --seeds vft4vs2 || exit 1
+for s in vft4vs1 vft4vs2; do $RS $PY -m v6.product.ghep_thu --name p4_nc_x1hn_${s}_ns005 --col ghep=$O/fbgm3_$s.pkl:0 --col xoa=$O/h6x1hn_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1; done
+$PY $T/cong.py --moi gt_p4_nc_x1hn_{s}_ns005 --ref gt_p4_kh_fbgm3f3_{s}_ns005 --seeds vft4v vft4vs1 vft4vs2 --tt $CK/kv_x1hn.md --tt_moi FBG_X1M --tt_ref FBG_FTBE --ra $CK/CONG_x1hn_3 --md $CK/kv_x1hn.md
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGM3_FTBE3=gt_p4_kh_fbgm3f3_{s}_ns005 X1HN=gt_p4_nc_x1hn_{s}_ns005 --thuoc cuoi --md $CK/tc_x1hn.md
+cat $CK/kv_x1hn.md $CK/tc_x1hn.md > experts/P4/dem/N1118_X1HN.md

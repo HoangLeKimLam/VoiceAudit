@@ -1,0 +1,5 @@
+# ETA: 120
+# GPU: 0
+# DEP: for j in 30_m08_kenh_b_trich 30_m08_kenh_c_ft2 30_m08_kenh_c_ft4v 30_m08_kenh_c_ft4vs1 30_m08_kenh_c_ft4vs2; do [ -f experts/P4/dem/hang/xong/$j.job ] || exit 1; done
+# m08_kenh d (CPU): ghep_bo -> cham_bo_moi vft4v / s1 / s2 -> do_dieu_kien @ 0,5 % -> tong (gop 3 seed, KTC) -> N1111_M08_KENH.md + CONTEXT; on10bc < 0,6 -> tu xep 10_m08_kenh_e_y2_cong
+bash experts/P4/n1111/m08_kenh/run_tong.sh

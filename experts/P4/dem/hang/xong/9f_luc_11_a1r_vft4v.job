@@ -1,0 +1,13 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1206_luc/DUNG_OK
+# 06/12 toi luong LUC: bound gt_p4_w6b2m3luc_vft4v_ns005 + A1R hoc lai + gmh.do A1R + giai phau (DU / MULCQG_DU / LUC_DU)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_luc_11_a1r_vft4v || exit 1
+L=$C/n1206_luc; K=experts/P4/n1206/luc
+gt p4_w6b2m3luc_vft4v_ns005 $O/fbgme3_vft4v.pkl:0 $O/h6w6b2m3luc_vft4v.pkl:1 > $L/gt_luc_vft4v.log 2>&1 || { tail -20 $L/gt_luc_vft4v.log; exit 1; }
+$PY $K/luc.py a1r --s vft4v > $L/a1r_vft4v.log 2>&1 || { tail -20 $L/a1r_vft4v.log; exit 1; }
+$PY $K/luc.py giai_phau --s vft4v > $L/gp_vft4v.log 2>&1 || { tail -20 $L/gp_vft4v.log; exit 1; }
+cp $L/a1r_vft4v.log $L/gp_vft4v.log $L/gp_vft4v.json $G/experts/P4/cache/n1206_luc/

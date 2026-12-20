@@ -1,0 +1,8 @@
+# ETA: 20
+# GPU: 6000
+# ssl_ft (n1116): smoke tinh chinh w2v-BERT LoRA — cache 600 hang, hoc 60 buoc fold 0, cham day 20 tep dai nhat; do VRAM dinh + s/buoc
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_ft/ssl_ft.py
+$PY $S cache --lim 600 --tag _smoke && $PY $S hoc --fold 0 --tag _smoke --steps 60 && $PY $S day --lim 20 --tag _smoke
+nvidia-smi --query-compute-apps=pid,used_memory --format=csv

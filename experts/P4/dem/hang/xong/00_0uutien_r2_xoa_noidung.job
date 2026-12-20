@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 3000
+# (lan 2: lm_head chi o vi tri can; lan 1 OOM do logits day du)
+# r2_xoa 12/11 B4: tran huong «thieu noi dung» voi van ban HOAN HAO (xlm-roberta-base MLM, chi suy luan) -> experts/P4/n1112/r2_xoa/noidung.out
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1
+.venv/bin/python -W ignore -u experts/P4/n1112/r2_xoa/noidung.py > experts/P4/n1112/r2_xoa/noidung.out 2>&1

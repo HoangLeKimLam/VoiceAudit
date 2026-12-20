@@ -1,0 +1,6 @@
+# ETA: 100
+# GPU: 0
+# Claude 11/11 08:30: lap lai K2 (fuse1' nghieng FT-4v a 0,8 + verify hoc lai) tren FT-4v seed 2 — k02_vang_a8 seed 0 cho vi 7a 0,698->0,730 nhung 7b 0,347->0,293, vu oan 6->8; can >= 3 seed truoc khi nhan
+set -uo pipefail
+.venv/bin/python experts/P4/n1011/k02_vang/fu_ghep_w.py --ft ft4vs2 --a 0.8 --out k02a8s2 || exit 1
+bash experts/P4/n1011/k02_vang/cham_k02.sh k02a8s2 k02_vang_a8s2 "K2 seed 2: fuse1' nghiêng FT-4v seed 2 (a 0,8) + verify học lại, 0 GPU — so với vft4vs2"

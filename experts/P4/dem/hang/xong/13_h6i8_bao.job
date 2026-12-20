@@ -1,0 +1,12 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/11_h6i8_suy.job && test -f experts/P4/dem/hang/xong/12_h6i8_x1suy.job && test -f experts/P4/dem/hang/xong/10_h6i8.job
+# H6 int8 day du -> ghep_thu 3 seed -> thuoc cuoi, so voi ban nhanh (khop +-2) -> N1113_H6I8_DAYDU.md
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; D=experts/P4/cache/n1113_h6i8
+Q03_CD=$D Q03X1_CD=$D/x1 $PY experts/P4/n1113/h6_i8/h6i8.py --g 0.0 --ra h6i8f || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_h6i8f_${s}_ns005 --col ghep=$O/h6i8f_$s.pkl:0 --col xoa=$O/h6i8f_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_i8=gt_p4_q06i8d_{s}_ns005 LAI_G32X8=gt_p4_lai_g32x8_{s}_ns005 LAI_G32XH6=gt_p4_lai_g32xh6_{s}_ns005 H6I8_G0=gt_p4_h6i8g0_{s}_ns005 H6I8_G1=gt_p4_h6i8g1_{s}_ns005 H6I8_DAYDU=gt_p4_h6i8f_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1113_H6I8_DAYDU.md

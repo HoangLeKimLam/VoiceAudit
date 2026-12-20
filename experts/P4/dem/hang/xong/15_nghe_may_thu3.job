@@ -1,0 +1,10 @@
+# ETA: 10
+# GPU: 3800
+# nghe_may (thay_nguoi_1115): THU 3 (visual + bang nhung + lm_head nap len CPU; so voi thu 1 cung muc) audio-LLM Qwen2.5-Omni-3B nf4 tren 20 cua so (55 cau hoi), do VRAM that (agent nghe_may). Am thanh khong roi may.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 TRANSFORMERS_VERBOSITY=error
+V=/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/nghe_may/venv
+$V/bin/python -X utf8 -B -W ignore experts/P4/thay_nguoi/nghe_may/nghe.py --muc experts/P4/cache/thay_nguoi_nghe_may/thu/muc.jsonl --ra experts/P4/cache/thay_nguoi_nghe_may/thu/tra_loi_thu3.jsonl &
+P=$!; MX=0
+while kill -0 $P 2>/dev/null; do m=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | awk -F', ' -v p=$P '$1==p{print $2}'); [ -n "$m" ] && [ "$m" -gt "$MX" ] && MX=$m; sleep 2; done
+wait $P; rc=$?; echo "VRAM_NVSMI_DINH_MiB $MX"; exit $rc

@@ -1,0 +1,8 @@
+# ETA: 40
+# GPU: 3400
+# DEP: for f in 0 1 2 3 4; do test -f experts/P4/dem/hang/xong/99_dcd_x1d_f$f.job || exit 1; done
+# de_cu_day vong 2: cham lai luoi day bang X1 moi (A2Z cu) -> luoi_f*_x1d.pkl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+DCD_X1=experts/P4/cache/n1116_de_cu_day/x1d $PY experts/P4/n1116/de_cu_day/day.py luoi --tag _x1d

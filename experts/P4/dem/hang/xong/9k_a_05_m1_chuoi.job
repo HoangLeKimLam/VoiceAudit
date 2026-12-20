@@ -1,0 +1,5 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_a_04_m1_diem.job && test -f experts/P4/dem/hang/xong/9k_a_02_nen_chuoi.job
+# 12/12 GEM2-A M1: cot m1x -> bound W4 + cot xoa moi -> A1R nhanh -> records (cay)
+bash /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1212/gem2/a/chuoi_cay.sh 9k_a_05_m1_chuoi m1 m1x

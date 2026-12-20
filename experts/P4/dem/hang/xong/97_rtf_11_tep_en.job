@@ -1,0 +1,8 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/97_rtf_10_tep_vi.job
+# 05/12 (thu P0 05/12 §2 + §5, CONTEXT #466 (D)): RTF + RAM dinh theo thanh phan ban 1.1 (bo MEPD, 1 seed LoRA xoa), CPU 4 nhan ghim 23-26 (thuoc P0 «RTF CPU 4 nhan»); cho may yen truoc moi lan do; chuoi 97_rtf_* tuan tu de khong tu chen nhau
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= RTF_CHO=900
+PY="taskset -c 23-26 .venv/bin/python -X utf8 -B -W ignore"; R=experts/P4/n1205/rtf/do_rtf.py; L=experts/P4/cache/n1205_rtf; mkdir -p $L
+$PY $R tep --lg en --lap 3 > $L/tep_en.log 2>&1 || exit 1

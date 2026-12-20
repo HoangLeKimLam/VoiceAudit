@@ -1,0 +1,16 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a2s_10_dung.job
+# 06/12 A2S: bo thuc te, CHAY MOT LAN (BAO_A2S.md muc 4): luoi_tt_du + cong trong loi, nat h6w6b2m3mulcqs_vft4v, so nen w6b2m3du; cong 5/6a/7 + 6b moi
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s_20_tt || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD A2S_DU=$G/experts/P4/n1205/tt_du
+A=experts/P4/n1206/a2s; L=$C/n1206_a2s; K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du; V=experts/P4/cache/n1118_vong; NEN=w6b2m3du
+M=$L/TT.md; : > $M
+$PY $A/a2s.py tt --ten mulcqs_du --md $M > $L/tt.log 2>&1 || { cp $L/tt.log $G/$A/; exit 1; }
+{ echo; echo '```'; grep -E "Z0|luoi p4|CANH BAO|driver" $L/tt.log; echo '```'; } >> $M
+ln -sfn $PWD/$T/tt_rows_mulcqs_du.json $V/tt_rows_mulcqs_du.json || exit 1
+$PY $K/dm_tt.py cong --ra mulcqs_du --lg vi --nen $NEN --md $M || exit 1
+$PY $K/cong_6b.py --nen $T/tt_rows_$NEN.json --ra $T/tt_rows_mulcqs_du.json --bat0 $T/bat_$NEN.json --bat1 $T/bat_mulcqs_du.json --md $M || exit 1
+cp $M $L/tt.log $G/$A/

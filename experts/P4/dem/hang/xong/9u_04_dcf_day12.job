@@ -1,0 +1,14 @@
+# ETA: 60
+# GPU: 2400
+# DEP: test -f experts/P4/dem/hang/xong/9u_02_dcf_sang.job
+# de_cu_ft (n1116): CHI KHI co dang qua cong sang loc (CONG_sang.json): cham DAY LoRA FTBE seed 1, 2 (m_s1_f*, m_s2_f*) tren MOI tep goc natvi / naten -> cache/day_s1.pkl, day_s2.pkl
+#   khong dang nao qua -> thoat rc 0 (luat dung). VRAM nhu 9u_01.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; F=experts/P4/n1116/de_cu_ft/dcf.py; D=experts/P4/dem; X=experts/P4/dem/hang/xong; CD=experts/P4/cache/n1118_de_cu_ft
+GT() { $RS $PY -m v6.product.ghep_thu --name p4_dcf$1_$2_ns005 --col ghep=$O/fbgme3_$2.pkl:0 --col xoa=$O/dcf$1_$2.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025; }
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+Q=$($PY $F qua --tag sang) || exit 1
+if [ -z "$Q" ]; then echo "sang loc: khong dang nao qua -> DUNG"; exit 0; fi
+echo "qua sang loc: $Q"
+for k in 1 2; do test -f $CD/day_s$k.pkl || $PY $F day --seed $k || exit 1; done

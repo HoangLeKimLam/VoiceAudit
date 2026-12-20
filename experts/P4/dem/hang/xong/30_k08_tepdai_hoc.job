@@ -1,0 +1,10 @@
+# ETA: 90
+# GPU: 3500
+# DEP: [ -f experts/P4/dem/hang/xong/00_k08_tepdai_smoke2.job ]
+# k08_tepdai: vft4v de cu 16/16 s (tep > 30 s) tren p4_hoc_tepdai_vi + 3 bo dev; ban v1 cua tap hoc = ve_k8 (kiem tai lap vft4v tren dev).
+# roi cham_bo_moi --p6-tron ft4v --jobs 1 (CPU 1 luong, ~60 phut) -> experts/P4/oof/k08_tepdai_vft4v_p4_hoc_tepdai_vi.pkl
+set -euo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k08_tepdai; M=experts/P4/cache/n1011_k08_tepdai/oof
+export FT_MEM_FRAC=0.30
+for t in ft2 ft4v; do for f in 0 1 2 3 4; do $PY -X utf8 $K/chambo_k08.py --tag $t --fold $f --bo p4_hoc_tepdai_vi --out $M; done; done
+$PY -X utf8 -m experts.P4.n1011.k08_tepdai.k08 hoc

@@ -1,0 +1,5 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q10_m2/du_wh.xong
+# q10 M2 cham: gop zipwh (dau moi: wh), chong day du, ghep_thu 3 seed @ 0,5 %, bao + cong nhan, RTF
+bash experts/P4/n1111/q10_m2/run_cham.sh wh

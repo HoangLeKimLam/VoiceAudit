@@ -1,0 +1,4 @@
+# ETA: 160
+# GPU: 3000
+# FT-4w seed 1 fold 0 (Claude 23:27; xac nhan soup en 7b 0,465 bang seed thu hai)
+bash experts/P4/dem/run_ft4ws1_fold.sh 0 $G

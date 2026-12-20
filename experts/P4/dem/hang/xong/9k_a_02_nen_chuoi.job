@@ -1,0 +1,5 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# 12/12 GEM2-A (#600) tai lap CHUOI tren nen W45: bound W4 nguyen, A1R nhanh (gt.py kiem = A1R W4) -> records (cay) ; LEN + MK1 o job 03
+bash /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1212/gem2/a/chuoi_cay.sh 9k_a_02_nen_chuoi nen NEN

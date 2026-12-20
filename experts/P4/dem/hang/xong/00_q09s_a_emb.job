@@ -1,0 +1,19 @@
+# ETA: 30
+# GPU: 1500
+# q09_sach buoc 1: ECAPA (GPU) kho VLSP / FOSD chua dung -> bo cham sach p4_that_ngoai_vlsp2 / _fosd2 + kiem_bo --moi + lockbox check
+set -euo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8"; CQ=experts/P4/cache/n1111_q09_sach; RS="bash .tmp_v6/wf/run_serial.sh"
+BO4="p4_that_ngoai_vlsp p4_that_ngoai_fosd p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2"
+export PYTHONPATH=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q09_dulieu_vi/pylib
+$PY experts/P4/n1111/q09_sach/sach.py emb --src vlsp --cap 5000
+$PY experts/P4/n1111/q09_sach/sach.py emb --src fosd --cap 3000
+$PY experts/P4/n1111/q09_sach/sach.py dung --src vlsp
+$PY experts/P4/n1111/q09_sach/sach.py dung --src fosd
+unset PYTHONPATH
+for b in p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2; do
+  $PY -m v6.data.kiem_bo data_labels/v6/$b/manifest.json --moi
+  $PY -m v6.data.lockbox check data_labels/v6/$b/manifest.json
+done
+touch $CQ/a_bo.xong

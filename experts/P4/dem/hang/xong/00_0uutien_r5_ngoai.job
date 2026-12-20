@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# r5_vuoan 12/11 (CHI BAO): dac trung ngat tai dinh xoa tren vlsp2 / fosd2, cot nen 3 seed (CPU, doc wav)
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.r5_vuoan.ngoai

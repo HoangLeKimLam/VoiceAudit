@@ -1,0 +1,17 @@
+# ETA: 40
+# GPU: 0
+# 05/12 (Long «giai phau tep mat 7a di, chay luon»; N1205_GIAI_PHAU_7A: moc ghep mat = dong ghep bi thay bang 2 dong xoa o 2 MEP doan ghep, fp xoa 175 -> 532).
+# DAT TRUOC (CONTEXT #459): --bo_ghep = KHONG cong luoi neu cot ghep cua bound nen trong +-0,5 s quanh dinh >= nguong kenh ghep (b0, thuoc cuoi, fold / ngon ngu cua tep):
+# cho cat da duoc giai thich la ghep. Chinh: MULCQG (Z0 p99 theo fold); phu: MULCG (Z0 3).
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts/P4/n1205/luoi_codec/cuc_bo.py; MD=experts/P4/dem/N1205_LUOI_CUC_BO_BOGHEP.md
+$PY $K dung --mu --z0q 0.99 --bo_ghep --lam 1 || exit 1
+$PY $K dung --mu --bo_ghep --lam 1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  for v in mulcqg mulcg; do
+    $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3${v}_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6w6b2m3${v}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+  done
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_RE=gt_p4_w6b2m3re_{s}_ns005 MULC1=gt_p4_w6b2m3mulc_{s}_ns005 MULCQ99=gt_p4_w6b2m3mulcq_{s}_ns005 MULCQG=gt_p4_w6b2m3mulcqg_{s}_ns005 MULCG=gt_p4_w6b2m3mulcg_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+B=""; for s in vft4v vft4vs1 vft4vs2; do for v in re mulcq mulcqg mulcg; do B="$B gt_p4_w6b2m3${v}_${s}_ns005"; done; done
+{ echo; echo "## Đếm trên đúng tập định giá lưới (natvi gốc không VSS)"; echo; $PY $K dem --mu --bound $B; echo; echo "---"; echo; $PY experts/P4/n1205/luoi_codec/giai_phau_7a.py --ban mulcqg; } >> $MD || exit 1

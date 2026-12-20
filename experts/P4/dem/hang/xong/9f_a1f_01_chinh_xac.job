@@ -1,0 +1,8 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 06/12 A1F (lanes/P4/moi_0612/BAO_A1F.md): K1: q, z cua luoi_cd so luoi.ma_tran + z_cat fp64 (ma dinh gia goc) tren 9 tep natvi (3 / nguon), ca tep
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1206/a1f/luoi_cd.py; L=experts/P4/cache/n1206_a1f; mkdir -p $L
+$PY $K chinh_xac --n 3 > $L/chinh_xac.md 2>&1 || exit 1

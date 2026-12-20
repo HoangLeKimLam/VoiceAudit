@@ -1,0 +1,16 @@
+# ETA: 6
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1011_k01_whisper/trich.xong
+# k01_whisper: RTF CPU 1 luong (8 / 16 ung vien moi 16 s) + so ung vien that moi giay am thanh (natvi goc) -> cache/n1011_k01_whisper/rtf.txt
+set -euo pipefail
+PY=.venv/bin/python; CD=experts/P4/cache/n1011_k01_whisper
+$PY -X utf8 -m experts.P4.n1011.k01_whisper.wh rtf --sec 3 10 60 300 | tee $CD/rtf.txt
+$PY - <<'P' | tee -a $CD/rtf.txt
+import pickle, numpy as np
+from experts.P4 import cham_bo_moi as CB, common as C
+from experts.P4.n1011.k01_whisper import wh
+u = wh.ung_vien("ft4v", "nat", "vi")
+n = np.array([len(v[2]) for v in u.values()]); T = np.array([np.load(f"{C.D.FR}/{i}.npy", mmap_mode="r").shape[0] * C.DT for i in u])
+print(f"RTF-dem natvi goc nen ft4v: {len(u)} tep, ung vien duy nhat / tep TB {n.mean():.1f} (p90 {np.quantile(n, .9):.0f}), / giay {(n / T).mean():.2f}, do dai TB {T.mean():.1f}s; "
+      f"uoc cpu-s/s = 0,0102 x ung vien / 10 s am -> TB {(0.0102 * n / T * 10).mean():.3f}, p90 {np.quantile(0.0102 * n / T * 10, .9):.3f} (1 luong)")
+P

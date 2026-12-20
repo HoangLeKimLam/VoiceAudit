@@ -1,0 +1,4 @@
+# ETA: 20
+# GPU: 0
+# q07_dieukien (n1111b, chi suy luan CPU, khong hoc): cham m01 A1 (whisper FT) tren tep dieu kien vi on10b (m08_dieukien2), model tag ''. Ket qua: /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/out/
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/q07.py diem --bo m08_dieukien2 --conds on10b --tag "" > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q07_dieukien/out_c.log 2>&1

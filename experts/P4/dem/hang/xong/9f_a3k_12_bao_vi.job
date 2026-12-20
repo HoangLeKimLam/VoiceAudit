@@ -1,0 +1,12 @@
+# ETA: 3
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_a3k_11_a1r_vi_$s.job || exit 1; done
+# 06/12 A3K: bang + cong nhan dat truoc (vi, BAO_A3K.md) -> dem/N1206_A3K_DU_VI.md (kho goc)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a3k_12_bao_vi || exit 1
+L=$C/n1206_a3k_du
+$PY experts/P4/n1206/a3k/du.py bao --lg vi --dem $L/dem_vi.md > $L/BAO_vi.md 2> $L/bao_vi.err || { cat $L/bao_vi.err; exit 1; }
+
+{ cat $L/BAO_vi.md; echo; cat $L/dem_vi.md; echo; cat $L/TC_vi.md; echo; echo '```'; cat $L/dung_vi.log; grep -h "A1R ->\|GOC\|A1R " $L/a1r_vi_*.log; echo '```'; } > $G/experts/P4/dem/N1206_A3K_DU_VI.md

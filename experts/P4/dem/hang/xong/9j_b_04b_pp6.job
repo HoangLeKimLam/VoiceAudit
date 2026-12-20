@@ -1,0 +1,10 @@
+# ETA: 90
+# GPU: 3000
+# DEP: true
+# 12/12 GEM_B: PP6 chay lai (04 chet: HF_HOME bi items_nat ghi de truoc khi nap w2v-BERT; sua chot HUB luc import) dau B — 16 dac trung + w2v-BERT 2.0 t12/t16 tai diem (fp16), AUC
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+G=".venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/b/gemb.py"
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+$G pp6 || exit 1

@@ -1,0 +1,4 @@
+# ETA: 8
+# GPU: 2500
+# m01_nen_vi A1 smoke: selftest + 60 tep + hoc 5 fold x 6 buoc (cuda:0) + gop + kiem en / cot xoa giu nguyen
+bash experts/P4/n1111/m01_nen_vi/run_smoke.sh

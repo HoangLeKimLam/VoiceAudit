@@ -1,0 +1,10 @@
+# ETA: 40
+# GPU: 0
+# DEP: true
+# 06/12 so chi tieu P0 (req_check: 7a/7b/10/11/10P4/11P4/4, bootstrap 500) tren nen INT8 DU TU (A2X + A1R DU, thuoc cuoi) — build.py so trong cay VA_i8du, khong sua ma.
+# Ly do: Long hoi «con req nao chua dat»; Req 10 / 11 he thong + 10P4 chua tung do tren DU (chi co 10g / 10x / 11g, #472).
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9e_so_10_du || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_so_du; mkdir -p $L
+$PY experts/P4/p4_ghep_xoa_v1/build.py so --md $L/so_chi_tieu_du.md > $L/so.log 2>&1 || exit 1
+cp $L/so_chi_tieu_du.md $G/experts/P4/dem/N1205_SO_CHI_TIEU_DU.md

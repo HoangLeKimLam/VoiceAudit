@@ -1,0 +1,5 @@
+# ETA: 70
+# GPU: 0
+# DEP: for d in experts/P4/cache/n1111_m01_nen_vi experts/P4/cache/n1111_m01_nen_vi/a2z; do for f in 0 1 2 3 4; do test -f $d/pred_dst_f$f.npy || exit 1; done; done
+# P4 q11_distill 12/11: gop zipwh _dst -> chong -> ghep_thu 3 seed -> cong nhan vs bag2 -> experts/P4/dem/N1112_DISTILL.md
+bash experts/P4/n1111/q11_distill/run_dst.sh

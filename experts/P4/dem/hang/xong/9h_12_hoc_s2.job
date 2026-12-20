@@ -1,0 +1,9 @@
+# ETA: 130
+# GPU: 2400
+# DEP: test -f experts/P4/dem/hang/xong/9h_07_cong1.job && test -f experts/P4/dem/hang/xong/9h_11_hoc_s1.job
+# dd_hoc xac nhan: LoRA dd seed 2 (FT_SEED=2) — CHI chay neu cong sang loc QUA (dem/N1116_DD_CONG1.txt), nguoc lai thoat 0 khong lam gi
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+grep -q "KET QUA: QUA" $D/N1116_DD_CONG1.txt || { echo "cong sang loc TRUOT -> khong hoc seed 2"; exit 0; }
+FT_SEED=2 $PY $M/dd_hoc.py hoc --tag dd_s2 && $PY $M/dd_hoc.py bao --tag dd_s2 --goc _s2 > $D/N1116_DD_HOC_AUC_s2.md

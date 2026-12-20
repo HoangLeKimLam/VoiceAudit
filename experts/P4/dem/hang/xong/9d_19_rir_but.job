@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: grep -q XONG data/rir_but_reverbdb/tai.log && ! pgrep -f "[s]inh_dk_dd --vao" >/dev/null
+# cao_da_dang (P4 16/11): ngan hang RIR that v2 = OpenSLR 28 + BUT ReverbDB (CC BY 4.0) -> experts/P4/cache/n1116_cao_da_dang/rir_that.npz (ban v1 chep sang rir_that_v1_slr28.npz). Cac bo dk sinh sau dung v2; meta.cond.rir ghi ten RIR nen truy duoc. (CPU 1)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+C=experts/P4/cache/n1116_cao_da_dang
+[ -f $C/rir_that_v1_slr28.npz ] || cp $C/rir_that.npz $C/rir_that_v1_slr28.npz
+taskset -c 33-39 nice -n 10 .venv/bin/python -X utf8 -B -W ignore -m experts.P4.n1116.cao_da_dang.rir_that

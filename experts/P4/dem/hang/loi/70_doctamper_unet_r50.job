@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 6000
+# DocTamper (olpai26): baseline -> U-Net ResNet50 + AMP, batch 16, 15 epoch
+set -uo pipefail
+cd "/data/work/longvnm/local/olpai26_finalround?/doctamper/data" || exit 1
+python3 -u ../baseline_unet_r50.py

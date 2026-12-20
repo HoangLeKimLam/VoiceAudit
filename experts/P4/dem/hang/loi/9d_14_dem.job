@@ -1,0 +1,8 @@
+# ETA: 10
+# GPU: 0
+# DEP: [ -z "$(ls experts/P4/dem/hang/cho/9d_0* experts/P4/dem/hang/cho/9d_1[0-3]* experts/P4/dem/hang/chay/9d_* 2>/dev/null)" ]
+# cao_da_dang (P4 16/11): dem moi bo p4_dd_* -> lanes/P4/moi_1116/dem_cao_da_dang.jsonl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+$PY -m experts.P4.n1116.cao_da_dang.dem $(ls -d data_labels/v6/p4_dd_* | xargs -n1 basename) > lanes/P4/moi_1116/dem_cao_da_dang.jsonl

@@ -1,0 +1,6 @@
+# ETA: 120
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_m08_kenh_smoke.job ]
+# m08_kenh a (CPU): tai on MS-SNSD + DEMAND (khong giao MUSAN-60) -> sinh m08_dieukien2 (on10b/c, on25b, aac_24/32, opus_32, mp3_128 + nguon moi: on10, 3 kenh app)
+# Claude 11/11 12:25: chay lai sau khi sua ft4n.py (kiem giao train / test theo md5 thay ten; MS-SNSD trung ten khac noi dung)
+bash experts/P4/n1111/m08_kenh/run_sinh.sh

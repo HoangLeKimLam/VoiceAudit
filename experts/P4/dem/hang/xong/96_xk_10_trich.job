@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 2600
+# 05/12 xoa vi khoang giua tu: h12 (XLS-R 12 tang san pham, fp32 GPU) natvi vi goc khong VSS + S3 p4_xacnhan_ngoai vi (CHI CHAM) gop tai khoang giua tu; CTC + z S3; kiem z vs xlsr_frames -> cache/n1205_xoa_khe/h12.pkl. Chiem ~1 GB VRAM ngay khi nap.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/xoa_khe/xk.py trich

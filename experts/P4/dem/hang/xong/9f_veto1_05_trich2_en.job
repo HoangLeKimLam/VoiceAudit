@@ -1,0 +1,8 @@
+# ETA: 10
+# GPU: 900
+# DEP: true
+# 06/12 VETO1 (BAO_VETO1 ban 2): z_cat (th25) + luoi cuc bo DA THANG (0,25 / 0,5 / 1 s) cho 16k/512 KBD @128 (= n1206_luoimuke) moi tep naten goc + 2 vet cat tu tao / tep that
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1206/veto1/veto1.py trich --lg en --shard 0 --nshard 1 --dev cuda > experts/P4/cache/n1206_veto1/trich2_en_s0.log 2>&1 || exit 1

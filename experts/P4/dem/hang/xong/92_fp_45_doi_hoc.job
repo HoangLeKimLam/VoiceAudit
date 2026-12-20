@@ -1,0 +1,10 @@
+# ETA: 50
+# GPU: 1800
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_41_sg_trich.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# MEPD: hoc lai bo doan mep kia _d24 tren bang ghep moi (nhu 9m_01; QUYET = chay, lien ket)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_45_doi_hoc || exit 1
+L=$C/n1205_i8du
+grep -qx chay $C/n1116_mep_ghep/QUYET || { echo "QUYET khac chay"; exit 1; }
+$PY experts/P4/n1116/mep_ghep/doi.py hoc --bien _d24 > $L/doi_hoc.log 2>&1 || exit 1

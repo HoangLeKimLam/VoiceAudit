@@ -1,0 +1,14 @@
+# ETA: 5
+# GPU: 0
+# k06_xoa_en smoke: selftest tron / bang / cham_bo_moi qua wrapper; soup.py fold 0 (CPU); S1-en + 2 bien the cot xoa tren vft4vs1 -> ghep_thu -> dai duoi 1 bound
+set -euo pipefail
+K=experts/P4/n1011/k06_xoa_en; PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"
+$PY $K/tron.py selftest; $PY $K/bang.py selftest; $PY -X utf8 $K/cham.py selftest
+for f in $K/*.sh; do bash -n $f; done
+$PY experts/P4/soup.py --tags ft4v2,ft4w --out k06_xoa_en_sp2w --fold 0
+$PY -X utf8 $K/s1en.py --ban vft4vs1 --w 1.0 --chi en | tail -4
+$PY $K/tron.py --vi vft4vs1 --en vft4vs1 --xoa-en ft:ft4vs1 --out k06_xoa_en_vft4vs1_xft
+$PY $K/tron.py --vi vft4vs1 --en vft4vs1 --xoa-en f1p:ft4vs1 --out k06_xoa_en_vft4vs1_xf1p
+$RS $PY -m v6.product.ghep_thu --name p4_k06_xoa_en_vft4vs1_s1en --col ghep=experts/P4/oof/k06_xoa_en_vft4vs1_s1en.pkl:0 --col xoa=experts/P4/oof/k06_xoa_en_vft4vs1_s1en.pkl:1 --f03 0.004 --freg 0.005 --fh 0.0025 | tail -1
+bash $K/dai.sh gt_p4_k06_xoa_en_vft4vs1_s1en gt_p4_vft4vs1_ns004
+$PY $K/bang.py

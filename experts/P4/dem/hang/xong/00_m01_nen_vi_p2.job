@@ -1,0 +1,7 @@
+# ETA: 6
+# GPU: 0
+# m01_nen_vi tham do P2 (CPU, khong hoc mang): probe frozen whisper-L4 / XLS-R o muc ung vien + late fusion dai duoi, 3 seed vft4v. Chi doc OOF/cache; ghi scratch.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+SC=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m01_nen_vi
+nice -n 19 .venv/bin/python $SC/p2.py | tee $SC/p2.out

@@ -1,0 +1,7 @@
+# ETA: 10
+# GPU: 1500
+# DEP: true
+# 06/12 A3R: DO NHAY sau khi R1 truot (khong dat truoc, khong chon): buoc nao cua chuoi ky xoa luoi nguon (45 tep that, 10 dieu kien)
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1206/a3r/a3r.py diag > experts/P4/cache/n1206_a3r/diag.log 2>&1 || exit 1

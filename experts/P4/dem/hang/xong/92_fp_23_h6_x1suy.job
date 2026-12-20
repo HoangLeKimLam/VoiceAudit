@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 3000
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_22_h6_fb.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# H6: suy X1 (mo hinh co san, dung fold) tren bang moi (nhu 12_h6i8_x1suy)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_23_h6_x1suy || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1113/h6_i8/day_du.py x1suy > $L/h6_x1suy.log 2>&1 || exit 1

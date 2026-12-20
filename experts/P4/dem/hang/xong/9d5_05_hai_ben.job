@@ -1,0 +1,7 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d5_03_cat_req.job && test -f experts/P4/dem/hang/xong/9d5_04_khe_phan_tich.job
+# 04/12 toi: dinh gia dac trung hai ben moi xoa (huong ii), nhan moi -> experts/P4/n1204/hai_ben/DINH_GIA_HAI_BEN.md
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1204/hai_ben/hai_ben.py

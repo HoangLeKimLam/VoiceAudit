@@ -1,0 +1,8 @@
+# ETA: 12
+# GPU: 900
+# DEP: true
+# 06/12 A3O buoc 2b (chi tep THAT + vet cat tu tao, seed = thu tu tep): z cho U0 = 4 cu + sk A3K, manh 2 / 3 (phan be xep sau khi quet xong)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3o
+$PY experts/P4/n1206/a3o/codec.py cat --tag a --phan u0 --shard 2 --nshard 3 --h 48000/576/sin,44100/576/sin,44100/1024/sin,48000/1024/sin,44100/1024/sk > $O/cat_u0_s2.log 2>&1 || exit 1

@@ -1,0 +1,9 @@
+# ETA: 15
+# GPU: 0
+# DEP: for l in vi en; do grep -q "rc kiem_bo=0 lockbox=0" data_labels/v6/p4_dd_nguoi_$l/kiem_bo.txt 2>/dev/null || exit 1; done
+# sua_nguoi: bang hang khoi moi (moc xoa / ghep, am trong tep, doi chung tep goc) -> cache/n1116_sua_nguoi/bang.pkl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/sua_nguoi; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+$PY $S/hoc_nguoi.py bang

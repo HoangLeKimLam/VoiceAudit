@@ -1,0 +1,20 @@
+# ETA: 6
+# GPU: 5200
+# k04_kenh smoke: selftest ngan hang kenh + sinh 6 ban kenh dung id tap hoc lay mau + hoc 1 epoch K04_LIMIT=40 (tag k04smoke, khoi tao ft4v) + cong --limit 6 + chambo nap ckpt
+set -euo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k04_kenh; C=experts/P4/cache/n1011_k04_kenh; S=$C/smoke; mkdir -p $S
+export PATH=/data/work/longvnm/local/VoiceAudit_dl/ffmpeg_static/ffmpeg-7.0.2-amd64-static:$PATH FT_MEM_FRAC=0.45
+$PY $K/kenh_k04.py selftest
+FT3_THEM=p4_hoc_ft3 $PY -c "
+import sys; sys.path.insert(0, 'experts/P4')
+import ft3
+_, _, tr, _, _ = ft3.FTM.setup(0, 40)
+open('$S/ids.txt', 'w').write('\n'.join(tr))"
+$PY $K/kenh_k04.py sinh --ids $S/ids.txt --limit 6 --out $S/kenh
+ls $S/kenh | head; test "$(wc -l < $S/kenh/chuoi.jsonl)" -ge 3
+FT4_BANK=rir_bank_day.npz FT4_KIEU=vang:0.7,vang_on:0.3 K04_PKENH=1.0 K04_KDIR=$S/kenh K04_LIMIT=40 FT3_THEM=p4_hoc_ft3 \
+  $PY $K/ft4k.py train --fold 0 --tag k04smoke --thay ft3d --init ft4v --layers 12 --rank 16 --epochs 1 --lr 1e-4 --lr-head 3e-4 | tee $S/train.log
+grep -q "ban kenh [1-9]" $S/train.log && grep -q "'kenh'" $S/train.log
+FT_MEM_FRAC=0.30 $PY $K/cong_k04.py --ref ft4v --tag k04smoke --limit 6 || [ $? = 3 ]
+FT_MEM_FRAC=0.30 $PY experts/P4/ft3.py chambo --fold 0 --tag k04smoke --bo p4_hoc_am_mien
+echo SMOKE_K04_XANH

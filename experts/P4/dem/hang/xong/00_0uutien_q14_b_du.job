@@ -1,0 +1,5 @@
+# ETA: 70
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/00_0uutien_q14_a_smoke.job
+# Agent q14 12/11: seed vft4vs1 + vft4vs2 (sau smoke vft4v) + bang N1112_Q14_RTF_CONG (phan so)
+bash experts/P4/n1111/q14_rtf_cong/run.sh vft4vs1 vft4vs2 && .venv/bin/python -X utf8 -B -m experts.P4.n1111.q14_rtf_cong.q14 md --md experts/P4/n1111/q14_rtf_cong/out/bang.md

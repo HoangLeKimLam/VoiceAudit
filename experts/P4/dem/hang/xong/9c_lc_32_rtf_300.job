@@ -1,0 +1,8 @@
+# ETA: 25
+# GPU: 0
+# 05/12 toi (N1205_LUOI_DU.md muc 3): RTF tep vi 302 s (tep do RTF 04/12, do_rtf.py TEP_VI) 1 luong: luoi nhanh CA TEP (4 gia thuyet) + TRUOC/SAU tung gia thuyet tren 30 s dau
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1205/luoi_codec/luoi_nhanh.py; L=experts/P4/cache/n1205_luoi_nhanh; mkdir -p $L
+$PY $K do --wav data/scrape/cao_dd_vi/wav/yt_Ndzg_k4nRVQ_l00.wav > $L/do_300.md 2>&1 || exit 1
+$PY $K truoc --wav data/scrape/cao_dd_vi/wav/yt_Ndzg_k4nRVQ_l00.wav --giay 30 --fp64 > $L/truoc_30.md 2>&1 || exit 1

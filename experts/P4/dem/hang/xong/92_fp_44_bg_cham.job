@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_43_bg_cache.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# bg: CHAM LAI 3 seed LoRA bg (mo hinh fold co san) tren bang ghep moi + kiem tai lap hang trung -> oof_ft_bg{,_s1,_s2}.npy
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_44_bg_cham || exit 1
+L=$C/n1205_i8du
+$PY $I8D/bg_sach.py cham > $L/bg_cham.log 2>&1 || exit 1

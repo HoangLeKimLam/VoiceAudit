@@ -1,0 +1,18 @@
+# ETA: 10
+# GPU: 4400
+# C2 smoke (BAO_C2.md): boc hoc chay duoc 4 buoc + cham OOF voi aug gia (file thua toan 0), tag _w6b2k_smk; KHONG phai ket qua
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=4500 FT8_BANG=$PWD/experts/P4/cache/n1120_b2/tam_b2.pkl
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 C2_P=0.5 C2_CD=$PWD/experts/P4/cache/n1122_c2/smk
+mkdir -p $C2_CD
+.venv/bin/python -X utf8 -B -W ignore - <<'PY' || exit 1
+import sys, json, os, numpy as np, soundfile as sf
+sys.argv = ["c2"]; sys.path.insert(0, "experts/P4/n1122/c2")
+import c2
+T = c2.M.nap_tam(); dai = {i: sf.info(T["wav"][i]).frames for i in dict.fromkeys(T["id"].tolist())}; s0 = c2.s0_cua(T, dai)
+a = np.lib.format.open_memmap(c2.AUG, "w+", np.int16, (len(T["id"]), c2.M.L)); del a
+json.dump({"s0": s0.tolist(), "ma": {}}, open(os.path.join(c2.CD, "ma_b2.json"), "w")); print("aug gia", c2.AUG, np.bincount(T["fold"][:3000]).tolist())
+PY
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1122/c2/c2.py hoc --fold 0 --tag _w6b2k_smk --lim 3000 --steps 4 || exit 1
+rm -rf $C2_CD experts/P4/cache/n1118_vong/ft8/m_w6b2k_smk_f0.pt experts/P4/cache/n1118_vong/ft8/oof_w6b2k_smk_f0.npy
+echo SMOKE_OK

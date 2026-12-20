@@ -1,0 +1,16 @@
+# ETA: 90
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9i_sc_10_g6_hoc_f5.job -a -f $X/9i_sc_16_tg_lanh.job
+# 11/12 SC W45: chep m_g6_f5 vao goi; en trung bit ban luoi 1.2.0 (ss_moi_en); RTF + RAM vi 302 s / en / ngan voi G6 day (fold 5); selftest
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMBA_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1211/sc/ss.py; L=experts/P4/cache/n1211_sc; W=experts/P4/p4_ghep_xoa_v1/weights
+[ -f $W/ghep_g6_f5.pt ] || cp -p experts/P4/cache/n1118_vong/ft8/m_g6_f5.pt $W/ghep_g6_f5.pt || exit 1
+cmp experts/P4/cache/n1118_vong/ft8/m_g6_f5.pt $W/ghep_g6_f5.pt || exit 1
+PYTHONPATH=$PWD $PY experts/P4/p4_ghep_xoa_v1/score.py selftest > $L/selftest_w45.log 2>&1 || exit 1
+rc=0
+for ds in en vi ngan; do $PY $S chay --ban moi --ds $ds --out $L/ss_w45_$ds.pkl > $L/ss_w45_$ds.log 2>&1 || rc=1; done
+$PY $S so --a $L/ss_moi_en.pkl --b $L/ss_w45_en.pkl > $L/so_w45_en.log 2>&1 || rc=1
+cat $L/selftest_w45.log $L/so_w45_en.log; grep -h "RTF\|RSS" $L/ss_w45_*.log
+exit $rc

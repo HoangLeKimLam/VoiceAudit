@@ -1,0 +1,11 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# 10/12 CHAC4 (#574) buoc 1: records MULCQG o f03 0,7 / 1,0 / 1,5 / 2,0 % (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9g_chac4_01_rec || exit 1
+K=experts/P4/n1210/chac; mkdir -p $K $C/n1210_chac4 || exit 1
+for f in chac.py chac4.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+$PY $K/chac4.py rec > $C/n1210_chac4/01_rec.log 2>&1 || { tail -30 $C/n1210_chac4/01_rec.log; exit 1; }

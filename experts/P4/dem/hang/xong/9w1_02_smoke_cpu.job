@@ -1,0 +1,15 @@
+# ETA: 40
+# GPU: 0
+# H1 smoke CPU: duong bo thuc te + cong xac nhan + dinh, chay voi LoRA FTBE (ten ban FBG_H1, FT_TAG rong) tren 1 bo nho, ra thu muc smoke (khong dung cache cong that)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; G=experts/P4/n1118/h1_sinh_doi/cong.py; KV=experts/P4/n1116/nen_cuc_bo/bao_kv.py; SM=experts/P4/cache/n1118_h1/smoke
+mkdir -p $SM; export H1_CONG_CD=$SM
+$PY $KV --ban FBG_FTBE --bo p4_that_ngoai_cvvi --md $SM/kv_ref.md || exit 1
+FT_NAT=h6ftbe_vft4v $PY $KV --ban FBG_H1 --bo p4_that_ngoai_cvvi --md $SM/kv_h1.md || exit 1
+$PY $G dinh --ban FTBE --ra $SM/dinh_ref.json || exit 1
+FT_NAT=h6ftbe_vft4v $PY $G dinh --ban H1 --ra $SM/dinh_h1.json || exit 1
+cp experts/P4/dem/N1118_DB_SANG.md $SM/tc.md
+$PY $G xn --ref gt_p4_ge_fbgme3f3_{s}_ns005 --moi gt_p4_ge_fbgme3f3_{s}_ns005 --md $SM/tc.md --tt_ref $SM/kv_ref.md --tt_moi $SM/kv_h1.md \
+  --dinh_ref $SM/dinh_ref.json --dinh_moi $SM/dinh_h1.json --md_tt $SM/tt.md || exit 1
+test -f $SM/XN_TRUOT || exit 1

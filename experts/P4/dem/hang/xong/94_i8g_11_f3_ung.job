@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/94_i8g_01_vf_ft4vh.job && test -f experts/P4/dem/hang/xong/94_i8g_01_vf_ft4vs1h.job && test -f experts/P4/dem/hang/xong/94_i8g_01_vf_ft4vs2h.job
+# i8g 05/12 (thu P0 05/12 muc 2: do lai gia DAU GHEP FT-4v INT8) — ban sao chuoi cot ghep 90_i8 trong cay VA_i8g (nen h = dau int8 cua VA_i8du; experts/P4/n1205/ft_i8/mt_i8g.sh)
+# F3: bang ung vien tren dinh nen H32 moi (vft4v*h) (nhu 00_0uutien_f3_ung)
+set -uo pipefail
+. experts/P4/n1205/ft_i8/mt_i8g.sh 94_i8g_11_f3_ung || exit 1
+L=$C/n1205_i8du
+$PY -m experts.P4.n1113.f3_h32.f3 ung > $L/f3_ung.log 2>&1 || exit 1

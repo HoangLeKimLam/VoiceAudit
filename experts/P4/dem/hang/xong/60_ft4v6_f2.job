@@ -1,0 +1,4 @@
+# ETA: 140
+# GPU: 2600
+# FT-4v 6 tang fold 2 (G4 q06; Claude 23:35, Long: queue toan bo job GPU)
+bash experts/P4/dem/run_ft4v6_fold.sh 2 $G

@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 3500
+# DEP: [ -f experts/P4/dem/hang/xong/10_m08_kenh_a_sinh.job ]
+# m08_kenh b (GPU): khung XLS-R + fuse1 (trich_khung, ma san pham P0, mo hinh fold nguoi noi) cho m08_dieukien2
+set -uo pipefail
+.venv/bin/python experts/P4/trich_khung.py chay --bo m08_dieukien2 --gpu --threads 2 || exit 1
+.venv/bin/python experts/P4/trich_khung.py gop --bo m08_dieukien2

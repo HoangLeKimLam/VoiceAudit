@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 3000
+# DEP: test -f experts/P4/dem/hang/xong/9h_x_01_hoc_s0_f0.job
+# Luong X 11/12 (BAO_X.md §2): cham hang (a) tam_b2 cay DU fold 0 bang m_w6b2x_f0 -> cache/n1211_x/oof_ft_w6b2x_p0.npy
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_BANG=/data/work/longvnm/local/VA_i8du/experts/P4/cache/n1120_b2/tam_b2.pkl
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/x/x_cham.py --folds 0 --seeds s0 --ra _p0

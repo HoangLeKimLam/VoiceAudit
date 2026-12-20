@@ -1,0 +1,5 @@
+# ETA: 15
+# GPU: 3000
+# S8 soup seed 1 ft4vs1+ft4ws1 fold 3 (Claude 23:27)
+# DEP: [ -f experts/P4/dem/log/ft3_ft4ws1_f3.xong ]
+bash experts/P4/dem/run_soups1_fold.sh 3 $G

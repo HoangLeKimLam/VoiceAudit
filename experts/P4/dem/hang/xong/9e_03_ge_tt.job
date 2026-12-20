@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9e_01_ge_nat.job && test -f $X/9e_02_bg_day_en.job
+# ghep_en (n1116): harness thuc te FTBE / FBG_FTBE / FBGE_FTBE + cong thuc te -> experts/P4/dem/N1118_GHEP_EN_THUC_TE.md, cache/n1118_ghep_en/CONG_tt.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; G=experts/P4/n1116/ghep_en/ge.py; D=experts/P4/dem
+export CUDA_VISIBLE_DEVICES=
+$PY $G tt --md $D/N1118_GHEP_EN_THUC_TE.md --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

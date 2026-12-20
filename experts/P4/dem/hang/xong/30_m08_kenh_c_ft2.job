@@ -1,0 +1,5 @@
+# ETA: 45
+# GPU: 3000
+# DEP: [ -f experts/P4/dem/hang/xong/10_m08_kenh_a_sinh.job ]
+# m08_kenh c (GPU): FT ft2 dung rieng 5 fold tren m08_dieukien2 (ft3.py chambo)
+bash experts/P4/n1111/m08_kenh/run_chambo.sh ft2

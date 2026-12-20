@@ -1,0 +1,5 @@
+# ETA: 150
+# GPU: 3000
+# DEP: for t in a1 zip; do for f in 0 1 2 3 4; do test -f experts/P4/cache/n1111_q07_dieukien/${t}_f$f.xong || exit 1; done; done
+# q07_dieukien Y1: tach + gop + ghep_thu 3 nen (so dung seed) + cham_dk (GPU) + T4.5 + cong -> experts/P4/dem/N1111_Q07_AUG.md + CONTEXT
+bash experts/P4/n1111/q07_dieukien/run_cham.sh > experts/P4/cache/n1111_q07_dieukien/cham.out 2>&1

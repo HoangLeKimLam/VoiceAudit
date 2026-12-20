@@ -1,0 +1,7 @@
+# ETA: 2
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/94_i8g_61_a1r_$s.job && test -f experts/P4/dem/hang/xong/90_i8_61_a1r_$s.job || exit 1; done; test -f experts/P4/dem/hang/xong/94_i8g_80_rtf.job
+# i8g 05/12: bang I8G (ghep int8) vs DU (ghep fp32) + cong dat truoc (CONTEXT #466) -> dem/N1205_I8_GHEP.md (chay tu kho goc, chi doc 2 cay)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/ft_i8/bao.py --rtf experts/P4/cache/n1205_ft_i8/rtf.json > experts/P4/dem/N1205_I8_GHEP.md.tmp || exit 1
+mv experts/P4/dem/N1205_I8_GHEP.md.tmp experts/P4/dem/N1205_I8_GHEP.md

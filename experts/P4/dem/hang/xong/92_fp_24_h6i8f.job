@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_21_h6_suy.job && test -f experts/P4/dem/hang/xong/92_fp_23_h6_x1suy.job && test -f experts/P4/dem/hang/xong/92_fp_13_f3_bag_day.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# H6I8F: cot xoa H6 tren nen q moi (cot 0 h32f3b moi) (nhu 13_h6i8_bao)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_24_h6i8f || exit 1
+L=$C/n1205_i8du
+Q03_CD=$C/n1113_h6i8 Q03X1_CD=$C/n1113_h6i8/x1 $PY experts/P4/n1113/h6_i8/h6i8.py --g 0.0 --ra h6i8f > $L/h6i8f.log 2>&1 || exit 1

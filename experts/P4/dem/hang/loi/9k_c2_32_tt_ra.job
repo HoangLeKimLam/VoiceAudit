@@ -1,0 +1,22 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c2_23_day_ra.job -a -f experts/P4/dem/hang/xong/9k_c2_30_cay_ra.job
+# GEM2_C RA (#604 B, BAO_GEM2_C.md muc RA; chi chay khi buoc 0 QUA): TRONG CAY bo thuc te (chi cham) = 9i_w_30 (W45, nen wgw45) voi w2b vi = ra seed 0 (OOF natvi wgra0 + hang so hs + diem day ra), A1R bound g2cra vft4v
+set -uo pipefail
+export NUMPY_MADVISE_HUGEPAGE=0 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_c2_32_tt_ra || exit 1
+export TT_CAY=$PWD
+K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du; R=$C/n1212_gem2_c/ra; D=$C/n1212_gem2_c/ra_tt; Z=$PWD/$C/giai_ma_hoc_w6b2m3mulcqgw4_g2cra_vft4v_ns005.pkl
+cmp -s $G/experts/P4/n1211/wg/tt_wg.py $K/tt_wg.py || exit 1
+cmp -s $G/experts/P4/n1210/chac/tt_cur.py $K/tt_cur_wg.py || exit 1
+cmp -s $G/experts/P4/n1212/gem2/c/ra_cay.py <(sed "s#$PWD#$G#g" experts/P4/n1212/gem2/c/ra_cay.py) || exit 1
+test -f $Z || exit 1
+mkdir -p $D || exit 1; cp $G/$R/oof_ft_ra.npy $D/oof_ft_bg.npy || exit 1
+for p in $G/$R/day_ft_ra_*.pkl; do b=$(basename $p); cp $p $D/day_ft_bg_${b#day_ft_ra_} || exit 1; done
+$PY experts/P4/n1212/gem2/c/ra_cay.py nat > $T/nat_wgra.log 2>&1 || { tail -20 $T/nat_wgra.log; exit 1; }
+$PY experts/P4/n1212/gem2/c/ra_cay.py tt --za1 $Z --ten wgra --md $PWD/$T/tt_wgra.md > $T/chay_wgra.log 2>&1 || { tail -30 $T/chay_wgra.log; exit 1; }
+grep -E "^w45|len them|w4tt|CANH BAO" $T/chay_wgra.log | head -40; cat $T/nat_wgra.log
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $T/tt_rows_wgw45.json --cu_bat $T/bat_wgw45.json --du_rows $T/tt_rows_wgra.json --du_bat $T/bat_wgra.json --nhan "W45 (wgw45) → RA" --md $T/BANG_wgra.md > $T/bang_wgra.log 2>&1 || { tail -5 $T/bang_wgra.log; exit 1; }
+mkdir -p $G/experts/P4/n1212/gem2/c/out; cp $T/BANG_wgra.md $T/chay_wgra.log $T/nat_wgra.log $T/tt_wgra.md $G/experts/P4/n1212/gem2/c/out/ 2>/dev/null; true

@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# 11/12 luong W (lanes/P4/moi_0612/BAO_W.md): thuoc cot buoc 0 cho W1 (gop cong log-odds day + KC + LOAI, alpha/beta long fold) va W2 (L - Q90 noi tep); chi doc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/w/w.py w12 || exit 1

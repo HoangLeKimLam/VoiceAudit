@@ -1,0 +1,8 @@
+# ETA: 75
+# GPU: 3600
+# DEP: test -f experts/P4/dem/hang/xong/9w1_01_smoke.job && test -f experts/P4/dem/hang/xong/9w1_02_smoke_cpu.job
+# H1 sinh doi: hoc LoRA w2v-BERT cot xoa (cong thuc FTBE + am sinh doi + margin cap) fold 1, FT_SEED 0, tag _h1
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; H=experts/P4/n1118/h1_sinh_doi/h1.py
+FT_SEED=0 $PY $H hoc --fold 1 --tag _h1

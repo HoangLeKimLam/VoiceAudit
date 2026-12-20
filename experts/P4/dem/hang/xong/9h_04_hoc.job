@@ -1,0 +1,8 @@
+# ETA: 130
+# GPU: 2400
+# DEP: test -f experts/P4/dem/hang/xong/9h_03_cache.job
+# dd_hoc: LoRA cot xoa (cong thuc ssl_ft, seed 0) tren tam_hn ∪ moi, 5 fold -> m_dd_f*.pt; roi bao (CPU) -> oof_ft_dd.npy + AUC dev (dem/N1116_DD_HOC_AUC.md). Doc smoke 9h_03 (reserved) truoc khi phat
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+$PY $M/dd_hoc.py hoc --tag dd && $PY $M/dd_hoc.py bao --tag dd > $D/N1116_DD_HOC_AUC.md

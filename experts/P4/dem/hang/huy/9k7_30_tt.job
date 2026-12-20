@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: for j in 9k7_10_cham_f0 9k7_11_cham_f1 9k7_12_cham_f2 9k7_13_cham_f3 9k7_14_cham_f4 9k7_20_bg 9k7_21_ft8 9k6_37_s4_tt; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# 26/11 S3 bo xac nhan p4_xacnhan_ngoai (HUONG_FABLE_2611.md, CONTEXT #423): ung vien W6B2M3 cham DUNG MOT LAN tren bo xac nhan (sua) + tep goc (bao nham) -> N1126_S3_XAC_NHAN.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2m3
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1126/b4v/b4v.py gop_day --tags _w6b2 _w6b2_s1 _w6b2_s2 --ra _w6b2m3 --bo p4_xacnhan_ngoai || exit 1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/w6b2m3_tt.py chay --ten xacnhan_w6b2m3 --w8 --md experts/P4/dem/N1126_S3_XAC_NHAN.md --bo p4_hoc_am_ngoai p4_xacnhan_ngoai

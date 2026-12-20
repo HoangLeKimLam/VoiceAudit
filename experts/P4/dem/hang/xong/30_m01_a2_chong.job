@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 0
+# Claude 11/11 19:55: CHONG m01 A1 (thanh vien whisper vi) + A2 kenh cap (<= 20 s, nen giai ma A1) — tham do cong don cho 7a vi / Req 10; khong cong (Long quyet nhan A1 / A2 rieng)
+set -uo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"
+OMP_NUM_THREADS=1 $RS $PY -X utf8 -B -m experts.P4.n1111.m05_req10.kenh_cap_dai bao --seeds m01_nen_vi_vft4v m01_nen_vi_vft4vs1 m01_nen_vi_vft4vs2 \
+  --khong-dai --khong-dk --out experts/P4/dem/N1111_M01_A2_CHONG.md || exit 1
+{ echo "Chồng m01 A1 + A2 (≤ 20 s, nền A1) 3 seed @ 0,5 % (do script tự ghi, Claude chưa đọc lại) — experts/P4/dem/N1111_M01_A2_CHONG.md:"; grep -E "Req ?10|7a|\(b\)|\(b1\)" experts/P4/dem/N1111_M01_A2_CHONG.md | head -20; } \
+  | $PY experts/P4/dem/ghi_context.py "§34 chồng m01 + A2 (tự ghi)" "7a vi / Req 10 khi cộng thành viên whisper vi và kênh cặp" > /dev/null

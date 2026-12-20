@@ -1,0 +1,9 @@
+# ETA: 120
+# GPU: 2600
+# DEP: test -f experts/P4/dem/hang/xong/9j_10_bg_s1.job
+# ket_hop (n1116): CHI khi CONG = qua: LoRA ben cot ghep seed 2 (ban sao ft_ben_s.py, FT_SEED=2), 5 fold -> cache/n1117_ket_hop/m_bg_s2_f*.pt, oof_bg_s2_f*.npz; VRAM nhu 9b_13 (dinh 1152, reserved 1660) + ngu canh + le
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; K=experts/P4/n1116/ket_hop/kh.py; D=experts/P4/dem; CK=experts/P4/cache/n1117_ket_hop
+grep -qx qua $CK/CONG || { echo "CONG = $(cat $CK/CONG) -> bo qua"; exit 0; }
+FT_SEED=2 $PY experts/P4/n1116/ket_hop/ft_ben_s.py hoc --cot ghep --tag bg_s2

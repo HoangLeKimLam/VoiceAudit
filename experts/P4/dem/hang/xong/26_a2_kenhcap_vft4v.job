@@ -1,0 +1,13 @@
+# ETA: 90
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/25_chinhthuc_ns005.job ]
+# Claude 11/11 09:55 — Long duyet A2 («ok» sau NGHIEN_CUU_1111 §3 hang 1): kenh cap dinh (experts/P4/kenh_cap.py, cau hinh KHOA 09/11 q2 0,1 % diem B) tren vft4v 3 seed @ 0,5 %/kenh
+#  -> bao_3_dong (b) / (b1) + Req 10 / 11 (mau so req_check) + dai duoi 0,2-2 % + tep dai; cong dat truoc o lanes/P4/nghien_cuu_1111/m05_req10.md §8
+set -uo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; D=experts/P4/dem
+[ -f $D/KENH_CAP.md ] && cp $D/KENH_CAP.md experts/P4/cache/KENH_CAP.md.truoc_a2_1111      # giu ban 09/11 (bao() ghi de)
+$RS $PY -X utf8 -m experts.P4.kenh_cap bao --bounds gt_p4_vft4v_ns005 gt_p4_vft4vs1_ns005 gt_p4_vft4vs2_ns005 --f03 0.005 \
+   --band 0.002 0.005 0.01 0.02 --arms-dai vft4v vft4vs1 vft4vs2 || exit 1
+cp $D/KENH_CAP.md $D/A2_KENHCAP_VFT4V.md
+{ echo "A2 kênh cặp đỉnh trên vft4v 3 seed @ 0,5 % xong (do script tự ghi, Claude chưa đọc lại; cổng ở lanes/P4/nghien_cuu_1111/m05_req10.md §8; T4.5 CHƯA đo trong job này) — experts/P4/dem/A2_KENHCAP_VFT4V.md:"; grep -E '^#|Req 10|\(b\)|\(b1\)' $D/A2_KENHCAP_VFT4V.md | head -30; } \
+  | $PY $D/ghi_context.py "§33 A2 kênh cặp trên vft4v (tự ghi)" "Req 10 ghép + 3 dòng + đuôi + tệp dài — xem A2_KENHCAP_VFT4V.md" > /dev/null

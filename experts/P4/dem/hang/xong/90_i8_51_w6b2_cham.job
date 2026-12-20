@@ -1,0 +1,10 @@
+# ETA: 40
+# GPU: 4500
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_50_sl_tam_b2.job
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# cot 1: CHAM LAI W6B2 3 seed (mo hinh fold co san) tren hang (a) tam_b2 moi + kiem tai lap hang trung -> oof_ft_w6b2{,_s1,_s2}.npy
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_51_w6b2_cham || exit 1
+L=$C/n1205_i8du
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_BANG=$PWD/$C/n1120_b2/tam_b2.pkl PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+$PY $I8D/w6b2_cham.py > $L/w6b2_cham.log 2>&1 || exit 1

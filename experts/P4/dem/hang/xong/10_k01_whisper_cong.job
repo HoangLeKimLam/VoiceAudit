@@ -1,0 +1,5 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1011_k01_whisper/trich.xong
+# k01_whisper CONG: 2 seed (ft4v, ft4vs1) x {none, p8, p16, lr}, dai duoi + ghep_thu @ 0,4 % -> DAT thi tu xep 50_ + 30_
+bash experts/P4/n1011/k01_whisper/run_cong.sh

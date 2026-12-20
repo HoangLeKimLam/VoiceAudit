@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# q09 naten (P0 B4): embedding ECAPA (Apache-2.0) CPU 1 luong, CV en + naten tep goc, shard 2/4 -> experts/P4/cache/n1112_q09_naten/emb_en_2.npz. Chi doc wav; khong hoc mang.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+export PYTHONPATH=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q09_dulieu_vi/pylib
+mkdir -p experts/P4/cache/n1112_q09_naten
+nice -n 19 .venv/bin/python -u experts/P4/n1112/q09_naten/q09_naten.py emb --shard 2 --n 4 --out experts/P4/cache/n1112_q09_naten/emb_en_2.npz

@@ -1,0 +1,8 @@
+# ETA: 50
+# GPU: 1850
+# vong_1118 viec 3c: cham DAY LoRA bg seed 1, 2 (ket_hop m_bg_s{1,2}_f*) tren tep EN bo thuc te -> cache/n1118_vong/day_bg_en_bg_s{1,2}_<bo>.pkl. VRAM: = 9e_02 (cung ssl_ft.day, cung kien truc): dinh 1116, reserved 1522 + 300 le
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; V=experts/P4/n1116/vong_1118/v18.py
+BO="p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dieukien_kenh__goc"
+for t in _bg_s1 _bg_s2; do $PY $V day --tag $t --bo $BO || exit 1; done

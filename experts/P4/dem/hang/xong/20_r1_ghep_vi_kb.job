@@ -1,0 +1,13 @@
+# ETA: 35
+# GPU: 0
+# Agent r1_ghep_vi 12/11: H1b cascade dai T +- w (w chon bang RTF, out/rtf.json chon_w) — gop (KIEM g 0 = q14 c4) -> ghep_thu 3 seed @ 0,5 % -> do_bound -> N1112_R1_GHEP_VI.md
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; R=experts/P4/n1112/r1_ghep_vi; Q=experts/P4/n1111/q14_rtf_cong; M=experts.P4.n1112.r1_ghep_vi.r1
+W=$($PY -c "import json;print(json.load(open('$R/out/rtf.json'))['chon_w'])"); echo "w = $W"
+[ "$W" = "None" ] && { echo "khong w nao dat RTF -> H1b dung"; exit 0; }
+$PY -m $M gop --w $W || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_r1k_${s}_ns005 --col ghep=$R/oof/k_$s.pkl:0 --col xoa=$Q/oof/x0g10_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY -m $M bao --md experts/P4/dem/N1112_R1_GHEP_VI.md || exit 1
+echo HET

@@ -1,0 +1,7 @@
+# ETA: 3
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_y_20_day.job
+# Y 11/12: cong buoc 0 -> experts/P4/dem/N1211_Y.md (+ cache/n1211_y/cong0.qua neu qua)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y.py cong > experts/P4/cache/n1211_y/cong.log 2>&1 || { tail -20 experts/P4/cache/n1211_y/cong.log; exit 1; }
+cat experts/P4/cache/n1211_y/cong.log

@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_y_31_bound.job && test -f experts/P4/dem/hang/xong/9h_y_07_kiem_chac.job
+# Y 11/12 (BAO_Y.md §3): kho goc — them LEN (vi LEN7V-R1, en LEN2) + bootstrap 500 + cong chung G1-G4 -> experts/P4/n1211/y/out/chac_y.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+L=experts/P4/cache/n1211_y
+for lg in vi en; do Y_LG=$lg .venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y_bound.py chac > $L/chac_$lg.log 2>&1 || { tail -30 $L/chac_$lg.log; exit 1; }; done
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y_bound.py chac > $L/chac.log 2>&1 || { tail -30 $L/chac.log; exit 1; }
+tail -25 $L/chac.log

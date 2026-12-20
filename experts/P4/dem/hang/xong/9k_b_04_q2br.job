@@ -1,0 +1,12 @@
+# ETA: 5
+# GPU: 0
+# DEP: true
+# 12/12 GEM2-B (cay VA_i8du): cau 2b tren bang de cu A1R
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_b_04_q2br || exit 1
+K=experts/P4/n1212/gem2/b; L=$C/n1212_gem2b; mkdir -p $K $L/out || exit 1
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/$K/cay.py > $K/cay_q2b.py && mv $K/cay_q2b.py $K/cay.py || exit 1
+$PY $K/cay.py q2b > $L/q2b.log 2>&1 || { tail -20 $L/q2b.log; exit 1; }
+mkdir -p $G/$K/out && cp $L/out/q2b.md $G/$K/out/ || exit 1

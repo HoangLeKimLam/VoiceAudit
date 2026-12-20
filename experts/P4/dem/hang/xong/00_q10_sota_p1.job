@@ -1,0 +1,7 @@
+# ETA: 15
+# GPU: 0
+# q10_sota tham do P1 (CPU, khong hoc mang): dac trung dong bang da phan giai + sai phan thoi gian tren log-mel cache m01, HGB OOF, gop muon dai duoi tren vft4v va vft4v+A1. Chi doc OOF/cache; ghi scratch.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+SC=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q10_sota
+nice -n 19 .venv/bin/python $SC/p1.py | tee $SC/p1.out

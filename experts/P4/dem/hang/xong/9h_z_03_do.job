@@ -1,0 +1,7 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_z_02c_hoc.job
+# Z 11/12: cong Z0a / Z0b dat truoc trong BAO_Z.md -> cache/n1211_z/do.md
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_z
+$PY experts/P4/n1211/z/z.py do > $L/do.md 2> $L/do.err || exit 1

@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9u_02_dcf_sang.job
+# de_cu_ft (n1116) bo thuc te (bao_kv qua v18 FBGE_FTBE, tau vi bo VSS, nen vft4v, diem day seed 0 co san) cho dang o, k + cong thuc te -> experts/P4/dem/N1118_DCF_THUC_TE.md, cache/CONG_tt.json
+#   chay ca khi sang loc truot (cong thuc te la mot phan cua cong; re)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; F=experts/P4/n1116/de_cu_ft/dcf.py; D=experts/P4/dem; X=experts/P4/dem/hang/xong; CD=experts/P4/cache/n1118_de_cu_ft
+GT() { $RS $PY -m v6.product.ghep_thu --name p4_dcf$1_$2_ns005 --col ghep=$O/fbgme3_$2.pkl:0 --col xoa=$O/dcf$1_$2.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025; }
+export CUDA_VISIBLE_DEVICES=
+$PY $F tt --dang o k --md $D/N1118_DCF_THUC_TE.md --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_yodas2 p4_that_ngoai_vlsp2 p4_that_ngoai_vlsp p4_that_ngoai_cvvi \
+  p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_datahive p4_that_ngoai_icsi p4_that_ngoai_cven p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

@@ -1,0 +1,11 @@
+# ETA: 5
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/90_i8_61_a1r_$s.job && test -f experts/P4/dem/hang/xong/90_i8_62_a1rcu_$s.job || exit 1; done
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# bao: DU vs CU (GOC + A1R) -> dem/N1205_I8DU_W6B2M3.md (kho goc)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_70_bao || exit 1
+L=$C/n1205_i8du
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+$PY $I8D/bao.py > $L/BAO_W6B2M3.md 2> $L/bao.err || { cat $L/bao.err; exit 1; }
+cat $L/TC_W6B2M3.md >> $L/BAO_W6B2M3.md; cat $L/BAO_W6B2M3.md > $G/experts/P4/dem/N1205_I8DU_W6B2M3.md

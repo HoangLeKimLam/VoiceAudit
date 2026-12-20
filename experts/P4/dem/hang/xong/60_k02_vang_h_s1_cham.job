@@ -1,0 +1,7 @@
+# ETA: 100
+# GPU: 0
+# DEP: [ -f experts/P4/cache/n1011_k02_vang/gate_k02vr.bai ] || { for f in 0 1 2 3 4; do [ -f experts/P4/cache/n1011_k02_vang/k02vrs1_f$f.xong ] || exit 1; done; }
+# k02_vang K1 seed 2 cham: fuse1' -> verify hoc lai -> ghep_thu 0,4 % / 1 % + T4.5 -> bang_k02_vang_vs1.md -> N1011_K02_VANG.md + CONTEXT
+set -uo pipefail
+[ -f experts/P4/cache/n1011_k02_vang/gate_k02vr.ok ] || { echo "cong fold 0 k02vr BAI -> khong cham seed 2"; exit 0; }
+bash experts/P4/n1011/k02_vang/cham_k02.sh k02vrs1 k02_vang_vs1 "K1 seed 2: FT-4v seed 1 học tiếp 2 epoch trên RIR vọng sớm (tag k02vrs1)"

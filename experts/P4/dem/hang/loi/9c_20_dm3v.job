@@ -1,0 +1,14 @@
+# ETA: 60
+# GPU: 0
+# DAY_TB 22/11 (BAO_DAY_TB.md, DM3V khai sau DM3): natvi 3 nen + bo thuc te (xac nhan chua xem) + cong
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; MD=experts/P4/dem/N1122_DM3V_TC.md; M=experts/P4/dem/N1122_DM3V_THUC_TE.md
+$PY experts/P4/n1122/day_tb/dm3v.py || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_dm3v_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/dm3v_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 DM3=gt_p4_dm3_{s}_ns005 DM3V=gt_p4_dm3v_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+$PY experts/P4/n1122/day_tb/dm_tt.py gop --ra dm3v --chi_vi --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh || exit 1
+$PY experts/P4/n1122/day_tb/dm_tt.py chay --ra dm3v --chi_vi --md $M --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh || exit 1
+$PY experts/P4/n1118/b2/b2_cong.py tt --md $M --moi p4_dm3v --tt dm3v --cd experts/P4/cache/n1122_dm3v --ten DM3V

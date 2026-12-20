@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# q13_req10_vi: don bay khoa truoc L1 (X cho vi) / L2 (q2 0,2 %) + mo phong tin hieu doc lap d 0,5-2,5 tren ZW(bag2)+X0+W+X @ 0,5 % (CPU, chi doc OOF)
+.venv/bin/python -X utf8 -B -m experts.P4.n1111.q13_req10_vi.don --seed vft4v --out experts/P4/n1111/q13_req10_vi/out/don_vft4v.pkl

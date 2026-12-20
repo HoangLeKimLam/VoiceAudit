@@ -1,0 +1,8 @@
+# ETA: 60
+# GPU: 3113
+# Claude 11/11 22:35 — Long: «cai nao xong thi day len GPU 0»: Zipformer-vi seed 2 (a2z.py --seed 1 --tag _s1), 5 fold, de xac nhan thanh vien Zipformer (cong A-0 da qua o seed 0). Chi hoc + du doan; cham do 30_m01_a2z_cham / sau.
+set -euo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1
+CD=experts/P4/cache/n1111_m01_nen_vi/a2z
+for f in 0 1 2 3 4; do [ -f $CD/pred_s1_f$f.npy ] || .venv/bin/python -W ignore -m experts.P4.n1111.m01_nen_vi.a2z hoc --fold $f --seed 1 --tag _s1 > $CD/hoc_s1_f$f.log 2>&1; tail -1 $CD/hoc_s1_f$f.log; done
+touch $CD/du_s1.xong

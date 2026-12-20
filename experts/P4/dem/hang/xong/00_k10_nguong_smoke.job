@@ -1,0 +1,9 @@
+# ETA: 5
+# GPU: 0
+# k10_nguong smoke: selftest + chan doan duoi + am_vi smoke + danh_gia smoke (tai tao vft4v (b) / (b1) @ 0,4 %)
+set -euo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts/P4/n1011/k10_nguong; S=experts/P4/cache/n1011_k10_nguong; mkdir -p $S
+$PY $K/danh_gia.py selftest
+$PY -X utf8 $K/duoi.py > $S/duoi_vft4v.md; head -12 $S/duoi_vft4v.md
+$PY -X utf8 $K/am_vi.py --smoke
+$RS $PY -X utf8 $K/danh_gia.py smoke

@@ -1,0 +1,13 @@
+# ETA: 40
+# GPU: 0
+# DEP: true
+# 05/12 tt_du (thu P0 05/12 §5: moi so 1.1 ke ca bo thuc te phai theo giai ma A2X + A1R): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# KIEM A2X (cong truoc khi xep 9b_tt_9x): tren natvi, bound gmh: (a) PB dung tay (fuse1 + cot 0 / 1 tu OOF) == bound ghep_thu; (b) Ctx9 tay == Ctx9 that duoi A2X + A1R (dong 03 tung tep);
+#   (c) Ctx9 that + wx.do_bound == so gmh cuoi_A1R_vft4v.json (moi chi so). DU (A1R w6b2m3) roi CU (A1R cuw6b2m3, n1126_gmh/cu). Lech -> exit 1.
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_05_a2x_kiem || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; mkdir -p $L
+taskset -c 20-22 $PY $G/experts/P4/n1205/tt_du/du.py a2x_kiem --a2x $PWD/$C/giai_ma_hoc_w6b2m3_vft4v_ns005.pkl --bnd gt_p4_w6b2m3_vft4v_ns005 --cot0 fbgme3_vft4v --cot1 h6w6b2m3_vft4v --gmh $PWD/$C/n1126_gmh/cuoi_A1R_vft4v.json > $L/a2x_kiem_du.log 2>&1 || { tail -5 $L/a2x_kiem_du.log; exit 1; }
+taskset -c 20-22 $PY $G/experts/P4/n1205/tt_du/du.py a2x_kiem --a2x $PWD/$C/giai_ma_hoc_cuw6b2m3_vft4v_ns005.pkl --bnd gt_p4_cuw6b2m3_vft4v_ns005 --cot0 cu_fbgme3_vft4v --cot1 cu_h6w6b2m3_vft4v --gmh $PWD/$C/n1126_gmh/cu/cuoi_A1R_vft4v.json > $L/a2x_kiem_cu.log 2>&1 || { tail -5 $L/a2x_kiem_cu.log; exit 1; }
+grep -h "^(a)\|^(b)\|^(c)\|KIEM" $L/a2x_kiem_du.log $L/a2x_kiem_cu.log

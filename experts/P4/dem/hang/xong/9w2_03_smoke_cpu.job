@@ -1,0 +1,11 @@
+# ETA: 40
+# GPU: 0
+# H2 SMOKE CPU (khong can GPU smoke: diem H2 GIA ngau nhien h2_s0_fake.pkl, chi thu ma): gop 3 nen -> tt (bao_kv) 1 bo p4_catlang_B -> cong (thu bang arm co san DCFo0) ; xoa oof smoke
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; F=experts/P4/n1118/h2_lien_mach/h2.py; O=experts/P4/oof; D=experts/P4/dem; CDH=experts/P4/cache/n1118_h2
+export CUDA_VISIBLE_DEVICES=
+$PY $F gop --seeds 0 --htag _fake --ra h2smoke || exit 1
+rm -f $O/h2smoke_vft4v.pkl $O/h2smoke_vft4vs1.pkl $O/h2smoke_vft4vs2.pkl
+$PY $F tt --seeds 0 --htag _fake --tag _smoke --bo p4_catlang_B --md experts/P4/dem/N1118_H2_TT_smoke.md || exit 1
+$PY $F cong --arms "DCFo0=gt_p4_dcfo0_{s}_ns005" --tag _smoke --md experts/P4/dem/N1118_H2_CONG_smoke.md --md_tt experts/P4/dem/N1118_H2_TT_smoke.md --tieu_de "SMOKE cong (arm thu DCFo0, khong phai H2)"

@@ -1,0 +1,11 @@
+# ETA: 40
+# GPU: 0
+# DEP: for j in 9k6_31_s4_cham_f0 9k6_32_s4_cham_f1 9k6_33_s4_cham_f2 9k6_34_s4_cham_f3 9k6_35_s4_cham_f4 9k6_36_s4_bg; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# 26/11 dot on dinh + nang req (lanes/P4/moi_1116/HUONG_FABLE_2611.md, CONTEXT #422): S4 bang bao nham ung vien tren 2 337 tep that ngoai mien sach (p4_hoc_am_ngoai)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; OD=experts/P4/n1126/kiem/on_dinh.py; O=experts/P4/oof
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2m3
+$PY experts/P4/n1126/b4v/b4v.py gop_day --tags _w6b2 _w6b2_s1 _w6b2_s2 --ra _w6b2m3 --bo p4_hoc_am_ngoai || exit 1
+$PY experts/P4/n1116/vong_1118/w6b2m3_tt.py chay --ten amng_w6b2m3 --w8 --md experts/P4/dem/N1126_S4_BAO_NHAM_NGOAI.md --bo p4_hoc_am_ngoai

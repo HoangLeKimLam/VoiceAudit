@@ -1,0 +1,4 @@
+# ETA: 15
+# GPU: 0
+# q10 M2 smoke (lan 3, so gop smoke voi vft4v.pkl) CPU: selftest, hoc 5 fold x 3 buoc (bang smoke), gop smoke, nhan bien day du, tai lap gop/zwx, bao --smoke, rtf
+bash experts/P4/n1111/q10_m2/run_smoke.sh

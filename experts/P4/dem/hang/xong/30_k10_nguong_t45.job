@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 0
+# DEP: for j in 10_k10_nguong_cong 10_k10_nguong_am2; do ls experts/P4/dem/hang/xong/$j.job experts/P4/dem/hang/loi/$j.job 2>/dev/null | grep -q . || exit 1; done
+# k10_nguong T4.5 (do_dieu_kien p4_dieukien + p4_dieukien_kenh) cho cau hinh thang cong; cong truot -> ghi ly do, rc 0
+bash experts/P4/n1011/k10_nguong/t45.sh

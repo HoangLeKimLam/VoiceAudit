@@ -1,0 +1,11 @@
+# ETA: 3
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_luc_11_a1r_$s.job || exit 1; done
+# 06/12 toi luong LUC: bang thuoc cuoi A2X + A1R (DU / MULCQG_DU / LUC_DU [/ LUCK_DU phu]) + giai phau + cong G1-G3 dat truoc -> cache/n1206_luc/bao.md (kho goc)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_luc_12_bao || exit 1
+L=$C/n1206_luc
+$PY experts/P4/n1206/luc/luc.py bao > $L/bao_12_bao.md 2> $L/bao_12_bao.err || { tail -20 $L/bao_12_bao.err; exit 1; }
+cp $L/bao_12_bao.md $G/experts/P4/cache/n1206_luc/

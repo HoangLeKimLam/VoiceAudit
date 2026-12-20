@@ -1,0 +1,8 @@
+# ETA: 8
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_ton1_02_phu.job
+# 06/12 TON1 do nhay (KHONG dat truoc, sau khi T2 truot): room tone hay tay lam mat vach -> experts/P4/cache/n1206_ton1/nhay.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1206/ton1/ton1.py nhay > experts/P4/cache/n1206_ton1/nhay.md 2> experts/P4/cache/n1206_ton1/nhay.err || exit 1

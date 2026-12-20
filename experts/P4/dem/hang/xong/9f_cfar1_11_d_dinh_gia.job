@@ -1,0 +1,17 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# 06/12 CFAR1D (ban sua, lanes/P4/moi_0612/BAO_CFAR1.md): nen tep tu logit cham day FT; dinh gia + cong dinh gia; QUA -> oof h6w6b2m3cfd_<s> + bound gt_p4_w6b2m3cfd_<s>_ns005
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_cfar1_11_d_dinh_gia || exit 1
+L=$C/n1206_cfar1; K=experts/P4/n1206/cfar1; mkdir -p $L/day $K
+for f in $G/experts/P4/cache/n1118_vong/ft8/day_ft_w6b2*.pkl; do ln -sf $f $L/day/$(basename $f) || exit 1; done
+sed "s#$G#$PWD#g" $G/$K/cfar1.py > $K/cfar1.py || exit 1
+$PY $K/cfar1.py dinh_gia --nen day > $L/dinh_gia_d.md 2> $L/dinh_gia_d.err || { cat $L/dinh_gia_d.err; exit 1; }
+cp $L/dinh_gia_d.md $G/experts/P4/cache/n1206_cfar1d_dinh_gia.md
+[ -f $L/QUA_D ] || { echo "cong dinh gia CFAR1D TRUOT -> khong dung bound"; exit 0; }
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3cfd_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3cfd_$s.pkl:1 > $L/gt_cfd_$s.log 2>&1 || exit 1
+done

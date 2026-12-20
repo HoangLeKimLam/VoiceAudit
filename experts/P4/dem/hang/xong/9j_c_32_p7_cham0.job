@@ -1,0 +1,10 @@
+# ETA: 180
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/9j_c_30_p7_voip.job
+# GEM_C PP7: he thong hien tai = snapshot goi p4_ghep_xoa_v1 (bo mep, w6_1, w4, g6 = ban 1.2.0) score_file fold nguoi noi, shard 0/2, sach + VoIP
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_gem_c/pp7; M=experts/P4/n1211/gem/c/pp7.py
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+$PY $M cham --shard 0 --nshard 2 > $L/cham_0.log 2>&1 || { tail -20 $L/cham_0.log; exit 1; }
+tail -2 $L/cham_0.log

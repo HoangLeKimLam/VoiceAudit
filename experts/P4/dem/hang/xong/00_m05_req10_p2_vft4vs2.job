@@ -1,0 +1,4 @@
+# ETA: 12
+# GPU: 0
+# m05_req10 (agent nghien cuu 11/11): tham do CPU, chi doc kho — kenh cap hoc duoc (HGB OOF) vs diem B vs xao nhan, vft4vs2; ghi vao scratchpad
+OMP_NUM_THREADS=1 nice -n 19 .venv/bin/python -X utf8 -B /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m05_req10/p2.py --seeds vft4vs2 --out /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m05_req10/p2_vft4vs2.pkl

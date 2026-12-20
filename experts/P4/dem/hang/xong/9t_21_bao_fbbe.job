@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9t_20_bao.job && test -f $X/9t_02_fb_day.job && test -f experts/P4/oof/h6fbbe_vft4v.pkl
+# thuc_te: bang FBBE (cot xoa h6fb.py --vi a2z,x1x,x1g,ft --en --enm ft, FB_TAG=ba) -> dem/N1116_THUC_TE_FBBE.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; B=experts/P4/n1116/thuc_te/bao.py; D=experts/P4/dem
+export FT_CD=$PWD/experts/P4/cache/n1116_ft_ben FT_TAG=_ba FT_NAT=h6fbbe_vft4v
+$PY $B --ban FBBE --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh --md $D/N1116_THUC_TE_FBBE.md

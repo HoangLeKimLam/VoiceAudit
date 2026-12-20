@@ -1,0 +1,9 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q06/smoke.xong
+# q06 G2: du doan whisper A1 int8 cho ung vien fold 1 (mo hinh m_f1, cung chi so pred_f1)
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+$PY $Q/thanh_vien.py whq --fold 1 && touch $CDQ/whq_f1.xong

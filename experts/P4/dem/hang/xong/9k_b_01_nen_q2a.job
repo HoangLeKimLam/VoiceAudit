@@ -1,0 +1,10 @@
+# ETA: 25
+# GPU: 0
+# DEP: true
+# 12/12 GEM2-B (kho goc): tai lap W45 (records W4 + MK1) + cau 2a (copy-paste hay cut-move, cm_twin Gemini)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/b; mkdir -p $K/out experts/P4/cache/n1212_gem2b
+$PY $K/b.py nen > $K/out/nen.log 2>&1 || { tail -20 $K/out/nen.log; exit 1; }
+$PY $K/b.py q2a > $K/out/q2a.log 2>&1 || { tail -20 $K/out/q2a.log; exit 1; }

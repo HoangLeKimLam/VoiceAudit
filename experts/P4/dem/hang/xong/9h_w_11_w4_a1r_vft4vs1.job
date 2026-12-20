@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_w_11_w4_a1r_vft4v.job
+# 11/12 luong W4: A1R hoc lai tren gt_p4_w6b2m3mulcqgw4_vft4vs1_ns005 (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9h_w_11_w4_a1r_vft4vs1 || exit 1
+$PY experts/P4/n1126/kiem/on_dinh.py a1 --bound gt_p4_w6b2m3mulcqgw4_vft4vs1_ns005 > $C/n1211_w/a1r_vft4vs1.log 2>&1 || { tail -20 $C/n1211_w/a1r_vft4vs1.log; exit 1; }

@@ -1,0 +1,11 @@
+# ETA: 8
+# GPU: 0
+# m04_xoa_dulieu smoke (CPU): selftest m04lib + dem buoc 0 / B tren tap hoc fold 0 (khong hoc) + chay thu gate_f0 (ft4vs1 vs ft4v, khong ghi)
+set -uo pipefail
+K=experts/P4/n1111/m04_xoa_dulieu; C=experts/P4/cache/n1111_m04_xoa_dulieu; PY=.venv/bin/python
+export OMP_NUM_THREADS=1 FT3_THEM=p4_hoc_ft3 HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf CUDA_VISIBLE_DEVICES=
+$PY $K/m04lib.py || exit 1
+$PY $K/ft4m04.py prep --fold 0 2>&1 | grep -v Warning | tail -5 || exit 1
+$PY -X utf8 $K/gate_f0.py --tag ft4vs1 --ref ft4v; rc=$?; [ $rc = 0 ] || [ $rc = 3 ] || exit 1
+bash -n $K/run_fold.sh && bash -n $K/cham.sh && bash -n $K/pilot.sh || exit 1
+touch $C/smoke.xong; echo SMOKE OK

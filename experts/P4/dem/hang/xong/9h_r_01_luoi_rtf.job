@@ -1,0 +1,9 @@
+# ETA: 70
+# GPU: 0
+# DEP: true
+# 11/12 luong R, R1 (lanes/P4/moi_0612/BAO_R.md): RTF + RAM luoi codec (MULCQG + LEN7V / LEN2) tren CPU, ca tep, ghim 20-23; torch4 3 lan, cd1 1 lan
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= RTF_CHO=60
+PY="taskset -c 20-23 .venv/bin/python -X utf8 -B -W ignore"; R=experts/P4/n1211/r/luoi_rtf.py; L=experts/P4/cache/n1211_r; mkdir -p $L
+$PY $R --impl torch4 --lap 3 > $L/luoi_torch4.log 2>&1 || exit 1
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 $PY $R --impl cd1 --lap 1 > $L/luoi_cd1.log 2>&1 || exit 1

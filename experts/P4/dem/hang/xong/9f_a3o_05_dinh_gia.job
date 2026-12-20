@@ -1,0 +1,8 @@
+# ETA: 8
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a3o_03_trich_s0.job && test -f experts/P4/dem/hang/xong/9f_a3o_03_trich_s1.job && test -f experts/P4/dem/hang/xong/9f_a3o_02_cat_be_s0.job
+# 06/12 A3O buoc 3: dinh gia O1 / O2 DUNG MOT LAN cho bo S chot (BAO_A3O.md «Ban chot»)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3o
+$PY experts/P4/n1206/a3o/codec.py dinh_gia --tag a --h 48000/960/celt120/p85 > $O/dinh_gia.log 2>&1 || exit 1

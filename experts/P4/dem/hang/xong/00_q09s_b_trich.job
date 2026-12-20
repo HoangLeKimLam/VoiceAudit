@@ -1,0 +1,14 @@
+# ETA: 20
+# GPU: 3500
+# DEP: test -f experts/P4/cache/n1111_q09_sach/a_bo.xong
+# q09_sach buoc 2: khung XLS-R + fuse1 (trich_khung, mo hinh fold nguoi noi, GPU) cho 2 bo sach
+set -euo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8"; CQ=experts/P4/cache/n1111_q09_sach; RS="bash .tmp_v6/wf/run_serial.sh"
+BO4="p4_that_ngoai_vlsp p4_that_ngoai_fosd p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2"
+for b in p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2; do
+  $PY experts/P4/trich_khung.py chay --bo $b --gpu --threads 4
+  $PY experts/P4/trich_khung.py gop --bo $b
+done
+touch $CQ/b_trich.xong

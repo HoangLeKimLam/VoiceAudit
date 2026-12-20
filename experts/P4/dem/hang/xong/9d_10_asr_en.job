@@ -1,0 +1,12 @@
+# ETA: 60
+# GPU: 3800
+# DEP: ( test -f experts/P4/dem/hang/xong/9d_09_en_tai.job || ( grep -q '^XONG lo' data/scrape/cao_dd_en/log/d1.log && ! ps -eo args | grep -q '[c]hay_d.sh .*cao_dd_en/chon/video_d1' ) ) && ( test -f experts/P4/dem/hang/xong/9d_06_asr_vi.job || test -f experts/P4/dem/hang/loi/9d_06_asr_vi.job )
+# cao_da_dang (P4 16/11): ASR + LID + nhac + hosts cho cao_dd_en. GPU: chua co dinh do -> 3500 = dinh do cua job ASR cu lon hon (15_cao_cao_en_dai_asr: 2578 MiB, whisper-large-v3-turbo) + lề; dinh that ghi o log (VRAM_DINH_MiB) de chinh cac job sau [16/11 21:58: dinh do that 9d_02 = 3440 MiB (asr.py) -> 3800]
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+for spec in en:yt:cao_dd_en; do
+  IFS=: read L SRC O <<< "$spec"
+  export CDD_LANG=$L CDD_SRC=$SRC CDD_OUT=$K/data/scrape/$O
+  ( cd $D && nice -n 10 $K/.venv/bin/python -X utf8 -B -W ignore asr.py && nice -n 10 $K/.venv/bin/python -X utf8 -B -W ignore nhac.py && $K/.venv/bin/python -X utf8 -B -W ignore hosts.py ) || exit 1
+done

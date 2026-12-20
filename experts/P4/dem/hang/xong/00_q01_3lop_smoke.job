@@ -1,0 +1,12 @@
+# ETA: 10
+# GPU: 3200
+# q01 de xuat 2 smoke: dau 3 lop wh / zf 30 buoc fold 0 (tag _smoke) + kiem ma cham (--gia: 3 lop gia tu 2 lop phai tai lap W0+Z 0,805 seed 0)
+set -euo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore"; mkdir -p experts/P4/cache/n1111_q01_7a_vi
+$PY -m experts.P4.n1111.q01_7a_vi.lop3 selftest
+$PY -m experts.P4.n1111.q01_7a_vi.lop3 hoc --tv wh --fold 0 --steps 30 --tag _smoke > experts/P4/cache/n1111_q01_7a_vi/smoke_wh.log 2>&1; tail -1 experts/P4/cache/n1111_q01_7a_vi/smoke_wh.log
+$PY -m experts.P4.n1111.q01_7a_vi.lop3 hoc --tv zf --fold 0 --steps 30 --tag _smoke > experts/P4/cache/n1111_q01_7a_vi/smoke_zf.log 2>&1; tail -1 experts/P4/cache/n1111_q01_7a_vi/smoke_zf.log
+$PY -m experts.P4.n1111.q01_7a_vi.lop3 cham --gia --seeds vft4v > experts/P4/cache/n1111_q01_7a_vi/smoke_cham.log 2>&1; cat experts/P4/cache/n1111_q01_7a_vi/smoke_cham.log
+grep -q "W0+Z 2 lớp f03 0.0050: 7a 0.805" experts/P4/cache/n1111_q01_7a_vi/smoke_cham.log && grep -q "3 lớp chặn (CHÍNH) f03 0.0050: 7a 0.805" experts/P4/cache/n1111_q01_7a_vi/smoke_cham.log && touch experts/P4/cache/n1111_q01_7a_vi/smoke.xong
+test -f experts/P4/cache/n1111_q01_7a_vi/smoke.xong

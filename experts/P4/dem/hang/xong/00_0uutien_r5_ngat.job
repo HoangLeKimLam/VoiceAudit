@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# r5_vuoan 12/11: dac trung ngat tu nhien (lang / nhay dB) tai dinh xoa: FA (b) / gan nguong / VSS / TP, vi 3 seed (CPU, doc wav)
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.r5_vuoan.ngat

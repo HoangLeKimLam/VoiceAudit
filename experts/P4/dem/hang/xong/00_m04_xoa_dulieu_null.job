@@ -1,0 +1,4 @@
+# ETA: 8
+# GPU: 0
+# m04_xoa_dulieu: chay thu cong 1 da hieu chinh (vuot TB 3 phan vi + dung sai nhieu seed) tren cap THUAN NHIEU ft4vs1 vs ft4v (null ft4vs2) -> phai TRUOT/khong dat (1)
+.venv/bin/python -X utf8 experts/P4/n1111/m04_xoa_dulieu/gate_f0.py --tag ft4vs1 --ref ft4v --null ft4vs2; rc=$?; echo rc=$rc; [ $rc = 0 ] || [ $rc = 3 ]

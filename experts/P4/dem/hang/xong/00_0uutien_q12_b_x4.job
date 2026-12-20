@@ -1,0 +1,13 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/00_0uutien_q12_a_smoke.job
+# q12_rtf_bag: wall-clock 4 luong that (torch 4 luong, taskset 36-39 = 400 % CPU), 20 tep x 3 vong
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; D=experts/P4/n1111/q12_rtf_bag/do.py
+uptime
+taskset -c 36-39 $PY $D xlsr 4 3 || exit 1
+uptime
+taskset -c 36-39 $PY $D tv 4 3 || exit 1
+uptime

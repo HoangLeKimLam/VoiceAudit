@@ -1,0 +1,8 @@
+# ETA: 40
+# GPU: 0
+# Bootstrap thuoc cuoi ung vien W6B2M3 (Long 22/11: req da dat co on dinh khong) -> N1122_BS_GHEP.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; G=experts/P4/n1122/bs_ghep/bs.py
+$PY $G ghi || exit 1
+$PY $G bao --B 1000 --md experts/P4/dem/N1122_BS_GHEP.md || exit 1

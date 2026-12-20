@@ -1,0 +1,7 @@
+# ETA: 20
+# GPU: 0
+# Coordinator 12/11 (CONTEXT #222): micro seq 4 luong vs par 4 worker x 1 luong cho bag3, roi quan the RTF C4-par
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+taskset -c 36-39 .venv/bin/python -X utf8 -B experts/P4/n1111/q15_song_song/par.py do 7
+.venv/bin/python -X utf8 -B experts/P4/n1111/q15_song_song/par.py rtf

@@ -1,0 +1,12 @@
+# ETA: 12
+# GPU: 0
+# DEP: true
+# 06/12 toi luong A4T (lanes/P4/moi_0612/BAO_A4T.md): dinh gia CPU, chi doc cache cay DU — (a) dong xoa sai o mep ghep, (b) ghep sot co dinh luoi hai mep, (c) cap luat CAP phan loai
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a4t_01_dinh_gia || exit 1
+L=$C/n1206_a4t; K=experts/P4/n1206/a4t; mkdir -p $L $K $G/experts/P4/cache/n1206_a4t
+sed "s#$G#$PWD#g" $G/$K/a4t.py > $K/a4t.py || exit 1
+$PY $K/a4t.py dinh_gia > $L/dinh_gia.md 2> $L/dinh_gia.err || { tail -20 $L/dinh_gia.err; exit 1; }
+cp $L/dinh_gia.md $G/experts/P4/cache/n1206_a4t/dinh_gia.md

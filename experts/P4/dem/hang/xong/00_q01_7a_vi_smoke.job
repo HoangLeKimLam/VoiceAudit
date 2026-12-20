@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# q01_7a_vi smoke (CPU, chi doc): Ctx9 seed 0, nen / W0 / STACK @ 0,5 % trong bo nho -> kiem tai lap 0,760 + thoi gian; ra scratchpad
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python -W ignore /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/q01.py smoke > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/smoke.out 2>&1

@@ -1,0 +1,11 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f /data/work/longvnm/local/VA_fpdu/.tmp_v6/cache/boundary_oof_ft4vs2h_f4.pkl
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# nen ft4vq: ft3_ghep (fu_/f1p_) + verify_v1 hoc lai (cham_bo_moi) -> oof/vft4vq.pkl (nhu 26_h32_c / 30_q06_c1)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_01_vf_ft4vq || exit 1
+L=$C/n1205_i8du
+$PY -m experts.P4.ft3_ghep --tag ft4vq > $L/ft3_ghep_ft4vq.log 2>&1 || exit 1
+$PY -m experts.P4.cham_bo_moi --ban vft4vq --p6-tron ft4vq --cham-nat --jobs 1 --bo > $L/cham_ft4vq.log 2>&1 || exit 1
+test -f $O/vft4vq.pkl

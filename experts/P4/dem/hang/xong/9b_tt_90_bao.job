@@ -1,0 +1,17 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_tt_85_cu_thay.job && test -f experts/P4/dem/hang/xong/9b_tt_80_bao_that.job && for j in 9b_tt_10_that_s0of1 9b_tt_11_that_s0of3 9b_tt_11_that_s1of3 9b_tt_11_that_s2of3 9b_tt_12_that_s0of2 9b_tt_12_that_s1of2 9b_tt_13_that_s0of2 9b_tt_13_that_s1of2 9b_tt_14_that_s0of3 9b_tt_14_that_s1of3 9b_tt_14_that_s2of3 9b_tt_20_sua_s0of2 9b_tt_20_sua_s1of2 9b_tt_21_sua_s0of4 9b_tt_21_sua_s1of4 9b_tt_21_sua_s2of4 9b_tt_21_sua_s3of4 9b_tt_22_sua_s0of4 9b_tt_22_sua_s1of4 9b_tt_22_sua_s2of4 9b_tt_22_sua_s3of4 9b_tt_23_sua_s0of3 9b_tt_23_sua_s1of3 9b_tt_23_sua_s2of3 9b_tt_24_sua_s0of4 9b_tt_24_sua_s1of4 9b_tt_24_sua_s2of4 9b_tt_24_sua_s3of4 ; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# BAO CUOI (du tep that + sua): harness DU -> tt_rows_w6b2m3du (+ ban sao experts/P4/cache/n1205_tt_du/) + bang CU vs DU + dm_tt.py cong (muc 5-7, nen w6b2m3lt0, chi de thong tin) -> noi vao experts/P4/dem/N1205_TT_DU.md
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_90_bao || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; CU=$G/experts/P4/cache/n1205_tt_du
+taskset -c 20-24 $PY /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1205/tt_du/du.py tt --ten w6b2m3du --md $PWD/$L/tt_w6b2m3du.md > $L/tt_du.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_lt0.json --cu_bat $CU/bat_cu_lt0.json --du_rows $L/tt_rows_w6b2m3du.json --du_bat $L/bat_w6b2m3du.json --nhan "cuối: đủ tệp thật + tệp sửa, CU → DU" --md $L/BANG.md > $L/bang.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_thay.json --cu_bat $CU/bat_cu_thay.json --du_rows $L/tt_rows_w6b2m3du.json --du_bat $L/bat_w6b2m3du.json --bo_loc p4_dieukien_kenh --nhan "dieu kien kenh, CUNG dau FT-2 thay: CU' → DU" --md $L/BANG.md >> $L/bang.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_lt0.json --cu_bat $CU/bat_cu_lt0.json --du_rows $CU/tt_rows_cu_thay.json --du_bat $CU/bat_cu_thay.json --bo_loc p4_dieukien_kenh --nhan "dieu kien kenh, rieng tac dong dau FT-2 thay: CU → CU' (cot «DU» = CU')" --md $L/BANG.md >> $L/bang.log 2>&1 || exit 1
+cp $L/tt_rows_w6b2m3du.json $C/n1118_vong/tt_rows_w6b2m3du.json; [ -e $C/n1118_vong/tt_rows_w6b2m3lt0.json ] || cp $G/experts/P4/cache/n1118_vong/tt_rows_w6b2m3lt0.json $C/n1118_vong/
+echo "### dm_tt.py cong (BAO_DAY_TB mục 5–7, DU − CU w6b2m3lt0; mục 6b trong mã = bản cũ «≤ 1 điểm % và ≤ 3 %», xem mục 6b #480 ở trên)" >> $L/BANG.md
+# dm_tt.py cua CAY la ban 22/11 (khong co --nen) -> goi ban kho goc (05/12, co --nen) voi KHO = cay (doc cache/n1118_vong cua cay)
+$PY -c "import sys, argparse; sys.path.insert(0, '$G/experts/P4/n1122/day_tb'); import dm_tt as D; D.KHO = '$PWD'; [D.cong(argparse.Namespace(ra='w6b2m3du', nen='w6b2m3lt0', lg=lg, md='$L/BANG.md')) for lg in ('vi', 'en')]" > $L/cong.log 2>&1 || exit 1
+cat $L/tt_rows_w6b2m3du.json > $CU/tt_rows_w6b2m3du.json; cat $L/BANG.md >> $G/experts/P4/dem/N1205_TT_DU.md

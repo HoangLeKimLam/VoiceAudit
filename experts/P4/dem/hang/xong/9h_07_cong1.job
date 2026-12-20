@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_05_tc.job && test -f experts/P4/dem/hang/xong/9h_06_tt_day.job
+# dd_hoc: bang bo thuc te ban DD (thuoc thuc_te, nguong natvi cua chinh ban h6ddbe_vft4v) + CONG sang loc (§1 BAO_dd_hoc) -> dem/N1116_DD_CONG1.txt
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES= FT_CD=$PWD/experts/P4/cache/n1116_dd_hoc FT_TAG=_dd FT_NAT=h6ddbe_vft4v
+$PY $M/bao_dd.py --ban DD --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh --md $D/N1116_DD_THUC_TE.md || exit 1
+$PY $M/cong.py --tc $D/N1116_DD_TC.md --moi DD --ref FTBE --tt $D/N1116_DD_THUC_TE.md --tt_moi DD --tt_ref_md $D/N1116_THUC_TE.md --tt_ref FTBE --ra $D/N1116_DD_CONG1.txt

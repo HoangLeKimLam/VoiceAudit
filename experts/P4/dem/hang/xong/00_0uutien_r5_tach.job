@@ -1,0 +1,4 @@
+# ETA: 20
+# GPU: 0
+# r5_vuoan 12/11: records REF (zwxx0, A2X) @ 0,5 % bat / tat kenh 03, dong (a)/(b), 3 seed -> tach Req 4 theo kenh (CPU, chi doc OOF)
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -m experts.P4.n1112.r5_vuoan.tach --seeds vft4v vft4vs1 vft4vs2

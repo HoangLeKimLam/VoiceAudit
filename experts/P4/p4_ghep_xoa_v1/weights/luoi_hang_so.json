@@ -1,0 +1,68 @@
+{
+ "nguon": {
+  "Z0": "cuc_bo.z0_fold(q 0,99) tren cache/n1205_luoimu + /data/work/longvnm/local/VA_i8du/experts/P4/cache/n1113_h6i8/ung.pkl; 5 = moi fold (485 ung vien tep that)",
+  "tg_ghep_vi": "do_dieu_kien.nguong (q 0.005) tren cot 0 oof/fbg_vft4v (cay DU), tep that vi khong VSS; 5 = moi fold; W4 (cot 0 vi g = 0, oof/wgfbg0_vft4v) cho CUNG nguong 6 fold (n1211/sc/tg_w4.py)",
+  "theta_len": "phan vi lam* tep that (n1209/len2/out/{len7v,len2}_mulcqg.json lam_that; vi q 1,0, en q 0,995 higher); 0-4 trung ev_<lg>.pkl TTCUR; 5 = moi fold",
+  "mk1": "(W, m) MK1 = luat w5b (experts/P4/n1211/w/w.py; max TB 10P4 vi 3 nen tren fold != k, pha hoa: hon, None, m lon, W nho) tren luoi GW (1,2,3) x GM (0,1,2,4); 0-4 trung n1211/w/out/w5b.md, 5 = moi fold (n1211/sc/w5b_f5.py, cache/n1211_sc/w5b_f5.json: (2,2) = (2,4) = 0,668589281, pha hoa -> m 4)"
+ },
+ "Z0": {
+  "0": 4.25,
+  "1": 4.25,
+  "2": 4.2890625,
+  "3": 4.25,
+  "4": 3.939453125,
+  "5": 4.25
+ },
+ "tg_ghep_vi": {
+  "0": 0.993481457233429,
+  "1": 0.9907128810882568,
+  "2": 0.9933837652206421,
+  "3": 0.9923779368400574,
+  "4": 0.9857324361801147,
+  "5": 0.991992175579071
+ },
+ "theta_len": {
+  "vi": {
+   "0": 27.861681559478818,
+   "1": 28.797221437752988,
+   "2": 28.797221437752988,
+   "3": 28.797221437752988,
+   "4": 28.797221437752988,
+   "5": 28.797221437752988
+  },
+  "en": {
+   "0": 11.739270591747502,
+   "1": 17.79529434036573,
+   "2": 11.739270591747502,
+   "3": 17.79529434036573,
+   "4": 11.739270591747502,
+   "5": 11.739270591747502
+  }
+ },
+ "mk1": {
+  "0": [
+   2.0,
+   4.0
+  ],
+  "1": [
+   3.0,
+   2.0
+  ],
+  "2": [
+   2.0,
+   2.0
+  ],
+  "3": [
+   2.0,
+   4.0
+  ],
+  "4": [
+   2.0,
+   4.0
+  ],
+  "5": [
+   2.0,
+   4.0
+  ]
+ }
+}

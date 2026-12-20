@@ -1,0 +1,8 @@
+# ETA: 170
+# GPU: 4400
+# DEP: test -f experts/P4/cache/n1122_c2/aug_b2.npy
+# C2 22/11 (BAO_C2.md): hoc W6B2K fold 2 = W6B2 + tang cuong kenh p 0,5 tren hang hoc, seed 0, tag _w6b2k
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=4500 FT8_BANG=$PWD/experts/P4/cache/n1120_b2/tam_b2.pkl
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 C2_P=0.5
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1122/c2/c2.py hoc --fold 2 --tag _w6b2k

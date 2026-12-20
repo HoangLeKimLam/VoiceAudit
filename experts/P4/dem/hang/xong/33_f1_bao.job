@@ -1,0 +1,7 @@
+# ETA: 90
+# GPU: 0
+# DEP: for t in w20 w40 w20d z30; do test -f experts/P4/dem/hang/xong/32_f1_sau_$t.job || exit 1; done
+# F1 bao: 3 thuoc, REF vs 4 bien the -> N1113_F1.md
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -W ignore experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_fp=gt_p4_q02_zwxx0_{s}_ns005 W20=gt_p4_q02_zwxx0_w20_{s}_ns005 W40=gt_p4_q02_zwxx0_w40_{s}_ns005 W20D=gt_p4_q02_zwxx0_w20d_{s}_ns005 Z30=gt_p4_q02_zwxx0_z30_{s}_ns005 --md experts/P4/dem/N1113_F1.md

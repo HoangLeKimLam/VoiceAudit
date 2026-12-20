@@ -1,0 +1,10 @@
+# ETA: 5
+# GPU: 2600
+# k09 huong B smoke: chambo FT 3 tep catlang_A (ft4v, ft2 fold 0, ten _thu) + fu thu + cham_dc selftest + feats_dc tren 3 tep natvi (chuoi thu 40 tep)
+set -e
+.venv/bin/python experts/P4/n1011/k09_suatay/ft_catA.py chambo --tag ft4v --fold 0 --gioi 3
+.venv/bin/python experts/P4/n1011/k09_suatay/ft_catA.py chambo --tag ft2 --fold 0 --gioi 3
+.venv/bin/python -m experts.P4.n1011.k09_suatay.ft_catA fu --tag ft4v --gioi 1
+.venv/bin/python -m experts.P4.n1011.k09_suatay.cham_dc selftest
+K09_GIOI=40 .venv/bin/python -m experts.P4.n1011.k09_suatay.cham_dc thu1
+echo SMOKE_XANH

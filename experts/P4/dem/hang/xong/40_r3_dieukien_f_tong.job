@@ -1,0 +1,8 @@
+# ETA: 60
+# GPU: 0
+# DEP: L=experts/P4/cache/n1112_r3_dieukien; test -f $L/suy_p4_dieukien.npz && test -f $L/suy_p4_dieukien_kenh.npz && test -f $L/suy_m08_dieukien2.npz && test -f $L/buoc0.md && { grep -q "ĐẠT" $L/buoc0.md && test -f experts/P4/dem/hang/xong/20_r3_dieukien_e_zb_nhan.job || ! grep -q "ĐẠT" $L/buoc0.md; }
+# r3_dieukien 12/11: bang T4.5 tren NEN ZW+X0+W+X (+ ZB neu buoc 0 dat) gop 3 seed + KTC + tran T1 / T2 -> experts/P4/dem/N1112_R3_DIEUKIEN.md (CPU, chi do)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+B="REF"; [ -f experts/P4/oof/n1112_r3_dieukien_zb_vft4vs2.pkl ] && B="REF ZB"
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.r3_dieukien.r3 tong --ban $B > experts/P4/cache/n1112_r3_dieukien/tong.log 2>&1

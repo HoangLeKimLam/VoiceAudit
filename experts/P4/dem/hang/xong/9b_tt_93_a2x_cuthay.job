@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_tt_06_a2x_cu.job && test -f experts/P4/dem/hang/xong/9b_tt_90_bao.job
+# 05/12 tt_du A2X (thu P0 05/12 §5: moi so 1.1 ke ca bo thuc te theo giai ma A2X + A1R, thuoc cuoi PHAN_VI higher): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, decode_file thay bang Ctx9 tay + wx.giai_ma("A2X") (experts/P4/n1205/tt_du/du.py, a2x_harness). Ghim nhan 20-22.
+# CU' (kho goc, hang so / nguong CU; tep dieu kien kenh = P CU phat lai voi dau FT-2 thay, tr3_cuthay cua VA_i8du), A1R = giai_ma_hoc_cuw6b2m3_vft4v_ns005. CU w6b2m3lt0 duoi A2X: job 9b_tt_06_a2x_cu
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD
+L=$PWD/experts/P4/cache/n1205_tt_du; M=/data/work/longvnm/local/VA_i8du/experts/P4/cache; mkdir -p $L
+taskset -c 20-24 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/tt_du/du.py tt --cu --thay $M/n1205_tt_du --a2x $M/giai_ma_hoc_cuw6b2m3_vft4v_ns005.pkl --ten cu_thay_a2x --md $L/tt_cu_thay_a2x.md > $L/tt_cu_thay_a2x.log 2>&1 || { tail -5 $L/tt_cu_thay_a2x.log; exit 1; }
+grep -h "^a2x" $L/tt_cu_thay_a2x.log

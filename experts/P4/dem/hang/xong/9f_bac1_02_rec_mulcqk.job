@@ -1,0 +1,12 @@
+# ETA: 12
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_a3k_11_a1r_vi_$s.job || exit 1; done; test -f experts/P4/dem/hang/xong/9f_bac1_01_rec_nen_mulcqg.job
+# 06/12 toi BAC1: records thuoc cuoi A2X + A1R cho mulcqk (3 nen) -> cache/n1206_bac1/rec_mulcqk_*.pkl (cay VA_i8du); roi bang theo bac (moi bound da co)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_bac1_02_rec_mulcqk || exit 1
+sed "s#$G#$PWD#g" $G/experts/P4/n1206/bac1/bac1.py > experts/P4/n1206/bac1/bac1.py
+$PY experts/P4/n1206/bac1/bac1.py rec --ten mulcqk > $C/n1206_bac1/rec_02.log 2>&1 || { tail -30 $C/n1206_bac1/rec_02.log; exit 1; }
+$PY experts/P4/n1206/bac1/bac1.py bang --md $C/n1206_bac1/bang_02.md > $C/n1206_bac1/bang_02.log 2>&1 || { tail -30 $C/n1206_bac1/bang_02.log; exit 1; }
+cp $C/n1206_bac1/bang_02.md $C/n1206_bac1/bang_02.json $G/experts/P4/n1206/bac1/out/

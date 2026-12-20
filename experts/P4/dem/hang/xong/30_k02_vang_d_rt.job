@@ -1,0 +1,14 @@
+# ETA: 120
+# GPU: 0
+# DEP: [ -f experts/P4/cache/n1011_k02_vang/vang_that_chinh.pkl ]
+# k02_vang K3 (CPU): dac trung ~26k tep -> bo dinh tuyen + anh xa phan vi (OOF) -> cong (G1 vang03+chong ghep >= 1,3x vft4v va +10 tep; G2 goc; G3 vu oan dk / ICSI / amilong)
+# DAT -> do chinh thuc (ghep_thu 0,4 % / 1 %, bao_3_dong, T4.5 co cot chong) qua cham_k02.sh; BAI -> ghi bang cong + CONTEXT
+set -uo pipefail
+.venv/bin/python experts/P4/n1011/k02_vang/dinh_tuyen.py dung --ten chinh || exit 1
+if [ -f experts/P4/cache/n1011_k02_vang/rt.ok ]; then
+  bash experts/P4/n1011/k02_vang/cham_k02.sh - k02_vang_rt "K3: bộ định tuyến theo vang (đề xuất k03) — vang ước lượng mù → FT-4v riêng + ánh xạ phân vị trên tệp thật + rir_bank_day"
+else
+  cat experts/P4/cache/n1011_k02_vang/bang_*.md > experts/P4/dem/N1011_K02_VANG.md
+  { echo "k02_vang K3 bộ định tuyến theo vang: cổng BẠI (do script tự ghi). Bảng:"; cat experts/P4/cache/n1011_k02_vang/bang_k02_vang_rt_cong.md; } \
+    | .venv/bin/python experts/P4/dem/ghi_context.py "§32 k02_vang K3 định tuyến BẠI (tự ghi)" "xem experts/P4/dem/N1011_K02_VANG.md" > /dev/null
+fi

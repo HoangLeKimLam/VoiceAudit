@@ -1,0 +1,7 @@
+# ETA: 90
+# GPU: 0
+# Ung vien moi C4 (cot ghep) + H6 (cot xoa) -> ghep_thu 3 seed -> tc.py 3 thuoc (CONTEXT #250)
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for s in vft4v vft4vs1 vft4vs2; do bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -W ignore -m v6.product.ghep_thu --name p4_c4h6_${s}_ns005 --col ghep=experts/P4/n1111/q14_rtf_cong/oof/c4_$s.pkl:0 --col xoa=experts/P4/oof/n1113_h6_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1; done
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -W ignore experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_fp=gt_p4_q02_zwxx0_{s}_ns005 C4_fp=gt_p4_q14_c4_{s}_ns005 C4H6_fp=gt_p4_c4h6_{s}_ns005 --md experts/P4/dem/N1113_C4H6.md

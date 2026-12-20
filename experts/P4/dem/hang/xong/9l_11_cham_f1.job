@@ -1,0 +1,9 @@
+# ETA: 600
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9l_02_ft2.job
+# nen_cuc_bo/tep_dai buoc 1d: TR3 che do san pham (tt.py cham, 1 luong int8, FT-2 fp) tep THAT p4_dd_tepdai_vi fold 1 -> cache/n1116_thuc_te/tr3/p4_dd_tepdai_vi_f1_s0of1.pkl. CPU ~100 %, RAM ~6 GB.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; W=experts/P4/n1116/nen_cuc_bo/tep_dai/chi_that.py
+export CUDA_VISIBLE_DEVICES=
+$PY experts/P4/n1116/thuc_te/tt.py cham --bo p4_dd_tepdai_vi --fold 1 --shard 0 --nshard 1 || exit 1

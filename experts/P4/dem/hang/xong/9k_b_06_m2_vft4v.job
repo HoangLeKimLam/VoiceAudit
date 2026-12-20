@@ -1,0 +1,12 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_b_02_bang_vft4v.job && test -f experts/P4/dem/hang/xong/9k_b_05_m2kiem_vft4v.job
+# 12/12 GEM2-B (cay VA_i8du): m2 --s vft4v
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_b_06_m2_vft4v || exit 1
+K=experts/P4/n1212/gem2/b; L=$C/n1212_gem2b; mkdir -p $K $L || exit 1
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/$K/cay.py > $K/cay_9k_b_06_m2_vft4v.py && mv $K/cay_9k_b_06_m2_vft4v.py $K/cay.py || exit 1
+$PY $K/cay.py m2 --s vft4v > $L/9k_b_06_m2_vft4v.log 2>&1 || { tail -20 $L/9k_b_06_m2_vft4v.log; exit 1; }
+cp $L/9k_b_06_m2_vft4v.log $G/experts/P4/cache/n1212_gem2b/ ; cp $L/m2*_*.log $G/experts/P4/cache/n1212_gem2b/ 2>/dev/null; true

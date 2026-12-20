@@ -1,0 +1,15 @@
+# ETA: 90
+# GPU: 0
+# DEP: grep -q "Bước 0 ZB:.*ĐẠT" experts/P4/cache/n1112_r3_dieukien/buoc0.md
+# r3_dieukien 12/11: cong nhan ZB (sau buoc 0 DAT): oof zb -> ghep_thu 3 seed @ 0,5 % (xoa = q03x0) -> bao 7a/7b/Req10/vu oan vs REF zwxx0 -> RTF q12 (CPU)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B"; M="-m experts.P4.n1112.r3_dieukien.r3"; RS="bash .tmp_v6/wf/run_serial.sh"; O=experts/P4/oof; L=experts/P4/cache/n1112_r3_dieukien
+$PY $M zb > $L/zb.log 2>&1 || { echo "zb LOI"; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  [ -f .tmp_v6/results/ghep_thu_p4_n1112_r3_zb_${s}_ns005.md ] || $RS $PY -m v6.product.ghep_thu --name p4_n1112_r3_zb_${s}_ns005 --col ghep=$O/n1112_r3_dieukien_zb_$s.pkl:0 --col xoa=$O/q03x0_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > $L/gt_zb_$s.log 2>&1 || { echo "ghep_thu $s LOI"; exit 1; }
+done
+$RS $PY $M bao > $L/bao.log 2>&1 || { echo "bao LOI"; exit 1; }
+$PY $M rtf > $L/rtf.log 2>&1 || { echo "rtf LOI"; exit 1; }
+echo HET
+# Coordinator 12/11 18:10: buoc rtf loi KeyError q12_K2 (r3.rtf thay RCFG); Claude chay lai rtf bang q14 voi RCFG day du -> cache/n1112_r3_dieukien/rtf.log (ZB vi moi tep 0,0565). Chuyen loi -> xong de f_tong chay.

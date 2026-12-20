@@ -1,0 +1,11 @@
+# ETA: 80
+# GPU: 7500
+# DEP: test -f experts/P4/dem/hang/xong/9x_21_w12_bao_tc.job
+# dieu phoi 19/11 17:30 (Long «cuda0 va 1 trong nhieu»): chia doi cham DAY bo thuc te W12 — chay NGUOC danh sach cua 9x_30; ft8_tt.day bo qua bo da co day_ft_w12_<bo>.pkl nen 2 job gap nhau o giua
+# 17:25: khai 5500 (dung ~2,5 GB) chi de runner dat len cuda0, khong chung card voi 9x_30
+# 18:12: lan 1 treo 32 phut o rpc_wait (NFS) ngay bo dau p4_dieukien_kenh__goc (C.fuse1()), rchar dung yen -> bo __goc khoi danh sach nguoc (9x_30 xuoi lam no cuoi cung)
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export FT8_K=6 FT8_DOAN=12 FT8_TAM=1.5 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w12
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ft8_tt.py day --bo p4_tachkenh p4_xoakhop_mophong p4_catlang_B p4_dieukien_kenh p4_suatay_mophong p4_suatay_claude p4_that_ngoai_datahive p4_that_ngoai_cvvi p4_that_ngoai_yodas2 p4_that_ngoai_fosd2 p4_that_ngoai_fosd p4_that_ngoai_vlsp2 p4_that_ngoai_vlsp p4_that_ngoai_cven p4_that_ngoai_icsi p4_vangtruoc p4_tepdai_dev_en p4_tepdai_dev_vi 

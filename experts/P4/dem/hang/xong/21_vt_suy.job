@@ -1,0 +1,7 @@
+# ETA: 30
+# GPU: 3500
+# DEP: test -f experts/P4/cache/n1112_vang_truoc/ung.pkl
+# Backup vang truoc khi sua: cham thanh vien A1 / Zip / zipaug (GPU)
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf CUDA_VISIBLE_DEVICES=$G
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.vang_truoc.vt suy

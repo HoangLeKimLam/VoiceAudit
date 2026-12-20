@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_01_day.job
+# dd_hoc: bang moi (duong = moc xoa; am = ngau nhien + dinh ssl_ft tren tep that) -> cache/n1116_dd_hoc/moi.pkl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+$PY $M/dd_hoc.py dao

@@ -1,0 +1,9 @@
+# ETA: 12
+# GPU: 900
+# DEP: true
+# 06/12 A3K buoc 2 vi: z ban CHOT (44,1k/1024 sk = max(sin, KBD), zc25; BAO_A3K.md) cho moi tep vox natvi goc -> dinh gia P1 DUNG MOT LAN
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3k
+$PY experts/P4/n1206/a3k/aac.py trich --lg vi --h 44100/1024/sk --b zc25 --dev cuda > $O/trich_vi.log 2>&1 || exit 1
+$PY experts/P4/n1206/a3k/aac.py dinh_gia --lg vi > $O/dinh_gia_vi.log 2>&1 || exit 1

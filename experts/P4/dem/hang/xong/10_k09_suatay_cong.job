@@ -1,0 +1,6 @@
+# ETA: 90
+# GPU: 0
+# k09_suatay cong: dac trung dau cong cu cat (natvi / naten goc 9 010 tep + cat sinh tu tep that + dev catlang_A / suatay_mophong) -> HGB 5 fold
+#   -> cong proxy chon s -> ghep_thu vft4v + vft4vs1 -> cong chinh thuc -> DAT: tu xep 30_k09_suatay_bao.job. CPU 1 luong.
+# DEP: [ -f experts/P4/dem/hang/xong/00_k09_suatay_smoke2.job ]
+bash experts/P4/n1011/k09_suatay/chuoi_cong.sh

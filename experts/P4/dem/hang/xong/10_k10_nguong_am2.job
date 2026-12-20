@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/10_k10_nguong_am.job ] || [ -f experts/P4/dem/hang/loi/10_k10_nguong_am.job ]
+# k10_nguong Viec 2 seed 0 chay lai bang am_vi moi (them OOF p4_tepdai_dev_vi / datahive = tep that vi KHONG hoc, + p4_dieukien(_kenh) cho T4.5); cung cong thuc -> cung OOF natvi
+set -euo pipefail
+.venv/bin/python -X utf8 experts/P4/n1011/k10_nguong/am_vi.py --p6 ft4v --ban am

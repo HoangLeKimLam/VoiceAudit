@@ -1,0 +1,7 @@
+# ETA: 40
+# GPU: 0
+# vong_1118 viec 3a (CPU): giai phau 11g en FBGM3_FTBE3 vs FBGME3_FTBE3 (thuoc cuoi, 3 seed, bound ghep_thu co san) -> experts/P4/dem/N1118_GIAI11_EN.md, cache/n1118_vong/GIAI11.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"
+$RS $PY experts/P4/n1116/vong_1118/v18.py giai11 --md experts/P4/dem/N1118_GIAI11_EN.md

@@ -1,0 +1,9 @@
+# ETA: 75
+# GPU: 3600
+# DEP: test -f experts/P4/cache/n1118_h1/QUA || test -f experts/P4/cache/n1118_h1/TRUOT
+# H1 sinh doi: hoc LoRA w2v-BERT cot xoa (cong thuc FTBE + am sinh doi + margin cap) fold 3, FT_SEED 2, tag _h1s2
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; H=experts/P4/n1118/h1_sinh_doi/h1.py
+test -f experts/P4/cache/n1118_h1/TRUOT && { echo 'bo: sang loc TRUOT'; exit 0; }
+FT_SEED=2 $PY $H hoc --fold 3 --tag _h1s2

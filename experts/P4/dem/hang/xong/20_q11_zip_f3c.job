@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 4000
+# DEP: grep -q BUOC0_zip_OK experts/P4/cache/n1111_q11_distill/buoc0.txt
+# P4 q11_distill 12/11 (chay lai lan 2; VRAM that ~3,9 GiB luc eval bs 128 theo nvidia-smi, khai 4000; OOM 12:56 + 13:18 luc eval — 3 job Zip + process ngoai 4,7 GiB cung luc): hoc tro zip fold 3 (chi chay khi zip qua buoc 0) -> pred_dst_f3.npy
+set -euo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=$PWD/experts/P4/cache/n1111_q11_distill
+[ -f $O/zip_f3/ung.pkl ] || $PY -m experts.P4.n1111.q11_distill.dst nhan --kt zip --fold 3
+M01_CD=$O/zip_f3 $PY -m experts.P4.n1111.m01_nen_vi.a2z hoc --fold 3 --seed 0 --tag _dst

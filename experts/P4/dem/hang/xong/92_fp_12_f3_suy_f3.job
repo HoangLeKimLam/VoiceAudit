@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 5000
+# DEP: test -f /data/work/longvnm/local/VA_fpdu/experts/P4/cache/n1113_f3_h32/ung.pkl && test -f experts/P4/dem/hang/xong/92_fp_11_f3_ung.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# F3: cham a1 / a2z x 3 seed (mo hinh fold co san) tren bang moi, fold 3 (nhu 10_f3_suy)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_12_f3_suy_f3 || exit 1
+L=$C/n1205_i8du
+$PY -m experts.P4.n1113.f3_h32.f3 suy --fold 3 > $L/f3_suy_f3.log 2>&1 || exit 1

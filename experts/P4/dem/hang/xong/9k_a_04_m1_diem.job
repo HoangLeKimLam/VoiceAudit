@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_a_01_nen_cau.job
+# 12/12 GEM2-A M1 (#600): tail reranker hoc trong (nen, fold), CV long -> diem + proxy script + cot xoa m1x_<s>
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/a; L=experts/P4/cache/n1212_gem2a
+$PY $K/m1.py diem > $L/m1_diem.log 2>&1 || { tail -20 $L/m1_diem.log; exit 1; }
+grep -E "proxy|ghi_cot" $L/m1_diem.log

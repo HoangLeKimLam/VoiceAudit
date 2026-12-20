@@ -1,0 +1,7 @@
+# ETA: 15
+# GPU: 6000
+# ft_ben (n1116): smoke — cham day ssl_ft 3 tep dai en (do VRAM day tep dai) + tang cuong 300 hang -> cache hs[12] (do VRAM cache)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ft_ben/ft_ben.py
+$PY $S day --mo ssl_ft --bo td_en:x --lim 3 && $PY $S tang --bang xoa --lim 300 --jobs 2 --tag _smoke && $PY $S cache --src au_xoa_smoke

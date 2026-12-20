@@ -1,0 +1,9 @@
+# ETA: 5
+# GPU: 0
+# DEP: true
+# 09/12 LEN2V (#551): chay lai cham vi (tat dinh) de luu records cho BAC3 gia dinh
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+cp experts/P4/n1209/len2/out/len2v_mulcqg.json experts/P4/cache/n1209_len2/len2v_mulcqg_lan1.json
+$PY experts/P4/n1209/len2/len2.py cham --lg vi --ten len2v > experts/P4/cache/n1209_len2/cham_vi_rec.log 2>&1 || exit 1

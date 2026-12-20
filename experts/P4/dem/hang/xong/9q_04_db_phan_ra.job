@@ -1,0 +1,13 @@
+# ETA: 20
+# GPU: 0
+# don_bay_1118 (CPU) CHAN DOAN, KHONG PHAI UNG VIEN: phan ra DBD seed vft4v -> chi cot 1 cua DBD (cot 0 nen) / chi cot 0 cua DBD (cot 1 nen)
+#   -> experts/P4/dem/N1118_DB_PHAN_RA.md (khong co cong nhan; chi de biet 10g en / 7b vi lo o cot nao)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; DB=experts/P4/n1116/don_bay_1118/db.py; D=experts/P4/dem
+$PY $DB tron --ra dbD1 --c0 fbgme3 --c1 dbD || exit 1
+$PY $DB tron --ra dbD0 --c0 dbD --c1 h6ftbe3 || exit 1
+for x in D1 D0; do $RS $PY -m v6.product.ghep_thu --name p4_db${x}_vft4v_ns005 --col ghep=$O/db${x}_vft4v.pkl:0 --col xoa=$O/db${x}_vft4v.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1; done
+$RS $PY $DB cham --bound gt_p4_dbD1_vft4v_ns005 gt_p4_dbD0_vft4v_ns005 || exit 1
+$PY $DB bang --s vft4v --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 DBD=gt_p4_dbD_{s}_ns005 DBD_chi_cot1=gt_p4_dbD1_{s}_ns005 DBD_chi_cot0=gt_p4_dbD0_{s}_ns005 \
+  --moi DBD_chi_cot1 DBD_chi_cot0 --ref FBGME3_FTBE3 --tag phan_ra --md $D/N1118_DB_PHAN_RA.md --tieu_de "N1118 don_bay_1118 — CHẨN ĐOÁN phân rã DBD (seed vft4v; không phải ứng viên, cổng chỉ để đọc)"

@@ -1,0 +1,13 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_tt_75_cu_thay_that.job && test -f experts/P4/dem/hang/xong/9b_tt_03_cu.job && for j in 9b_tt_10_that_s0of1 9b_tt_11_that_s0of3 9b_tt_11_that_s1of3 9b_tt_11_that_s2of3 9b_tt_12_that_s0of2 9b_tt_12_that_s1of2 9b_tt_13_that_s0of2 9b_tt_13_that_s1of2 9b_tt_14_that_s0of3 9b_tt_14_that_s1of3 9b_tt_14_that_s2of3 ; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# BAO GIUA (chi tep THAT xong): harness DU -> vu oan CU vs DU theo bo / ngon ngu / kenh -> noi vao experts/P4/dem/N1205_TT_DU.md
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_80_bao_that || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; CU=$G/experts/P4/cache/n1205_tt_du
+taskset -c 20-24 $PY /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1205/tt_du/du.py tt --ten w6b2m3du_that --md $PWD/$L/tt_w6b2m3du_that.md > $L/tt_that.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_lt0.json --cu_bat $CU/bat_cu_lt0.json --du_rows $L/tt_rows_w6b2m3du_that.json --du_bat $L/bat_w6b2m3du_that.json --chi_that --nhan "bao giua: chi tep that, vu oan CU → DU" --md $L/BANG_that.md > $L/bang_that.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_thay_that.json --cu_bat $CU/bat_cu_thay_that.json --du_rows $L/tt_rows_w6b2m3du_that.json --du_bat $L/bat_w6b2m3du_that.json --chi_that --bo_loc p4_dieukien_kenh --nhan "bao giua, dieu kien kenh, CUNG dau FT-2 thay: CU' → DU" --md $L/BANG_that.md >> $L/bang_that.log 2>&1 || exit 1
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $CU/tt_rows_cu_lt0.json --cu_bat $CU/bat_cu_lt0.json --du_rows $CU/tt_rows_cu_thay_that.json --du_bat $CU/bat_cu_thay_that.json --chi_that --bo_loc p4_dieukien_kenh --nhan "bao giua, dieu kien kenh, rieng tac dong dau FT-2 thay: CU → CU' (cot «DU» = CU')" --md $L/BANG_that.md >> $L/bang_that.log 2>&1 || exit 1
+cat $L/tt_rows_w6b2m3du_that.json > $CU/tt_rows_w6b2m3du_that.json; cat $L/BANG_that.md >> $G/experts/P4/dem/N1205_TT_DU.md

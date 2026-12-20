@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 3500
+# cao_vi_dai: KIEM MAY THAY NGHE TAY cho ban ghi MOI cua lo 2b (bo qua id da kiem). Khong hoc, khong cham.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+.venv/bin/python -X utf8 -B -W ignore experts/P4/cao_1113/cao_vi_dai/kiem_may.py

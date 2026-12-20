@@ -1,0 +1,8 @@
+# ETA: 45
+# GPU: 0
+# Dong goi H6I8 (lanes/P4/dong_goi_1115): (a) verify_v1 toan bo du lieu cho nen int8 (ft4vq) + hoc lai mo hinh 5 fold verify (ft4vh, ft4vq) de kiem khop
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+test -f experts/P4/cuoi/verify_vft4vq.pkl || $PY experts/P4/n1113/cuoi/verify_cuoi.py --p6-tron ft4vq --ra vft4vq --jobs 4 || exit 1
+for t in ft4vh ft4vq; do $PY experts/P4/n1115/dong_goi/verify_folds.py --tag $t --jobs 4 > experts/P4/cache/n1115_dong_goi/verify_folds_$t.log 2>&1 || exit 1; done

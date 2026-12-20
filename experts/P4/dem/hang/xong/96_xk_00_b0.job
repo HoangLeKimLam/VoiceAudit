@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 0
+# 05/12 thu P0 05/12 §4 (xoa vi: dac trung sau hai ben khoang giua tu + bo phan biet nho), cong dat truoc dem/N1205_XOA_KHE.md: BUOC 0 tren z (xlsr_frames, san pham da tinh) -> dem/N1205_XOA_KHE_B0.md
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/xoa_khe/xk.py b0

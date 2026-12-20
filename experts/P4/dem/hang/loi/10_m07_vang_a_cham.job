@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 3500
+# DEP: [ -f experts/P4/dem/hang/xong/00_m07_vang_smoke.job ] && grep -qs "SMOKE XANH" experts/P4/dem/hang/log/00_m07_vang_smoke.log
+# m07_vang K3b: FT-4v 3 seed (ft4v / ft4vs1 / ft4vs2, fold dung cua nguoi noi) cham 1 618 tep that natvi / naten kho ⊛ rir_k02 + dac trung bao song (K3 cung viec: 4 phut / seed)
+set -euo pipefail
+for t in ft4v ft4vs1 ft4vs2; do FT_MEM_FRAC=0.30 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py cham --tag $t --ten chinh; done

@@ -1,0 +1,14 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d_20_loai_day.job
+# LOAI buoc 2: cot W6B2M3L -> ghep_thu 3 nen -> thuoc cuoi -> cong natvi -> N1122_LOAI_TC.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; MD=experts/P4/dem/N1122_LOAI_TC.md
+$PY experts/P4/n1122/loai/ap.py cot || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3l_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/w6b2m3l_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 W6B2M3L=gt_p4_w6b2m3l_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+$PY experts/P4/n1122/loai/ap.py cong --md $MD || exit 1
+for s in vft4v vft4vs1 vft4vs2; do $PY experts/P4/n1116/giai_phau_1118/gp_nat.py thu --bound gt_p4_w6b2m3l_${s}_ns005 > /dev/null || exit 1; done

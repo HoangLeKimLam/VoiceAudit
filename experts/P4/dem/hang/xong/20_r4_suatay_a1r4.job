@@ -1,0 +1,5 @@
+# ETA: 50
+# GPU: 2600
+# DEP: test -f experts/P4/dem/hang/xong/00_0uutien_r4_suatay_smoke.job && test -f experts/P4/dem/hang/xong/00_0uutien_r4_suatay_nenmp.job
+# r4_suatay (n1112) L1 A1-r4: hoc lai whisper A1 5 fold tren dev + tap giong sua tay (VRAM nhu A1 hoc ~2500) -> buoc 0 (a) + chong tren mophong (b)
+bash experts/P4/n1112/r4_suatay/run_hoc.sh

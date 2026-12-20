@@ -1,0 +1,14 @@
+# ETA: 90
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; for f in 0 1 2 3 4; do test -f $X/9v_4${f}_w8_s1_f$f.job || exit 1; done
+# dieu phoi 18/11 (CONTEXT #351, Long: «xac nhan = 1 seed them, fold van du 5»): LoRA 8 s seed 1 (CHUA XEM) -> oof_ft_w8_s1 -> h6ft8 3 nen = h6w8bes1 -> ghep_thu x3 -> thuoc cuoi (FBGME3_FTBE3 / W8BE seed 0 / W8BES1) -> cong -> experts/P4/dem/N1118_W8_XN1.md
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=8 FT8_TAM=1 FT8_ONLINE=1 FT8_HOP=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; M=experts/P4/n1116/vong_1118; CD=experts/P4/cache/n1118_vong/ft8
+$PY -c "import sys,os,numpy as np; sys.path.insert(0,'$M'); import ssl_ft8 as F; T=F.nap_tam(); o=F.ghep_oof('_w8_s1', len(T['id'])); assert not np.isnan(o).any(); np.save(os.path.join(F.CD,'oof_ft_w8_s1.npy'), o); print('_w8_s1 ok', len(o))" || exit 1
+FT_CD=$CD FT_TAG=_w8_s1 $PY $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w8bes1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_w8bes1_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6w8bes1_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 W8BE=gt_p4_w8be_{s}_ns005 W8BES1=gt_p4_w8bes1_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1118_W8_XN1.md || exit 1
+$PY $M/w8_cong_xn1.py

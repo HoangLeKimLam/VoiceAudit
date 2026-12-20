@@ -1,0 +1,19 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_a_04_p3_cot.job && test -f experts/P4/dem/hang/xong/9j_a_03_kiem_a1r.job
+# 11/12 GEM-A PP3 (cay VA_i8du): cot xoa gemp3x -> bound gt_p4_w6b2m3mulcqg_gemp3_<s>_ns005 -> A1R nhanh hoc lai -> records A2X + A1R (KHONG LEN) -> cp ve kho goc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9j_a_06_p3_chuoi || exit 1
+K=experts/P4/n1211/gem/a; L=$C/n1211_gema; mkdir -p $K $L || exit 1
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/$K/gt.py > $K/gt.py || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  cp $G/experts/P4/cache/n1211_gema/gemp3x_$s.pkl $O/gemp3x_$s.pkl || exit 1
+  B=p4_w6b2m3mulcqg_gemp3_${s}_ns005
+  gt $B $O/fbgme3_$s.pkl:0 $O/gemp3x_$s.pkl:1 > $L/gt_gemp3_$s.log 2>&1 || { tail -20 $L/gt_gemp3_$s.log; exit 1; }
+  $PY $K/gt.py hoc --bound gt_$B > $L/hoc_gemp3_$s.log 2>&1 || { tail -20 $L/hoc_gemp3_$s.log; exit 1; }
+  $PY $K/gt.py rec --bound gt_$B --za $C/giai_ma_hoc_${B#p4_}.pkl --ra gemp3_$s > $L/rec_gemp3_$s.log 2>&1 || { tail -20 $L/rec_gemp3_$s.log; exit 1; }
+  cp $L/rec_gemp3_$s.pkl $G/experts/P4/cache/n1211_gema/ || exit 1
+done
+cp $L/*gemp3*.log $G/experts/P4/cache/n1211_gema/ 2>/dev/null; true

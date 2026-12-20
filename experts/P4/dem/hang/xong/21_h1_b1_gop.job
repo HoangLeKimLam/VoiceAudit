@@ -1,0 +1,7 @@
+# ETA: 5
+# GPU: 0
+# DEP: for j in 0 1 2; do [ -f experts/P4/cache/n1112_h1/b1_s${j}of3.pkl ] || exit 1; done
+# H1 buoc 1 gop
+set -euo pipefail
+export OMP_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.h1_cascade.b1 --gop --nshard 3

@@ -1,0 +1,8 @@
+# ETA: 8
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9c_lc_10_du_dung.job
+# 05/12 toi: A1R hoc lai (giai_ma_hoc.hoc, nhu 90_i8_61) + gmh.do GOC / A1R tren gt_p4_w6b2m3mulcqg_vft4v_ns005 (cay VA_i8du) -> cache/n1126_gmh/mulcqg/
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9c_lc_11_du_a1r_vft4v || exit 1
+$PY experts/P4/n1205/luoi_codec/luoi_du.py a1r --s vft4v > $C/n1205_i8du/luoi_du_a1r_vft4v.log 2>&1 || exit 1

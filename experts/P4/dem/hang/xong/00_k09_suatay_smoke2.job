@@ -1,0 +1,9 @@
+# ETA: 4
+# GPU: 0
+# k09_suatay smoke 2 (sau khi nguong proxy doi sang tep that khong VSS): selftest + cong + bao tren chuoi thu 40 tep
+set -e
+M="-m experts.P4.n1011.k09_suatay.dau_cat"
+.venv/bin/python $M selftest
+K09_GIOI=40 .venv/bin/python $M cong | grep -E "^## |Chọn|TRƯỢT mọi"
+K09_GIOI=40 .venv/bin/python $M bao --s 0.001 --base vft4v | head -12
+echo SMOKE_XANH

@@ -1,0 +1,5 @@
+# ETA: 110
+# GPU: 3200
+# DEP: test -f experts/P4/cache/n1111_q03_xoa_tvien/x1/smoke.xong
+# q03 X1 hoc 5 fold Zipformer da nhiem (ghep + xoa) ~20 phut / fold, + cong chi bao + gop -> oof/q03x1_<nen>.pkl
+bash experts/P4/n1111/q03_xoa_tvien/run_x1_hoc.sh

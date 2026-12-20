@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# i8g 05/12: RTF dau FT-4v fp32 vs int8 (CPU 1 luong, 60 tep vi) + |dp| cot ghep int8 − fp32 tren moi khung OOF du tep (VA_i8du)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/ft_i8/rtf.py --n 60 || exit 1

@@ -1,0 +1,5 @@
+# ETA: 30
+# GPU: 3100
+# DEP: test -f experts/P4/cache/n1111_q07_dieukien/sinh.xong
+# q07_dieukien Y1: hoc A2 Zipformer (a2z.hoc, khong sua) tren bang nhan doi, fold 4, 2 epoch, tag q07
+bash experts/P4/n1111/q07_dieukien/run_hoc.sh zip 4

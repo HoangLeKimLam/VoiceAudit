@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/9h_y_13_hoc_s0_f3.job && test -f experts/P4/dem/hang/xong/9h_y_14_hoc_s0_f4.job
+# Y 11/12 (BAO_Y.md §2): cham day nen _w6b2 va _w6b2y (seed 0) tren natvi/naten tap_day + bo THU
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_GIU_MB=0
+for t in _w6b2 _w6b2y; do for b in thu ""; do
+  .venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/y/y.py day --tag $t --bo "$b" > experts/P4/cache/n1211_y/day${t}_${b:-nat}.log 2>&1 || { tail -20 experts/P4/cache/n1211_y/day${t}_${b:-nat}.log; exit 1; }
+done; done

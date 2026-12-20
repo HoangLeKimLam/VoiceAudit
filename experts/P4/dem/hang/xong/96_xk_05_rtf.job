@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 0
+# 05/12 xoa vi khoang giua tu: RTF can chinh CTC wav2vec2-base-vi tren 300 s, CPU 4 luong (fp32 / int8 dong) -> dem/N1205_XOA_KHE_RTF.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/xoa_khe/xk.py rtf

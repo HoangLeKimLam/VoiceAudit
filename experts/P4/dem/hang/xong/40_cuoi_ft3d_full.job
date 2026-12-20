@@ -1,0 +1,7 @@
+# ETA: 200
+# GPU: 3600
+# Ban CUOI (P0 13/11): thay ft3d hoc tren TOAN BO du lieu (fold 5 = khong giu fold), cong thuc nhu run_ft3_fold.sh D (CONTEXT #245)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf FT_MEM_FRAC=0.30 CUDA_VISIBLE_DEVICES=$G FT3_THEM=p4_hoc_ft3
+.venv/bin/python experts/P4/ft3.py train --fold 5 --tag ft3d --layers 6 --rank 0 --epochs 8 --lr 3e-5 > experts/P4/dem/log/ft3_train_ft3d_f5.log 2>&1
+test -f .tmp_v6/cache/ft_ft3d_f5.pt

@@ -1,0 +1,11 @@
+# ETA: 40
+# GPU: 0
+# DEP: n=$(ls experts/P4/cache/n1112_h32/ft4vs2h_f*_s*of8.pkl 2>/dev/null | wc -l); [ "$n" -eq 40 ]
+# H32 gop + ft3_ghep + verify hoc lai (cham_bo_moi) cho ft4vs2
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p experts/P4/cache/n1112_h32
+.venv/bin/python -W ignore -X utf8 -m experts.P4.n1112.h2_int8.h32 gop --tag ft4vs2 --nshard 8 > experts/P4/cache/n1112_h32/gop_ft4vs2.txt 2>&1 || exit 1
+.venv/bin/python -W ignore -X utf8 -m experts.P4.ft3_ghep --tag ft4vs2h > experts/P4/cache/n1112_h32/ft3_ghep_ft4vs2.log 2>&1 || exit 1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -W ignore -X utf8 -m experts.P4.cham_bo_moi --ban vft4vs2h --p6-tron ft4vs2h --cham-nat --jobs 1 --bo > experts/P4/cache/n1112_h32/cham_ft4vs2.log 2>&1 || exit 1
+test -f experts/P4/oof/vft4vs2h.pkl

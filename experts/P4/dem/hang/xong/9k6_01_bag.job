@@ -1,0 +1,11 @@
+# ETA: 60
+# GPU: 0
+# 26/11 dot on dinh + nang req (lanes/P4/moi_1116/HUONG_FABLE_2611.md, CONTEXT #422): S2 ban gop 3 nen: cot TB -> ghep_thu -> A1 hoc lai tren ban gop -> records BAG / BAGA1R
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; OD=experts/P4/n1126/kiem/on_dinh.py; O=experts/P4/oof
+$PY $OD bag_cot || exit 1
+$RS $PY -m v6.product.ghep_thu --name p4_w6b2m3_bag_ns005 --col ghep=$O/fbgme3_bag.pkl:0 --col xoa=$O/h6w6b2m3_bag.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+$PY $OD a1 --bound gt_p4_w6b2m3_bag_ns005 || exit 1
+$PY $OD rec --bien BAG || exit 1
+$PY $OD rec --bien BAGA1R

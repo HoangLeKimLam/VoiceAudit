@@ -1,0 +1,11 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/dem/hang/xong/9f_a3e2_11_gt.job
+# 06/12 A3E2: A1R hoc lai + gmh.do (GOC / A1R) tren gt_p4_w6b2m3mulcqe2_vft4v_ns005 -> cache/n1126_gmh/mulcqe2/; roi tom (A2X + A1R) -> cache/n1206_a3e2/tom_mulcqe2_vft4v.json
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a3e2_13_a1r_vft4v || exit 1
+L=$C/n1206_a3e2
+$PY experts/P4/n1206/a3e2/du.py a1r --tag mulcqe2 --s vft4v > $L/a1r_vft4v.log 2>&1 || exit 1
+$PY experts/P4/n1206/a3e2/du.py tom --tag mulcqe2 --s vft4v > $L/tom_vft4v.log 2>&1 || exit 1

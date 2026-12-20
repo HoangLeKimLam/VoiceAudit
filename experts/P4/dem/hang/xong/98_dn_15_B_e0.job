@@ -1,0 +1,8 @@
+# ETA: 45
+# GPU: 2200
+# DEP: true
+# dau_nho 05/12 (dem/N1205_DAU_NHO.md): PILOT fold 0 kieu B, epoch 0..1 / 8 (VRAM do 05/12: torch dinh 1403 MiB + ngu canh; ~150 buoc / phut duoi tai)
+set -uo pipefail
+export HF_HUB_OFFLINE=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1205_dau_nho
+$PY experts/P4/n1205/dau_nho/dn.py hoc --fold 0 --kieu B --ep 0 2 >> $L/hoc_B_f0.log 2>&1 || exit 1

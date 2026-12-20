@@ -1,0 +1,13 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_a_08_m3_chuoi.job
+# 12/12 GEM2-A M3: (chi khi AUC >= 0,70) LEN + MK1 + bang + cong #600 -> out/m3.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+[ -f experts/P4/cache/n1212_gem2a/m3_qua_auc ] || { echo "M3 truot AUC -> bo qua"; exit 0; }
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/a; L=experts/P4/cache/n1212_gem2a
+$PY $K/cham2a.py len --tag m3 --lg vi > $L/m3_len_vi.log 2>&1 || { tail -20 $L/m3_len_vi.log; exit 1; }
+$PY $K/cham2a.py len --tag m3 --lg en > $L/m3_len_en.log 2>&1 || { tail -20 $L/m3_len_en.log; exit 1; }
+$PY $K/m3.py bang > $L/m3_bang.log 2>&1 || { tail -20 $L/m3_bang.log; exit 1; }
+tail -30 $L/m3_bang.log

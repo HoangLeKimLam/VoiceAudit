@@ -1,0 +1,4 @@
+# ETA: 20
+# GPU: 0
+# r4_suatay (n1112) buoc 1 CHI BAO SO: nen ZW+X0+W+X tren p4_suatay_claude (suy CPU 3 luong, khong hoc, khong chon) + kiem tai lap dev
+bash experts/P4/n1112/r4_suatay/run_nen.sh

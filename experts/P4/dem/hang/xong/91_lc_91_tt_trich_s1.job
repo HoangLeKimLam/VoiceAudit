@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 1500
+# DEP: test -f experts/P4/cache/n1205_luoimu/all.pkl
+# 05/12 (CONTEXT #461): luoi 4 gia thuyet codec tren tep vi BO THUC TE (12,7 h am, shard 1/2) cho cong thuc te MULCQG; giu 1,2 GB VRAM ngay khi khoi dong
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1205/luoi_codec/luoi_tt.py trich --shard 1 --nshard 2 || exit 1

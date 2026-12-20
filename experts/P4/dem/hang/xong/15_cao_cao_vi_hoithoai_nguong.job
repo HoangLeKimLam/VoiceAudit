@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 4000
+# cao_vi_hoithoai (agent cao 13/11): chinh nguong gom cum tach nguoi noi tren 8 tep DataHive (4 nguong). Tran VRAM cung 3200 MiB (set_per_process_memory_fraction) + context. Khong hoc, khong cham.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+nice -n 10 taskset -c 33-39 .venv/bin/python -X utf8 -B -W ignore experts/P4/cao_1113/cao_vi_hoithoai/chinh_nguong.py

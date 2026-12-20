@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 0
+# A1 gia dinh (22/11): thuoc cuoi ung vien neu loai tep that dat nguong (RO 6 tep / T5) -> N1122_A1_GIA_DINH.md. KHONG phai so chinh thuc.
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1122/a1/gs.py --md experts/P4/dem/N1122_A1_GIA_DINH.md || exit 1

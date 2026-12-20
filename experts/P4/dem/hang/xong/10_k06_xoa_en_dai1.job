@@ -1,0 +1,12 @@
+# ETA: 50
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k06_xoa_en_smoke.job ]
+# k06_xoa_en dai duoi 1 (0 GPU): tren vft4v / vft4vs1 / vft4w / vft4soup: S1-en kiem lai + cot xoa en truoc verify (xf1p, xft); chan doan trung binh logit 4 chong
+set -euo pipefail
+K=experts/P4/n1011/k06_xoa_en; PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; OUT=experts/P4/dem/N1011_K06_XOA_EN.md
+bash $K/bien.sh vft4v vft4vs1 vft4w vft4soup
+[ -f .tmp_v6/cache/boundary_oof_gt_p4_k06_xoa_en_tb4.pkl ] || { $PY $K/tron.py --vi vft4v --en vft4v,vft4vs1,vft4w,vft4soup --out k06_xoa_en_tb4
+  $RS $PY -m v6.product.ghep_thu --name p4_k06_xoa_en_tb4 --col ghep=experts/P4/oof/k06_xoa_en_tb4.pkl:0 --col xoa=experts/P4/oof/k06_xoa_en_tb4.pkl:1 --f03 0.004 --freg 0.005 --fh 0.0025 | tail -1; }
+bash $K/dai.sh gt_p4_fcombo_ns004 gt_p4_vft4v_s1w10_en gt_p4_k06_xoa_en_tb4
+[ -f $OUT ] || echo "# N1011 k06_xoa_en — 7b xoá en: dải đuôi f03 0,2–2 %, chọn thành viên theo ngôn ngữ, S1-en / cột xoá trước verify (kế hoạch: lanes/P4/nghien_cuu_1011/k06_xoa_en.md)" > $OUT
+{ echo; echo "## dai1 — bản có sẵn + biến thể ($(date '+%d/%m %H:%M'))"; echo; $PY $K/bang.py; } >> $OUT

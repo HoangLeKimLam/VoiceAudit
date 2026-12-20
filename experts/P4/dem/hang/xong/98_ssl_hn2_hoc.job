@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 1800
+# DEP: test -f experts/P4/dem/hang/xong/98_ssl_hn1_trich.job
+# ssl_lon (n1116): dau w2v-BERT hoc lai tren a+b+c (am kho), luu trong so; do 95: allocated 939 + ngu canh ~400 + le 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_lon/ssl_lon.py
+$PY $S hoc --bb w2vbert --hn --luu --tag _hn && $PY $S bao --hn --bbs w2vbert w2vbert_hn

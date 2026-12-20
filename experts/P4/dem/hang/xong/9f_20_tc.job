@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# ssl_ft (n1116, dieu phoi): FTBE (z-TB 4 tv vi + ft en, dat truoc) / FTA (H6 + z(ft), phu) -> ghep_thu 3 seed -> thuoc cuoi, so TR3 / W2BE / W2BA
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof
+for a in ftbe fta; do for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_${a}_${s}_ns005 --col ghep=$O/h32tr3_$s.pkl:0 --col xoa=$O/h6${a}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done; done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 W2BE=gt_p4_sslw2be_{s}_ns005 W2BA=gt_p4_sslw2ba_{s}_ns005 FTBE=gt_p4_ftbe_{s}_ns005 FTA=gt_p4_fta_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1116_SSL_FT.md

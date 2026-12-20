@@ -1,0 +1,8 @@
+# ETA: 40
+# GPU: 2500
+# DEP: test -f experts/P4/dem/hang/xong/9f_c1w_10_trich.job
+# C1W 06/12 pilot fold 0: CNN 1D song tho (1,16 M tham so), 12 epoch, fp16, seed 0 -> ck_f0.pt + cham_f0.npy
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1206_c1w
+$PY experts/P4/n1206/c1w/c1w.py hoc --k 0 > $L/hoc_f0.log 2>&1 || exit 1

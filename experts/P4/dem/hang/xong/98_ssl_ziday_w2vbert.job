@@ -1,0 +1,8 @@
+# ETA: 60
+# GPU: 3000
+# DEP: true
+# ssl_lon (n1116): cham DAY moi tep goc bang w2v-bert + dau fold dung -> day_w2vbert_m.pkl; trich do reserved 1890 + cua so ~300 + ngu canh ~400 + le 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_lon/ssl_lon.py
+$PY $S day --bb w2vbert --tag _m && $PY $S bao_day --bb w2vbert --tag _m

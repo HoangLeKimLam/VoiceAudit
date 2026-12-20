@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/95_h1_00_hang_so.job
+# H1 mo lai 05/12: buoc 0 chua lech chuan hoa — 300 tep cua N1112_H1_B1, shard 0/4, CPU 1 luong (cach A/B/C/D/E4/E8, tau 0,01 / 0,03)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/h1/b0n.py chay --shard 0 --nshard 4 || exit 1

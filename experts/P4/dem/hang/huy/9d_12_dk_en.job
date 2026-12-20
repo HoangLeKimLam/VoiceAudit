@@ -1,0 +1,10 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d_11_sinh_en.job
+# cao_da_dang (P4 16/11): sua roi moi qua dieu kien -> p4_dd_dk_en + kiem (CPU 3)
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+export PATH=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/ffmpeg_static/ffmpeg-7.0.2-amd64-static:$PATH
+$PY -m experts.P4.n1116.cao_da_dang.sinh_dk_dd --vao p4_dd_tepdai_en --ten p4_dd_dk_en --tien-to p4ddken --jobs 3
+bash $D/kiem.sh p4_dd_dk_en

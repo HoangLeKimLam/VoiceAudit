@@ -1,0 +1,18 @@
+# ETA: 150
+# GPU: 0
+# vong_1118 viec 1 + 3b (CPU): ha cong g cua bg -> vi (gvi: day.py g cho wh+zf+bg, en giu FBGME3) / en (gen: chi bg phia en) g 0,02 va 0 (dat truoc) ->
+# MEPD -> ghep_thu (cot 1 h6ftbe3) 3 seed -> thuoc cuoi -> cong (so FBGME3_FTBE3) -> experts/P4/dem/N1118_G0.md (vi) + N1118_G0_EN.md (en)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; V=experts/P4/n1116/vong_1118/v18.py; D=experts/P4/dem
+# phep thu: g 0,1 phai tai lap fbgme3_vft4v (assert trong ma)
+$PY $V gvi --g 0.1 --ra v18gvikj --s vft4v || exit 1; rm -f $O/v18gvikj_vft4v.pkl
+$PY $V gen --g 0.1 --ra v18genkj --s vft4v || exit 1; rm -f $O/v18genkj_vft4v.pkl
+for g in 0.02 0; do x=$(echo $g | tr -d .); $PY $V gvi --g $g --ra v18gvi$x || exit 1; $PY $V gen --g $g --ra v18gen$x || exit 1; done
+for x in gvi002 gvi0 gen002 gen0; do for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_v18_${x}f3_${s}_ns005 --col ghep=$O/v18${x}_$s.pkl:0 --col xoa=$O/h6ftbe3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done; done
+A="FBGM3_FTBE3=gt_p4_kh_fbgm3f3_{s}_ns005 FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005"
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms $A GVI002=gt_p4_v18_gvi002f3_{s}_ns005 GVI0=gt_p4_v18_gvi0f3_{s}_ns005 GEN002=gt_p4_v18_gen002f3_{s}_ns005 GEN0=gt_p4_v18_gen0f3_{s}_ns005 --thuoc cuoi --md $D/N1118_G0_tc.md || exit 1
+$PY $V bang --cong vi1 --arms $A GVI002=gt_p4_v18_gvi002f3_{s}_ns005 GVI0=gt_p4_v18_gvi0f3_{s}_ns005 --moi GVI002 GVI0 --ref FBGME3_FTBE3 --tag vi1 --md $D/N1118_G0.md --tieu_de "N1118 G0 — việc 1: hạ cổng g cột 0 vi (wh + zf + bg) 0,1 → 0,02 / 0" || exit 1
+$PY $V bang --cong en3b --arms $A GEN002=gt_p4_v18_gen002f3_{s}_ns005 GEN0=gt_p4_v18_gen0f3_{s}_ns005 --moi GEN002 GEN0 --ref FBGME3_FTBE3 --tag en3b --md $D/N1118_G0_EN.md --tieu_de "N1118 G0 EN — việc 3b: hạ cổng g của bg phía en 0,1 → 0,02 / 0"

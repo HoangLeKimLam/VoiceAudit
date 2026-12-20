@@ -1,0 +1,11 @@
+# ETA: 2
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_d2e_03_so_vi.job && test -f experts/P4/dem/hang/xong/9f_d2e_03_so_en.job
+# 06/12 toi D2E: bang thuoc cuoi + chi tieu + cong (d2e.py bao) -> experts/P4/n1206/d2e/out/BAO_TU_SINH.md (kho goc)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_d2e_04_bao || exit 1
+L=$C/n1206_d2e
+$PY experts/P4/n1206/d2e/d2e.py bao --diag $L/diag_d2e.md > $L/BAO_TU_SINH.md 2> $L/bao.err || { cat $L/bao.err; exit 1; }
+cp $L/BAO_TU_SINH.md $L/a1r_*.log $G/experts/P4/n1206/d2e/out/

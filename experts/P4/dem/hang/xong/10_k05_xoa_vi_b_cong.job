@@ -1,0 +1,13 @@
+# ETA: 90
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/10_k05_xoa_vi_a_ext.job ]
+# k05_xoa_vi CONG (CPU, 1 process): 2 nen x 8 bien the kenh xoa (whisper / lo chu V / w tron) -> 7b vi (b) dai 0,2-2 % + en (b1) + chia ngan sach
+# -> experts/P4/dem/N1011_K05_XOA_VI.md. DAT -> k05.py tu tao 50_k05_xoa_vi_du.job (chuoi du + tu ghi CONTEXT); TRUOT -> tu ghi CONTEXT, dung.
+set -uo pipefail
+PY=.venv/bin/python; M=experts/P4/n1011/k05_xoa_vi/k05.py; CD=experts/P4/cache/n1011_k05_xoa_vi; MD=experts/P4/dem/N1011_K05_XOA_VI.md
+mkdir -p $CD; rm -f $CD/cong.txt
+$PY -X utf8 -B $M cong || exit 1
+if grep -q '^TRUOT' $CD/cong.txt; then
+  { echo "k05_xoa_vi cổng TRƯỢT (do script tự ghi, Claude chưa đọc lại) — $MD:"; grep -E "^## nền|^AUC|^\| (base|whv|wh|v) w0.5 |^\*\*" $MD; } \
+    | $PY experts/P4/dem/ghi_context.py "§32 k05_xoa_vi cổng (tự ghi)" "whisper + lỗ chữ V ở kênh xoá vi: TRƯỢT cổng — xem N1011_K05_XOA_VI.md" > /dev/null
+fi

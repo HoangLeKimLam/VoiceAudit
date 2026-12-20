@@ -1,0 +1,15 @@
+# ETA: 60
+# GPU: 0
+# DEP: for f in 0 1 2 3 4; do test -f experts/P4/dem/hang/xong/9g_2${f}_c2_hoc_f$f.job || exit 1; done
+# C2 (BAO_C2.md): OOF _w6b2k -> gop 4 LoRA -> h6ft8 -> ghep_thu 3 nen -> thuoc cuoi -> cong natvi (muc 1-3) -> N1123_C2_TC.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_BANG=$PWD/experts/P4/cache/n1120_b2/tam_b2.pkl FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; M=experts/P4/n1116/vong_1118; MD=experts/P4/dem/N1123_C2_TC.md; FC=experts/P4/cache/n1118_vong/ft8
+$PY $M/ssl_ft8.py bao --tag _w6b2k > experts/P4/dem/N1123_C2_AUC.md || exit 1
+$PY experts/P4/n1122/c2/c2_sau.py gop_oof || exit 1
+FT_CD=$FC FT_TAG=_w6b2m3k $PY $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w6b2m3k || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3k_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6w6b2m3k_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 W6B2M3K=gt_p4_w6b2m3k_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+$PY experts/P4/n1122/c2/c2_sau.py cong_nat --md $MD || exit 1

@@ -1,0 +1,9 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_60_gt_tc.job
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# A1R doi chung CU (gmh voi bound gt_p4_cuw6b2m3, CD rieng n1126_gmh/cu), nen vft4vs2
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_62_a1rcu_vft4vs2 || exit 1
+L=$C/n1205_i8du
+$PY -c "import sys, os, argparse; sys.path.insert(0, 'experts/P4/n1126/gmh'); import gmh as G; G.bnd = lambda s: f'gt_p4_cuw6b2m3_{s}_ns005'; G.CD = os.path.join(G.CD, 'cu'); os.makedirs(G.CD, exist_ok=True); G.hoc(argparse.Namespace(s='vft4vs2')); G.do(argparse.Namespace(s='vft4vs2', nhanh=['GOC', 'A1R']))" > $L/gmhcu_vft4vs2.log 2>&1 || exit 1

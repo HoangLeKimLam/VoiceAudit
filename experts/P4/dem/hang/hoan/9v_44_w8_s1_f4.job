@@ -1,0 +1,7 @@
+# ETA: 150
+# GPU: 6400
+# dieu phoi 18/11 (CONTEXT #348): XAC NHAN W8 — LoRA doan 8 s seed 1 (chua xem), fold 4, tag _w8 (file _w8_s1); nhu 9v_34
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export FT8_K=6 FT8_DOAN=8 FT8_TAM=1 FT8_ONLINE=1 FT8_HOP=2
+FT_SEED=1 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py hoc --fold 4 --tag _w8

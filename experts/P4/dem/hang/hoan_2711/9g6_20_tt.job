@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g6_10_day.job
+# G6TT 27/11 (lanes/P4/moi_1116/BAO_G6TT.md, CONTEXT #434): bang thuc te G6NT_FTBE + cong 5-9
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2m3
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1127/g6tt/g6tt.py chay --md experts/P4/dem/N1127_G6TT.md --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh || exit 1
+$PY experts/P4/n1127/g6tt/cong.py --md experts/P4/dem/N1127_G6TT.md

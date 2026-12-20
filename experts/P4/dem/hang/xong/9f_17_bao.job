@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_16_day.job
+# ssl_ft (n1116, dieu phoi tiep quan): bang AUC GA + ty le bat o tau GB + lat vang (CPU)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_ft/ssl_ft.py
+$PY $S bao; echo "=== VANG"; $PY $S bao_vang

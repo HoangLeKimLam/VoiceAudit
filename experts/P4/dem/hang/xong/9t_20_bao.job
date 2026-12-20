@@ -1,0 +1,8 @@
+# ETA: 40
+# GPU: 0
+# DEP: L=experts/P4/dem/hang/log; for w in 0 1 2 3 4; do grep -q "cham p4_tachkenh fold 4 shard $w/5" $L/9t_1${w}_tr3_cham_w$w.log 2>/dev/null || exit 1; done; test -f experts/P4/dem/hang/xong/9t_01_ft_day.job
+# thuc_te: bang CUOI moi bo: vft4v / TR3 / FTBE -> dem/N1116_THUC_TE.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; B=experts/P4/n1116/thuc_te/bao.py; D=experts/P4/dem
+$PY $B --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh --md $D/N1116_THUC_TE.md

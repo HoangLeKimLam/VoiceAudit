@@ -1,0 +1,6 @@
+# ETA: 45
+# GPU: 3500
+# cao_en_dai (agent cao 13/11): moc tung tu + LID whisper-large-v3-turbo cho khuc dai tieng Anh (data/scrape/cao_en_dai/meta/khuc.jsonl -> asr.jsonl). Khong hoc, khong cham.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+nice -n 10 .venv/bin/python -X utf8 -B -W ignore -m experts.P4.cao_1113.cao_en_dai.asr --model openai/whisper-large-v3-turbo --bs 4

@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 5000
+# DEP: test -f experts/P4/dem/hang/xong/9w2_00_ds.job && test -f experts/P4/dem/hang/xong/9w2_01_diem.job
+# H2 SMOKE GPU: hoc 30 buoc (40 tep, checkpoint buoc 20 + val) -> cham0 3 tep / bo (ft_day + H2) -> cham 3000 diem. Tag _smoke (khong dung cho so that). Do VRAM dinh + s/buoc.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; F=experts/P4/n1118/h2_lien_mach/h2.py; O=experts/P4/oof; D=experts/P4/dem; CDH=experts/P4/cache/n1118_h2
+$PY $F hoc --seed 0 --tag _smoke --lim 40 --steps 30 --ck 20 --nval 2 || exit 1
+$PY $F cham0 --seed 0 --tag _smoke --lim 3 --md experts/P4/dem/N1118_H2_B0_smoke.md || exit 1
+$PY $F cham --seed 0 --tag _smoke --lim 3000

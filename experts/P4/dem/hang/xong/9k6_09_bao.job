@@ -1,0 +1,9 @@
+# ETA: 60
+# GPU: 0
+# DEP: for j in 9k6_01_bag 9k6_02_rec_a1r 9k6_03_rec_vss 9k6_04_rec_uvn 9k6_05_g6; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# 26/11 dot on dinh + nang req (lanes/P4/moi_1116/HUONG_FABLE_2611.md, CONTEXT #422): S5 bang chi tieu kem do chac + B5 quet ngan sach en
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; OD=experts/P4/n1126/kiem/on_dinh.py; O=experts/P4/oof
+$PY $OD bao --bien UV A1R VSS BAG BAGA1R G6A1R G6A1RT5D --md experts/P4/dem/N1126_S5_DO_CHAC.md || exit 1
+$PY $OD ngan --md experts/P4/dem/N1126_B5_NGAN_SACH_EN.md

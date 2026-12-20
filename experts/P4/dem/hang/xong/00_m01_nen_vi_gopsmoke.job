@@ -1,0 +1,14 @@
+# ETA: 4
+# GPU: 0
+# m01_nen_vi: kiem gop ban sua (chi doi dinh co du doan; tep khong doi phai giu nguyen) tren cache smoke
+set -euo pipefail
+export OMP_NUM_THREADS=1
+M01_CD=experts/P4/cache/n1111_m01_nen_vi/smoke .venv/bin/python -m experts.P4.n1111.m01_nen_vi.a1 gop --nen vft4v --tag _smoke | grep -v CANH
+.venv/bin/python -c "
+import pickle,numpy as np
+a=pickle.load(open('experts/P4/oof/vft4v.pkl','rb')); b=pickle.load(open('experts/P4/oof/m01_nen_vi_smoke_vft4v.pkl','rb'))
+d=[i for i in a if not np.array_equal(a[i],b[i])]; print('tep doi', len(d)); assert 0 < len(d) <= 60
+i=d[0]; c=np.where(a[i][:,0]!=b[i][:,0])[0]; print(i, c, a[i][c,0], b[i][c,0]); assert all(np.array_equal(a[i][:,1],b[i][:,1]) for i in d)
+"
+rm -f experts/P4/oof/m01_nen_vi_smoke_vft4v.pkl
+echo GOP_XANH

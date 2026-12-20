@@ -1,0 +1,5 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/31_f1_hoc_z30.job
+# F1d sau
+bash experts/P4/n1113/f1_rong/sau.sh _z30 zip

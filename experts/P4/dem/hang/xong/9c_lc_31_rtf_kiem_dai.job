@@ -1,0 +1,7 @@
+# ETA: 35
+# GPU: 0
+# 05/12 toi (N1205_LUOI_DU.md muc 3): luoi nhanh — z so cache n1205_luoimu_tt (ma GPU) tren 5 tep vi dai nhat p4_tepdai_dev_vi (115-122 s) + RTF
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1205/luoi_codec/luoi_nhanh.py; L=experts/P4/cache/n1205_luoi_nhanh; mkdir -p $L
+$PY $K kiem --n 0 --dai 5 > $L/kiem_dai.md 2>&1 || exit 1

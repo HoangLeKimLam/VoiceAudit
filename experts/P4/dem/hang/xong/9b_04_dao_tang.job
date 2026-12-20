@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_03_day0.job
+# ft_ben (n1116): CPU — hang moi (am cung = dinh cao nhat ssl_ft tren tep that dai / hoi thoai + duong tep dai) -> moi.pkl; am doan sach + tang cuong -> cl_moi / au_moi
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ft_ben/ft_ben.py
+$PY $S dao && $PY $S tang --bang moi --jobs 3

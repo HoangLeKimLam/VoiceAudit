@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/00_0uutien_r4_suatay_nen.job
+# r4_suatay (n1112): NEN ZW+X0+W+X tren proxy p4_suatay_mophong + kiem gopdev toan dev (CPU)
+bash experts/P4/n1112/r4_suatay/run_nen_mophong.sh

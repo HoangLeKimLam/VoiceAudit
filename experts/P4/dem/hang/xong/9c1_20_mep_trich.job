@@ -1,0 +1,6 @@
+# ETA: 45
+# GPU: 2600
+# 29/11 ban HOC TOAN BO DU LIEU cho goi p4_ghep_xoa_v1 (CONTEXT #438; Long: «chay nhung gi can chay, co checkpoint hoac weight, chay luon MEPD»): MEPD: trich lai dac trung w2v-BERT 2.0 (31 641 tam) -> cache/n1116_ssl_ghep/f_w2vbert.npy
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/ssl_ghep/ssl_ghep.py trich

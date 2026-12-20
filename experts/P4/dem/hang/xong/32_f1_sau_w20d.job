@@ -1,0 +1,5 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/31_f1_hoc_w20d.job
+# F1 sau: zipwh + chong + ghep_thu 3 seed cho _w20d
+bash experts/P4/n1113/f1_rong/sau.sh _w20d wh

@@ -1,0 +1,5 @@
+# ETA: 10
+# GPU: 2500
+# DEP: test -f experts/P4/cache/n1111_q07_dieukien/sinh.xong
+# q07_dieukien Y1: hoc A1 whisper (a1.hoc, khong sua) tren bang nhan doi, fold 3, 2 epoch, tag q07
+bash experts/P4/n1111/q07_dieukien/run_hoc.sh a1 3

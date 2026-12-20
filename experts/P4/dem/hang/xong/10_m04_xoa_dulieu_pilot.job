@@ -1,0 +1,5 @@
+# ETA: 240
+# GPU: 2400
+# DEP: test -f experts/P4/cache/n1111_m04_xoa_dulieu/smoke.xong
+# m04_xoa_dulieu PILOT fold 0 (seed 0): FT-4v + buoc 0 (lap x3 o yeu) + B (ignore lang chua moi) -> cong 1 -> DAT tu xep 4 fold + cham
+bash experts/P4/n1111/m04_xoa_dulieu/pilot.sh

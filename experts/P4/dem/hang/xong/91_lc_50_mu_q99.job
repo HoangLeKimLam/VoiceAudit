@@ -1,0 +1,17 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/91_lc_40_mu_cuc_bo.job
+# 05/12 (Long «chay het di»): MULC + Z0 THEO FOLD = p99 z cuc bo tai ung vien TEP THAT o fold khac (DAT TRUOC, chi 1 gia tri 0,99; CONTEXT #456). Z0 3 cong cho 33 % ung vien tep that -> 7a / 10g vi tut
+# Nen so = ung vien ghep lai TEN MOI (p4_w6b2m3re_*): cache tc.py theo ten -> ten cu mang so nhan cu
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts/P4/n1205/luoi_codec/cuc_bo.py; MD=experts/P4/dem/N1205_LUOI_CUC_BO_MUQ.md
+$PY $K dung --mu --z0q 0.99 --lam 1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  for v in mulcq; do
+    x=h6w6b2m3; [ $v = re ] || x=h6w6b2m3${v}
+    $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3${v}_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/${x}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+  done
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_RE=gt_p4_w6b2m3re_{s}_ns005 LC1=gt_p4_w6b2m3lc_{s}_ns005 MULC1=gt_p4_w6b2m3mulc_{s}_ns005 MULCQ99=gt_p4_w6b2m3mulcq_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+B=""; for s in vft4v vft4vs1 vft4vs2; do for v in re mulc mulcq; do B="$B gt_p4_w6b2m3${v}_${s}_ns005"; done; done
+{ echo; echo "## Đếm trên đúng tập định giá lưới (natvi gốc không VSS)"; echo; $PY $K dem --mu --bound $B; } >> $MD || exit 1

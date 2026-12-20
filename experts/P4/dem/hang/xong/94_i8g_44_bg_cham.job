@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/94_i8g_43_bg_cache.job
+# i8g 05/12 (thu P0 05/12 muc 2: do lai gia DAU GHEP FT-4v INT8) — ban sao chuoi cot ghep 90_i8 trong cay VA_i8g (nen h = dau int8 cua VA_i8du; experts/P4/n1205/ft_i8/mt_i8g.sh)
+# bg: CHAM LAI 3 seed LoRA bg (mo hinh fold co san) tren bang ghep moi + kiem tai lap hang trung -> oof_ft_bg{,_s1,_s2}.npy
+set -uo pipefail
+. experts/P4/n1205/ft_i8/mt_i8g.sh 94_i8g_44_bg_cham || exit 1
+L=$C/n1205_i8du
+$PY $I8D/bg_sach.py cham > $L/bg_cham.log 2>&1 || exit 1

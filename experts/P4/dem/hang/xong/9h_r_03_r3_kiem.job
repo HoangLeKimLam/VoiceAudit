@@ -1,0 +1,8 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# 11/12 luong R, R3 cong (i): mdct_nb (numba) vs luoi_cd fp64 vs cache GPU tren 79 ung vien (45 tep natvi + 5 tep dai) — 1 luong, khong do RTF chinh
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_r; mkdir -p $L
+$PY experts/P4/n1211/r/r3_kiem.py kiem --n 15 --dai 5 > $L/r3_kiem.log 2>&1 || exit 1

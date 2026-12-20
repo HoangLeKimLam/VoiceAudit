@@ -1,0 +1,16 @@
+# ETA: 120
+# GPU: 0
+# DEP: { test -f experts/P4/cache/n1118_h1/QUA || test -f experts/P4/cache/n1118_h1/TRUOT; } && test -f experts/P4/dem/hang/xong/9w1_30_day_bo.job
+# H1 CONG NHAN (CPU; luat Long 18/11 21:55: chi LoRA seed 0): bang sang loc -> N1118_H1_TC.md; QUA -> bao_kv FBG_FTBE vs FBG_H1 (LoRA H1 seed 0) + dinh -> cong nhan
+#   -> experts/P4/dem/N1118_H1_TC.md, experts/P4/dem/N1118_H1_THUC_TE.md, experts/P4/cache/n1118_h1/NHAN_QUA|NHAN_TRUOT
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; G=experts/P4/n1118/h1_sinh_doi/cong.py; KV=experts/P4/n1116/nen_cuc_bo/bao_kv.py; D=experts/P4/dem
+cp $D/N1118_H1_SANG.md $D/N1118_H1_TC.md || exit 1
+test -f experts/P4/cache/n1118_h1/TRUOT && { echo 'sang loc TRUOT -> bang cuoi = bang sang loc, khong chay bo thuc te'; exit 0; }
+$PY $KV --ban FBG_FTBE --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dd_tepdai_vi --md experts/P4/cache/n1118_h1/kv_ref.md || exit 1
+FT_CD=$PWD/experts/P4/cache/n1118_h1 FT_TAG=_h1 FT_NAT=h6h1be_vft4v $PY $KV --ban FBG_H1 --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dd_tepdai_vi --md experts/P4/cache/n1118_h1/kv_h1.md || exit 1
+$PY $G dinh --ban FTBE --ra experts/P4/cache/n1118_h1/dinh_ref.json || exit 1
+FT_CD=$PWD/experts/P4/cache/n1118_h1 FT_TAG=_h1 FT_NAT=h6h1be_vft4v $PY $G dinh --ban H1 --ra experts/P4/cache/n1118_h1/dinh_h1.json || exit 1
+$PY $G xn --ref gt_p4_ge_fbgme3f3_{s}_ns005 --moi gt_p4_h1be_{s}_ns005 --md $D/N1118_H1_TC.md --tt_ref experts/P4/cache/n1118_h1/kv_ref.md --tt_moi experts/P4/cache/n1118_h1/kv_h1.md \
+  --dinh_ref experts/P4/cache/n1118_h1/dinh_ref.json --dinh_moi experts/P4/cache/n1118_h1/dinh_h1.json --md_tt $D/N1118_H1_THUC_TE.md

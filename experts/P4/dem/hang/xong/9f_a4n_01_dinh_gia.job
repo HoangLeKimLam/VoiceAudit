@@ -1,0 +1,12 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# 06/12 toi luong A4N (lanes/P4/moi_0612/BAO_A4N.md): dinh gia CPU, chi doc cache cay DU — ty le m_g > m_x theo nhom su kien luoi MULCQG_DU
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a4n_01_dinh_gia || exit 1
+L=$C/n1206_a4n; K=experts/P4/n1206/a4n; mkdir -p $L $K $G/experts/P4/cache/n1206_a4n
+sed "s#$G#$PWD#g" $G/$K/a4n.py > $K/a4n.py || exit 1
+$PY $K/a4n.py dinh_gia > $L/dinh_gia.md 2> $L/dinh_gia.err || { tail -20 $L/dinh_gia.err; exit 1; }
+cp $L/dinh_gia.md $G/experts/P4/cache/n1206_a4n/dinh_gia.md

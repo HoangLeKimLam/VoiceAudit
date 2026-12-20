@@ -1,0 +1,10 @@
+# ETA: 10
+# GPU: 0
+# DEP: for j in 9b_tt_10_that_s0of1 9b_tt_11_that_s0of3 9b_tt_11_that_s1of3 9b_tt_11_that_s2of3 9b_tt_12_that_s0of2 9b_tt_12_that_s1of2 9b_tt_13_that_s0of2 9b_tt_13_that_s1of2 9b_tt_14_that_s0of3 9b_tt_14_that_s1of3 9b_tt_14_that_s2of3 9b_tt_20_sua_s0of2 9b_tt_20_sua_s1of2 9b_tt_21_sua_s0of4 9b_tt_21_sua_s1of4 9b_tt_21_sua_s2of4 9b_tt_21_sua_s3of4 9b_tt_22_sua_s0of4 9b_tt_22_sua_s1of4 9b_tt_22_sua_s2of4 9b_tt_22_sua_s3of4 9b_tt_23_sua_s0of3 9b_tt_23_sua_s1of3 9b_tt_23_sua_s2of3 9b_tt_24_sua_s0of4 9b_tt_24_sua_s1of4 9b_tt_24_sua_s2of4 9b_tt_24_sua_s3of4 ; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# CU' (kho goc, hang so / nguong CU): tep p4_dieukien_kenh (thieu FT-2 fp; ft_ft2_f{k}.pt da xoa 18/11) lay P CU phat lai voi dau FT-2 san pham (tr3_cuthay cua VA_i8du), con lai = tr3 CU. Du tep that + sua. Ngoai o dieu kien phai trung tt_rows_w6b2m3lt0 (exit 1 neu lech).
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD
+L=$PWD/experts/P4/cache/n1205_tt_du; mkdir -p $L
+taskset -c 20-24 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/tt_du/du.py tt --cu --thay /data/work/longvnm/local/VA_i8du/experts/P4/cache/n1205_tt_du --ten cu_thay --md $L/tt_cu_thay.md > $L/tt_cu_thay.log 2>&1 || { tail -3 $L/tt_cu_thay.log; exit 1; }
+tail -2 $L/tt_cu_thay.log

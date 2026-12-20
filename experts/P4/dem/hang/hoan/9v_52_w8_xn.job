@@ -1,0 +1,16 @@
+# ETA: 120
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; for j in 9v_40_w8_s1_f0 9v_41_w8_s1_f1 9v_42_w8_s1_f2 9v_43_w8_s1_f3 9v_44_w8_s1_f4 9v_45_w8_s2_f0 9v_46_w8_s2_f1 9v_47_w8_s2_f2 9v_48_w8_s2_f3 9v_49_w8_s2_f4; do test -f $X/$j.job || exit 1; done
+# dieu phoi 18/11 (CONTEXT #348): XAC NHAN W8 — ghep oof seed 1/2 -> h6ft8 (nen vft4v<->LoRA s0, vft4vs1<->s1, vft4vs2<->s2) = h6w8be3 -> ghep_thu 3 nen -> thuoc cuoi -> cong -> experts/P4/dem/N1118_W8_XN.md
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=8 FT8_TAM=1 FT8_ONLINE=1 FT8_HOP=2
+RS="bash .tmp_v6/wf/run_serial.sh"; O=experts/P4/oof; M=experts/P4/n1116/vong_1118; CD=experts/P4/cache/n1118_vong/ft8
+for t in _w8_s1 _w8_s2; do .venv/bin/python -X utf8 -B -W ignore -c "import sys,os,numpy as np; sys.path.insert(0,'$M'); import ssl_ft8 as F; T=F.nap_tam(); o=F.ghep_oof('$t', len(T['id'])); assert not np.isnan(o).any(); np.save(os.path.join(F.CD,'oof_ft$t.npy'), o); print('$t ok', len(o))" || exit 1; done
+FT_CD=$CD FT_TAG=_w8 .venv/bin/python -X utf8 -B -W ignore $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w8be3 --seeds vft4v || exit 1
+FT_CD=$CD FT_TAG=_w8_s1 .venv/bin/python -X utf8 -B -W ignore $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w8be3 --seeds vft4vs1 || exit 1
+FT_CD=$CD FT_TAG=_w8_s2 .venv/bin/python -X utf8 -B -W ignore $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w8be3 --seeds vft4vs2 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS .venv/bin/python -X utf8 -B -W ignore -m v6.product.ghep_thu --name p4_w8be3_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6w8be3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS .venv/bin/python -X utf8 -B -W ignore experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 W8BE=gt_p4_w8be_{s}_ns005 W8BE3=gt_p4_w8be3_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1118_W8_XN.md || exit 1
+.venv/bin/python -X utf8 -B -W ignore $M/w8_cong_xn.py

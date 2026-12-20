@@ -1,0 +1,19 @@
+# ETA: 2
+# GPU: 0
+# DEP: [ "$(date +%Y%m%d%H)" -ge 2026111707 ]
+# dieu phoi 16/11 22:00: 07:00 sang 17/11 gom moi bang ket qua qua dem + trang thai hang doi -> lanes/P4/moi_1116/SANG_1711.md
+set -uo pipefail
+O=lanes/P4/moi_1116/SANG_1711.md; D=experts/P4/dem; H=$D/hang
+{
+echo "# Tổng hợp sáng 17/11 (tự sinh lúc $(date '+%d/%m %H:%M'))"; echo
+for f in N1116_FTBE3.md N1116_FT_BEN_A.md N1116_FT_BEN_TC.md N1116_FT_BEN_B.md N1116_FT_BEN_B_TC.md N1116_MEP.md N1116_FTBE3_auc_s1.md N1116_FTBE3_auc_s2.md; do
+  echo "## $f"; if [ -f $D/$f ]; then echo "(sửa lúc $(date -r $D/$f '+%d/%m %H:%M'))"; echo; cat $D/$f; else echo "_chưa có_"; fi; echo; done
+for f in BAO_thuc_te.md BAO_cao_da_dang.md BAO_mep_ghep.md BAO_ft_ben.md; do echo "## $f (sửa lúc $(date -r lanes/P4/moi_1116/$f '+%d/%m %H:%M' 2>/dev/null))"; echo "xem lanes/P4/moi_1116/$f"; echo; done
+echo "## Hàng đợi"; echo '```'
+echo "CHAY cuda0/CPU: $(ls $H/chay | grep -v gpu | tr '\n' ' ')"; echo "CHAY cuda1: $(ls $H/chay1 | tr '\n' ' ')"
+echo "CHO: $(ls $H/cho | tr '\n' ' ')"; echo "CHO cuda1: $(ls $H/cho1 | tr '\n' ' ')"
+echo "LOI tu 16/11 20:00:"; find $H/loi -newermt '2026-11-16 20:00' -name '*.job' -printf '  %f\n'
+echo "XONG tu 16/11 20:00:"; find $H/xong -newermt '2026-11-16 20:00' -name '*.job' -printf '  %TH:%TM %f\n' | sort
+echo; echo "p4_dd_* da co:"; ls -d data_labels/v6/p4_dd_* 2>/dev/null
+echo '```'
+} > $O

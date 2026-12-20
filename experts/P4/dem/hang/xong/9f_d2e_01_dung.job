@@ -1,0 +1,19 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# 06/12 toi D2E (lanes/P4/moi_0612/BAO_D2E.md, cong dat truoc): cot xoa khong bao hoa h6w6b2m3n_<s> (float64 + sigmoid(logit/3) cho p > 0,5, vi + en) trong cay VA_i8du
+# -> bound gt_p4_w6b2m3n_<s>_ns005 -> chan doan (cong i) -> thuoc cuoi A2X (tc.py). Ket qua chep ve experts/P4/n1206/d2e/out/ (kho goc).
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_d2e_01_dung || exit 1
+K=experts/P4/n1206/d2e; L=$C/n1206_d2e; mkdir -p $K $L
+for f in h6n.py diag.py d2e.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+FT_CD=$C/n1118_vong/ft8 FT_TAG=_w6b2m3 $PY $K/h6n.py --ra h6w6b2m3n > $L/h6n.log 2>&1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3n_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3n_$s.pkl:1 > $L/gt_$s.log 2>&1 || exit 1
+done
+$PY $K/diag.py --bound gt_p4_w6b2m3_{s}_ns005 --oof h6w6b2m3 > $L/diag_nen.md 2> $L/diag_nen.err || exit 1
+$PY $K/diag.py --bound gt_p4_w6b2m3n_{s}_ns005 --oof h6w6b2m3n > $L/diag_d2e.md 2> $L/diag_d2e.err || exit 1
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_DU=gt_p4_w6b2m3_{s}_ns005 D2E=gt_p4_w6b2m3n_{s}_ns005 --thuoc cuoi --md $L/TC_D2E.md > $L/tc.log 2>&1 || exit 1
+mkdir -p $G/$K/out && cp $L/h6n.log $L/diag_nen.md $L/diag_d2e.md $L/TC_D2E.md $G/$K/out/

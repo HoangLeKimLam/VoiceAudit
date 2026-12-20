@@ -1,0 +1,7 @@
+# ETA: 20
+# GPU: 0
+# 05/12 toi (N1205_LUOI_DU.md muc 3): luoi nhanh CPU 1 luong (luoi_nhanh.py, cung dinh nghia q) — z so cache n1205_luoimu (ma GPU) tren 45 tep natvi (15 / nguon) + RTF tung buoc
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1205/luoi_codec/luoi_nhanh.py; L=experts/P4/cache/n1205_luoi_nhanh; mkdir -p $L
+$PY $K kiem --n 15 > $L/kiem_nat.md 2>&1 || exit 1

@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9v_02_bg_day_s12.job
+# vong_1118 viec 3c + 3b (CPU): bo thuc te (bao_kv, tau vi bo VSS) FBG_FTBE / FBGE_FTBE (bg s0) / FBGE1 (bg_s1) / FBGE2 (bg_s2) / FBGEg002 / FBGEg0 + cong thuc te 3b
+#   -> experts/P4/dem/N1118_GHEP_EN_THUC_TE3.md, cache/n1118_vong/CONG_tt_FBGEg*.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1116/vong_1118/v18.py tt --md experts/P4/dem/N1118_GHEP_EN_THUC_TE3.md --ban FBGE_FTBE FBGE1_FTBE FBGE2_FTBE FBGEg002_FTBE FBGEg0_FTBE --cong FBGEg002_FTBE FBGEg0_FTBE \
+  --bo p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

@@ -1,0 +1,6 @@
+# ETA: 30
+# GPU: 3000
+# X1 + du lieu cao 13/11 (CONTEXT #272): hoc lai dau X1 voi them 3 290 cua so tu 3 bo cao vi (fold -1 = luon o phia hoc), fold 0
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/x1_cao/x1c.py hoc --fold 0

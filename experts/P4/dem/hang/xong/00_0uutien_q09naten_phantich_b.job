@@ -1,0 +1,7 @@
+# ETA: 3
+# GPU: 0
+# DEP: for f in experts/P4/cache/n1112_q09_naten/emb_en_0.npz experts/P4/cache/n1112_q09_naten/emb_en_1.npz experts/P4/cache/n1112_q09_naten/emb_en_2.npz experts/P4/cache/n1112_q09_naten/emb_en_3.npz ; do [ -f $f ]; done
+# lan 2: them kiem so sanh boi. q09 naten (P0 B4): nguong tren CV en (client_id that), cap id naten khac nhau cung giong, voxp:None -> gui_P0_1211/naten_cap_nghi_trung.md (+ _cap.json).
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+nice -n 19 .venv/bin/python -u experts/P4/n1112/q09_naten/q09_naten.py phan_tich --emb experts/P4/cache/n1112_q09_naten/emb_en_0.npz experts/P4/cache/n1112_q09_naten/emb_en_1.npz experts/P4/cache/n1112_q09_naten/emb_en_2.npz experts/P4/cache/n1112_q09_naten/emb_en_3.npz --out gui_P0_1211/naten_cap_nghi_trung.md

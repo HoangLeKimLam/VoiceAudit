@@ -1,0 +1,6 @@
+# ETA: 90
+# GPU: 0
+# 26/11 dot on dinh + nang req (lanes/P4/moi_1116/HUONG_FABLE_2611.md, CONTEXT #422): S4 FT-2 fp (ft3.py chambo, mo hinh fold k; fold 0 thieu mo hinh -> tt.py tu tinh FT-2 int8) cho 2 337 tep that p4_hoc_am_ngoai
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 FT_MEM_FRAC=0.30
+echo "26/11: khong con checkpoint FT-2 fp theo fold (ca local lan NAS) -> bo buoc nay; tt.py cham tu tinh FT-2 int8 (h6i8_v1)"

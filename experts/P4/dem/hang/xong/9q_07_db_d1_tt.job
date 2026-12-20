@@ -1,0 +1,11 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9q_06_db_d1_xn.job
+# don_bay_1118 (CPU): bo thuc te cho D1 neu qua cong xac nhan 2 seed (CONG_xn.json); khong qua -> dung. -> experts/P4/dem/N1118_DB_THUC_TE.md + CONG_tt.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; DB=experts/P4/n1116/don_bay_1118/db.py; D=experts/P4/dem; CD=experts/P4/cache/n1118_don_bay
+$PY -c "import json,sys; sys.exit(0 if json.load(open('$CD/CONG_xn.json'))['DBD1']['qua'] else 1)" || { echo "D1 khong qua cong xac nhan -> dung"; exit 0; }
+$PY experts/P4/n1116/don_bay_1118/tt_db.py --dang D1 --md $D/N1118_DB_THUC_TE.md \
+  --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_yodas2 p4_that_ngoai_vlsp2 p4_that_ngoai_vlsp p4_that_ngoai_cvvi p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_datahive \
+  p4_that_ngoai_icsi p4_that_ngoai_cven p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

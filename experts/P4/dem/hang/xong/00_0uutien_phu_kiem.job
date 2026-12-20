@@ -1,0 +1,13 @@
+# ETA: 40
+# GPU: 0
+# phu_1211 12/11: CHI KIEM (khong ghi du lieu): kiem_bo --moi + lockbox check tren moi manifest P4 + natvi / naten / amilong -> experts/P4/cache/phu_1211/kiem_*.log (cho lanes/P4/PHU_DU_LIEU_P4_1211.md)
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="nice -n 19 .venv/bin/python -W ignore -X utf8 -B"; L=experts/P4/cache/phu_1211; mkdir -p $L
+: > $L/kiem_bo.log; : > $L/lockbox.log
+for m in data_labels/v6/p4_*/manifest*.json data_labels/v6/natvi/manifest.json data_labels/v6/naten/manifest.json data_labels/v6/amilong/manifest.json; do
+  $PY -m v6.data.kiem_bo $m --moi >> $L/kiem_bo.log 2>&1; echo "RC $? $m" >> $L/kiem_bo.log
+  echo "== $m" >> $L/lockbox.log; $PY -m v6.data.lockbox check $m >> $L/lockbox.log 2>&1; echo "RC $? $m" >> $L/lockbox.log
+done
+touch $L/kiem.xong

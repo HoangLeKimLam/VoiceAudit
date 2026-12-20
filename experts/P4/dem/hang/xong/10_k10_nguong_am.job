@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k10_nguong_smoke.job ]
+# k10_nguong Viec 2 (cong, CHI CPU): verify kieu vft4v (p6 ft4v) + am that YouTube vi yodas2 (OOF theo fold) + trong so 3 tep that vi -> oof/k10_nguong_am.pkl
+set -euo pipefail
+.venv/bin/python -X utf8 experts/P4/n1011/k10_nguong/am_vi.py --p6 ft4v --ban am

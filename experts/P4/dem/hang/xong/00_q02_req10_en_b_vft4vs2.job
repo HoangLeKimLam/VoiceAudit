@@ -1,0 +1,4 @@
+# ETA: 8
+# GPU: 0
+# q02_req10_en vong 2 (agent nghien cuu n1111b): tham do CPU chi doc kho — whisper en gop muon co chan moi xoa (wh0g), seed nen vft4vs2; ghi vao scratchpad
+OMP_NUM_THREADS=1 nice -n 19 .venv/bin/python -X utf8 -B /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q02_req10_en/q02.py --b --seed vft4vs2 --out /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q02_req10_en/q02b_vft4vs2.pkl

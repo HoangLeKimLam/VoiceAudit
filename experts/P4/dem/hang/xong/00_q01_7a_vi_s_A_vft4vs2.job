@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 0
+# DEP: grep -qE '\[STACK\] f03 0.0050: 7a 0.7[56]' /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/smoke.out
+# q01_7a_vi A vft4vs2 (CPU, chi doc): duong 7a vi theo vu oan (b) nen / STACK / W0 .75 / W0+W1 trong khung STACK + phan ra 7a @ 0,5 %; ra scratchpad
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python -W ignore /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/q01.py A vft4vs2 > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/A_vft4vs2.out 2>&1

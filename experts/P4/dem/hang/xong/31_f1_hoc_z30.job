@@ -1,0 +1,9 @@
+# ETA: 240
+# GPU: 8000
+# DEP: test -f experts/P4/dem/hang/xong/30_f1_fb_z30.job && test -f experts/P4/dem/hang/xong/31_f1_hoc_w40.job
+# F1d Zipformer cua so 6 s, 5 fold
+set -euo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=$G A2Z_WIN=3.0 M01Z_CD=experts/P4/cache/n1113_f1_z30
+cp -n experts/P4/cache/n1111_m01_nen_vi/a2z/pretrained.pt experts/P4/cache/n1113_f1_z30/ 2>/dev/null || true
+for f in 0 1 2 3 4; do [ -f experts/P4/cache/n1113_f1_z30/pred_f$f.npy ] || .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/f1_rong/a2zw.py hoc --fold $f > experts/P4/cache/n1113_f1_z30/hoc_f$f.log 2>&1; tail -1 experts/P4/cache/n1113_f1_z30/hoc_f$f.log; done
+for f in 0 1 2 3 4; do cp experts/P4/cache/n1113_f1_z30/pred_f$f.npy experts/P4/cache/n1111_m01_nen_vi/a2z/pred_z30_f$f.npy; done

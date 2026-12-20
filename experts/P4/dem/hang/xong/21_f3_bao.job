@@ -1,0 +1,7 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/20_f3_day.job
+# F3 bao 3 thuoc -> N1113_F3.md
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -W ignore experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_fp=gt_p4_q02_zwxx0_{s}_ns005 C4_fp=gt_p4_q14_c4_{s}_ns005 REF_i8=gt_p4_q06i8d_{s}_ns005 H32=gt_p4_h32_{s}_ns005 H32F3=gt_p4_h32f3_{s}_ns005 H32F3B=gt_p4_h32f3b_{s}_ns005 --md experts/P4/dem/N1113_F3.md

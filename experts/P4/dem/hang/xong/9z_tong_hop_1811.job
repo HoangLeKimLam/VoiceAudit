@@ -1,0 +1,18 @@
+# ETA: 2
+# GPU: 0
+# DEP: [ "$(date +%Y%m%d%H)" -ge 2026111807 ]
+# dieu phoi 17/11 22:00: 07:00 sang 18/11 gom moi bang ket qua qua dem -> lanes/P4/moi_1116/SANG_1811.md
+set -uo pipefail
+O=lanes/P4/moi_1116/SANG_1811.md; D=experts/P4/dem; H=$D/hang; M=$H/.moc_1711_2200
+{
+echo "# Tổng hợp sáng 18/11 (tự sinh lúc $(date '+%d/%m %H:%M'))"; echo
+echo "Bảng kết quả mới từ 17/11 22:00:"; echo
+for f in $(find $D -maxdepth 1 \( -name 'N111*.md' -o -name 'N111*.txt' \) -newer $M | sort); do
+  echo "## $(basename $f) (sửa lúc $(date -r $f '+%d/%m %H:%M'))"; echo; head -80 $f; echo; done
+echo "## Cổng tự chấm (tệp CONG*)"; for f in $(find $D experts/P4/cache/n1116_* experts/P4/cache/n1117_* -maxdepth 1 -iname '*cong*' -newer $M 2>/dev/null); do echo "### $f"; tail -20 $f; echo; done
+echo "## Báo cáo agent (đọc thêm)"; for f in lanes/P4/moi_1116/BAO_{dd_hoc,sua_nguoi,ghep_khac,ft_ben,ket_hop}.md; do echo "- $f (sửa $(date -r $f '+%d/%m %H:%M'))"; done; echo
+echo "## Hàng đợi"; echo '```'
+echo "CHAY: $(ls $H/chay $H/chay1 | grep job | tr '\n' ' ')"; echo "CHO cuda0: $(ls $H/cho | grep job | tr '\n' ' ')"; echo "CHO cuda1: $(ls $H/cho1 | tr '\n' ' ')"
+echo "XONG / LOI tu 17/11 22:00:"; grep -h "HET" $H/hang_doi.log $H/hang_doi_g1.log | sort | awk '$0 >= "[17/11 22:00"'
+echo "Canh dem:"; cat $H/canh_dem.log 2>/dev/null; echo '```'
+} > $O

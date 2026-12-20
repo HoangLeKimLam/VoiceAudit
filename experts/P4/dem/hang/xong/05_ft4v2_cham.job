@@ -1,0 +1,4 @@
+# S4 cham FT-4v2 (chuyen tu hang_doi_1011f) — cho du 5 fold
+# GPU: 0
+# DEP: for f in 0 1 2 3 4; do [ -f experts/P4/dem/log/ft3_ft4v2_f$f.xong ] || exit 1; done
+bash experts/P4/dem/run_ft4v2_cham.sh

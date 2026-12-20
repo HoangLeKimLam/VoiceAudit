@@ -1,0 +1,19 @@
+# ETA: 25
+# GPU: 0
+# DEP: true
+# 12/12 GEM2-A M1R (#604 A): bo thuc te = harness W45 + M1 (NAT g2a_m1x_vft4v, A1R bound m1 vft4v, de cu vi cham lai bang LR fold cua tep) vs wgw45 — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_a2_01_m1r_tt || exit 1
+export TT_CAY=$PWD
+K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du; Z=$PWD/$C/giai_ma_hoc_w6b2m3mulcqgw4g2am1_vft4v_ns005.pkl
+cp $G/experts/P4/n1212/gem2/a/tt_m1.py $K/tt_m1.py || exit 1
+cmp -s $G/experts/P4/n1211/wg/tt_wg.py $K/tt_wg.py || exit 1
+cmp -s $G/experts/P4/n1210/chac/tt_cur.py $K/tt_cur_wg.py || exit 1
+$PY $K/tt_m1.py kiem > $T/kiem_m1r.log 2>&1 || { tail -20 $T/kiem_m1r.log; exit 1; }
+$PY $K/tt_m1.py --za1 $Z --ten m1r --md $PWD/$T/tt_m1r.md > $T/chay_m1r.log 2>&1 || { tail -30 $T/chay_m1r.log; exit 1; }
+grep -E "^w45|len them|w4tt|M1R|M1 mo hinh" $T/chay_m1r.log
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $T/tt_rows_wgw45.json --cu_bat $T/bat_wgw45.json --du_rows $T/tt_rows_m1r.json --du_bat $T/bat_m1r.json --nhan "W45 (wgw45) → M1R" --md $T/BANG_m1r.md > $T/bang_m1r.log 2>&1 || { tail -5 $T/bang_m1r.log; exit 1; }
+$PY $G/experts/P4/n1211/wg/kiem_tt.py wgw45 m1r --md $T/BANG_m1r.md > $T/kiem_tt_m1r.log 2>&1 || { tail -5 $T/kiem_tt_m1r.log; exit 1; }
+cat $T/kiem_tt_m1r.log

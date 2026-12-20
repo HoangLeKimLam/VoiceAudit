@@ -1,0 +1,7 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# C1W 06/12 (lanes/P4/moi_0612/BAO_C1W.md): trich cua so song int16 +-200 ms -> cache/n1206_c1w/{hoc,cham}.npz (moi fold, khong VSS)
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1206_c1w
+$PY experts/P4/n1206/c1w/c1w.py trich > $L/trich.log 2>&1 || exit 1

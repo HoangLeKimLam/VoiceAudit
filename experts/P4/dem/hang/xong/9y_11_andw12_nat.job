@@ -1,0 +1,17 @@
+# ETA: 90
+# GPU: 0
+# dieu phoi 19/11 17:40 (CONTEXT #366, Long «queue toan bo job»): CONG VA voi W12 — z ft = min(z LoRA 3 s cung seed nen, z LoRA 12 s seed 0); cong DAT TRUOC = cong VA #357 (andw12_cong_nat.py)
+#   h6and (FT8_OOF = oof_ft_w12) 3 nen -> ghep_thu x3 -> thuoc cuoi (FBGME3_FTBE3 / AND / W12BE / ANDW12) -> experts/P4/dem/N1118_ANDW12_TC.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; M=experts/P4/n1116/vong_1118
+export FT8_OOF=experts/P4/cache/n1118_vong/ft8/oof_ft_w12.npy
+test -f $FT8_OOF || { echo "thieu $FT8_OOF"; exit 1; }
+FT_TAG= $PY $M/h6and.py --vi a2z,x1x,x1g,fmin --en --enm fmin --ra h6andw12 --seeds vft4v || exit 1
+FT_TAG=_s1 $PY $M/h6and.py --vi a2z,x1x,x1g,fmin --en --enm fmin --ra h6andw12 --seeds vft4vs1 || exit 1
+FT_TAG=_s2 $PY $M/h6and.py --vi a2z,x1x,x1g,fmin --en --enm fmin --ra h6andw12 --seeds vft4vs2 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_andw12_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6andw12_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 AND=gt_p4_and_{s}_ns005 W12BE=gt_p4_w12be_{s}_ns005 ANDW12=gt_p4_andw12_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1118_ANDW12_TC.md || exit 1
+$PY $M/andw12_cong_nat.py

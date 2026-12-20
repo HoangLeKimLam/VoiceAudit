@@ -1,0 +1,4 @@
+# ETA: 160
+# GPU: 5400
+# FT-4v seed 2 fold 1 (Claude 23:08; nguoi dung: them 2 job GPU)
+bash experts/P4/dem/run_ft4vs2_fold.sh 1 $G

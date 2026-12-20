@@ -1,0 +1,12 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k6_20_b3_dn.job
+# 26/11 dot on dinh + nang req (lanes/P4/moi_1116/HUONG_FABLE_2611.md, CONTEXT #422): B3V cot day db4v -> lai vi-only (db4vv, db4vlv) -> ghep_thu 3 nen -> thuoc cuoi -> cong natvi
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; OD=experts/P4/n1126/kiem/on_dinh.py; O=experts/P4/oof
+$PY experts/P4/n1122/day_tb/dm.py cot --ra db4v --tags _w6b4v > experts/P4/dem/N1126_B3V_COT.md || exit 1
+$PY experts/P4/n1126/b3v/b3v.py lai || exit 1
+for nh in db4vv db4vlv; do for s in vft4v vft4vs1 vft4vs2; do $RS $PY -m v6.product.ghep_thu --name p4_${nh}_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/${nh}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1; done; done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 DB4VV=gt_p4_db4vv_{s}_ns005 DB4VLV=gt_p4_db4vlv_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1126_B3V_TC.md || exit 1
+$PY experts/P4/n1126/b3v/b3v.py cong --md experts/P4/dem/N1126_B3V_TC.md

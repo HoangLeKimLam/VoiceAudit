@@ -1,0 +1,8 @@
+# ETA: 220
+# GPU: 4700
+# DEP: test -f .tmp_v6/cache/ft_ft3d_f5.pt && test -f experts/P4/dem/hang/xong/40_cuoi_ft3d_full.job
+# Ban CUOI: FT-4v (cong thuc vft4v seed 0) hoc tren TOAN BO du lieu, thay = ft3d_f5 (CONTEXT #245)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf FT_MEM_FRAC=0.45 CUDA_VISIBLE_DEVICES=$G FT4_BANK=rir_bank_day.npz FT4_KIEU=vang:0.7,vang_on:0.3 FT3_THEM=p4_hoc_ft3
+.venv/bin/python experts/P4/ft4.py train --fold 5 --tag ft4v --thay ft3d --layers 12 --rank 16 --lr 2e-4 > experts/P4/dem/log/ft3_train_ft4v_f5.log 2>&1
+test -f .tmp_v6/cache/ft_ft4v_f5.pt

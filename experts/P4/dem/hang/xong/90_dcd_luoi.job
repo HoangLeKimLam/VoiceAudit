@@ -1,0 +1,8 @@
+# ETA: 120
+# GPU: 2500
+# de_cu_day (n1116): cham luoi day 40 ms bang A2Z + X1 (fold dung) tren moi tep goc natvi/naten, roi kiem 300 ung vien fold 0
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1116/de_cu_day/day.py luoi || exit 1
+$PY experts/P4/n1116/de_cu_day/day.py kiem --lim 300

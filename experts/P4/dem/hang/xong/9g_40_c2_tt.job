@@ -1,0 +1,12 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g_30_c2_nat.job && test -f experts/P4/dem/hang/xong/9g_31_c2_ttday.job
+# C2 (BAO_C2.md): gop diem day 4 LoRA + hs + bang thuc te + cong thuc te (muc 4-7) -> N1123_C2_THUC_TE.md (chay ca khi natvi truot: chan doan, ghi ro)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2m3k
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/dem/N1123_C2_THUC_TE.md
+$PY experts/P4/n1122/c2/c2_sau.py gop_day --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh || exit 1
+$PY experts/P4/n1116/vong_1118/ft8_tt.py hs || exit 1
+$PY experts/P4/n1122/c2/c2_sau.py tt --md $M --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh || exit 1
+$PY experts/P4/n1122/c2/c2_sau.py cong_tt --md $M

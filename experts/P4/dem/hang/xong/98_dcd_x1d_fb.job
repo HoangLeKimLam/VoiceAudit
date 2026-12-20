@@ -1,0 +1,7 @@
+# ETA: 25
+# GPU: 0
+# de_cu_day vong 2: dao am day tu luoi + fbank (CPU)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1116/de_cu_day/x1d.py fb

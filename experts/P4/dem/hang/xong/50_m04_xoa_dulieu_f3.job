@@ -1,0 +1,4 @@
+# ETA: 230
+# GPU: 2400
+# m04_xoa_dulieu seed 0 fold 3 — Long 11/11 12:15 chon «5 fold x 1 seed», BO cong 1 fold 0 (Claude xep)
+bash experts/P4/n1111/m04_xoa_dulieu/run_fold.sh 3 0

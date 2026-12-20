@@ -1,0 +1,11 @@
+# ETA: 30
+# GPU: 3400
+# DEP: test -f experts/P4/dem/hang/xong/99_dcd_x1d_luoi.job
+# de_cu_day vong 2 buoc 3 (GPU): X1 moi tren ung vien H6 cu + de cu day moi + cham chinh xac
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; O=experts/P4/oof
+D=experts/P4/cache/n1116_de_cu_day; export DCD_X1=$D/x1d Q03X1_CD=$D/x1d/h6i8
+$PY experts/P4/n1116/de_cu_day/de.py x1suy || exit 1
+$PY experts/P4/n1116/de_cu_day/de.py de --tag _x1d || exit 1
+$PY experts/P4/n1116/de_cu_day/de.py suy --tag _x1d || exit 1

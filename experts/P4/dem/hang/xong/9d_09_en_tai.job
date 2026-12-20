@@ -1,0 +1,8 @@
+# ETA: 120
+# GPU: 0
+# DEP: ! ps -eo args | grep -q "[c]hay_d.sh .*cao_dd_en/chon/video_d1"
+# cao_da_dang (P4 16/11): YouTube CC BY en dot 1: chay lai chay_d.sh (an toan, bo phan da xong) neu lan chay agent bi ngat; ra wav/ + meta/cat.jsonl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=$(pwd); D=experts/P4/n1116/cao_da_dang
+CDD_LANG=en bash $D/chay_d.sh $K/data/scrape/cao_dd_en/chon/video_d1.txt

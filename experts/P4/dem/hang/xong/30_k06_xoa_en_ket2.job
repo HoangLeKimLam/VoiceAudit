@@ -1,0 +1,7 @@
+# ETA: 60
+# Claude 11/11 00:18: bo dieu kien cho S9 (run_ssoup3_cham) vi S9 da huy (soup 2 seed hai vi) — chi cho S8
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/30_k06_xoa_en_ket1.job ] && { { grep -qs HET experts/P4/dem/log/run_soups1_cham.log; } || [ $(date +%s) -gt $(date -d '2026-11-11 18:00' +%s) ]; }
+# k06_xoa_en KET 2: them S8 vft4soups1 (soup seed 1 ft4vs1 + ft4ws1, cua Claude chinh), vft4vs2, S9 vft4vsp3 + bien the -> luat chon lai -> N1011_K06_XOA_EN.md + CONTEXT
+set -euo pipefail
+bash experts/P4/n1011/k06_xoa_en/ket.sh ket2

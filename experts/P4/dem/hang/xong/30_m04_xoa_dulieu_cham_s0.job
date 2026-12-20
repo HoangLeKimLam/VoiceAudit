@@ -1,0 +1,5 @@
+# ETA: 180
+# GPU: 0
+# DEP: for f in 0 1 2 3 4; do [ -f experts/P4/cache/n1111_m04_xoa_dulieu/fold_m04ab_f$f.xong ] || exit 1; done
+# m04_xoa_dulieu cham seed 0 + cong 2 (Claude xep, bo cong 1) — DAT thi cham.sh tu xep seed 1
+bash experts/P4/n1111/m04_xoa_dulieu/cham.sh 0

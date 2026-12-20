@@ -1,0 +1,14 @@
+# ETA: 10
+# GPU: 0
+# DEP: f=experts/P4/cache/n1111_q06; [ $(ls $f/c3_*.xong 2>/dev/null | wc -l) -eq 6 ]
+# q06: 3 dong cho ban tham chieu fp (vft4v, m01_nen_vi_vft4v) -> bao.py -> experts/P4/dem/N1111_Q06_INT8.md -> tu ghi CONTEXT
+set -uo pipefail
+cd /data/work/longvnm/local/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+for v in vft4v m01_nen_vi_vft4v; do
+  { $RS $PY -B experts/P4/bao_3_dong.py --bound gt_p4_${v}_ns005 --f03 0.005 2>/dev/null | grep -E "^\| \(b\)"; $RS $PY -B experts/P4/bao_3_dong_en.py --bound gt_p4_${v}_ns005 --f03 0.005 2>/dev/null | grep -E "^\| \(b1\)"; } > $CDQ/b3_$v.txt
+done
+$PY $Q/bao.py > $CDQ/bao.txt 2>&1 || exit 1
+cat $CDQ/bao.txt
+{ echo "q06 int8 xong (do job tự ghi, Claude chưa đọc lại) — experts/P4/dem/N1111_Q06_INT8.md:"; cat $CDQ/bao.txt; } | $PY experts/P4/dem/ghi_context.py "§34 q06 đo 7a / 7b ở int8 + G1 cổng p ≥ 0,1 + G2 whisper int8 (tự ghi)" "FT-4v 12 tầng int8 (dựng đúng), seed 0 @ 0,5 %: xem N1111_Q06_INT8.md" > /dev/null

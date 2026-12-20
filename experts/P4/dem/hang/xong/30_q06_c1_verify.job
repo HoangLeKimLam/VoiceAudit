@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: n=$(ls experts/P4/cache/n1111_q06/ft4vq_f*_s*of16.xong 2>/dev/null | wc -l); [ "$n" -eq 80 ]
+# q06 int8: gop 5x16 phan -> .tmp_v6/cache/boundary_oof_ft4vq_f*.pkl (tep moi) -> ft3_ghep --tag ft4vq -> cham_bo_moi --ban vft4vq (verify_v1 hoc lai tren p6 int8, nhu vft4v)
+set -uo pipefail
+cd /data/work/longvnm/local/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+$PY $Q/int8_ft4v.py gop --nshard 16 | tee $CDQ/gop_i8.txt || exit 1
+$PY -m experts.P4.ft3_ghep --tag ft4vq > $CDQ/ft3_ghep.log 2>&1 || exit 1
+$RS $PY -m experts.P4.cham_bo_moi --ban vft4vq --p6-tron ft4vq --cham-nat --jobs 1 --bo > $CDQ/cham.log 2>&1 || exit 1
+test -f experts/P4/oof/vft4vq.pkl && touch $CDQ/c1.xong

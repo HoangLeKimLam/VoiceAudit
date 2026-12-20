@@ -1,0 +1,9 @@
+# ETA: 60
+# GPU: 4000
+# mealretrieval 12/11: feature OpenCLIP xlm-roberta-large-ViT-H-14 zero-shot (test -> chấm -> val -> train), cache feats/openclip_zs/
+cd /data/work/longvnm/local/mealretrieval || exit 1
+export HF_HOME=$PWD/hf_cache
+P=~/.venvs/fm/bin/python
+$P -I scripts/feats.py $PWD xlm-roberta-large-ViT-H-14 frozen_laion5b_s13b_b90k openclip_zs test || exit 1
+for c in title+ingr+instr title ingr instr; do $P -I scripts/evalr.py $PWD openclip_zs $c; done > results/openclip_zs.txt
+$P -I scripts/feats.py $PWD xlm-roberta-large-ViT-H-14 frozen_laion5b_s13b_b90k openclip_zs val train

@@ -1,0 +1,11 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# GEM_C PP5 (b) (BAO_GEM_C.md): Goertzel 16 kHz (Gemini nguyen ban) vs quyet dinh MULCQG 79 ung vien + su kien LEN 40/40 vi, en; RTF CPU tep 302 s
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_gem_c; mkdir -p $L
+$PY experts/P4/n1211/gem/c/pp5_gz.py rtf > $L/gz_rtf.log 2>&1 || { tail $L/gz_rtf.log; exit 1; }
+$PY experts/P4/n1211/gem/c/pp5_gz.py mul > $L/gz_mul.log 2>&1 || { tail $L/gz_mul.log; exit 1; }
+for lg in vi en; do $PY experts/P4/n1211/gem/c/pp5_gz.py len --lg $lg > $L/gz_len_$lg.log 2>&1 || { tail $L/gz_len_$lg.log; exit 1; }; done
+tail -n 3 $L/gz_*.log

@@ -1,0 +1,14 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9w2_12_cham_s0.job
+# H2 gop muon cot 1 (h6ftbe3 + 0,5 z(H2) tai dinh >= 0,1) 3 nen -> ghep_thu (cot 0 fbgme3) -> thuoc cuoi so FBGME3_FTBE3 -> experts/P4/dem/N1118_H2_TC_tc.md. Bo neu TRUOT0.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; F=experts/P4/n1118/h2_lien_mach/h2.py; O=experts/P4/oof; D=experts/P4/dem; CDH=experts/P4/cache/n1118_h2
+export CUDA_VISIBLE_DEVICES=
+test -f $CDH/TRUOT0 && { echo "bo: cong 0 truot"; exit 0; }
+$PY $F gop --seeds 0 --ra h2be3 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_h2be3_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h2be3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 H2BE3=gt_p4_h2be3_{s}_ns005 --thuoc cuoi --md $D/N1118_H2_TC_tc.md

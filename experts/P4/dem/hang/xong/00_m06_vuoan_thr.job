@@ -1,0 +1,10 @@
+# ETA: 8
+# GPU: 0
+# m06_vuoan: doi cach tinh nguong kenh ghep/xoa (cur/conf/boot) tren OOF vft4v 3 seed; chi doc OOF, ghi vao scratchpad
+cd /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m06_vuoan
+PY=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm/.venv/bin/python
+for t in gt_p4_vft4v_ns004 gt_p4_vft4vs1_ns004 gt_p4_vft4vs2_ns004; do
+  nice -n 19 $PY -B eval_thr.py $t cur 0.002 0.003 0.004 0.005
+  nice -n 19 $PY -B eval_thr.py $t conf 0.004 0.005 0.006
+  nice -n 19 $PY -B eval_thr.py $t boot 0.004 0.005
+done 2>&1 | grep -v Warning | tee /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m06_vuoan/eval_thr.out

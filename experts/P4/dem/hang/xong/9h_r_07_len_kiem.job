@@ -1,0 +1,9 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# 11/12 luong R (do them): su kien LEN7V / LEN2 tinh lai tren CPU (mdct_nb + FFT fp64) so cache GPU TTCUR, 40 tep / ngon ngu
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_r
+$PY experts/P4/n1211/r/len_kiem.py --lg en --n 40 > $L/len_kiem_en.log 2>&1 || exit 1
+$PY experts/P4/n1211/r/len_kiem.py --lg vi --n 40 > $L/len_kiem_vi.log 2>&1 || exit 1

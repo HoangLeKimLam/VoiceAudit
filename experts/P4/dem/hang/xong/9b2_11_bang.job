@@ -1,0 +1,6 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b2_10_n2_day.job
+# B2 20/11 (lanes/P4/moi_1116/BAO_B2.md, CONTEXT #375): bang hoc tam_b2.pkl = tam_hn + nhom d (N1 rut_lang da sinh + N2 dinh W6 tren hoc_am_mien)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1118/b2/b2.py bang

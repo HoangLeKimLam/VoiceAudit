@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 0
+# Backup vang truoc khi sua: bang ung vien (CONTEXT #245)
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf CUDA_VISIBLE_DEVICES=
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.vang_truoc.vt ung

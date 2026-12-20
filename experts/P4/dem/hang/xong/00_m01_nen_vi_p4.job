@@ -1,0 +1,7 @@
+# ETA: 6
+# GPU: 0
+# m01_nen_vi mo phong P4 (CPU, khong hoc mang): can thanh vien moi manh bao nhieu cho 7a vi. Chi doc OOF/cache; ghi scratch.
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+SC=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m01_nen_vi
+nice -n 19 .venv/bin/python $SC/p4.py | tee $SC/p4.out

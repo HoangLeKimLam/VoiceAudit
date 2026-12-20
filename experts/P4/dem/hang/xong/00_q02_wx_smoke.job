@@ -1,0 +1,9 @@
+# ETA: 15
+# GPU: 0
+# q02 W + X (pha chay, coordinator 11/11 23:05): smoke truoc cham chinh thuc — selftest + bao --smoke 30 tep + 3 dong A2X en + tep dai X tren bound STACK seed 0 (chi doc, khong ghi oof)
+set -uo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts.P4.n1111.q02_req10_en.wx
+OMP_NUM_THREADS=1 $PY -X utf8 -B -m $K selftest || exit 1
+OMP_NUM_THREADS=1 $PY -X utf8 -B -m $K bao --smoke --limit 30 --seeds vft4v --khong-3dong --khong-dai --out experts/P4/dem/.q02_wx_smoke.md || exit 1
+rm -f experts/P4/dem/.q02_wx_smoke.md
+OMP_NUM_THREADS=1 $RS $PY -X utf8 -B -m experts.P4.n1111.q02_req10_en.smoke | tee /dev/stderr | grep -q SMOKE_OK || exit 1

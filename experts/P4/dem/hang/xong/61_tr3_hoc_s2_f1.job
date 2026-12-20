@@ -1,0 +1,6 @@
+# ETA: 20
+# GPU: 2900
+# TR3 (CONTEXT #293): TR them seed 2, fold 1 (peak do that 2522 MiB)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+HN_XC=experts/P4/cache/n1115_tr_zip HN_D=experts/P4/cache/n1115_tr_zip/zc ZC_SEEDS=2 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/zip_cao/zc.py hoc --fold 1 --seed 2

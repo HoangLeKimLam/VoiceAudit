@@ -1,0 +1,7 @@
+# ETA: 6
+# GPU: 0
+# (lan 2, sua IndexError icsi) m07_vang K3b chay thu CPU co du lieu that: dung tren ban vang rir_bank_day cua K3 (vang_that_chinh, ft4v) -> chi kiem ma + so tham khao (KHONG phai cong, khong ghi OOF)
+set -euo pipefail
+mkdir -p experts/P4/cache/n1111_m07_vang
+cp -n experts/P4/cache/n1011_k02_vang/vang_that_chinh.pkl experts/P4/cache/n1111_m07_vang/vt_ft4v_bank.pkl
+OMP_NUM_THREADS=1 nice -n 19 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py dung --tag ft4v --ten bank

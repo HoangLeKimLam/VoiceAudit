@@ -1,0 +1,18 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 11/12 WG ve (iii): bo thuc te tt_cur — nen chay lai (wgnen, kiem = tt_rows_ttcur) + W3V (wgw3v) + bang #480 — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9i_w_20_tt_w3v || exit 1
+export TT_CAY=$PWD
+K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du; Z=$PWD/$C/giai_ma_hoc_w6b2m3mulcqg_vft4v_ns005.pkl
+cp $G/experts/P4/n1210/chac/tt_cur.py $K/tt_cur_wg.py || exit 1
+cp $G/experts/P4/n1211/wg/tt_wg.py $K/tt_wg.py || exit 1
+$PY $K/tt_cur_wg.py --za1 $Z --ten wgnen --md $PWD/$T/tt_wgnen.md > $T/chay_wgnen.log 2>&1 || { tail -30 $T/chay_wgnen.log; exit 1; }
+cmp $T/tt_rows_wgnen.json $T/tt_rows_ttcur.json && echo "nen wgnen = ttcur (tt_rows trung)" || echo "CANH BAO nen wgnen khac ttcur"
+$PY $K/tt_wg.py --ung w3v --za1 $Z --ten wgw3v --md $PWD/$T/tt_wgw3v.md > $T/chay_wgw3v.log 2>&1 || { tail -30 $T/chay_wgw3v.log; exit 1; }
+grep -E "^w3v|len them" $T/chay_wgw3v.log
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $T/tt_rows_wgnen.json --cu_bat $T/bat_wgnen.json --du_rows $T/tt_rows_wgw3v.json --du_bat $T/bat_wgw3v.json --nhan "nền hiện hành (wgnen) → W3V" --md $T/BANG_wgw3v.md > $T/bang_wgw3v.log 2>&1 || { tail -5 $T/bang_wgw3v.log; exit 1; }
+cp $T/BANG_wgw3v.md $T/chay_wgw3v.log $T/chay_wgnen.log $G/experts/P4/n1211/wg/out/ 2>/dev/null; true

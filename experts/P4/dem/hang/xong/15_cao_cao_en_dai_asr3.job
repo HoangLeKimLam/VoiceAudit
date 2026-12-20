@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 3500
+# DEP: ! test -f experts/P4/dem/hang/chay/15_cao_cao_vi_hoithoai_gpu01.job && [ "$(nvidia-smi -i 0 --query-gpu=memory.free --format=csv,noheader,nounits | tr -d " ")" -ge 4800 ]
+# cao_en_dai (agent cao 13/11): moc tu CTC wav2vec2-base-960h + loi / LID whisper-large-v3-turbo (sdpa) cho khuc dai tieng Anh (meta/khuc.jsonl -> asr.jsonl). Khong hoc, khong cham. Ban 1 (asr1) OOM vi word-timestamp giu attention; asr2 OOM luc nap mo hinh vi GPU 0 bi job khac chiem 8,5 GB -> DEP cho VRAM trong >= 4800 MiB.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+nice -n 10 .venv/bin/python -X utf8 -B -W ignore -m experts.P4.cao_1113.cao_en_dai.asr

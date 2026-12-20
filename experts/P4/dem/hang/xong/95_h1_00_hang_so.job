@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# H1 mo lai 05/12 (thu P0 05/12 muc 2): hang so trung vi dau FT-4v fold 0 int8 tu 40 tep fold 0 NGOAI tap do (cach C) -> cache/n1205_h1/hang_so.pt
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/h1/b0n.py hang_so || exit 1

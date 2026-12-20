@@ -1,0 +1,9 @@
+# ETA: 70
+# GPU: 2300
+# DEP: C=experts/P4/cache/n1116_ft_ben; for f in 0 1 2 3 4; do test -f $C/m_ba_f$f.pt || exit 1; done; test -f $C/oof_ft_ba.npy && test -f experts/P4/dem/hang/xong/9t_03_ft_day_goc.job
+# thuc_te: cham DAY LoRA ben ft_ben 'ba' (cung kien truc ssl_ft) tren bo thuc te + hang so z -> cache/n1116_thuc_te/ft/day_ft_ba_<bo>.pkl, hs_ft_ba.json; VRAM nhu 9t_01 (dinh 1116, reserved 1520)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; B=experts/P4/n1116/thuc_te/bao.py; D=experts/P4/dem
+export FT_CD=$PWD/experts/P4/cache/n1116_ft_ben FT_TAG=_ba
+$PY experts/P4/n1116/thuc_te/ft.py hs && $PY experts/P4/n1116/thuc_te/ft.py day --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

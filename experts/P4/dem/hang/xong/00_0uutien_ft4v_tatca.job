@@ -1,0 +1,4 @@
+# ETA: 30
+# GPU: 0
+# Coordinator 12/11: Long hoi FT-4v thay FT-2 cho ca he thong — do anh huong cot P3/P5 (den/voi/spl/ttsr) + Req 1-4 he thong -> experts/P4/dem/N1112_FT4V_TATCA.md
+bash experts/P4/n1111/ft4v_tatca/run.sh

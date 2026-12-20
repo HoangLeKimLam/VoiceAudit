@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 0
+# q03_xoa_tvien (n1111b, nghien cuu): CHI SUY LUAN CPU 1 luong, khong hoc. Cham moi ung vien kenh XOA (vi+en, nen ft4v/ft4vs1) bang mo hinh A1 (whisper) + A2Z (Zipformer) da hoc cua m01 -> scratchpad q03/p3.pkl
+export OMP_NUM_THREADS=1
+.venv/bin/python -W ignore /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q03_xoa_tvien/p3.py

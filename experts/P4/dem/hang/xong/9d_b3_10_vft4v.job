@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# 05/12 toi (thu P0 05/12 §5: «so tieng Viet 3 dong bang bao_3_dong», «bao nham rieng hai kenh») tren diem INT8 DU TEP (cay VA_i8du), giai ma A2X + A1R (+ GOC doi chieu, + thuoc mac dinh cong cu P0). Chi doc OOF.
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9d_b3_10_vft4v || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+L=$C/n1205_b3du; mkdir -p $L
+B=/data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1205/b3_du/b3.py
+for v in "A1R cuoi" "GOC cuoi" "A1R mac"; do set -- $v; $PY $B vft4v $1 $2 > $L/vft4v_$1_$2.log 2>&1 || { tail -5 $L/vft4v_$1_$2.log; exit 1; }; done

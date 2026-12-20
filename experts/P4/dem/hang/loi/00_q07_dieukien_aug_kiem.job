@@ -1,0 +1,6 @@
+# ETA: 12
+# GPU: 0
+# q07_dieukien Y1: kiem ma gop + t45 tren du doan smoke (se bi ghi de boi ban that o job 30_q07_dieukien_aug_cham)
+set -e; cp experts/P4/cache/n1111_q07_dieukien/smoke/pred_a1aug.npy experts/P4/cache/n1111_q07_dieukien/smoke/pred_zipaug.npy experts/P4/cache/n1111_q07_dieukien/; mkdir -p experts/P4/cache/n1111_q07_dieukien/dk; cp experts/P4/cache/n1111_q07_dieukien/smoke/dk/*.pkl experts/P4/cache/n1111_q07_dieukien/dk/
+OMP_NUM_THREADS=1 .venv/bin/python -W ignore -m experts.P4.n1111.q07_dieukien.aug gop > experts/P4/cache/n1111_q07_dieukien/kiem_gop.log 2>&1
+OMP_NUM_THREADS=1 .venv/bin/python -W ignore -m experts.P4.n1111.q07_dieukien.aug t45 > experts/P4/cache/n1111_q07_dieukien/kiem_t45.log 2>&1

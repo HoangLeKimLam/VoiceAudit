@@ -1,0 +1,7 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/96_xk_00_b0.job && test -f experts/P4/dem/hang/xong/96_xk_10_trich.job
+# 05/12 xoa vi khoang giua tu: BUOC 1 h12 PCA 128 (I1 / I2) + cong I3 tren bo xac nhan moi S3 -> dem/N1205_XOA_KHE_B1.md
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/xoa_khe/xk.py b1

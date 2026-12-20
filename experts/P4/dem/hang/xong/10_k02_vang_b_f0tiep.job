@@ -1,0 +1,4 @@
+# ETA: 25
+# GPU: 4500
+# k02 cong fold 0 — TIEP sau OOM (khong hoc lai)
+bash experts/P4/n1011/k02_vang/gate_f0_tiep.sh

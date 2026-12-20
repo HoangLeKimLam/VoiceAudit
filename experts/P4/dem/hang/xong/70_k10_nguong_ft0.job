@@ -1,0 +1,5 @@
+# ETA: 100
+# GPU: 3500   # Claude 23:27: ha tu 5000, do that FT-4 hoc ~2,2 GB
+# DEP: [ -f experts/P4/dem/hang/xong/20_k10_nguong_ft_dung.job ]
+# k10_nguong FT-4v + am kho vi (tag k10ft4vy): fold 0 (hoc tiep ft4v 2 epoch, FT_MEM_FRAC 0,45) + cham bo that vi ngoai mau + CONG -> qua thi tu xep fold 1-4 + cham
+bash experts/P4/n1011/k10_nguong/ft_cong0.sh

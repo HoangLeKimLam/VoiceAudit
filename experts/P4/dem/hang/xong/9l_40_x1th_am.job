@@ -1,0 +1,7 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9l_20_phan_loai.job
+# nen_cuc_bo/tep_dai V2 (X1TH): mau am TONG HOP dung loai gai gia troi nhat (chon tu dong tu bang phan loai buoc 2; giau >= 1,5x so moc ngau nhien) tren tep that cao -> cache/n1118_nen_cuc_bo/x1th
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/nen_cuc_bo/tep_dai/am_tong_hop.py --ra experts/P4/cache/n1118_nen_cuc_bo/x1th --n 2500 || exit 1

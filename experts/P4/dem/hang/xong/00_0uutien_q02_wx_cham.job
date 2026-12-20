@@ -1,0 +1,5 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/00_q02_wx_smoke.job
+# q02 W + X CHINH THUC (coordinator 11/11 23:05, Long «cai nao tot hon va hop le thi nhan»): gop W / Wg -> ghep_thu x6 (run_serial) -> bao 3 seed @ 0,5 % + dai 0,2-2 % + 3 dong + tep dai -> experts/P4/dem/N1111_Q02_WX.md + CONTEXT. ETA thuc: ~100 phut chay + thoi gian cho khoa run_serial
+bash experts/P4/n1111/q02_req10_en/run_cham.sh

@@ -1,0 +1,10 @@
+# ETA: 12
+# GPU: 0
+# q07_dieukien Y1: kiem ma gop + t45 (du doan thay = du doan m01 goc; se bi ghi de boi job 30_q07_dieukien_aug_cham)
+set -e
+OMP_NUM_THREADS=1 .venv/bin/python -W ignore -c "
+import numpy as np
+from experts.P4.n1111.q07_dieukien import aug as G
+np.save('experts/P4/cache/n1111_q07_dieukien/pred_a1aug.npy', G.preds('a1')); np.save('experts/P4/cache/n1111_q07_dieukien/pred_zipaug.npy', G.preds('zip'))"
+OMP_NUM_THREADS=1 .venv/bin/python -W ignore -m experts.P4.n1111.q07_dieukien.aug gop > experts/P4/cache/n1111_q07_dieukien/kiem_gop.log 2>&1
+OMP_NUM_THREADS=1 .venv/bin/python -W ignore -m experts.P4.n1111.q07_dieukien.aug t45 > experts/P4/cache/n1111_q07_dieukien/kiem_t45.log 2>&1

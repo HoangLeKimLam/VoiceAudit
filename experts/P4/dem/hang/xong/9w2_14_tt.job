@@ -1,0 +1,10 @@
+# ETA: 45
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9w2_12_cham_s0.job
+# H2 bo thuc te: bao_kv (v18 FBGE_FTBE vs H2, nen vft4v, tau vi bo VSS) 18 bo + cong thuc te -> experts/P4/dem/N1118_H2_THUC_TE.md, cache/n1118_h2/CONG_tt.json. Bo neu TRUOT0.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; F=experts/P4/n1118/h2_lien_mach/h2.py; O=experts/P4/oof; D=experts/P4/dem; CDH=experts/P4/cache/n1118_h2
+export CUDA_VISIBLE_DEVICES=
+test -f $CDH/TRUOT0 && { echo "bo: cong 0 truot"; exit 0; }
+$PY $F tt --seeds 0 --md experts/P4/dem/N1118_H2_THUC_TE.md

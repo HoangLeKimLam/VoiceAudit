@@ -1,0 +1,4 @@
+# ETA: 10
+# GPU: 0
+# q13_req10_vi: bang tung thao tac ghep vi (b) tren ZW(bag2)+X0+W+X @ 0,5 % (CPU, chi doc OOF), kiem tai lap R10g
+.venv/bin/python -X utf8 -B -m experts.P4.n1111.q13_req10_vi.q13 do --seed vft4vs1 --out experts/P4/n1111/q13_req10_vi/out/do_vft4vs1.pkl

@@ -1,0 +1,7 @@
+# ETA: 5
+# GPU: 0
+# m05_req10 (pha chay n1111, CONTEXT #162-163): smoke A2 chi tep <= 20 s tren nen A1 — selftest + 80 tep/ngon ngu seed 0 + tep dai + T4.5 (khong 3 dong)
+set -uo pipefail
+PY=.venv/bin/python; O=experts/P4/cache/n1111_m05_req10; mkdir -p $O
+OMP_NUM_THREADS=1 $PY -X utf8 -B -m experts.P4.n1111.m05_req10.kenh_cap_dai selftest || exit 1
+OMP_NUM_THREADS=1 $PY -X utf8 -B -m experts.P4.n1111.m05_req10.kenh_cap_dai bao --seeds vft4v --limit 80 --khong-3dong --out $O/SMOKE.md || exit 1

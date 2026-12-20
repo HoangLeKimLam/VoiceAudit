@@ -1,0 +1,4 @@
+# ETA: 20
+# GPU: 0
+# Coordinator 12/11 09:35: bag2 loi o buoc bao (wx.bao can arm ten STACK) — ghep_thu 3 seed da xong, chi chay lai bao -> experts/P4/dem/N1112_BAG_bag2.md
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -m experts.P4.n1111.bag.bag bao --out _bag2 --md experts/P4/dem/N1112_BAG_bag2.md

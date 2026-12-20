@@ -1,0 +1,5 @@
+# ETA: 10
+# GPU: 0
+# 04/12 toi: dinh gia khoang giua tu, nhan moi (tep that doi sau quyet dinh 21)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1204/khe_asr/khe.py phan_tich

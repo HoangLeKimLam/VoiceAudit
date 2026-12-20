@@ -1,0 +1,11 @@
+# ETA: 180
+# GPU: 0
+# DEP: true
+# 11/12 GEM_B: PP8 (Ridge du cao tan, bat rong vs nen) roi PP4 trich manh 1/2
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+G=".venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/b/gemb.py"
+export CUDA_VISIBLE_DEVICES=
+$G pp8 || exit 1
+$G pp4_trich --shard 1 --n 2 || exit 1

@@ -1,0 +1,17 @@
+# ETA: 25
+# GPU: 0
+# DEP: true
+# 06/12 toi luong LUC (lanes/P4/moi_0612/BAO_LUC.md): dinh gia CPU (cong (a) TB >= 20 / nen, dat san); QUA thi dung cot xoa LUC + LUCK (phu)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_luc_01_dinh_gia_dung || exit 1
+L=$C/n1206_luc; K=experts/P4/n1206/luc; mkdir -p $L $K $G/experts/P4/cache/n1206_luc
+test -f experts/P4/n1206/a4t/a4t.py || exit 1
+sed "s#$G#$PWD#g" $G/$K/luc.py > $K/luc.py || exit 1
+$PY $K/luc.py dinh_gia > $L/dinh_gia.md 2> $L/dinh_gia.err || { tail -20 $L/dinh_gia.err; exit 1; }
+cp $L/dinh_gia.md $L/*_DINH_GIA $G/experts/P4/cache/n1206_luc/
+[ -f $L/QUA_DINH_GIA ] || { echo "cong dinh gia TRUOT -> dong luong"; exit 0; }
+$PY $K/luc.py dung > $L/dung.log 2>&1 || { tail -20 $L/dung.log; exit 1; }
+$PY $K/luc.py dung --phu > $L/dung_phu.log 2>&1 || { tail -20 $L/dung_phu.log; exit 1; }
+cp $L/dung.log $L/dung_phu.log $G/experts/P4/cache/n1206_luc/ && touch $G/experts/P4/cache/n1206_luc/DUNG_OK

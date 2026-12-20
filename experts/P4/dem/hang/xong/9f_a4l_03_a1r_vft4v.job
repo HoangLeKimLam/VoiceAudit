@@ -1,0 +1,11 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a4l_02_dung.job
+# 06/12 toi A4L: A1R hoc lai + gmh.do GOC / A1R tren gt_p4_w6b2m3mulcql2_vft4v_ns005 (cay VA_i8du) -> cache/n1126_gmh/mulcql2/
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a4l_03_a1r_vft4v || exit 1
+L=$C/n1206_a4l; K=experts/P4/n1206/a4l
+grep -q '^CONG_DINH_GIA QUA' $L/dinh_gia.md || { echo "cong dinh gia TRUOT"; exit 0; }
+$PY $K/a4l.py a1r --s vft4v > $L/a1r_vft4v.log 2>&1 || { tail -20 $L/a1r_vft4v.log; exit 1; }

@@ -1,0 +1,8 @@
+# ETA: 20
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/98_dn_18_B_e6.job
+# dau_nho PILOT fold 0 kieu B: cham 1733 tep thuoc trung gian (ids_f0.json) + kiem int8 CPU 20 tep
+set -uo pipefail
+export HF_HUB_OFFLINE=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1205_dau_nho
+$PY experts/P4/n1205/dau_nho/dn.py cham --fold 0 --kieu B --ids $L/ids_f0.json > $L/cham_B_f0.log 2>&1 || exit 1

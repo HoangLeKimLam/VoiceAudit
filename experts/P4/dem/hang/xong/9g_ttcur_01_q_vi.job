@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 1500
+# DEP: true
+# 10/12 TTCUR (#579) buoc A: luoi + su kien LEN (vi) cho moi tep 18 bo thuc te
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+mkdir -p experts/P4/cache/n1210_ttcur
+$PY experts/P4/n1210/chac/ttq.py --lg vi --dev cuda > experts/P4/cache/n1210_ttcur/01_q_vi.log 2>&1 || { tail -30 experts/P4/cache/n1210_ttcur/01_q_vi.log; exit 1; }

@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 11/12 GEM-A buoc 0 kiem toan (PHAN_TICH §3): manifest that -> audit_oof Gemini + so P0; chi doc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+mkdir -p experts/P4/n1211/gem/a/out
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/a/kiem.py > experts/P4/n1211/gem/a/out/kiem.log 2>&1 || { tail -30 experts/P4/n1211/gem/a/out/kiem.log; exit 1; }

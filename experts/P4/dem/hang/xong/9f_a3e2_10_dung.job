@@ -1,0 +1,11 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 06/12 A3E2 ban chinh: MULCQKE voi Z0 = 5,0 co dinh -> oof h6w6b2m3mulcqe2_<s> (cay VA_i8du). Chua cham thuoc.
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a3e2_10_dung || exit 1
+L=$C/n1206_a3e2; mkdir -p $L experts/P4/n1206/a3e2 || exit 1
+sed "s#$G#$PWD#g" $G/experts/P4/n1206/a3e2/du.py > experts/P4/n1206/a3e2/du.py.$$ && mv experts/P4/n1206/a3e2/du.py.$$ experts/P4/n1206/a3e2/du.py || exit 1
+$PY experts/P4/n1206/a3e2/du.py dung > $L/dung.log 2>&1 || exit 1

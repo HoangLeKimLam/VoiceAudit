@@ -1,0 +1,22 @@
+# ETA: 90
+# GPU: 0
+# dieu phoi 18/11 22:40 (CONTEXT #357, Long: «oke, chay va fix di»): CONG VA — cot xoa FTBE voi z ft = min(z LoRA 3 s cung seed nen, z LoRA 8 s seed 0), vi + en.
+#   kiem: h6and KHONG fmin phai tai lap h6ftbe3_vft4v (max|d| cot 1 = 0) -> h6and 3 nen -> ghep_thu x3 -> thuoc cuoi (FBGME3_FTBE3 / W8BE / AND) -> cong -> experts/P4/dem/N1118_AND_TC.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; M=experts/P4/n1116/vong_1118
+$PY $M/h6and.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6andchk --seeds vft4v || exit 1
+$PY -c "
+import pickle,numpy as np
+a=pickle.load(open('$O/h6andchk_vft4v.pkl','rb')); b=pickle.load(open('$O/h6ftbe3_vft4v.pkl','rb'))
+d=max(float(np.abs(np.asarray(a[i],np.float32)[:,1]-np.asarray(b[i],np.float32)[:,1]).max()) for i in b if i in a)
+print('kiem tai lap h6ftbe3_vft4v: max|d| cot 1 =', d, 'so tep', len(set(a)&set(b))); assert d < 1e-4" || exit 1
+export FT8_OOF=experts/P4/cache/n1118_vong/ft8/oof_ft_w8.npy
+FT_TAG= $PY $M/h6and.py --vi a2z,x1x,x1g,fmin --en --enm fmin --ra h6and --seeds vft4v || exit 1
+FT_TAG=_s1 $PY $M/h6and.py --vi a2z,x1x,x1g,fmin --en --enm fmin --ra h6and --seeds vft4vs1 || exit 1
+FT_TAG=_s2 $PY $M/h6and.py --vi a2z,x1x,x1g,fmin --en --enm fmin --ra h6and --seeds vft4vs2 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_and_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6and_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 W8BE=gt_p4_w8be_{s}_ns005 AND=gt_p4_and_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1118_AND_TC.md || exit 1
+$PY $M/and_cong_nat.py

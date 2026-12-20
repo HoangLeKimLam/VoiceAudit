@@ -1,0 +1,15 @@
+# ETA: 240
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9l_46_x1th_suy.job
+# nen_cuc_bo/tep_dai V2 (X1TH) SANG LOC 1 SEED (nhu 9l_37) -> CONG_x1th_1
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1116/nen_cuc_bo/tep_dai; D=experts/P4/cache/n1118_nen_cuc_bo/x1th; CK=experts/P4/cache/n1118_nen_cuc_bo; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"
+test -f $D/KHONG_AP_DUNG && { echo "V2 khong ap dung: $(cat $D/KHONG_AP_DUNG)"; exit 0; }
+export CUDA_VISIBLE_DEVICES=
+$PY $T/x1m.py hs --d $D || exit 1
+$PY $T/x1m.py cham --d $D --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dd_tepdai_vi p4_dieukien_kenh__goc || exit 1
+Q03X1_CD=$D/h6i8 FT_TAG= $PY experts/P4/n1116/ssl_ft/h6ft.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6x1th --seeds vft4v || exit 1
+$RS $PY -m v6.product.ghep_thu --name p4_nc_x1th_vft4v_ns005 --col ghep=$O/fbgm3_vft4v.pkl:0 --col xoa=$O/h6x1th_vft4v.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+X1M_D=$D FT_NAT=h6x1th_vft4v $PY experts/P4/n1116/nen_cuc_bo/bao_kv.py --ban FBG_FTBE FBG_X1M FTBE X1M --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dd_tepdai_vi --md $CK/kv_x1th.md || exit 1
+$PY $T/cong.py --moi gt_p4_nc_x1th_{s}_ns005 --ref gt_p4_kh_fbgm3f3_{s}_ns005 --seeds vft4v --tt $CK/kv_x1th.md --tt_moi FBG_X1M --tt_ref FBG_FTBE --ra $CK/CONG_x1th_1 --md $CK/kv_x1th.md

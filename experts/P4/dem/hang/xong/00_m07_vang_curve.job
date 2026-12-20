@@ -1,0 +1,4 @@
+# ETA: 4
+# GPU: 0
+# m07_vang (n1111, chi tham do CPU): duong recall dinh tuyen vang theo nguong nham tep that kho 3/5/10/20 %. Ket qua: /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m07_vang/router_curve.out
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m07_vang/router_curve.py > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m07_vang/router_curve.out 2>&1

@@ -1,0 +1,8 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/98_dn_20_cham_A.job && test -f experts/P4/dem/hang/xong/98_dn_21_cham_B.job
+# dau_nho PILOT: thuoc trung gian + CONG PILOT dat truoc -> dem/N1205_DAU_NHO.md; QUA -> sinh job fold 1-4 (+ cham du fold 0) cho kieu chon
+set -uo pipefail
+export HF_HUB_OFFLINE=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1205_dau_nho
+bash experts/P4/n1205/dau_nho/bao_pilot.sh || exit 1

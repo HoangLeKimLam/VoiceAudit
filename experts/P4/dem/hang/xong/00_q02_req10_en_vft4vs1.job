@@ -1,0 +1,4 @@
+# ETA: 15
+# GPU: 0
+# q02_req10_en (agent nghien cuu n1111b): tham do CPU chi doc kho — gop muon whisper A1 cho en tren STACK (A1+A2<=20s), seed nen vft4vs1; ghi vao scratchpad
+OMP_NUM_THREADS=1 nice -n 19 .venv/bin/python -X utf8 -B /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q02_req10_en/q02.py --seed vft4vs1 --out /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q02_req10_en/q02_vft4vs1.pkl

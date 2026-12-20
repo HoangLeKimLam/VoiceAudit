@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 0
+# DEP: true
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# DOI CHUNG CU (kho goc, khong va gi): chay lai driver du.py tt --cu -> phai trung tt_rows_w6b2m3lt0 24/24 bo (exit 1 neu lech) + ghi tung tep that (kenh G / X) -> experts/P4/cache/n1205_tt_du/{tt_rows,bat}_cu_lt0.json
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD
+L=$PWD/experts/P4/cache/n1205_tt_du; mkdir -p $L
+taskset -c 20-22 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/tt_du/du.py tt --cu --ten cu_lt0 --md $L/tt_cu_lt0.md > $L/tt_cu.log 2>&1 || exit 1

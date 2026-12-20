@@ -1,0 +1,6 @@
+# ETA: 45
+# GPU: 2500
+# KC 24/11 (lanes/P4/moi_1116/BAO_KC.md): cham day _w6b2_s1 tren 2 bo hoc am (tep that ngoai mien) -> nhom d2 cua bang tam_kc
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 FT8_GIU_MB=2000 FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6b2_s1
+experts/P4/n1124/kc/cho_vram.sh 2000 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ft8_tt.py day --bo p4_hoc_am_mien p4_hoc_am_ngoai

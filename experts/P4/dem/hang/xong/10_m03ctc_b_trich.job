@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 3500
+# DEP: test -e experts/P4/dem/hang/xong/10_m03ctc_a_hoc.job && test -e experts/P4/dem/hang/xong/10_m03ctc_a_f2.job
+# m03ctc: posterior ca tep natvi/naten (3 nen) -> entropy tai ung vien xoa -> BUOC 0 (cong dat truoc) -> N1111_M03_CTC.md; DAT tu xep 10_m03ctc_c_cong
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf
+P="nice -n 19 .venv/bin/python -X utf8 -B experts/P4/n1111/m03_xoa_tinhieu"
+$P/ctc.py trich

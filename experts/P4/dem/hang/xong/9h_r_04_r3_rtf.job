@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_r_03_r3_kiem.job
+# 11/12 luong R, R3 cong (ii): RTF luoi MULCQG bang mdct_nb, tep vi 302 s, 1 luong (cong = CPU process_time) va 4 luong (tuong), ghim 20-23
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY="taskset -c 20-23 .venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_r
+NUMBA_NUM_THREADS=1 $PY experts/P4/n1211/r/r3_kiem.py rtf --lap 3 > $L/r3_rtf_1.log 2>&1 || exit 1
+NUMBA_NUM_THREADS=4 $PY experts/P4/n1211/r/r3_kiem.py rtf --lap 3 > $L/r3_rtf_4.log 2>&1 || exit 1

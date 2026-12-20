@@ -1,0 +1,9 @@
+# ETA: 80
+# GPU: 7000
+# DEP: test -e experts/P4/dem/hang/xong/00_m03ctc_smoke.job
+# m03ctc: hoc 3 dau CTC (L8/L12/L16) tren XLS-R Gustking dong bang, FOSD + CV vi train/other, 2 luot; chon tang theo CER CV vi test
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf
+P="nice -n 19 .venv/bin/python -X utf8 -B experts/P4/n1111/m03_xoa_tinhieu"
+$P/ctc.py hoc --epochs 2

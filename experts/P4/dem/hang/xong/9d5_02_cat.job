@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d5_01_moc.job
+# 04/12 toi: bang cat thanh phan (5 bien the) ghep_thu 04/12, nhan moi
+set -uo pipefail
+bash experts/P4/cache/n1204/cat.sh

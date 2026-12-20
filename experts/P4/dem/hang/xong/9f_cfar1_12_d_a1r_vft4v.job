@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_cfar1_11_d_dinh_gia.job
+# 06/12 CFAR1D: A1R hoc lai + gmh.do GOC / A1R tren gt_p4_w6b2m3cfd_vft4v_ns005 (cay VA_i8du) -> cache/n1126_gmh/cfar1d/; bo qua neu cong dinh gia TRUOT
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9f_cfar1_12_d_a1r_vft4v || exit 1
+[ -f $C/n1206_cfar1/QUA_D ] || { echo "cong dinh gia CFAR1D TRUOT -> bo qua"; exit 0; }
+$PY experts/P4/n1206/cfar1/cfar1.py a1r --nen day --s vft4v > $C/n1206_cfar1/a1r_d_vft4v.log 2>&1 || exit 1

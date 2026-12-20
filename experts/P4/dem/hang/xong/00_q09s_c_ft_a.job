@@ -1,0 +1,14 @@
+# ETA: 40
+# GPU: 3800
+# DEP: test -f experts/P4/cache/n1111_q09_sach/a_bo.xong
+# q09_sach buoc 3: thanh vien FT (ft2, ft4v) cham 4 bo (ft3.py chambo, mo hinh fold k cho tep fold k), FT_MEM_FRAC 0,30
+set -euo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8"; CQ=experts/P4/cache/n1111_q09_sach; RS="bash .tmp_v6/wf/run_serial.sh"
+BO4="p4_that_ngoai_vlsp p4_that_ngoai_fosd p4_that_ngoai_vlsp2 p4_that_ngoai_fosd2"
+export FT_MEM_FRAC=0.30
+for t in ft2 ft4v; do for f in 0 1 2 3 4; do
+  $PY experts/P4/ft3.py chambo --fold $f --tag $t --bo $BO4
+done; done
+touch $CQ/c_ft_a.xong

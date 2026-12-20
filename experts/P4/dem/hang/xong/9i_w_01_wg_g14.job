@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# 11/12 luong WG (CONTEXT #589 b, cong hau nghiem): W3V + W45 G1-G4 + ve (ii) tren records nen / W4; chi doc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/wg/wg.py || exit 1

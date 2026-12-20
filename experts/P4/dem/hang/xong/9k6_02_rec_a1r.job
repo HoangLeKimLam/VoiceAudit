@@ -1,0 +1,7 @@
+# ETA: 30
+# GPU: 0
+# 26/11 dot on dinh + nang req (lanes/P4/moi_1116/HUONG_FABLE_2611.md, CONTEXT #422): S5 records A1R nen s1 / s2 (+ quet f03)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; RS="bash .tmp_v6/wf/run_serial.sh"; OD=experts/P4/n1126/kiem/on_dinh.py; O=experts/P4/oof
+for s in vft4vs1 vft4vs2; do $PY $OD rec --bien A1R_$s || exit 1; done

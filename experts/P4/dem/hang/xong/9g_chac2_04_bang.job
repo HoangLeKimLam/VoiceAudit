@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g_chac2_02_cham_en.job && test -f experts/P4/dem/hang/xong/9g_chac2_03_cham_vi.job
+# 10/12 CHAC2 (#567): bang bootstrap 500 + cong + luat chon
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+mkdir -p experts/P4/n1210/chac/out
+$PY experts/P4/n1210/chac/chac2.py bang --B 500 > experts/P4/cache/n1210_chac2/bang.log 2>&1 || { tail -30 experts/P4/cache/n1210_chac2/bang.log; exit 1; }

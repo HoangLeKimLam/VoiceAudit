@@ -1,0 +1,9 @@
+# ETA: 6
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a3o_06_do_nhay_cat.job && test -f experts/P4/dem/hang/xong/9f_a3o_07_do_nhay_trich_s0.job && test -f experts/P4/dem/hang/xong/9f_a3o_07_do_nhay_trich_s1.job
+# 06/12 A3O DO NHAY (KHONG dat truoc, KHONG duoc chon): O1 / O2 cho S' = {Opus t35} va S'' = {Opus t35, AAC KBD t35} — chi bao cao
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3o
+$PY experts/P4/n1206/a3o/codec.py dinh_gia --tag a --tr do --h 48000/960/celt120/p85/t35 --md $O/do_nhay_opus_t35.md > $O/do_nhay_1.log 2>&1 || exit 1
+$PY experts/P4/n1206/a3o/codec.py dinh_gia --tag a --tr do --h 48000/960/celt120/p85/t35,44100/1024/kbd/t35 --md $O/do_nhay_opus_kbd_t35.md > $O/do_nhay_2.log 2>&1 || exit 1

@@ -1,0 +1,10 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/94_i8g_60_gt_tc.job
+# i8g 05/12 (thu P0 05/12 muc 2: do lai gia DAU GHEP FT-4v INT8) — chay trong cay VA_i8g (nen h = dau int8 cua VA_i8du; experts/P4/n1205/ft_i8/mt_i8g.sh)
+# A1R (gmh hoc + do, nhu 90_i8_61) tren ung vien I8G, nen vft4v
+set -uo pipefail
+. experts/P4/n1205/ft_i8/mt_i8g.sh 94_i8g_61_a1r_vft4v || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1126/gmh/gmh.py hoc --s vft4v > $L/gmh_hoc_vft4v.log 2>&1 || exit 1
+$PY experts/P4/n1126/gmh/gmh.py do --s vft4v > $L/gmh_do_vft4v.log 2>&1 || exit 1

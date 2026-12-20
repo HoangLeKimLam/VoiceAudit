@@ -1,0 +1,4 @@
+# ETA: 60
+# GPU: 0
+# DEP: for f in 0 1 2 3 4; do [ -f experts/P4/dem/log/ft3_ft4soups1_f$f.xong ] || exit 1; done
+bash experts/P4/dem/run_soups1_cham.sh

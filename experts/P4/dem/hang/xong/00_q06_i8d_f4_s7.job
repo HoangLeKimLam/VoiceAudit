@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q06_i8d/smoke.xong
+# q06_i8_day (lanes/P4/nghien_cuu_1111b/q06_i8_day.md): FT-4v int8 seed 1 + 2 (than chung) tep nat fold 4 phan 7/8, 1 luong CPU
+set -uo pipefail
+cd /GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; K="-m experts.P4.n1111.q06_i8_day.day"; CDQ=experts/P4/cache/n1111_q06_i8d; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+$PY $K trich --fold 4 --shard 7 --nshard 8 --tags ft4vs1 ft4vs2 && touch $CDQ/trich_f4_s7.xong

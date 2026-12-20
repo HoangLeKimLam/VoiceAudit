@@ -1,0 +1,5 @@
+# ETA: 200
+# GPU: 4700
+# DEP: grep -q '^CONG0_DAT ft4v5a' experts/P4/dem/log/cong0_ft4v5a.log
+# H4 ft4v5a fold 2 (chi chay khi fold 0 qua cong buoc 0; CONTEXT #249)
+bash experts/P4/dem/run_ft4v5a_fold.sh 2 $G

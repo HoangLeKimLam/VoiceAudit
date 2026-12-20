@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# 09/12 LEN6V (#556): cham mot lan vi
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1209/len5/len6.py cham --lg vi --ten len6v > experts/P4/cache/n1209_len2/len6v_cham.log 2>&1 || exit 1

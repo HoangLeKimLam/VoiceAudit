@@ -1,0 +1,8 @@
+# ETA: 25
+# GPU: 0
+# DEP: for s in vft4v vft4vs1 vft4vs2; do test -f experts/P4/dem/hang/xong/9f_d2e_02_a1r_$s.job || exit 1; done
+# 06/12 toi D2E: bang chi tieu P0 (s5b.chi, bootstrap 500, cung mau cho nen DU va D2E) lg=en -> cache/n1206_d2e/so_en.json (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9f_d2e_03_so_en || exit 1
+$PY experts/P4/n1206/d2e/d2e.py so --lg en > $C/n1206_d2e/so_en.log 2>&1 || exit 1

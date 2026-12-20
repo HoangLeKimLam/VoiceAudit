@@ -1,0 +1,4 @@
+# ETA: 90
+# GPU: 0
+# r2_xoa 12/11 L2 (cong lanes/P4/nghien_cuu_1112/r2_xoa.md §6, 17:56): A2Z + X1 chi vi, lam long theo fold -> ghep_thu 3 seed -> experts/P4/dem/N1112_R2_XOA_L2.md
+bash experts/P4/n1112/r2_xoa/run_l2.sh

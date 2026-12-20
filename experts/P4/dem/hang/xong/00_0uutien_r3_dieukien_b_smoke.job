@@ -1,0 +1,9 @@
+# ETA: 15
+# GPU: 3000
+# DEP: grep -q "^ung:" experts/P4/cache/n1112_r3_dieukien/ung.log
+# r3_dieukien 12/11 smoke: cham lai ung vien TU NHIEN (6 tep / fold) bang a1 / zip / zipaug, so pred OOF (|delta| <= 1e-2), roi 20 tep dieu kien / bo
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1
+PY=".venv/bin/python -X utf8 -B -m experts.P4.n1112.r3_dieukien.r3"; L=experts/P4/cache/n1112_r3_dieukien
+$PY suy --kiem --lim 6 > $L/kiem_suy.log 2>&1; echo "kiem_suy rc=$?"
+$PY suy --bo p4_dieukien_kenh --lim 20 > $L/smoke_suy.log 2>&1; echo "smoke rc=$?"

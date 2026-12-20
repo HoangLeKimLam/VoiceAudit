@@ -1,0 +1,14 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/21_x1c_suy.job
+# X1 cao -> H6 int8 day du voi X1 moi -> ghep_thu 3 seed -> thuoc cuoi so H6I8_DAYDU -> N1113_X1CAO.md
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof
+Q03_CD=experts/P4/cache/n1113_h6i8 Q03X1_CD=experts/P4/cache/n1113_x1_cao/h6i8 $PY experts/P4/n1113/h6_i8/h6i8.py --g 0.0 --ra h6i8x1c || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_h6i8x1c_${s}_ns005 --col ghep=$O/h6i8x1c_$s.pkl:0 --col xoa=$O/h6i8x1c_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_i8=gt_p4_q06i8d_{s}_ns005 H6I8_DAYDU=gt_p4_h6i8f_{s}_ns005 H6I8_X1CAO=gt_p4_h6i8x1c_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1113_X1CAO.md
+grep -h "^fold" experts/P4/dem/hang/log/20_x1c_hoc_f*.log >> experts/P4/dem/N1113_X1CAO.md
+echo "goc:" >> experts/P4/dem/N1113_X1CAO.md; grep -h "^fold [0-4]:" experts/P4/cache/n1111_q03_xoa_tvien/x1/hoc_f*.log >> experts/P4/dem/N1113_X1CAO.md

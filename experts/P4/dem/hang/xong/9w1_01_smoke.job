@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 4000
+# DEP: test -f experts/P4/dem/hang/xong/9w1_00_cap.job
+# H1 smoke: hoc 30 buoc fold 0 tren 3 000 hang + sinh doi (do VRAM, s/buoc), cham dày 3 tep
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+PY=".venv/bin/python -X utf8 -B -W ignore"; H=experts/P4/n1118/h1_sinh_doi/h1.py
+$PY $H hoc --fold 0 --tag _smoke --lim 3000 --steps 30 || exit 1
+$PY $H day --tag _smoke --lim 3 || exit 1

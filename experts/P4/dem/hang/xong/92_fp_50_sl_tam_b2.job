@@ -1,0 +1,13 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_24_h6i8f.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# cot 1: ssl_lon tam (hang a = ung vien H6 moi) -> tam_hn (nhom c tu day_w2vbert_m CU, lien ket) -> giu cho NaN oof_w2vbert / oof_xlsr1b (h6ft8 nap nhung --vi a2z,x1x,x1g,ft khong dung) -> b2 bang (tam_b2)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_50_sl_tam_b2 || exit 1
+L=$C/n1205_i8du
+S=experts/P4/n1116/ssl_lon/ssl_lon.py
+$PY $S tam > $L/sl_tam.log 2>&1 || exit 1
+$PY $S tam_hn --bb w2vbert > $L/sl_tam_hn.log 2>&1 || exit 1
+$PY -c "import pickle, numpy as np; d=\"$C/n1116_ssl_lon\"; n=len(pickle.load(open(d+\"/tam_hn.pkl\",\"rb\"))[\"id\"]); [np.save(f\"{d}/oof_{b}.npy\", np.full(n, np.nan, np.float32)) for b in (\"w2vbert\", \"xlsr1b\")]; print(\"giu cho NaN\", n)" >> $L/sl_tam_hn.log 2>&1 || exit 1
+$PY experts/P4/n1118/b2/b2.py bang > $L/b2_bang.log 2>&1 || exit 1

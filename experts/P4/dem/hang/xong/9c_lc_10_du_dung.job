@@ -1,0 +1,17 @@
+# ETA: 15
+# GPU: 0
+# 05/12 toi (reopen #474 dieu kien 3; cong DAT TRUOC = dem/N1205_LUOI_DU.md muc 2a): MULCQG dung lai tren nen DU (cay VA_i8du), luat giu nguyen
+# (cuc_bo.dung --mu --z0q 0.99 --bo_ghep --lam 1; chi doi ten bound nen -> gt_p4_w6b2m3_<s>_ns005). z luoi dung lai cache n1205_luoimu (chi phu thuoc am).
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9c_lc_10_du_dung || exit 1
+L=$C/n1205_i8du; K=experts/P4/n1205/luoi_codec
+for f in cuc_bo.py luoi_du.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+[ -e $C/n1205_luoimu ] || ln -s $G/experts/P4/cache/n1205_luoimu $C/n1205_luoimu || exit 1
+$PY $K/luoi_du.py dung > $L/luoi_du_dung.log 2>&1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3mulcqg_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3mulcqg_$s.pkl:1 > $L/gt_mulcqg_$s.log 2>&1 || exit 1
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_DU=gt_p4_w6b2m3_{s}_ns005 MULCQG_DU=gt_p4_w6b2m3mulcqg_{s}_ns005 --thuoc cuoi --md $L/TC_LUOI_DU.md > $L/tc_luoi_du.log 2>&1 || exit 1
+$PY $K/luoi_du.py dem > $L/luoi_du_dem.md 2> $L/luoi_du_dem.err || exit 1

@@ -1,0 +1,4 @@
+# ETA: 8
+# GPU: 3100
+# q07_dieukien Y1 (Long: xep toan bo job GPU len cuda0): smoke selftest + sinh 30 tep + hoc A1 / A2 5 buoc + tach + cham_dk 3 tep / dk. Xanh -> experts/P4/cache/n1111_q07_dieukien/smoke.xong
+bash experts/P4/n1111/q07_dieukien/run_smoke.sh > experts/P4/dem/hang/log/q07_aug_smoke.out 2>&1

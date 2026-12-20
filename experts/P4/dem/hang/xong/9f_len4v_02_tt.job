@@ -1,0 +1,8 @@
+# ETA: 20
+# GPU: 1500
+# DEP: test -f experts/P4/dem/hang/xong/9f_len4v_01_cham.job
+# 09/12 LEN4V (#554): 6b bo thuc te vi
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1209/len4/len4.py tt --lg vi --ten len4v --dev cuda > experts/P4/cache/n1209_len2/len4v_tt.log 2>&1 || exit 1

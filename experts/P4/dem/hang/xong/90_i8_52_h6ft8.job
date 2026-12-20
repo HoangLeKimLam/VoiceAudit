@@ -1,0 +1,10 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_51_w6b2_cham.job
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# cot 1: b3 gop_oof (M3) -> h6ft8 -> h6w6b2m3 (nhu 9b3_20_nat)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_52_h6ft8 || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1118/b2/b3.py gop_oof > $L/b3_gop.log 2>&1 || exit 1
+FT_CD=$C/n1118_vong/ft8 FT_TAG=_w6b2m3 $PY experts/P4/n1116/vong_1118/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w6b2m3 > $L/h6ft8.log 2>&1 || exit 1

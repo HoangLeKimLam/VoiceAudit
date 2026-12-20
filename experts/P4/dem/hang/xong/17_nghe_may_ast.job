@@ -1,0 +1,10 @@
+# ETA: 25
+# GPU: 2400
+# DEP: test -f experts/P4/dem/hang/xong/16_nghe_may_chay.job
+# nghe_may (thay_nguoi_1115): bo do CHUYEN DUNG (chi dao chu lane): AST AudioSet (nhac), wav2vec2-XLSR chong gia mao (giong may), WavLM-SV (so nguoi) tren cac cua so muc.jsonl, chay lan luot. VRAM uoc: XLS-R large fp32 ~1,3 GB + ngu canh ~0,4 + kich hoat ~0,2 = ~1,9 GB, + le 500 = 2400; do that bang nvidia-smi.
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/thay_nguoi/nghe_may/chuyen_gia.py &
+P=$!; MX=0
+while kill -0 $P 2>/dev/null; do m=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | awk -F', ' -v p=$P '$1==p{print $2}'); [ -n "$m" ] && [ "$m" -gt "$MX" ] && MX=$m; sleep 2; done
+wait $P; rc=$?; echo "VRAM_NVSMI_DINH_MiB $MX"; exit $rc

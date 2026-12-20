@@ -1,0 +1,8 @@
+# ETA: 8
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/30_k08_tepdai_hoc.job ] && [ -f experts/P4/dem/hang/xong/10_k08_tepdai_viec1.job ]
+# k08_tepdai cong: chon luat tep dai (q2 don-HOAC-cap, dich nguong ghep / xoa) tren p4_hoc_tepdai_vi, rang buoc vu oan <= v1;
+# ap MOT lan len dev vi / en / amilong x vft4v / vft4vs1 (+ fcombo doi chung) -> cong QUA / TRUOT -> N1011_K08_TEPDAI.md + tu ghi CONTEXT
+set -euo pipefail
+.venv/bin/python -X utf8 -m experts.P4.n1011.k08_tepdai.k08 chon
+.venv/bin/python -X utf8 -m experts.P4.n1011.k08_tepdai.k08 ap

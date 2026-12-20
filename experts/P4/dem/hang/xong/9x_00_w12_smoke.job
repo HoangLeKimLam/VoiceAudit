@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 9800
+# dieu phoi 18/11 22:00 (CONTEXT #353): SMOKE LoRA doan 12 s (nhu W8 nhung FT8_DOAN=12, TAM 1,5), 600 hang 20 buoc bs 32 -> VRAM dinh (8 s: reserved 6018-6384) + s/buoc; roi cham day 4 tep
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export FT8_K=6 FT8_DOAN=12 FT8_TAM=1.5 FT8_ONLINE=1 FT8_HOP=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py hoc --fold 0 --lim 600 --steps 20 --tag _smk12s || exit 1
+cp experts/P4/cache/n1118_vong/ft8/m_smk12s_f0.pt experts/P4/cache/n1118_vong/ft8/m_smk12s_f1.pt
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py day --lim 4 --tag _smk12s

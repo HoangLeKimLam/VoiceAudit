@@ -1,0 +1,9 @@
+# ETA: 40
+# GPU: 0
+# DEP: true
+# 11/12 GEM-A: MFCC 13 / logF0 / huu thanh theo khung 20 ms cho 9 010 id OOF nen -> cache/n1211_gema/dac.pkl
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+mkdir -p experts/P4/cache/n1211_gema
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/a/dac.py > experts/P4/cache/n1211_gema/dac.log 2>&1 || { tail -30 experts/P4/cache/n1211_gema/dac.log; exit 1; }

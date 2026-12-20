@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 3000
+# DEP: [ -f experts/P4/dem/hang/xong/00_k02_vang_smoke.job ]
+# k02_vang cong 0 (khong hoc): FT-4v fold 0 tren 60 tep nguon kho x 3 ho RIR (ho no hoc / rir_k02 / bo cham) -> cache/n1011_k02_vang/probe.ok|.bai
+set -euo pipefail
+FT_MEM_FRAC=0.30 .venv/bin/python experts/P4/n1011/k02_vang/probe_k02.py --n 60 --tag ft4v --ten probe

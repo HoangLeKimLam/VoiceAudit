@@ -1,0 +1,7 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_a_07_m3_diem.job && test -f experts/P4/dem/hang/xong/9k_a_05_m1_chuoi.job
+# 12/12 GEM2-A M3: (chi khi AUC >= 0,70) cot m3x -> bound + A1R nhanh -> records (cay); LEN + bang o 09
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+[ -f experts/P4/cache/n1212_gem2a/m3_qua_auc ] || { echo "M3 truot AUC -> khong chay chuoi"; exit 0; }
+bash /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1212/gem2/a/chuoi_cay.sh 9k_a_08_m3_chuoi m3 m3x

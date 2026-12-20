@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# Luong X 11/12 (BAO_X.md §2): kiem tai lap cot H6 cua cong0.py so h6w6b2m3_<s> (chi doc cay DU)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/x/cong0.py kiem

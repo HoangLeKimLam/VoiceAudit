@@ -1,0 +1,6 @@
+# ETA: 90
+# GPU: 0
+# HN (CONTEXT #280): verify hoc them mau am kho p4_hn_vi (1 002 tep that vi ngoai), nen H32 vft4v -> oof/vft4vhn.pkl
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1115/hn/hn.py --p6-tron ft4vh --ra vft4vhn --jobs 4

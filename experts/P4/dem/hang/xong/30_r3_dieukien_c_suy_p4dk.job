@@ -1,0 +1,7 @@
+# ETA: 120
+# GPU: 3000
+# DEP: grep -q "a1: .*DAT" experts/P4/cache/n1112_r3_dieukien/kiem_suy.log && grep -q "zipaug: .*DAT" experts/P4/cache/n1112_r3_dieukien/kiem_suy.log && grep -q "^suy p4_dieukien_kenh: thieu" experts/P4/cache/n1112_r3_dieukien/smoke_suy.log
+# r3_dieukien 12/11: a1 / zip / zipaug tai moi ung vien tep dieu kien p4_dieukien + p4_dieukien_kenh (OOF theo person_fold) -> suy_<bo>.npz (chi do)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1
+.venv/bin/python -X utf8 -B -m experts.P4.n1112.r3_dieukien.r3 suy --bo p4_dieukien p4_dieukien_kenh

@@ -1,0 +1,7 @@
+# ETA: 45
+# GPU: 1900
+# ssl_ft (n1116): hs[12] w2v-BERT (dong bang) cho 58 328 doan 3 s cua tam_hn -> cache/n1116_ssl_ft/f12.npy (17,9 GB); smoke: reserved 1146 + ngu canh ~400 + le 300
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/ssl_ft/ssl_ft.py
+$PY $S cache

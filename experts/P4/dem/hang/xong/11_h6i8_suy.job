@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 4000
+# H6 int8 day du (CONTEXT #263): suy A1 / A2Z muon (X0) tren bang ung vien xoa dung tren dinh nen int8
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/h6_i8/day_du.py suy

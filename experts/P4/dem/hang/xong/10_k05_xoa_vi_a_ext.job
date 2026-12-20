@@ -1,0 +1,6 @@
+# ETA: 15
+# GPU: 2000
+# DEP: [ -f experts/P4/dem/hang/xong/00_k05_xoa_vi_smoke.job ] && { [ -f experts/P4/cache/n1011_k01_whisper/wh_nat.pkl ] || [ $(( $(date +%s) - $(stat -c %Y experts/P4/dem/hang/cho/10_k05_xoa_vi_a_ext.job) )) -gt 7200 ]; }
+# k05_xoa_vi: vector whisper L4 W06 cho ung vien natvi vi (nen ft4v + ft4vs1) CON THIEU so voi cache k01 (cho cache k01 toi 2 h de khong trich trung)
+set -euo pipefail
+.venv/bin/python -X utf8 -B experts/P4/n1011/k05_xoa_vi/k05.py ext --bo nat

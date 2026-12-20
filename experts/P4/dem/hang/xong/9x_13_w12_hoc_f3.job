@@ -1,0 +1,11 @@
+# ETA: 170
+# GPU: 6500
+# DEP: test -f experts/P4/dem/hang/xong/9x_00_w12_smoke.job
+# dieu phoi 18/11 (CONTEXT #353): LoRA doan 12 s, fold 3, seed 0, tag _w12 (smoke 9x_00: reserved dinh 9728 (luc cham OOF) -> khai 10000; 4,1 s/buoc)
+# 19/11 10:20: ha khai 10000->8000 (hoc dinh 5633 alloc / 7464 reserved; cham OOF 7665 alloc) + expandable_segments; OOM -> tiep tu checkpoint
+# 19/11 10:30: FT8_GIU_MB=6000 — chiem VRAM ngay khi vao, truoc 5-7 phut nap RAM
+# 19/11 10:15: ha tiep 6500 (minhnht giu 3,8 + 3,0 GB) — expandable_segments: reserved ~ alloc 5633
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=6000
+export FT8_K=6 FT8_DOAN=12 FT8_TAM=1.5 FT8_ONLINE=1 FT8_HOP=2
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ssl_ft8.py hoc --fold 3 --tag _w12

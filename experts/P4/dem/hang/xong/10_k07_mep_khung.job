@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k07_mep_smoke.job ]
+# k07 mep: khung mep de cu (natvi + naten, nguong (a) va (b)) + dac trung wav hai phia -> ts.pkl / ts_moi.pkl / wav.pkl (CPU)
+set -euo pipefail
+O=experts/P4/cache/n1011_k07_req10
+.venv/bin/python -X utf8 -B -m experts.P4.n1011.k07_req10.mep khung
+touch $O/khung.xong

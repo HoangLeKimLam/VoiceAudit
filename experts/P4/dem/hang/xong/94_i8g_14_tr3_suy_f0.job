@@ -1,0 +1,9 @@
+# ETA: 15
+# GPU: 2900
+# DEP: test -f experts/P4/dem/hang/xong/94_i8g_12_f3_suy_f0.job
+# i8g 05/12 (thu P0 05/12 muc 2: do lai gia DAU GHEP FT-4v INT8) — ban sao chuoi cot ghep 90_i8 trong cay VA_i8g (nen h = dau int8 cua VA_i8du; experts/P4/n1205/ft_i8/mt_i8g.sh)
+# TR3: zip TR 3 seed (mo hinh zc/m_s*_f0 co san) tren bang F3 moi, fold 0 (nhu 62_tr3_suy)
+set -uo pipefail
+. experts/P4/n1205/ft_i8/mt_i8g.sh 94_i8g_14_tr3_suy_f0 || exit 1
+L=$C/n1205_i8du
+HN_XC=$C/n1115_tr_zip HN_D=$C/n1115_tr_zip/zc ZC_SEEDS=0,1,2 $PY experts/P4/n1113/zip_cao/zc.py suy --fold 0 > $L/tr3_suy_f0.log 2>&1 || exit 1

@@ -1,0 +1,12 @@
+# ETA: 8
+# GPU: 0
+# DEP: true
+# 06/12 A2S: kiem tang_s voi X = 1e9 (cong trong loi tat) phai tai lap dung h6w6b2m3mulcqg_vft4v (DU, cay VA_i8du). Khong do thuoc.
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a2s_02_kiem || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+A=experts/P4/n1206/a2s; mkdir -p $A $C/n1206_a2s || exit 1
+sed "s#$G#$PWD#g" $G/$A/a2s.py > $A/a2s.py || exit 1
+$PY $A/a2s.py kiem > $C/n1206_a2s/kiem.log 2>&1; rc=$?
+cp $C/n1206_a2s/kiem.log $G/experts/P4/n1206/a2s/kiem.log; exit $rc

@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_c_03_cham28.job
+# GEM_C PP5 (c): thoi gian CPU 1 doan LoRA xoa (w2v-BERT 18 tang fp32 + LoRA hang 48 + dau), 6,015 s vs 2,815 s, torch 4 luong
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/c/pp5_rtf.py > experts/P4/cache/n1211_gem_c/rtf_w.log 2>&1 || { tail experts/P4/cache/n1211_gem_c/rtf_w.log; exit 1; }
+tail -3 experts/P4/cache/n1211_gem_c/rtf_w.log

@@ -1,0 +1,8 @@
+# ETA: 10
+# GPU: 900
+# DEP: true
+# 06/12 A3O: z cua be (48000/960/celt120/p85) cho moi tep luoi_moi.ds() (1932 tep that + sua; KHONG doc nhan), manh 1 / 2
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3o
+$PY experts/P4/n1206/a3o/codec.py trich --tag a --shard 1 --nshard 2 --h 48000/960/celt120/p85 > $O/trich_s1.log 2>&1 || exit 1

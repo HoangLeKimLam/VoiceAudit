@@ -1,0 +1,15 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_a_01b_kiem.job
+# 11/12 GEM-A (cay VA_i8du): kiem A1R nhanh (chi khong_ft) tai lap A1R hien hanh tren bound nen vft4v + tran PP2 (24 de cu, ca hai mep <= 0,5 s) 3 nen
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9j_a_03_kiem_a1r || exit 1
+K=experts/P4/n1211/gem/a; L=$C/n1211_gema; mkdir -p $K $L || exit 1
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/$K/gt.py > $K/gt.py || exit 1
+$PY $K/gt.py kiem --bound gt_p4_w6b2m3mulcqg_vft4v_ns005 > $L/kiem_a1r.log 2>&1 || { tail -20 $L/kiem_a1r.log; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  $PY $K/gt.py tran --bound gt_p4_w6b2m3mulcqg_${s}_ns005 > $L/tran_$s.log 2>&1 || { tail -20 $L/tran_$s.log; exit 1; }
+done
+mkdir -p $G/experts/P4/n1211/gem/a/out; cp $L/kiem_a1r.log $L/tran_*.log $G/experts/P4/n1211/gem/a/out/

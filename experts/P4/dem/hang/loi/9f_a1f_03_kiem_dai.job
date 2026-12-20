@@ -1,0 +1,8 @@
+# ETA: 50
+# GPU: 0
+# DEP: true
+# 06/12 A1F (lanes/P4/moi_0612/BAO_A1F.md): K2 = bo kiem 9c_lc_31 (5 tep vi dai nhat p4_tepdai_dev_vi): nhu 02
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1206/a1f/luoi_cd.py; L=experts/P4/cache/n1206_a1f; mkdir -p $L
+$PY $K kiem --n 0 --dai 5 > $L/kiem_dai.md 2>&1 || exit 1

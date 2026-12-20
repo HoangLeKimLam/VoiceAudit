@@ -1,0 +1,7 @@
+# ETA: 40
+# GPU: 2500
+# DEP: test -f data/scrape/cao_vi_hoithoai/meta/SAN_SANG_KIEM_MAY
+# cao_vi_hoithoai (agent cao 13/11): KIEM MAY thay nghe tay (ASR CTC +-3 s quanh cho sua, ECAPA nguoi cho / nguoi nhan, bo loc C1-C8 tren tep that) cho 2 bo p4_cao_vi_hoithoai(+_ngoaile). Tran cung 2000 MiB. Khong hoc, khong cham.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+nice -n 10 taskset -c 33-39 .venv/bin/python -X utf8 -B -W ignore experts/P4/cao_1113/cao_vi_hoithoai/kiem_may.py data_labels/v6/p4_cao_vi_hoithoai/manifest.json data_labels/v6/p4_cao_vi_hoithoai_ngoaile/manifest.json

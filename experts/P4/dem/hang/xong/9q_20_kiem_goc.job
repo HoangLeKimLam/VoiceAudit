@@ -1,0 +1,42 @@
+# ETA: 60
+# GPU: 0
+# dieu phoi 20/11 (CONTEXT #373, Long: «xac nhan khong mat cai dang xai + root»): (a) kiem goc (mo hinh / wav / HF) -> N1120_KIEM_GOC.md;
+#   (b) TAI LAP cot ung vien + W6 tu goc: luu oof/ + n1117_ket_hop -> chay lai kh oof/fbg/mep, ge nat, h6ft (3 nen), h6ft8 W6 -> so tung tep voi ban luu -> TRA LAI ban luu;
+#   (c) ghep_thu + thuoc cuoi ten moi (p4_kiemuv, p4_kiemw6) tu cot tai lap -> so voi bang hien co -> N1120_KIEM_TAI_LAP.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; K=experts/P4/n1116/ket_hop/kh.py; G=experts/P4/n1116/ghep_en/ge.py
+S=experts/P4/n1116/ssl_ft; M=experts/P4/n1116/vong_1118; LU=experts/P4/cache/n1120_kiem/luu; D=experts/P4/dem; MD=$D/N1120_KIEM_TAI_LAP.md
+$PY experts/P4/n1118/on_dinh_2011/kiem_goc.py > $D/N1120_KIEM_GOC.md || exit 1
+mkdir -p $LU && cp -a $O $LU/oof && cp -a experts/P4/cache/n1117_ket_hop $LU/n1117_ket_hop || exit 1
+tra() { rsync -a --delete $LU/oof/ $O/ && rsync -a --delete $LU/n1117_ket_hop/ experts/P4/cache/n1117_ket_hop/ && echo "da tra lai ban luu"; }
+trap tra EXIT
+( for t in bg_s1 bg_s2; do $PY $K oof --tag $t || exit 1; done
+  $PY $K fbg --tag bg --s vft4v --ra fbg3 && $PY $K fbg --tag bg_s1 --s vft4vs1 --ra fbg3 && $PY $K fbg --tag bg_s2 --s vft4vs2 --ra fbg3 || exit 1
+  $PY $K mep --vao fbg3 --ra fbgm3 || exit 1
+  $PY $G nat || exit 1
+  FT_TAG= $PY $S/h6ft.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ftbe3 --seeds vft4v && FT_TAG=_s1 $PY $S/h6ft.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ftbe3 --seeds vft4vs1 \
+    && FT_TAG=_s2 $PY $S/h6ft.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ftbe3 --seeds vft4vs2 || exit 1
+  FT_CD=experts/P4/cache/n1118_vong/ft8 FT_TAG=_w6 FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 $PY $M/h6ft8.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w6be || exit 1
+) > $D/hang/log/9q_20_tai_lap.log 2>&1; echo "rc tai lap $?" >> $D/hang/log/9q_20_tai_lap.log
+$PY - <<'PY' > $MD
+import os, pickle, numpy as np
+O = "experts/P4/oof"; LU = "experts/P4/cache/n1120_kiem/luu"
+print("# N1120 — tái lập cột ứng viên FBGME3_FTBE3 + W6 từ gốc trên local (sau xoá nhóm B)\n")
+print(open("experts/P4/dem/hang/log/9q_20_tai_lap.log").read().splitlines()[-1] + "\n")
+print("| tệp | số tệp âm thanh | max |Δ| so bản đang dùng | khớp |\n|---|---|---|---|")
+for p in ("fbg3", "fbgm3", "fbge3", "fbgme3", "h6ftbe3", "h6w6be"):
+    for s in ("vft4v", "vft4vs1", "vft4vs2"):
+        f = f"{p}_{s}.pkl"; a = pickle.load(open(os.path.join(O, f), "rb")); b = pickle.load(open(os.path.join(LU, "oof", f), "rb"))
+        d = max(float(np.abs(np.asarray(a[i], np.float32) - np.asarray(b[i], np.float32)).max()) for i in b) if set(a) == set(b) else float("inf")
+        print(f"| {f} | {len(b)} | {d:.2e} | {'✅' if d == 0 else '❌'} |")
+for n in ("oof_ft_bg_s1.npy", "oof_ft_bg_s2.npy"):
+    a = np.load(f"experts/P4/cache/n1117_ket_hop/{n}"); b = np.load(f"{LU}/n1117_ket_hop/{n}")
+    print(f"| n1117_ket_hop/{n} | {len(b)} | {np.nanmax(np.abs(a - b)):.2e} | {'✅' if np.array_equal(a, b, equal_nan=True) else '❌'} |")
+PY
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_kiemuv_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6ftbe3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+  $RS $PY -m v6.product.ghep_thu --name p4_kiemw6_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/h6w6be_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 KIEM_UV=gt_p4_kiemuv_{s}_ns005 W6BE=gt_p4_w6be_{s}_ns005 KIEM_W6=gt_p4_kiemw6_{s}_ns005 --thuoc cuoi --md $D/.kiem_tc.md > /dev/null || exit 1
+{ echo; echo "## Chấm lại bằng thước cuối từ cột tái lập (KIEM_*) so với bảng đang dùng"; echo; grep -E "^\| (thước|---|cuoi)" $D/.kiem_tc.md; } >> $MD

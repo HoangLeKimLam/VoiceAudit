@@ -1,0 +1,13 @@
+# ETA: 150
+# GPU: 0
+# DEP: grep -q "HET 9i_sc_01_kiem_luoi" experts/P4/dem/hang/hang_doi_u.log
+# 11/12 SC cong 2 + 4 (CONTEXT #589a): score.py 1.2 vs score_v11.py, bo ("mep","w6_1"), fold 5; moi lenh mot tien trinh lanh (RSS dinh nhu do_rtf.py)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMBA_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1211/sc/ss.py; L=experts/P4/cache/n1211_sc; mkdir -p $L
+rc=0
+for ds in vi en ngan; do
+  for b in v11 moi; do $PY $S chay --ban $b --ds $ds --out $L/ss_${b}_$ds.pkl > $L/ss_${b}_$ds.log 2>&1 || rc=1; done
+  $PY $S so --a $L/ss_v11_$ds.pkl --b $L/ss_moi_$ds.pkl > $L/so_$ds.log 2>&1 || rc=1
+done
+exit $rc

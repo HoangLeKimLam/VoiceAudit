@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/94_i8g_40_sg_tam.job
+# i8g 05/12 (thu P0 05/12 muc 2: do lai gia DAU GHEP FT-4v INT8) — ban sao chuoi cot ghep 90_i8 trong cay VA_i8g (nen h = dau int8 cua VA_i8du; experts/P4/n1205/ft_i8/mt_i8g.sh)
+# bg: doan am SACH cho bang ghep moi (bg_sach.py cl, nhu ft_ben._tang_tep)
+set -uo pipefail
+. experts/P4/n1205/ft_i8/mt_i8g.sh 94_i8g_42_bg_cl || exit 1
+L=$C/n1205_i8du
+$PY $I8D/bg_sach.py cl --jobs 2 > $L/bg_cl.log 2>&1 || exit 1

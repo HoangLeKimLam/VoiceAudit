@@ -1,0 +1,9 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g_ttcur_02_ttcur.job -a -f experts/P4/dem/hang/xong/9g_ttcur_02_ttcur0.job
+# 10/12 TTCUR (#579): bang so nen bo thuc te cu (W6B2M3 DU + A2X) -> MULCQG + A2X -> + LEN
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=/data/work/longvnm/local/VA_i8du/experts/P4/cache/n1205_tt_du; O=$G/experts/P4/n1210/chac/out
+PY="$G/.venv/bin/python -X utf8 -B -W ignore"
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $L/tt_rows_w6b2m3du_a2x.json --cu_bat $L/bat_w6b2m3du_a2x.json --du_rows $L/tt_rows_ttcur0.json --du_bat $L/bat_ttcur0.json --nhan "W6B2M3 DU + A2X → MULCQG + A2X (chưa LEN)" --md $O/BANG_ttcur0.md > $L/bang_ttcur0.log 2>&1 || { tail -5 $L/bang_ttcur0.log; exit 1; }
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $L/tt_rows_ttcur0.json --cu_bat $L/bat_ttcur0.json --du_rows $L/tt_rows_ttcur.json --du_bat $L/bat_ttcur.json --nhan "MULCQG + A2X → + LEN (vi LEN7V-R1, en LEN2) = nền hiện hành" --md $O/BANG_ttcur.md > $L/bang_ttcur.log 2>&1 || { tail -5 $L/bang_ttcur.log; exit 1; }

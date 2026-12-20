@@ -1,0 +1,16 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# 11/12 SC cong 1 (CONTEXT #589a): luoi trong goi p4_ghep_xoa_v1 (luoi.py) vs duong cham hien hanh: MULCQG (bo mau r3_kiem, 3 nen, OOF DU) + LEN (bo mau len_kiem 40 + 40)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9i_sc_01_kiem_luoi || exit 1
+L=$C/n1211_sc; mkdir -p $L experts/P4/n1211/sc $G/experts/P4/cache/n1211_sc
+cp $G/experts/P4/n1211/sc/kiem_luoi.py experts/P4/n1211/sc/ || exit 1
+rc=0
+$PY experts/P4/n1211/sc/kiem_luoi.py mulcqg --n 15 --dai 5 > $L/kiem_mulcqg.log 2>&1 || rc=1
+$PY experts/P4/n1211/sc/kiem_luoi.py len --lg vi --n 40 > $L/kiem_len_vi.log 2>&1 || rc=1
+$PY experts/P4/n1211/sc/kiem_luoi.py len --lg en --n 40 > $L/kiem_len_en.log 2>&1 || rc=1
+cp $L/kiem_*.log $G/experts/P4/cache/n1211_sc/
+exit $rc

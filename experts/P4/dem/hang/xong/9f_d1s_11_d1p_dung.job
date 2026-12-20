@@ -1,0 +1,15 @@
+# ETA: 12
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_d1s_01_dung.job
+# 06/12 D1S ban PHU D1P (BAO_D1S.md muc 5, khong dung de chon): cung dac trung, mat mat pAUC mot phia muc tep -> h6w6b2m3d1p_<s>, gt_p4_w6b2m3d1p_<s>_ns005
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_d1s_11_d1p_dung || exit 1
+L=$C/n1206_d1p; K=experts/P4/n1206/d1s; mkdir -p $L $K
+sed "s#$G#$PWD#g" $G/$K/d1p.py > $K/d1p.py || exit 1
+$PY $K/d1p.py dung > $L/dung.log 2>&1 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3d1p_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3d1p_$s.pkl:1 > $L/gt_d1p_$s.log 2>&1 || exit 1
+done
+cp $L/dung.log $G/experts/P4/cache/n1206_d1p_dung.log

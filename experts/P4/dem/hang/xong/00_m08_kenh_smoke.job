@@ -1,0 +1,8 @@
+# ETA: 3
+# GPU: 0
+# m08_kenh smoke: bien dich + selftest sinh_dk2 + kiem cu phap cac .sh (khong tai, khong sinh)
+set -euo pipefail
+.venv/bin/python -m py_compile experts/P4/n1111/m08_kenh/sinh_dk2.py experts/P4/n1111/m08_kenh/tong.py experts/P4/n1111/m08_kenh/ghep_bo.py experts/P4/n1111/m08_kenh/ft4n.py experts/P4/n1111/m08_kenh/cong_on.py
+.venv/bin/python experts/P4/n1111/m08_kenh/sinh_dk2.py selftest
+for f in experts/P4/n1111/m08_kenh/*.sh; do bash -n $f; done
+echo "SMOKE XANH"

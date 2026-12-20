@@ -1,0 +1,5 @@
+# ETA: 25
+# GPU: 3500
+# DEP: test -f experts/P4/cache/n1111_q10_m2/smoke.xong
+# q10 M2 cong A-0: hoc fold 0 dau BAM wh (whisper A1) + zf (Zipformer A2), cong dat truoc; DAT -> tu xep 50_q10_m2_du_* + 30_q10_m2_cham
+bash experts/P4/n1111/q10_m2/run_cong.sh

@@ -1,0 +1,14 @@
+# ETA: 120
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9q_02_db_ba_seed.job
+# don_bay_1118 (CPU) bo thuc te (bao_kv, tau vi bo VSS) cho dang qua cong 3 seed (CONG_ba.json); khong co -> dung
+#   -> experts/P4/dem/N1118_DB_THUC_TE.md + cache/n1118_don_bay/CONG_tt.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; DB=experts/P4/n1116/don_bay_1118/db.py; D=experts/P4/dem; CD=experts/P4/cache/n1118_don_bay
+GT() { $RS $PY -m v6.product.ghep_thu --name p4_db$1_$2_ns005 --col ghep=$O/db$1_$2.pkl:0 --col xoa=$O/db$1_$2.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025; }
+X=$($PY -c "import json; k=json.load(open('$CD/CONG_ba.json')); print(' '.join(m[2:] for m in k if k[m]['qua']))") || exit 1
+if [ -z "$X" ]; then echo "khong dang nao qua cong 3 seed -> dung"; exit 0; fi
+$PY experts/P4/n1116/don_bay_1118/tt_db.py --dang $X --md $D/N1118_DB_THUC_TE.md \
+  --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_yodas2 p4_that_ngoai_vlsp2 p4_that_ngoai_vlsp p4_that_ngoai_cvvi p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_datahive \
+  p4_that_ngoai_icsi p4_that_ngoai_cven p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh

@@ -1,0 +1,13 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 06/12 toi BAC1: records thuoc cuoi A2X + A1R (on_dinh.ghi_rec) cho nen DU + MULCQG DU, 3 nen -> cache/n1206_bac1/rec_*.pkl (cay VA_i8du); roi bang theo bac
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_bac1_01_rec_nen_mulcqg || exit 1
+mkdir -p experts/P4/n1206/bac1 $C/n1206_bac1
+sed "s#$G#$PWD#g" $G/experts/P4/n1206/bac1/bac1.py > experts/P4/n1206/bac1/bac1.py
+$PY experts/P4/n1206/bac1/bac1.py rec --ten nen mulcqg > $C/n1206_bac1/rec_01.log 2>&1 || { tail -30 $C/n1206_bac1/rec_01.log; exit 1; }
+$PY experts/P4/n1206/bac1/bac1.py bang --md $C/n1206_bac1/bang_01.md > $C/n1206_bac1/bang_01.log 2>&1 || { tail -30 $C/n1206_bac1/bang_01.log; exit 1; }
+cp $C/n1206_bac1/bang_01.md $C/n1206_bac1/bang_01.json $G/experts/P4/n1206/bac1/out/

@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 2900
+# DEP: test -f experts/P4/dem/hang/xong/9l_40_x1th_am.job && test -f experts/P4/dem/hang/xong/9l_41_x1th_f0.job
+# nen_cuc_bo/tep_dai V2 (X1TH): hoc X1 fold 1 voi mau am tong hop (x1c_fold.py); 1 job GPU / lan (xich sau V1)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; T=experts/P4/n1116/nen_cuc_bo/tep_dai; D=experts/P4/cache/n1118_nen_cuc_bo/x1th; CK=experts/P4/cache/n1118_nen_cuc_bo; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"
+test -f $D/KHONG_AP_DUNG && { echo "V2 khong ap dung: $(cat $D/KHONG_AP_DUNG)"; exit 0; }
+HN_D=$D $PY $T/x1c_fold.py hoc --fold 1 || exit 1

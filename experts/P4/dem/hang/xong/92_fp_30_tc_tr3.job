@@ -1,0 +1,17 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/92_fp_15_tr3_bag_day.job && test -f experts/P4/dem/hang/xong/92_fp_24_h6i8f.job
+# A/B FP (nen CU fp32, cay VA_fpdu) — ban sao 90_i8; i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# MOC GIUA: ghep_thu + thuoc cuoi, nen int8 du tep (moi) vs OOF cu (lien ket cu_*, CUNG nhan 01/12 + ma hien tai): Q06I8D va TR3 (cot 0 h32tr3 + cot 1 h6i8f) -> dem/N1205_FPDU_TR3.md
+set -uo pipefail
+. experts/P4/n1205/i8du/mt_fp.sh 92_fp_30_tc_tr3 || exit 1
+L=$C/n1205_i8du
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+for s in vft4v vft4vs1 vft4vs2; do
+  for n in h32tr3 h6i8f q06i8d; do ln -sfn $G/experts/P4/oof/${n}_$s.pkl $O/cu_${n}_$s.pkl; done
+  gt p4_tr3_${s}_ns005 $O/h32tr3_$s.pkl:0 $O/h6i8f_$s.pkl:1 > $L/gt_tr3_$s.log 2>&1 || exit 1
+  gt p4_cutr3_${s}_ns005 $O/cu_h32tr3_$s.pkl:0 $O/cu_h6i8f_$s.pkl:1 > $L/gt_cutr3_$s.log 2>&1 || exit 1
+  gt p4_cuq06i8d_${s}_ns005 $O/cu_q06i8d_$s.pkl:0 $O/cu_q06i8d_$s.pkl:1 > $L/gt_cuq06i8d_$s.log 2>&1 || exit 1
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms CU_Q06I8D=gt_p4_cuq06i8d_{s}_ns005 Q06I8D_DU=gt_p4_q06i8d_{s}_ns005 CU_TR3=gt_p4_cutr3_{s}_ns005 TR3_DU=gt_p4_tr3_{s}_ns005 --thuoc cuoi --md $L/TC_TR3.md > $L/tc_tr3.log 2>&1 || exit 1
+cp $L/TC_TR3.md $G/experts/P4/dem/N1205_FPDU_TR3.md

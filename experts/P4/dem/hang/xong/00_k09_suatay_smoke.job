@@ -1,0 +1,11 @@
+# ETA: 5
+# GPU: 0
+# k09_suatay smoke: selftest + toc do 20 tep + chuoi thu 40 tep / nhom (tinh -> hoc -> cong) vao cache/n1011_k09_suatay/thu, oof/k09_suatay_thu_*
+set -e
+M="-m experts.P4.n1011.k09_suatay.dau_cat"
+.venv/bin/python $M selftest
+.venv/bin/python $M smoke
+K09_GIOI=40 .venv/bin/python $M tinh --nat --sinh --bo p4_catlang_A p4_suatay_mophong
+K09_GIOI=40 .venv/bin/python $M hoc
+K09_GIOI=40 .venv/bin/python $M cong | tail -5
+echo SMOKE_XANH

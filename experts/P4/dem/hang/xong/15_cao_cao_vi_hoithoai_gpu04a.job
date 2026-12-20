@@ -1,0 +1,6 @@
+# ETA: 30
+# GPU: 2500
+# cao_vi_hoithoai (agent cao 13/11): moc tu + tach nguoi noi, dot 3 (nua a). Dinh do duoc 1440 MiB alloc / 1500 reserved; tran cung 2000 MiB. Khong hoc, khong cham.
+set -uo pipefail
+export HF_HUB_OFFLINE=1 HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True VRAM_MIB=2000
+nice -n 10 taskset -c 33-39 .venv/bin/python -X utf8 -B -W ignore experts/P4/cao_1113/cao_vi_hoithoai/xu_ly.py data/scrape/cao_vi_hoithoai/meta/ds_gpu_04a.txt

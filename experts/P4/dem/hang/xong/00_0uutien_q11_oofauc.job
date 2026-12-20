@@ -1,0 +1,17 @@
+# ETA: 5
+# GPU: 0
+# P4 q11_distill 12/11: AUC ung vien vi OOF 5 fold (chi bao, nen vft4v) s0/s1/s2/bag2/bag3/dst -> cache/n1111_q11_distill/oof_auc.txt
+set -euo pipefail
+.venv/bin/python -X utf8 -B -W ignore -c "
+import pickle,numpy as np,os
+from sklearn.metrics import roc_auc_score
+from experts.P4 import common as C
+from experts.P4.n1111.m01_nen_vi import a1 as A1, a2z as AZ
+tab=pickle.load(open(os.path.join(A1.CD,'ung.pkl'),'rb')); v=pickle.load(open(os.path.join(C.OOF_DIR,'vft4v.pkl'),'rb'))
+m=tab['vi']&~(tab['real']&tab['vss']); pv=np.array([float(v[i][t,0]) if t<len(v[i]) else 0 for i,t in zip(tab['id'][m],tab['t'][m])]); k=pv>2e-4; y=tab['y'][m][k]; fo=tab['fold'][m][k]
+for kt in ('a1','zip'):
+  P={t:(A1.nap_pred(t) if kt=='a1' else AZ.nap_pred(AZ.CD,t))[m][k] for t in ('','_s1','_s2','_bag2','_bag3','_dst')}
+  print(kt,'5fold',{t:round(roc_auc_score(y,p),4) for t,p in P.items()})
+  print(kt,'fold1-4',{t:round(roc_auc_score(y[fo>0],p[fo>0]),4) for t,p in P.items()})
+print('n',int(k.sum()),'n fold1-4',int((fo>0).sum()))
+" | tee experts/P4/cache/n1111_q11_distill/oof_auc.txt

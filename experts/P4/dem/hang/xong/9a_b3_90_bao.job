@@ -1,0 +1,6 @@
+# ETA: 2
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; test -f $X/9d_b3_10_vft4v.job && test -f $X/9a_b3_10_vft4vs1.job && test -f $X/9a_b3_10_vft4vs2.job
+# 05/12 toi: gom so 3 dong DU -> dem/N1205_B3_DU.md (doi ten 9d -> 9a de xep truoc cac manh 9b_tt dai)
+set -uo pipefail
+.venv/bin/python -X utf8 -B experts/P4/n1205/b3_du/bao.py > /dev/null

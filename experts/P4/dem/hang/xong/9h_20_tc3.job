@@ -1,0 +1,17 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9h_12_hoc_s2.job
+# dd_hoc xac nhan 3 seed: moi seed nen (vft4v / vft4vs1 / vft4vs2) ghep LoRA dd seed 0 / 1 / 2 (mau 9s_30_tc) -> thuoc cuoi so TR3 / FTBE3 -> cong cuoi (dem/N1116_DD_CONG3.txt)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+grep -q "KET QUA: QUA" $D/N1116_DD_CONG1.txt || { echo "cong sang loc TRUOT -> khong xac nhan"; exit 0; }
+DD_TAG=dd $PY $M/h6dd.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ddbe3 --seeds vft4v || exit 1
+DD_TAG=dd_s1 $PY $M/h6dd.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ddbe3 --seeds vft4vs1 || exit 1
+DD_TAG=dd_s2 $PY $M/h6dd.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ddbe3 --seeds vft4vs2 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_ddbe3_${s}_ns005 --col ghep=$O/h32tr3_$s.pkl:0 --col xoa=$O/h6ddbe3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 FTBE3=gt_p4_ftbe3_{s}_ns005 DD=gt_p4_ddbe_{s}_ns005 DD3=gt_p4_ddbe3_{s}_ns005 --thuoc cuoi --md $D/N1116_DD3_TC.md || exit 1
+$PY $M/cong.py --tc $D/N1116_DD3_TC.md --moi DD3 --ref FTBE3 --tt $D/N1116_DD_THUC_TE.md --tt_moi DD --tt_ref_md $D/N1116_THUC_TE.md --tt_ref FTBE --ra $D/N1116_DD_CONG3.txt

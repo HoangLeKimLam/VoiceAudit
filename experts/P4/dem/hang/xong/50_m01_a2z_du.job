@@ -1,0 +1,7 @@
+# ETA: 40
+# GPU: 3113
+# m01 A2 chay du: hoc fold 1-4 Zipformer-vi (cong A-0 da DAT; GPU = VRAM do fold 0 + 600)
+set -euo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1
+for f in 1 2 3 4; do .venv/bin/python -W ignore -m experts.P4.n1111.m01_nen_vi.a2z hoc --fold $f > experts/P4/cache/n1111_m01_nen_vi/a2z/hoc_f$f.log 2>&1; tail -1 experts/P4/cache/n1111_m01_nen_vi/a2z/hoc_f$f.log; done
+touch experts/P4/cache/n1111_m01_nen_vi/a2z/du.xong

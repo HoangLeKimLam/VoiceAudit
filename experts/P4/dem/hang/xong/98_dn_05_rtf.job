@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# dau_nho: RTF DAU (CPU 4 luong, khong tinh than) A / B, 3 lan, ghi tai may (05/12 do duoi tai ~40/40 nhan: A 0,045, B 0,059 — phong dai)
+set -uo pipefail
+export HF_HUB_OFFLINE=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1205_dau_nho
+for k in A B; do for r in 1 2 3; do echo "tai: $(cut -d" " -f1-3 /proc/loadavg)"; OMP_NUM_THREADS=4 $PY experts/P4/n1205/dau_nho/dn.py rtf --kieu $k 2>&1 | tail -1; done; done > $L/rtf.log 2>&1 || exit 1

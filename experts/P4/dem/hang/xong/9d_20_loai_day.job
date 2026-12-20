@@ -1,0 +1,6 @@
+# ETA: 30
+# GPU: 2500
+# LOAI buoc 2 22/11 (BAO_LOAI.md; buoc 1 QUA: AUC OOF vi 0,935 en 0,950): cham day _loai tren 9 010 tep goc natvi / naten
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 FT8_GIU_MB=2000
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1122/day_tb/dn.py --tag _loai --tatca

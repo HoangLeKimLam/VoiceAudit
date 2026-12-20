@@ -1,0 +1,4 @@
+# ETA: 170
+# GPU: 5200
+# H4 v5b fold 0 (FT-4v rank 64; HUONG_FABLE_1211; CONTEXT #239)
+bash experts/P4/dem/run_ft4v5b_fold.sh 0 $G

@@ -1,0 +1,6 @@
+# ETA: 100
+# GPU: 0
+# 05/12 brainstorm (Long: «brainstorm va research them, method phai sach»): dinh gia luoi khung codec nguon doi pha tai cho cat, natvi goc khong VSS, manh 2/5 -> cache/n1205_luoi
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/luoi_codec/luoi_moi.py trich --shard 2 --nshard 5

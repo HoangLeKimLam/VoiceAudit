@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: true
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# verify_v1 5 fold (ft4vh, ft4vq) + hang_so.json + hs_tr3.json + hs_ft_w6b2m3.json HOC LAI tu OOF DU -> VA_i8du/experts/P4/cache/n1205_tt_du/hs (kiem: verify phat lai == oof DU; hang so phat lai vs OOF DU); lien ket diem day LoRA bg (chi phu thuoc am thanh) vao n1117_ket_hop cua cay
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_01_hs || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; mkdir -p $L
+for b in $(ls $G/experts/P4/cache/n1117_ket_hop/ | sed -n 's/^day_ft_bg_\(p4_.*\)\.pkl$/\1/p'); do [ -e $C/n1117_ket_hop/day_ft_bg_$b.pkl ] || ln -s $G/experts/P4/cache/n1117_ket_hop/day_ft_bg_$b.pkl $C/n1117_ket_hop/day_ft_bg_$b.pkl; done
+taskset -c 20-22 $PY /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1205/tt_du/du.py hs --jobs 3 > $L/hs.log 2>&1 || exit 1

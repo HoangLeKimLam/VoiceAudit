@@ -1,0 +1,12 @@
+# ETA: 5
+# GPU: 0
+# DEP: test -f /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/dem/hang/xong/9f_a3e2_20_dung_n.job && grep -q "KHOA_TRUOC_THUOC" /data/work/longvnm/local/VoiceAudit_longvnm/lanes/P4/moi_0612/BAO_A3E2.md
+# 06/12 A3E2 ban PHU: bound gt_p4_w6b2m3mulcqe2n_<s>_ns005
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a3e2_21_gt_n || exit 1
+L=$C/n1206_a3e2
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3mulcqe2n_${s}_ns005 $O/fbgme3_$s.pkl:0 $O/h6w6b2m3mulcqe2n_$s.pkl:1 > $L/gt_n_$s.log 2>&1 || exit 1
+done

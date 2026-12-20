@@ -1,0 +1,5 @@
+# ETA: 60
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/00_k10_nguong_smoke.job ] && for j in am ams1 am2; do ls experts/P4/dem/hang/xong/10_k10_nguong_$j.job experts/P4/dem/hang/loi/10_k10_nguong_$j.job 2>/dev/null | grep -q . || exit 1; done && { [ -f experts/P4/oof/vft4vsp.pkl ] && [ -f experts/P4/oof/vft4v2.pkl ] || [ $(date +%s) -gt $(date -d '2026-11-11 02:00' +%s) ]; }
+# k10_nguong Viec 3 cong: dai duoi f03 0,2-2 % x 2 seed, luat khoa truoc (danh_gia.py LUAT/CFG) -> qua: tu xep 30_k10_nguong_cham ; truot: tu ghi CONTEXT
+bash experts/P4/n1011/k10_nguong/cong.sh

@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9q_04_db_phan_ra.job
+# don_bay_1118 (CPU) CHAN DOAN: giai phau (gp_nat.thu cua giai_phau_1118, chi doc; ghi vao cache n1118_don_bay) cho nen / DBD / DBD_chi_cot1 / DBA seed vft4v
+#   -> cache/n1118_don_bay/nat_<bound>.pkl + bang chuyen nhom -> experts/P4/dem/N1118_DB_GP.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1116/don_bay_1118/gp_db.py --md experts/P4/dem/N1118_DB_GP.md gt_p4_ge_fbgme3f3_vft4v_ns005 gt_p4_dbD_vft4v_ns005 gt_p4_dbD1_vft4v_ns005 gt_p4_dbA_vft4v_ns005

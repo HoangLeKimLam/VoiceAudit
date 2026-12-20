@@ -1,0 +1,12 @@
+# ETA: 110
+# GPU: 3500
+# DEP: [ -f experts/P4/cache/n1011_k02_vang/probe.ok ] || [ -f experts/P4/cache/n1011_k02_vang/probe.bai ]
+# k02_vang cong fold 0: FT-4v hoc tiep 2 epoch tren RIR tron (bank_day + rir_k02) -> eval / chambo / ICSI -> gate_k02 -> DAT thi tu xep 50_ f1-4 + 30_ cham
+set -uo pipefail
+OD=experts/P4/cache/n1011_k02_vang
+if [ -f $OD/probe.bai ]; then
+  { echo "k02_vang cổng 0 BẠI (do script tự ghi): FT-4v gãy ngang nhau trên họ RIR nó đã học và họ bộ chấm -> lệch họ RIR không phải nguyên nhân; không học. Bảng:"; cat $OD/probe.md; } \
+    | .venv/bin/python experts/P4/dem/ghi_context.py "§32 k02_vang cổng 0 BẠI (tự ghi)" "xem experts/P4/cache/n1011_k02_vang/probe.md" > /dev/null
+  cp $OD/probe.md $OD/bang_k1_probe.md; cat $OD/bang_*.md > experts/P4/dem/N1011_K02_VANG.md; echo "probe BAI -> dung"; exit 0
+fi
+bash experts/P4/n1011/k02_vang/gate_f0.sh

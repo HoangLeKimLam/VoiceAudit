@@ -1,0 +1,15 @@
+# ETA: 40
+# GPU: 0
+# Claude 11/11 09:00: Long hoi so dat duoc theo thuoc CHINH THUC (ngan sach 0,5 %/kenh, lanes/CHUNG.md §3.1 --f03 0.005) — vft4v 3 seed + fcombo; dong (a) ghep_thu goc + (b)/(b1) da duyet
+set -uo pipefail
+PY=.venv/bin/python; RS="bash .tmp_v6/wf/run_serial.sh"; OUT=experts/P4/dem/CHINH_THUC_NS005.md
+echo "# Số @ ngân sách chính thức 0,5 %/kênh (--f03 0.005) — $(date '+%d/%m %H:%M')" > $OUT
+for n in vft4v vft4vs1 vft4vs2; do
+  f=experts/P4/oof/$n.pkl; g=p4_${n}_ns005
+  [ -f .tmp_v6/results/ghep_thu_$g.md ] || $RS $PY -m v6.product.ghep_thu --name $g --col ghep=$f:0 --col xoa=$f:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+  { echo; echo "## $n"; grep -E '\| (nen|MOI) \||03_ghep_giong_that' .tmp_v6/results/ghep_thu_$g.md
+    $RS $PY -X utf8 -B experts/P4/bao_3_dong.py --bound gt_$g --f03 0.005 2>/dev/null | grep -E "^\| \(b\)"
+    $RS $PY -X utf8 -B experts/P4/bao_3_dong_en.py --bound gt_$g --f03 0.005 2>/dev/null | grep -E "^\| \(b1\)"; } >> $OUT
+done
+{ echo; echo "## fcombo (ghep_thu_p4_fcombo_ns005 có sẵn)"; grep -E '\| (nen|MOI) \||03_ghep_giong_that' .tmp_v6/results/ghep_thu_p4_fcombo_ns005.md; } >> $OUT
+{ echo "Số vft4v 3 seed @ ngân sách chính thức 0,5 %/kênh (do script tự ghi, Claude chưa đọc lại) — experts/P4/dem/CHINH_THUC_NS005.md:"; grep -E '^## |MOI|\(b\)|\(b1\)' $OUT | head -24; } | $PY experts/P4/dem/ghi_context.py "§32 số @ 0,5 %/kênh chính thức (tự ghi)" "vft4v 3 seed, dòng (a) ghep_thu + (b)/(b1)" > /dev/null

@@ -1,0 +1,6 @@
+# ETA: 40
+# GPU: 2300
+# 26/11 S3 bo xac nhan p4_xacnhan_ngoai (HUONG_FABLE_2611.md, CONTEXT #423): cham day cot ghep bg
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/ket_hop/kh.py day --tag _bg --bo p4_xacnhan_ngoai

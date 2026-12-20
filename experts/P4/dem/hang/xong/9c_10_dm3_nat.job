@@ -1,0 +1,14 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1118_vong/ft8/day_ft_w6b2_con.pkl -a -f experts/P4/cache/n1118_vong/ft8/day_ft_w6b2_s1_tatca.pkl -a -f experts/P4/cache/n1118_vong/ft8/day_ft_w6b2_s2_tatca.pkl -a -f experts/P4/dem/hang/xong/9c_03_dn_w6b2_s2.job -a -f experts/P4/dem/hang/xong/9c_02_dn_w6b2_s1.job -a -f experts/P4/dem/hang/xong/9c_01_dn_w6b2.job
+# DAY_TB 22/11 (lanes/P4/moi_1116/BAO_DAY_TB.md): cot xoa dm3 = TB diem day -> ghep_thu 3 nen -> thuoc cuoi -> bootstrap -> giai phau
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; MD=experts/P4/dem/N1122_DM3_TC.md; DM=experts/P4/n1122/day_tb/dm.py
+$PY $DM cot --ra dm3 --tags _w6b2 _w6b2_s1 _w6b2_s2 > experts/P4/dem/N1122_DM3_COT.md || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_dm3_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/dm3.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3=gt_p4_w6b2m3_{s}_ns005 DM3=gt_p4_dm3_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+for lg in vi en; do $PY $DM boot --moi p4_dm3 --lg $lg >> $MD || exit 1; done
+for s in vft4v vft4vs1 vft4vs2; do $PY experts/P4/n1116/giai_phau_1118/gp_nat.py thu --bound gt_p4_dm3_${s}_ns005 > /dev/null || exit 1; done

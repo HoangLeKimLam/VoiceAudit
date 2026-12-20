@@ -1,0 +1,6 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# Luong X 11/12: smoke cong0.py cong voi nhanh X = chinh W6B2 seed 0 (phai ra Δ 0 moi o)
+set -uo pipefail
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/x/cong0.py cong --x /data/work/longvnm/local/VA_i8du/experts/P4/cache/n1118_vong/ft8/oof_ft_w6b2.npy

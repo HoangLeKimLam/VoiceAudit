@@ -1,0 +1,9 @@
+# ETA: 150
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9w3_00_smoke.job
+# H3 SAL: am sach + tang cuong (ft_ben._tang_tep, cung seed theo hang nhu bg) 3 khoi (ghep 31 641, xoa_am 22 624, moi 6 123) + ngan hang nguyen_ban -> cache/n1118_h3 (~11,7 GB, 4 tien trinh; 9b_11 = 68 phut / 31,6 k hang)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; H=experts/P4/n1118/h3_sal/h3_sal.py; D=experts/P4/dem; CK=experts/P4/cache/n1118_h3; X=experts/P4/dem/hang/xong
+export CUDA_VISIBLE_DEVICES=
+$PY $H am --jobs 4

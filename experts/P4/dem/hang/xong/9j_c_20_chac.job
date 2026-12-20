@@ -1,0 +1,13 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_c_13_bound_gsc.job
+# GEM_C PP5 (BAO_GEM_C.md): kho goc — them LEN (vi LEN7V-R1, en LEN2) + bootstrap 500, tag g3 (doi chung = nen m3) / g1 / gsp / gsc -> experts/P4/n1211/gem/c/out/chac_<tag>.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+for T in g3 g1 gsp gsc; do
+  L=experts/P4/cache/n1211_gem_c/$T
+  for lg in vi en; do GTAG=$T Y_LG=$lg $PY experts/P4/n1211/gem/c/pp5_bound.py chac > $L/chac_$lg.log 2>&1 || { tail -30 $L/chac_$lg.log; exit 1; }; done
+  GTAG=$T $PY experts/P4/n1211/gem/c/pp5_bound.py chac > $L/chac.log 2>&1 || { tail -30 $L/chac.log; exit 1; }
+  tail -16 $L/chac.log
+done

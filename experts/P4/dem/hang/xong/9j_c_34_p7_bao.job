@@ -1,0 +1,10 @@
+# ETA: 10
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_c_32_p7_cham0.job && test -f experts/P4/dem/hang/xong/9j_c_33_p7_cham1.job
+# GEM_C PP7: nen ti so giu vet (bat VoIP / bat sach) thay / xoa, vi / en -> pp7/bao.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1211_gem_c/pp7; M=experts/P4/n1211/gem/c/pp7.py
+export CUDA_VISIBLE_DEVICES=
+$PY $M bao --nshard 2 > $L/bao.log 2>&1 || { tail -20 $L/bao.log; exit 1; }
+cat $L/bao.log

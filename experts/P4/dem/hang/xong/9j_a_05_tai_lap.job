@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_a_03_kiem_a1r.job && test -f experts/P4/dem/hang/xong/9j_a_02_dac.job
+# 11/12 GEM-A tai lap nen qua DUONG CHAM CUA LUONG: records nen truoc LEN (cay n1206_bac1/rec_mulcqg) -> cham.py len (vi / en tien trinh rieng) -> bang: phai Δ = 0
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1211/gem/a; L=experts/P4/cache/n1211_gema
+for s in vft4v vft4vs1 vft4vs2; do cp /data/work/longvnm/local/VA_i8du/experts/P4/cache/n1206_bac1/rec_mulcqg_$s.pkl $L/rec_nenkiem_$s.pkl || exit 1; done
+for lg in vi en; do $PY $K/cham.py len --ten nenkiem --lg $lg > $L/nenkiem_len_$lg.log 2>&1 || { tail -20 $L/nenkiem_len_$lg.log; exit 1; }; done
+$PY $K/cham.py bang --ten nenkiem --pp 1 > $L/nenkiem_bang.log 2>&1 || { tail -20 $L/nenkiem_bang.log; exit 1; }
+tail -30 $L/nenkiem_bang.log

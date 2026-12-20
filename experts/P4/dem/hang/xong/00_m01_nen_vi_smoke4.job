@@ -1,0 +1,4 @@
+# ETA: 12
+# GPU: 0
+# m01_nen_vi A1 smoke (lan 4, CPU de khong cho VRAM; lan 2 OOM do job khac): selftest + 60 tep + hoc 5 fold x 6 buoc + gop + kiem en / cot xoa giu nguyen
+CUDA_VISIBLE_DEVICES= bash experts/P4/n1111/m01_nen_vi/run_smoke.sh

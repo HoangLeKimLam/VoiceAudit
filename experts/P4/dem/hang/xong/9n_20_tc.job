@@ -1,0 +1,14 @@
+# ETA: 100
+# GPU: 0
+# DEP: X=experts/P4/dem/hang/xong; for j in 9n_11_hoc_f0 9n_12_hoc_f1 9n_13_hoc_f2 9n_14_hoc_f3 9n_15_hoc_f4; do test -f $X/$j.job || exit 1; done
+# sua_nguoi: OOF bang (a) -> cot xoa FTBE-cong-thuc voi ft = LoRA sua_nguoi (1 seed LoRA x 3 seed nen, nhu FTBE) -> ghep_thu -> thuoc cuoi (so TR3 / FTBE / FTBE3)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/sua_nguoi; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export CUDA_VISIBLE_DEVICES=
+$PY $S/hoc_nguoi.py bao > $D/N1116_NG_AUC.md || exit 1
+FT_TAG= $PY $S/h6ng.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ng || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_ng_${s}_ns005 --col ghep=$O/h32tr3_$s.pkl:0 --col xoa=$O/h6ng_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 FTBE=gt_p4_ftbe_{s}_ns005 FTBE3=gt_p4_ftbe3_{s}_ns005 NG=gt_p4_ng_{s}_ns005 --thuoc cuoi --md $D/N1116_NG_TC.md

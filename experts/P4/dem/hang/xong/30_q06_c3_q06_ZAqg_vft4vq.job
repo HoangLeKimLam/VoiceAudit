@@ -1,0 +1,15 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1111_q06/c2.xong
+# q06: ghep_thu @ 0,5 % + 3 dong (b)/(b1) + chong A2 <= 20 s (kenh_cap_dai) cho q06_ZAqg_vft4vq
+set -uo pipefail
+cd /data/work/longvnm/local/VoiceAudit_longvnm
+export CUDA_VISIBLE_DEVICES= HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -W ignore -X utf8"; Q=experts/P4/n1111/q06_rtf; CDQ=experts/P4/cache/n1111_q06; RS="bash .tmp_v6/wf/run_serial.sh"; mkdir -p $CDQ
+f=experts/P4/oof/q06_ZAqg_vft4vq.pkl; g=p4_q06_ZAqg_vft4vq_ns005
+[ -f $f ] || { echo "khong co $f (tuy chon) -> bo qua"; touch $CDQ/c3_q06_ZAqg_vft4vq.xong; exit 0; }
+$RS $PY -m v6.product.ghep_thu --name $g --col ghep=$f:0 --col xoa=$f:1 --f03 0.005 --freg 0.005 --fh 0.0025 > $CDQ/gt_q06_ZAqg_vft4vq.log 2>&1 || exit 1
+{ $RS $PY -B experts/P4/bao_3_dong.py --bound gt_$g --f03 0.005 2>/dev/null | grep -E "^\| \(b\)"; $RS $PY -B experts/P4/bao_3_dong_en.py --bound gt_$g --f03 0.005 2>/dev/null | grep -E "^\| \(b1\)"; } > $CDQ/b3_q06_ZAqg_vft4vq.txt
+cat $CDQ/b3_q06_ZAqg_vft4vq.txt
+$RS $PY -B -m experts.P4.n1111.m05_req10.kenh_cap_dai bao --seeds q06_ZAqg_vft4vq --khong-dai --khong-dk --out $CDQ/kc_q06_ZAqg_vft4vq.md > $CDQ/kc_q06_ZAqg_vft4vq.log 2>&1 || exit 1
+touch $CDQ/c3_q06_ZAqg_vft4vq.xong

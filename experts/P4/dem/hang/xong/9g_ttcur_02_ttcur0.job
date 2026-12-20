@@ -1,0 +1,14 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# 10/12 TTCUR (#579) buoc B: harness 18 bo, MULCQG + A2X + A1R mulcqg --khong_len (cay VA_i8du)
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9g_ttcur_02_ttcur0 || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TT_CAY=$PWD
+K=experts/P4/n1205/luoi_codec; T=experts/P4/cache/n1205_tt_du
+for f in luoi_tt.py cuc_bo.py luoi.py luoi_gpu.py luoi_moi.py; do sed "s#$G#$PWD#g" $G/$K/$f > $K/$f || exit 1; done
+cp $G/experts/P4/n1210/chac/tt_cur.py $K/tt_cur_ttcur0.py || exit 1
+for d in n1205_luoimu n1205_luoimu_tt; do [ -e $C/$d ] || ln -s $G/experts/P4/cache/$d $C/$d || exit 1; done
+$PY $K/tt_cur_ttcur0.py --za1 $PWD/$C/giai_ma_hoc_w6b2m3mulcqg_vft4v_ns005.pkl --ten ttcur0 --md $PWD/$T/tt_ttcur0.md --khong_len > $T/chay_ttcur0.log 2>&1 || { tail -30 $T/chay_ttcur0.log; exit 1; }
+grep -E "^a2x|len them|Z0" $T/chay_ttcur0.log

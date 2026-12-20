@@ -1,0 +1,9 @@
+# ETA: 80
+# GPU: 2300
+# DEP: test -f experts/P4/dem/hang/xong/9h_04_hoc.job
+# dd_hoc: bo thu thuc te — hang so z + cham DAY LoRA dd tren cac bo (ban sao thuc_te/ft.py, ra cache/n1116_dd_hoc/tt). VRAM nhu thuc_te 9t_01 (dinh 1116, reserved 1520)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/n1116/dd_hoc; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+export FT_CD=$PWD/experts/P4/cache/n1116_dd_hoc FT_TAG=_dd
+$PY $M/ft_dd.py hs && $PY $M/ft_dd.py day --bo p4_tepdai_dev_vi p4_tepdai_dev_en p4_vangtruoc p4_that_ngoai_icsi p4_that_ngoai_cven p4_that_ngoai_vlsp p4_that_ngoai_vlsp2 p4_that_ngoai_fosd p4_that_ngoai_fosd2 p4_that_ngoai_yodas2 p4_that_ngoai_cvvi p4_that_ngoai_datahive p4_suatay_claude p4_suatay_mophong p4_dieukien_kenh p4_catlang_B p4_xoakhop_mophong p4_tachkenh p4_dieukien_kenh__goc

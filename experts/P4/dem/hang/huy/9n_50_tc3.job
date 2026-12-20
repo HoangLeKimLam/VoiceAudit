@@ -1,0 +1,16 @@
+# ETA: 110
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9n_45_hoc_s2_f4.job
+# sua_nguoi: xac nhan 3 seed that (LoRA seed 0/1/2 x nen vft4v/vft4vs1/vft4vs2, nhu FTBE3) -> ghep_thu -> thuoc cuoi -> CONG 3 (NG3 vs FTBE3, natvi)
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/sua_nguoi; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+for s in 1 2; do FT_SEED=$s $PY $S/hoc_nguoi.py bao > $D/N1116_NG3_AUC_s$s.md || exit 1; done
+FT_TAG= $PY $S/h6ng.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ng3 --seeds vft4v || exit 1
+FT_TAG=_s1 $PY $S/h6ng.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ng3 --seeds vft4vs1 || exit 1
+FT_TAG=_s2 $PY $S/h6ng.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6ng3 --seeds vft4vs2 || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_ng3_${s}_ns005 --col ghep=$O/h32tr3_$s.pkl:0 --col xoa=$O/h6ng3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms TR3=gt_p4_tr3_{s}_ns005 FTBE=gt_p4_ftbe_{s}_ns005 FTBE3=gt_p4_ftbe3_{s}_ns005 NG=gt_p4_ng_{s}_ns005 NG3=gt_p4_ng3_{s}_ns005 --thuoc cuoi --md $D/N1116_NG3_TC.md || exit 1
+$PY $S/cong_ng.py --tc $D/N1116_NG3_TC.md --moi NG3 --ref FTBE3 --ra $D/N1116_NG_CONG3.txt

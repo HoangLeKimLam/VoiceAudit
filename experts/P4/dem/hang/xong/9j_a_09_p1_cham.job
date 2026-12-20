@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_a_08_p1_chuoi.job
+# 11/12 GEM-A PP1 (kho goc): them LEN (vi R1 voi pb bound moi, en R0) + bang + cong #593 PP1 -> n1211/gem/a/out/bang_gemp1.md
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1211/gem/a; L=experts/P4/cache/n1211_gema
+$PY $K/cham.py len --ten gemp1 --lg vi --pb gemp1 > $L/gemp1_len_vi.log 2>&1 || { tail -20 $L/gemp1_len_vi.log; exit 1; }
+$PY $K/cham.py len --ten gemp1 --lg en > $L/gemp1_len_en.log 2>&1 || { tail -20 $L/gemp1_len_en.log; exit 1; }
+$PY $K/cham.py bang --ten gemp1 --pp 1 > $L/gemp1_bang.log 2>&1 || { tail -20 $L/gemp1_bang.log; exit 1; }
+tail -12 $L/gemp1_bang.log

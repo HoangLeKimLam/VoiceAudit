@@ -1,0 +1,8 @@
+# ETA: 25
+# GPU: 2000
+# DEP: test -f experts/P4/dem/hang/xong/9n_03_bang.job
+# sua_nguoi: hs[12] w2v-BERT cho hang khoi moi -> cache/n1116_sua_nguoi/f12_ng.npy (VRAM theo ft_ben cache: reserved 1124 + le)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; S=experts/P4/n1116/sua_nguoi; X=experts/P4/dem/hang/xong; O=experts/P4/oof; D=experts/P4/dem; RS="bash .tmp_v6/wf/run_serial.sh"
+$PY $S/hoc_nguoi.py cache

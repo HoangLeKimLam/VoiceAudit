@@ -1,0 +1,8 @@
+# ETA: 10
+# GPU: 0
+# DEP: true
+# 09/12 LEN4E (#558): cham en
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1209/len4/len4.py cham --lg en --D 4 --ten len4e > experts/P4/cache/n1209_len2/len4e_cham.log 2>&1 || exit 1

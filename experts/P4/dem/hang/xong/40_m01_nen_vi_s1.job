@@ -1,0 +1,17 @@
+# ETA: 90
+# GPU: 2500
+# Claude 11/11 20:05 — Long chon «m01 seed 2»: hoc lai thanh vien whisper vi (a1.py) voi --seed 1 --tag _s1, 5 fold, gop 3 nen -> ghep_thu @ 0,5 % so dung seed nen
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=.venv/bin/python; K=experts.P4.n1111.m01_nen_vi.a1; RS="bash .tmp_v6/wf/run_serial.sh"; CD=experts/P4/cache/n1111_m01_nen_vi; OUT=experts/P4/dem/N1111_M01_S1.md
+echo "# m01 A1 seed 2 (thành viên whisper vi, --seed 1 --tag _s1) — $(date '+%d/%m %H:%M')" > $OUT
+for f in 0 1 2 3 4; do [ -f $CD/pred_s1_f$f.npy ] || $PY -m $K hoc --fold $f --seed 1 --tag _s1 > $CD/hoc_s1_f$f.log 2>&1 || { echo "hoc f$f LOI" >> $OUT; exit 1; }; tail -1 $CD/hoc_s1_f$f.log >> $OUT; done
+$PY -m $K gop --tag _s1 --nen vft4v vft4vs1 vft4vs2 > $CD/gop_s1.log 2>&1 || { echo "gop LOI" >> $OUT; exit 1; }
+for n in vft4v vft4vs1 vft4vs2; do
+  g=p4_m01_nen_vi_s1_${n}_ns005; f=experts/P4/oof/m01_nen_vi_s1_$n.pkl
+  [ -f .tmp_v6/results/ghep_thu_$g.md ] || $RS $PY -m v6.product.ghep_thu --name $g --col ghep=$f:0 --col xoa=$f:1 --f03 0.005 --freg 0.005 --fh 0.0025 > $CD/gt_$g.log 2>&1 || exit 1
+  for bnd in gt_p4_${n}_ns005 gt_p4_m01_nen_vi_${n}_ns005 gt_$g; do
+    { echo; echo "### $bnd @ 0,5 %"; $RS $PY -X utf8 -B experts/P4/bao_3_dong.py --bound $bnd --f03 0.005 2>/dev/null | grep -E "^\| \(b\)"; $RS $PY -X utf8 -B experts/P4/bao_3_dong_en.py --bound $bnd --f03 0.005 2>/dev/null | grep -E "^\| \(b1\)"; } >> $OUT
+  done
+done
+{ echo "m01 seed 2 xong (do script tự ghi, Claude chưa đọc lại) — $OUT:"; grep -E "^###|\(b\)" $OUT; } | $PY experts/P4/dem/ghi_context.py "§34 m01 seed 2 (tự ghi)" "7a vi thành viên whisper học lại seed 1 so seed 0 và nền" > /dev/null

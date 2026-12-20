@@ -1,0 +1,9 @@
+# ETA: 60
+# GPU: 3800
+# DEP: test -f experts/P4/dem/hang/xong/9l_01_trich.job
+# nen_cuc_bo/tep_dai buoc 1b: FT-2 fp (ft3.py chambo, mo hinh fold k) cho tep THAT p4_dd_tepdai_vi fold 1-4 -> oof/ft_ft2_f{k}_p4_dd_tepdai_vi.pkl
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; W=experts/P4/n1116/nen_cuc_bo/tep_dai/chi_that.py
+export FT_MEM_FRAC=0.30
+for f in 1 2 3 4; do $PY $W experts/P4/ft3.py chambo --fold $f --tag ft2 --bo p4_dd_tepdai_vi || exit 1; done

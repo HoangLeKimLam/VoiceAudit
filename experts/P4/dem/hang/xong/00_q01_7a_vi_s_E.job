@@ -1,0 +1,4 @@
+# ETA: 5
+# GPU: 0
+# q01_7a_vi E (CPU, chi doc): Δ7a vi W0+Z − STACK @ 0,5 % theo fold + bootstrap cum nguoi, 3 seed; ra scratchpad
+for s in vft4v vft4vs1 vft4vs2; do OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python -W ignore /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/q01.py E $s; done > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/E.out 2>&1

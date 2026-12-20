@@ -1,0 +1,6 @@
+# ETA: 120
+# GPU: 0
+# k09 huong B buoc 2 (CPU): verify + dac trung dau cat, 2 seed -> cong proxy + ghep_thu + cong chinh thuc -> DAT: tu xep 30_k09_suatay_b_bao.job
+# Cho: FT catlang_A xong; 10_k09_suatay_cong xong (dung lai dac trung, khong tinh lai); 30_k09_suatay_bao (neu co) xong.
+# DEP: [ -f experts/P4/dem/hang/xong/10_k09_suatay_b_ftA.job ] && [ -f experts/P4/dem/hang/log/10_k09_suatay_cong.rc ] && [ ! -f experts/P4/dem/hang/cho/30_k09_suatay_bao.job ] && [ ! -f experts/P4/dem/hang/chay/30_k09_suatay_bao.job ]
+bash experts/P4/n1011/k09_suatay/chuoi_b_cong.sh

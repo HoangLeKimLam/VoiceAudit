@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/cache/n1206_luc/DUNG_OK
+# 06/12 toi luong LUC, ban PHU (khong dung de chon): bound gt_p4_w6b2m3luck_vft4vs2_ns005 + A1R hoc lai + gmh.do A1R
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_luc_21_a1r_phu_vft4vs2 || exit 1
+L=$C/n1206_luc; K=experts/P4/n1206/luc
+gt p4_w6b2m3luck_vft4vs2_ns005 $O/fbgme3_vft4vs2.pkl:0 $O/h6w6b2m3luck_vft4vs2.pkl:1 > $L/gt_luck_vft4vs2.log 2>&1 || { tail -20 $L/gt_luck_vft4vs2.log; exit 1; }
+$PY $K/luc.py a1r --phu --s vft4vs2 > $L/a1r_phu_vft4vs2.log 2>&1 || { tail -20 $L/a1r_phu_vft4vs2.log; exit 1; }
+cp $L/a1r_phu_vft4vs2.log $G/experts/P4/cache/n1206_luc/

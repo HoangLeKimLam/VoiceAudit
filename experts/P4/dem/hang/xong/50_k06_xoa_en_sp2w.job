@@ -1,0 +1,6 @@
+# ETA: 90
+# GPU: 3000
+# DEP: [ -f experts/P4/dem/hang/xong/00_k06_xoa_en_smoke.job ] && for f in 0 1 2 3 4; do [ -f experts/P4/dem/log/ft3_ft4v2_f$f.xong ] || exit 1; done
+# k06_xoa_en: soup ft4v2,ft4w (cung khoi tao seed 100 + fold, 0 phut hoc) -> eval 5 fold (~30 phut GPU) -> verify (~45 phut CPU) -> ghep_thu -> S1-en -> dai
+set -euo pipefail
+bash experts/P4/n1011/k06_xoa_en/soup_chuoi.sh sp2w ft4v2,ft4w

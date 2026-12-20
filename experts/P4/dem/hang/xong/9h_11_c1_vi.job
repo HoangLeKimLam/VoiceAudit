@@ -1,0 +1,10 @@
+# ETA: 25
+# GPU: 2500
+# DEP: test -f experts/P4/dem/hang/xong/9h_10_c1_n2day.job
+# C1 22/11 22:20 (BAO_C1.md, sua truoc moi so): cham DAY _g6 tren p4_hoc_am_ngoai (lay tep VI lam am kho) -> dung lai tam_g6n (am_mien en + am_ngoai vi)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT8_GIU_MB=2500
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_g6
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1116/vong_1118/ft8_tt.py day --bo p4_hoc_am_ngoai || exit 1
+CUDA_VISIBLE_DEVICES= .venv/bin/python -X utf8 -B -W ignore experts/P4/n1122/c1/bang.py || exit 1

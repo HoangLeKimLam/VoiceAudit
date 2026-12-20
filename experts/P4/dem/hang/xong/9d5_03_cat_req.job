@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d5_02_cat.job
+# 04/12 toi: Req 4 / 7a / 7b / 10 / 11 sau bien the (giai ma chung 2 thuoc + A2X / A1R hoc lai), nhan moi -> experts/P4/cache/n1204/cat_req.json
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+.venv/bin/python -X utf8 -B -W ignore experts/P4/cache/n1204/cat_req.py

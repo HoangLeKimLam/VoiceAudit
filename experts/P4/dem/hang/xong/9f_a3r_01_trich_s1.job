@@ -1,0 +1,7 @@
+# ETA: 25
+# GPU: 1500
+# DEP: true
+# 06/12 A3R: mo phong bac ky (cat + room tone + tay) tren tep that natvi + z 4 thong ke; z tep xoa_loi_ky that vao pickle rieng (chua mo)
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1206/a3r/a3r.py trich --shard 1 --nshard 2 > experts/P4/cache/n1206_a3r/trich_s1.log 2>&1 || exit 1

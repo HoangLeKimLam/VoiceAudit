@@ -1,0 +1,11 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# 09/12 LEN5V (#555) buoc A: vuot nguong cot bien fuse9 (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_len5v_01_pb || exit 1
+K=experts/P4/n1209/len5; mkdir -p $K $C/n1209_len5 || exit 1
+cp $G/$K/pb.py $K/pb.py || exit 1
+$PY $K/pb.py > $C/n1209_len5/pb.log 2>&1 || exit 1

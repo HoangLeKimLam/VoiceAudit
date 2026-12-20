@@ -1,0 +1,12 @@
+# ETA: 40
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9x_30_w12_tt_day.job
+# dieu phoi 19/11 (CONTEXT #365): bang thuc te W12 (bao_kv, tau vi bo VSS, nen vft4v) + cong dat truoc (nhu W8, so tt_rows_goc18) -> experts/P4/dem/N1118_W12_THUC_TE.md
+# 18:20: bo 9x_32 (treo NFS rpc_wait 2 lan o bo dau) -> chi cho 9x_30
+set -uo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+export FT8_K=6 FT8_DOAN=12 FT8_TAM=1.5 FT8_ONLINE=1 FT8_HOP=2
+export FT_CD=$PWD/experts/P4/cache/n1118_vong/ft8 FT_TAG=_w12
+PY=".venv/bin/python -X utf8 -B -W ignore"; M=experts/P4/dem/N1118_W12_THUC_TE.md
+$PY experts/P4/n1116/vong_1118/w12_tt.py chay --ten w12 --w8 --md $M || exit 1
+$PY experts/P4/n1116/vong_1118/w12_tt.py cong --md $M

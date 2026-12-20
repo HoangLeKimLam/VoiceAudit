@@ -1,0 +1,17 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 11/12 luong W (BAO_W.md) W4 «G0»: cot 0 vi cong gop muon g = 0 (kiem g 0,1 tai lap fbgme3) -> bound gt_p4_w6b2m3mulcqgw4_<s>_ns005 (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9h_w_10_w4_dung || exit 1
+K=experts/P4/n1211/w; L=$C/n1211_w; mkdir -p $K $L || exit 1
+sed "s#$G#$PWD#g" $G/$K/w4b.py > $K/w4b.py || exit 1
+$PY $K/w4b.py dung --g 0.1 --ra w4k > $L/dung_kiem.log 2>&1 || { tail -20 $L/dung_kiem.log; exit 1; }
+rm -f $O/w4k_vft4v.pkl $O/w4k_vft4vs1.pkl $O/w4k_vft4vs2.pkl
+$PY $K/w4b.py dung --g 0 --ra w4g0 > $L/dung.log 2>&1 || { tail -20 $L/dung.log; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  gt p4_w6b2m3mulcqgw4_${s}_ns005 $O/w4g0_$s.pkl:0 $O/h6w6b2m3mulcqg_$s.pkl:1 > $L/gt_$s.log 2>&1 || { tail -20 $L/gt_$s.log; exit 1; }
+done
+cp $L/dung_kiem.log $L/dung.log $G/experts/P4/n1211/w/out/ 2>/dev/null; true

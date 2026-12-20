@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: [ -f experts/P4/dem/hang/xong/10_m07_vang_a2_cham.job ] && for t in ft4v ft4vs1 ft4vs2; do [ -f experts/P4/cache/n1111_m07_vang/vt_${t}_chinh.pkl ] || exit 1; done
+# m07_vang K3b CONG 10_ (dat truoc m07_vang.md §8): dinh tuyen + anh xa 3 seed -> OOF m07_vang_k3b_<seed>*.pkl, T4.5 vang03/06/10/chong + goc + vu oan
+# tep that kho / ICSI / amilong @ 0,5 % so dung seed nen -> experts/P4/dem/N1111_M07_VANG.md + tu ghi CONTEXT; DAT (>= 2/3 seed) thi tu xep 30_m07_vang_c_ghepthu
+set -euo pipefail
+for t in ft4v ft4vs1 ft4vs2; do OMP_NUM_THREADS=1 nice -n 19 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py dung --tag $t --ten chinh > experts/P4/cache/n1111_m07_vang/dung_$t.log 2>&1; done
+OMP_NUM_THREADS=1 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py cong

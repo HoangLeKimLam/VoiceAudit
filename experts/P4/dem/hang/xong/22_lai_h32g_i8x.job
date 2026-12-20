@@ -1,0 +1,11 @@
+# ETA: 120
+# GPU: 0
+# Lai (CONTEXT #255): F3 H32F3B hut cong #252 chi o 7b vi (-0,027, cot xoa theo nen H32). Cot ghep = h32f3b, cot xoa = int8 (q06i8d) | = H6 (fp, tran tham chieu). Thuoc cuoi -> N1113_LAI.md
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_lai_g32x8_${s}_ns005 --col ghep=$O/h32f3b_$s.pkl:0 --col xoa=$O/q06i8d_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+  $RS $PY -m v6.product.ghep_thu --name p4_lai_g32xh6_${s}_ns005 --col ghep=$O/h32f3b_$s.pkl:0 --col xoa=$O/n1113_h6_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms REF_i8=gt_p4_q06i8d_{s}_ns005 H32F3B=gt_p4_h32f3b_{s}_ns005 C4H6_fp=gt_p4_c4h6_{s}_ns005 LAI_G32X8=gt_p4_lai_g32x8_{s}_ns005 LAI_G32XH6=gt_p4_lai_g32xh6_{s}_ns005 --thuoc cuoi --md experts/P4/dem/N1113_LAI.md

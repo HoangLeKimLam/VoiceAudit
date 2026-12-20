@@ -1,0 +1,6 @@
+B=/data/work/longvnm/local/VoiceAudit_dl/models_ngoai/diar; cd $B; export UV_CACHE_DIR=$B/.uvcache
+uv pip install -q -p v3d/bin/python torch==2.4.1 torchaudio==2.4.1 "pyannote.audio==3.3.2" > g3d.log 2>&1; v3d/bin/python -c "import torch,torchaudio,pyannote.audio;print('3d',torch.__version__,torchaudio.__version__,torch.cuda.is_available())" >> g3d.log 2>&1 &
+uv pip install -q -p vdz/bin/python torch==2.1.1 torchaudio==2.1.1 torchvision==0.16.1 --index-url https://download.pytorch.org/whl/cu121 > gdz.log 2>&1; vdz/bin/python -c "import torch,torchaudio;from diarizen.pipelines.inference import DiariZenPipeline;print('dz',torch.__version__,torchaudio.__version__,torch.cuda.is_available())" >> gdz.log 2>&1 &
+uv pip install -q -p vnemo/bin/python torch==2.8.0 torchaudio==2.8.0 > gnemo.log 2>&1; vnemo/bin/python -c "import torch,torchaudio;from nemo.collections.asr.models import SortformerEncLabelModel;print('nemo',torch.__version__,torchaudio.__version__,torch.cuda.is_available())" >> gnemo.log 2>&1 &
+uv pip install -q -p vpy/bin/python torch==2.8.0 torchaudio==2.8.0 "pyannote.audio>=4" > gpy.log 2>&1; vpy/bin/python -c "import torch,torchaudio,pyannote.audio;print('py',torch.__version__,torchaudio.__version__,pyannote.audio.__version__,torch.cuda.is_available())" >> gpy.log 2>&1 &
+wait; echo HET

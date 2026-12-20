@@ -1,0 +1,8 @@
+# ETA: 15
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a1f_02_kiem_nat.job && test -f experts/P4/dem/hang/xong/9f_a1f_03_kiem_dai.job
+# 06/12 A1F (lanes/P4/moi_0612/BAO_A1F.md): LAP LAI cua 04 (sau khi 02, 03 xong, bot tranh chap cua chinh luong nay): RTF 1 luong tep vi 302 s (tep 9c_lc_32), ban ca tep + ban cua so (gia), CPU process_time + tuong; luoi_nhanh vs cd tren 30 s dau cung job
+set -uo pipefail
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1206/a1f/luoi_cd.py; L=experts/P4/cache/n1206_a1f; mkdir -p $L
+$PY $K do --wav data/scrape/cao_dd_vi/wav/yt_Ndzg_k4nRVQ_l00.wav --so_nhanh 30 > $L/rtf_300_lap.md 2>&1 || exit 1

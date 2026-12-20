@@ -1,0 +1,4 @@
+# ETA: 40
+# GPU: 0
+# Agent q14 12/11: smoke seed vft4v — gop 6 cau hinh (KIEM tai lap q02_zwx_bag3 / q02_wx / q03x0) + ghep_thu 6 bound + do_bound REF + C1..C6
+bash experts/P4/n1111/q14_rtf_cong/run.sh vft4v

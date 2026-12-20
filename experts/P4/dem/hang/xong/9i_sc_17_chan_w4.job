@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 0
+# DEP: true
+# 11/12 SC W45: phan ra lech cot 0 vi goi vs wgfbg0 theo thanh vien tai dinh (2 tep natvi fold 0) — trong cay
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$G/experts/P4/cache/n1211_sc
+. experts/P4/n1205/i8du/mt.sh 9i_sc_17_chan_w4 || exit 1
+$PY $G/experts/P4/n1211/sc/chan_w4.py v6nat_giong_toan_cuc_0009 v6nat_ghep_thay_ky_0088 > $L/chan_w4.log 2>&1 || { tail -20 $L/chan_w4.log; exit 1; }
+cat $L/chan_w4.log

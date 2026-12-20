@@ -1,0 +1,6 @@
+# ETA: 60
+# GPU: 0
+# 27/11 on dinh (CONTEXT #429): bang chi tieu theo DUNG req_check P0 (he thong + phan P4) kem bootstrap: UV / A1R / A1R + en 0,45 %
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1126/kiem/s5b.py --B 500 --md experts/P4/dem/N1127_CHI_TIEU_P0.md

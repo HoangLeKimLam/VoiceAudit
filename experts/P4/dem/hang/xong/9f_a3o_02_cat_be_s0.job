@@ -1,0 +1,9 @@
+# ETA: 8
+# GPU: 900
+# DEP: true
+# 06/12 A3O buoc 2b: be = {48000/960/celt120/p85} (gia thuyet duy nhat qua luat vao be: >= 5 tep khong luoi duoc luoi trong quet 2a), tep that + vet cat tu tao
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/cache/n1206_a3o
+$PY experts/P4/n1206/a3o/codec.py cat --tag a --phan be --shard 0 --nshard 1 --h 48000/960/celt120/p85 > $O/cat_be_s0.log 2>&1 || exit 1
+$PY experts/P4/n1206/a3o/codec.py chon --tag a > $O/chon.log 2>&1 || exit 1

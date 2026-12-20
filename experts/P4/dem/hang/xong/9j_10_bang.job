@@ -1,0 +1,7 @@
+# ETA: 5
+# GPU: 0
+# DEP: for j in 9j_01_dn_w6b2 9j_02_dn_w6b2_s1 9j_03_dn_w6b2_s2; do test -f experts/P4/dem/hang/xong/$j.job || exit 1; done
+# KC 24/11 (BAO_KC.md): bang tam_kc (dinh cot day natvi + tep that ngoai mien)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1124/kc/bang.py > experts/P4/dem/N1124_KC_BANG.md

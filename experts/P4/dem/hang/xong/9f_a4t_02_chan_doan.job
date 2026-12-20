@@ -1,0 +1,13 @@
+# ETA: 8
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_a4t_01_dinh_gia.job
+# 06/12 toi luong A4T: cong dinh gia TRUOT (b 18,0 < 30) -> dong luong. Chi CHAN DOAN them (khong phai cong, khong chon gi): tach dong xoa sai mep ghep theo
+# ghep da bat / dang sot, va dong xoa dung / sai nam <= 0,5 s quanh dong GHEP he thong (gia cua mot luat giai ma "bo dong xoa canh dong ghep").
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9f_a4t_02_chan_doan || exit 1
+L=$C/n1206_a4t; K=experts/P4/n1206/a4t; mkdir -p $L $K $G/experts/P4/cache/n1206_a4t
+sed "s#$G#$PWD#g" $G/$K/a4t.py > $K/a4t.py || exit 1
+$PY $K/a4t.py dinh_gia > $L/dinh_gia_cd.md 2> $L/dinh_gia_cd.err || { tail -20 $L/dinh_gia_cd.err; exit 1; }
+cp $L/dinh_gia_cd.md $G/experts/P4/cache/n1206_a4t/dinh_gia_cd.md

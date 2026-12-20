@@ -1,0 +1,12 @@
+# ETA: 30
+# GPU: 4500
+# DEP: true
+# GEM_C PP5 (a) (BAO_GEM_C.md): TRONG CAY VA_i8du — LoRA-soup W6B2 3 seed (hang 48 = TB ΔW) doan 6 s cham lai hang (a) tam_b2 -> oof_ft_w6b2gsp{,_h0,_hm,_seed*}.npy
+set -uo pipefail
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9j_c_02_cham6 || exit 1
+mkdir -p experts/P4/n1211/gem/c $C/n1211_gem_c
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/experts/P4/n1211/gem/c/pp5_bound.py > experts/P4/n1211/gem/c/pp5_bound.py || exit 1
+export FT8_K=6 FT8_DOAN=6 FT8_TAM=0.75 FT8_ONLINE=1 FT8_HOP=2 FT8_BANG=$PWD/$C/n1120_b2/tam_b2.pkl PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True GTAG=gsp
+$PY experts/P4/n1211/gem/c/pp5_bound.py cham > $C/n1211_gem_c/cham_gsp.log 2>&1 || { tail -20 $C/n1211_gem_c/cham_gsp.log; exit 1; }
+cp $C/n1211_gem_c/cham_gsp.log $G/experts/P4/cache/n1211_gem_c/; tail -12 $C/n1211_gem_c/cham_gsp.log

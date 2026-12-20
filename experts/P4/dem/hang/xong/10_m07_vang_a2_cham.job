@@ -1,0 +1,5 @@
+# ETA: 6
+# GPU: 3500
+# m07_vang K3b (lan 2): chi seed ft4vs2 — lan 1 (10_m07_vang_a_cham) da xong ft4v + ft4vs1 roi OOM o ft4vs2 vi GPU 0 bi process khac chiem 6,9 GB
+set -euo pipefail
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True FT_MEM_FRAC=0.30 .venv/bin/python experts/P4/n1111/m07_vang/k3b.py cham --tag ft4vs2 --ten chinh

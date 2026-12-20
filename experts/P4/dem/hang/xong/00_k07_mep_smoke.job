@@ -1,0 +1,11 @@
+# ETA: 8
+# GPU: 2600
+# k07 bo chon mep (wav + whisper) smoke: selftest -> khung/wav 200 tep -> whisper them (ma k01, GPU) -> probe -> bao 200 tep
+set -euo pipefail
+PY=.venv/bin/python; M=experts.P4.n1011.k07_req10.mep; O=experts/P4/cache/n1011_k07_req10
+mkdir -p $O/smoke
+$PY -X utf8 -B -m $M selftest
+$PY -X utf8 -B -m $M khung --limit 200
+$PY -X utf8 -B -m experts.P4.n1011.k01_whisper.wh them --ts $O/ts_moi_lim.pkl --out $O/smoke --dev cuda
+$PY -X utf8 -B -m $M probe --limit 200
+$PY -X utf8 -B -m $M bao --limit 200 --out $O/SMOKE_MEP.md

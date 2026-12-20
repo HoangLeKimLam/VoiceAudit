@@ -1,0 +1,4 @@
+# ETA: 75
+# GPU: 0
+# Coordinator 12/11 (Long «xep 4 job GPU»): bagging seed s0+s1 thanh vien whisper + Zipformer (da co pred, chua tung TB) -> chong day du -> ghep_thu 3 seed -> experts/P4/dem/N1112_BAG_bag2.md. Cong dat truoc (CONTEXT #208).
+bash experts/P4/n1111/bag/run_bag.sh _bag2 "" _s1

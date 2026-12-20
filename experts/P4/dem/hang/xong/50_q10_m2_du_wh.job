@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 2889
+# q10 M2: hoc fold 1-4 dau BAM wh (cong A-0 DAT; GPU = VRAM do fold 0 + 800)
+set -euo pipefail
+for f in 1 2 3 4; do .venv/bin/python -W ignore -X utf8 -B -m experts.P4.n1111.q10_m2.m2 hoc --tv wh --fold $f > experts/P4/cache/n1111_q10_m2/hoc_wh_f$f.log 2>&1; tail -1 experts/P4/cache/n1111_q10_m2/hoc_wh_f$f.log; done
+touch experts/P4/cache/n1111_q10_m2/du_wh.xong

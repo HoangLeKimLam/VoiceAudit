@@ -1,0 +1,7 @@
+# ETA: 10
+# GPU: 0
+# m02_duoi_vi (n1111): p1 dac trung tin hieu tai dinh gia tep that vi (CPU, khong nghe) + p2 7a/vu oan theo kich ban nguong / dong (c) (Danh cua k10, chi doc OOF)
+set -euo pipefail
+PY=.venv/bin/python; S=/tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111/m02_duoi_vi
+$PY -X utf8 $S/p1_tinhieu.py --n-gt 400 > $S/p1.txt
+$PY -X utf8 $S/p2_nguong.py > $S/p2.txt

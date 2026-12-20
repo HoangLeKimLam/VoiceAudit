@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 0
+# DEP: grep -qE '\[STACK\] f03 0.0050: 7a 0.7[56]' /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/smoke.out && test -f experts/P4/cache/n1111_m01_nen_vi/a2z/pred_f4.npy
+# q01_7a_vi B vft4v (CPU, chi doc): Zipformer + W0 trong khung STACK theo vu oan (b), mo phong thanh vien 3; ra scratchpad
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19 .venv/bin/python -W ignore /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/q01.py B vft4v > /tmp/claude-2422/-GuestShare-NAS-WorkingSpace-Personal-longvnm/e6911149-b4d8-4cda-93f9-1ddaac3dd852/scratchpad/n1111b/q01_7a_vi/B_vft4v.out 2>&1

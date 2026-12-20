@@ -1,0 +1,13 @@
+# ETA: 20
+# GPU: 0
+# ghep_en (n1116) bien the (b) (Long, chon SAU khi xem so; cong y nguyen BAO_ghep_en §0): en = fbge3 (khong MEPD), con lai = fbgm3 -> fbgme3x; ghep_thu 3 seed; thuoc cuoi; bang -> experts/P4/dem/N1118_GHEP_EN_B.md
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; G=experts/P4/n1116/ghep_en/ge.py; D=experts/P4/dem
+$PY $G x || exit 1
+for s in vft4v vft4vs1 vft4vs2; do
+  $RS $PY -m v6.product.ghep_thu --name p4_ge_fbgme3xf3_${s}_ns005 --col ghep=$O/fbgme3x_$s.pkl:0 --col xoa=$O/h6ftbe3_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1
+done
+$RS $PY experts/P4/n1112/thuoc_cuoi/tc.py --arms FBGM3_FTBE3=gt_p4_kh_fbgm3f3_{s}_ns005 FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 FBGE3_FTBE3=gt_p4_ge_fbgme3xf3_{s}_ns005 --thuoc cuoi --md $D/N1118_GHEP_EN_B_tc.md || exit 1
+$PY $G bang --arms FBGM3_FTBE3=gt_p4_kh_fbgm3f3_{s}_ns005 FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 FBGE3_FTBE3=gt_p4_ge_fbgme3xf3_{s}_ns005 --moi FBGE3_FTBE3 --ref FBGM3_FTBE3 --tag _b \
+  --tieu_de "N1118 GHÉP EN (b) — bg vào cột 0 en KHÔNG MEPD trên en (FBGE3_FTBE3). Biến thể chọn SAU khi xem số FBGME3; cổng giữ y nguyên BAO_ghep_en §0" --md $D/N1118_GHEP_EN_B.md

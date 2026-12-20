@@ -1,0 +1,7 @@
+# ETA: 15
+# GPU: 2500
+# Coordinator 12/11: whisper A1 seed 3 (a1 --seed 2 --tag _s2), 5 fold, cho bagging 3 seed
+set -euo pipefail
+export HF_HOME=/GuestShare_NAS/WorkingSpace/Personal/longvnm/VoiceAudit_dl/.cache/hf OMP_NUM_THREADS=1
+CD=experts/P4/cache/n1111_m01_nen_vi
+for f in 0 1 2 3 4; do [ -f $CD/pred_s2_f$f.npy ] || .venv/bin/python -W ignore -m experts.P4.n1111.m01_nen_vi.a1 hoc --fold $f --seed 2 --tag _s2 > $CD/hoc_s2_f$f.log 2>&1; tail -1 $CD/hoc_s2_f$f.log; done

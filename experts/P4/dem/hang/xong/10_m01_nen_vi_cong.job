@@ -1,0 +1,5 @@
+# ETA: 35
+# GPU: 2500
+# DEP: test -f experts/P4/cache/n1111_m01_nen_vi/smoke.xong
+# m01_nen_vi A1 cong A-0: bang ung vien day du + mel + hoc fold 0 -> AUC>=0,84 / corr<=0,65 / AUC duoi>=0,65; DAT tu xep 50_du + 30_cham
+bash experts/P4/n1111/m01_nen_vi/run_cong.sh

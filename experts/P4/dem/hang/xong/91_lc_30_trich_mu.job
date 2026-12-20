@@ -1,0 +1,7 @@
+# ETA: 60
+# GPU: 1500
+# DEP: test -f experts/P4/dem/hang/xong/91_lc_20_gpu_kiem.job
+# 05/12 (Long «chay het di»): luoi KHONG dung nhan nguon (san pham khong biet codec nguon): z cho 4 gia thuyet (MP3 48k/44,1k buoc 576, AAC 44,1k/48k buoc 1024) tren GPU
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"
+$PY experts/P4/n1205/luoi_codec/luoi_gpu.py trich_mu > experts/P4/cache/n1205_luoi_trich_mu.log 2>&1 || exit 1

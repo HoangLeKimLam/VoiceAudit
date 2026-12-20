@@ -1,0 +1,7 @@
+# ETA: 25
+# GPU: 3000
+# ZIPHN (CONTEXT #282): Zipformer ghep + mau am kho tep that vi ngoai x3, seed 0 fold 3
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p experts/P4/cache/n1115_hn_zip/zc
+HN_XC=experts/P4/cache/n1115_hn_zip HN_D=experts/P4/cache/n1115_hn_zip/zc .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/zip_cao/zc.py hoc --fold 3 --seed 0

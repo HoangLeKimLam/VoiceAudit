@@ -1,0 +1,8 @@
+# ETA: 8
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9f_d2e_01_dung.job
+# 06/12 toi D2E: A1R hoc lai tren gt_p4_w6b2m3n_vft4vs2_ns005 + gmh.do A1R (nhu 9c_lc_11) -> cache/n1126_gmh/d2e/cuoi_A1R_vft4vs2.json (cay VA_i8du)
+set -uo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+. experts/P4/n1205/i8du/mt.sh 9f_d2e_02_a1r_vft4vs2 || exit 1
+$PY experts/P4/n1206/d2e/d2e.py a1r --s vft4vs2 > $C/n1206_d2e/a1r_vft4vs2.log 2>&1 || exit 1

@@ -1,0 +1,7 @@
+# ETA: 15
+# GPU: 0
+# DEP: true
+# C2F 06/12 (lanes/P4/moi_0612/BAO_C2F.md): dac trung F0 / nang luong (Praat) tai hang 1::2 cua cache/n1206_c2f/hang.pkl
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; L=experts/P4/cache/n1206_c2f
+$PY experts/P4/n1206/c2f/c2f.py trich --i 1 --n 2 > $L/trich_1of2.log 2>&1 || exit 1

@@ -1,0 +1,9 @@
+# ETA: 75
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_tt_02_kiem.job
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# CHAM tep SUA -bat- bo thuc te fold 3 shard 1/3 (che do san pham, 1 luong int8): khung FT-4v (cache VA_i8du .../n1205_tt_du/khung, dung lai cho cot dau ghep int8) -> P DU + CU phat lai vs tr3 CU (log max|Δ|). ~0,6-0,8 h am, RAM ~7 GB
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_23_sua_s1of3 || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; mkdir -p $L
+taskset -c 20-24 $PY /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1205/tt_du/du.py cham --fold 3 --chi sua --shard 1 --nshard 3 > $L/cham_sua_f3_s1of3.log 2>&1 || exit 1

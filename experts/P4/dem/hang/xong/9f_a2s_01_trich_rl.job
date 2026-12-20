@@ -1,0 +1,8 @@
+# ETA: 30
+# GPU: 1500
+# DEP: true
+# 06/12 A2S (lanes/P4/moi_0612/BAO_A2S.md): z luoi 4 gia thuyet (= luoi_gpu.trich_mu) cho 1741 ban rut lang B2 (cache/n1120_b2/rl.json, tap HOC) -> cache/n1206_a2s_luoi/rl.pkl
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"
+mkdir -p experts/P4/cache/n1206_a2s_luoi
+$PY experts/P4/n1206/a2s/a2s.py trich_rl > experts/P4/cache/n1206_a2s_luoi/trich_rl.log 2>&1 || exit 1

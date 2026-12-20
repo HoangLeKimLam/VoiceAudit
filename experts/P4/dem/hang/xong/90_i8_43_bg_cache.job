@@ -1,0 +1,9 @@
+# ETA: 30
+# GPU: 2600
+# DEP: test -f experts/P4/dem/hang/xong/90_i8_42_bg_cl.job
+# i8du 05/12 (Long «nhung gi can chay thi xep het len cuda0»; P0 thu 04/12 toi: OOF FT-4v int8 DU TEP) — chay trong cay VA_i8du (experts/P4/n1205/i8du/dung_cay.py, chot chan ghi)
+# bg: hs[12] cua doan sach (ft_ben cache --src cl_ghep, nhu 9b_12)
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 90_i8_43_bg_cache || exit 1
+L=$C/n1205_i8du
+$PY experts/P4/n1116/ft_ben/ft_ben.py cache --src cl_ghep > $L/bg_cache.log 2>&1 || exit 1

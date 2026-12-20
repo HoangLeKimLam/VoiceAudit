@@ -1,0 +1,5 @@
+# ETA: 20
+# GPU: 2600
+# k09 huong B buoc 1: diem FT ft2 / ft4v / ft4vs1 (checkpoint co san, 5 fold OOF) tren p4_catlang_A -> oof/k09_suatay_fu_<tag>_p4_catlang_A.pkl
+# DEP: [ -f experts/P4/dem/hang/xong/00_k09_suatay_b_smoke.job ]
+bash experts/P4/n1011/k09_suatay/chuoi_b_ft.sh

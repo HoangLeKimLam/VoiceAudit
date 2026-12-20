@@ -1,0 +1,10 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_a_01_nen_cau.job
+# 12/12 GEM2-A M3 (#600): 12 dac trung cross-fade (wav +-160 ms quanh de cu) -> AUC + proxy script; AUC >= 0,70 -> cot xoa m3x_<s> + co m3_qua_auc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+PY=".venv/bin/python -X utf8 -B -W ignore"; K=experts/P4/n1212/gem2/a; L=experts/P4/cache/n1212_gem2a
+$PY $K/m3.py diem > $L/m3_diem.log 2>&1 || { tail -20 $L/m3_diem.log; exit 1; }
+tail -12 $L/m3_diem.log

@@ -1,0 +1,34 @@
+# ETA: 45
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9k_c_02_hoc.job
+# GEM2_C M4 (BAO_GEM2_C.md): TRONG CAY — tag g2cm4: h6ft8_gem (ft = _m4, CASC 0) -> MULCQG -> bound gt_p4_w6b2m3mulcqgw4_g2cm4_<s>_ns005 (ghep w4g0) -> A1R hoc lai -> pb (cot0 nen) -> rec -> cp kho goc
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm
+. experts/P4/n1205/i8du/mt.sh 9k_c_11_bound_m4 || exit 1
+T=g2cm4; L=$C/n1212_gem2_c/$T; K=experts/P4/n1205/luoi_codec; mkdir -p $L experts/P4/n1212/gem2/c experts/P4/n1211/gem/c
+sed "s#$G#$PWD#g; s#^GOC = .*#GOC = \"$G\"#" $G/experts/P4/n1212/gem2/c/m4.py > experts/P4/n1212/gem2/c/m4.py || exit 1
+sed "s#$G#$PWD#g" $G/experts/P4/n1211/gem/c/h6ft8_gem.py > experts/P4/n1211/gem/c/h6ft8_gem.py || exit 1
+export GTAG=$T
+FT_CD=$C/n1212_gem2_c/ft FT_TAG=_m4 CASC=0 $PY experts/P4/n1211/gem/c/h6ft8_gem.py --vi a2z,x1x,x1g,ft --en --enm ft --ra h6w6b2m3$T > $L/h6ft8.log 2>&1 || { tail -20 $L/h6ft8.log; exit 1; }
+sed 's#f"h6w6b2m3_{s}.pkl"#f"h6w6b2m3'$T'_{s}.pkl"#; s#h6w6b2m3{tag}_{s}#h6w6b2m3'$T'{tag}_{s}#g' $K/cuc_bo.py > $K/cuc_bo_$T.py || exit 1
+grep -c "h6w6b2m3$T" $K/cuc_bo_$T.py
+$PY -c "import sys; sys.path.insert(0, '$K'); sys.argv=['x','--mu']; import cuc_bo_$T as CB, luoi_du as LD; CB.MU=True; LD.CB=CB; LD.dung(None)" > $L/mulcqg.log 2>&1 || { tail -20 $L/mulcqg.log; exit 1; }
+for s in vft4v vft4vs1 vft4vs2; do
+  test -f $O/h6w6b2m3${T}mulcqg_$s.pkl || { echo "thieu h6w6b2m3${T}mulcqg_$s"; exit 1; }
+  gt p4_w6b2m3mulcqgw4_${T}_${s}_ns005 $O/w4g0_$s.pkl:0 $O/h6w6b2m3${T}mulcqg_$s.pkl:1 > $L/gt_$s.log 2>&1 || { tail -20 $L/gt_$s.log; exit 1; }
+  $PY experts/P4/n1212/gem2/c/m4.py a1r --s $s > $L/a1r_$s.log 2>&1 || { tail -20 $L/a1r_$s.log; exit 1; }
+done
+$PY experts/P4/n1212/gem2/c/m4.py pb > $L/pb.log 2>&1 || { tail -20 $L/pb.log; exit 1; }
+$PY experts/P4/n1212/gem2/c/m4.py rec > $L/rec.log 2>&1 || { tail -20 $L/rec.log; exit 1; }
+$PY - <<'PYE' > $L/kiem_h6.log 2>&1
+import pickle, numpy as np
+for s in ("vft4v", "vft4vs1", "vft4vs2"):
+    for a, b in (("h6w6b2m3_%s", "h6w6b2m3g2cm4_%s"), ("h6w6b2m3mulcqg_%s", "h6w6b2m3g2cm4mulcqg_%s")):
+        A = pickle.load(open("experts/P4/oof/" + a % s + ".pkl", "rb")); B = pickle.load(open("experts/P4/oof/" + b % s + ".pkl", "rb"))
+        d = [float(np.abs(np.asarray(A[i], np.float32)[:, 1] - np.asarray(B[i], np.float32)[:, 1]).max()) for i in A]
+        print(s, b % s, "so", a % s, "tep doi cot1:", sum(x > 1e-4 for x in d), "/", len(d), "max|d|", round(max(d), 4))
+PYE
+mkdir -p $G/experts/P4/cache/n1212_gem2_c/$T
+cp $L/*.log $G/experts/P4/cache/n1212_gem2_c/$T/ || exit 1
+cat $L/kiem_h6.log; tail -3 $L/pb.log

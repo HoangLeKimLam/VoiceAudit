@@ -1,0 +1,7 @@
+# ETA: 90
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9d8_10_luoi_danh_gia.job
+# 05/12: dinh gia luoi khung codec, naten nguon voxp (48 kHz buoc 1024), manh 0/5 -> cache/n1205_luoi_en
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -X utf8 -B -W ignore experts/P4/n1205/luoi_codec/luoi_moi.py trich --shard 0 --nshard 5 --en

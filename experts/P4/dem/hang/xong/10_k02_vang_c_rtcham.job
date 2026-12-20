@@ -1,0 +1,6 @@
+# ETA: 20
+# GPU: 3500
+# DEP: [ -f experts/P4/dem/hang/xong/00_k02_vang_rtsmoke.job ]
+# k02_vang K3: FT-4v (fold dung) cham ~714 tep that natvi / naten nhan chap rir_bank_day + dac trung -> experts/P4/cache/n1011_k02_vang/vang_that_chinh.pkl
+set -euo pipefail
+FT_MEM_FRAC=0.30 .venv/bin/python experts/P4/n1011/k02_vang/dinh_tuyen.py cham --ten chinh

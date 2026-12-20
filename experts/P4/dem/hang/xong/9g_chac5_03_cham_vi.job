@@ -1,0 +1,9 @@
+# ETA: 20
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9g_chac5_01_rec_vft4v.job && test -f experts/P4/dem/hang/xong/9g_chac5_01_rec_vft4vs1.job && test -f experts/P4/dem/hang/xong/9g_chac5_01_rec_vft4vs2.job
+# 10/12 CHAC5 (#575): them LEN (vi)
+set -uo pipefail
+export CHAC_V=5 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+PY=".venv/bin/python -X utf8 -B -W ignore"
+mkdir -p experts/P4/cache/n1210_chac5
+$PY experts/P4/n1210/chac/chac2.py cham --lg vi > experts/P4/cache/n1210_chac5/cham_vi.log 2>&1 || { tail -30 experts/P4/cache/n1210_chac5/cham_vi.log; exit 1; }

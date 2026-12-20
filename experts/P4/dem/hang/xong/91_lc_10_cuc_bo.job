@@ -1,0 +1,16 @@
+# ETA: 90
+# GPU: 0
+# 05/12 (Long «chay het di, cu chay neu co ich, dung hoi»): buoc 1 huong luoi CUC BO (lanes/P4/NGHIEN_CUU_0512.md §5, CONTEXT #449): cot 1 h6w6b2m3 + LAM*max(0, z luoi - 3) tai dinh ung vien; LAM 1 chinh (dat truoc), 0,5 / 2 do nhay
+# Nen so = ung vien ghep lai TEN MOI (p4_w6b2m3re_*): cache tc.py theo ten -> ten cu mang so nhan cu
+set -uo pipefail
+PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; RS="bash .tmp_v6/wf/run_serial.sh"; K=experts/P4/n1205/luoi_codec/cuc_bo.py; MD=experts/P4/dem/N1205_LUOI_CUC_BO.md
+for lam in 1 0.5 2; do $PY $K dung --lam $lam || exit 1; done
+for s in vft4v vft4vs1 vft4vs2; do
+  for v in re lc lch lcx2; do
+    x=h6w6b2m3; [ $v = re ] || x=h6w6b2m3${v}
+    $RS $PY -m v6.product.ghep_thu --name p4_w6b2m3${v}_${s}_ns005 --col ghep=$O/fbgme3_$s.pkl:0 --col xoa=$O/${x}_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 > /dev/null || exit 1
+  done
+done
+$PY experts/P4/n1112/thuoc_cuoi/tc.py --arms W6B2M3_RE=gt_p4_w6b2m3re_{s}_ns005 LC1=gt_p4_w6b2m3lc_{s}_ns005 LC05=gt_p4_w6b2m3lch_{s}_ns005 LC2=gt_p4_w6b2m3lcx2_{s}_ns005 --thuoc cuoi --md $MD || exit 1
+B=""; for s in vft4v vft4vs1 vft4vs2; do for v in re lc lch lcx2; do B="$B gt_p4_w6b2m3${v}_${s}_ns005"; done; done
+{ echo; echo "## Đếm trên đúng tập định giá lưới (natvi gốc không VSS)"; echo; $PY $K dem --bound $B; echo; $PY $K rtf; } >> $MD || exit 1

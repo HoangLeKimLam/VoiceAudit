@@ -1,0 +1,6 @@
+# ETA: 1
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/10_k04_kenh_b_cong.job -o -f experts/P4/dem/hang/loi/10_k04_kenh_b_cong.job
+# k04_kenh seed 2: cong seed 0 da quyet. Khong DAT (hoac cong loi) -> xoa cac job 60_k04ks1_* con cho va thoat 0; DAT -> de nguyen.
+grep -q "Cổng: ĐẠT" experts/P4/cache/n1011_k04_kenh/cong.log 2>/dev/null && { echo "cong DAT -> giu seed 2"; exit 0; }
+rm -f experts/P4/dem/hang/cho/60_k04ks1_f?.job experts/P4/dem/hang/cho/60_k04ks1_z_cham.job; echo "cong khong DAT -> da bo seed 2"

@@ -1,0 +1,6 @@
+# ETA: 60
+# GPU: 0
+# F4: tron ca chong 3 seed nen co can dinh, 2 thuoc (CONTEXT #252)
+set -uo pipefail
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+bash .tmp_v6/wf/run_serial.sh .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/f4_tron_nen/f4.py --md experts/P4/dem/N1113_F4.md

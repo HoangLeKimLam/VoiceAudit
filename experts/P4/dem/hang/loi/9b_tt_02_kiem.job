@@ -1,0 +1,9 @@
+# ETA: 25
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9b_tt_01_hs.job
+# 05/12 tt_du (thu P0 05/12 §5 + 04/12: bo ghi am that ngoai doi tren diem INT8 DU TEP): harness v18.tt_bang/bao_kv nhu w6b2m3lt0, moi dau vao theo cay VA_i8du (experts/P4/n1205/tt_du/du.py). Ghim nhan 20-22 (de 23-26 yen cho 97_rtf).
+# KIEM (cong cho cac shard): che do san pham DU tren 2 tep natvi fold 1 moi o (lg x doi nen 04/12 x that; o rong bo qua: vi doi nen fold 1 deu la vss) vs OOF DU (FT-4v tho, verify ghep / xoa phai trung, tol 1e-3) + 2 tep thuc te: CU phat lai tu khung == tr3 CU
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9b_tt_02_kiem || exit 1
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du; mkdir -p $L
+taskset -c 20-22 $PY /data/work/longvnm/local/VoiceAudit_longvnm/experts/P4/n1205/tt_du/du.py kiem --fold 1 --n 16 > $L/kiem_f1.log 2>&1 || { tail -3 $L/kiem_f1.log; exit 1; }

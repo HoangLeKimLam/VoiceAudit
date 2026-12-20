@@ -1,0 +1,8 @@
+# ETA: 5
+# GPU: 0
+# P0 B4: bo nghe mu naten = 6 cap manh nhat (cung gioi, khac fold) trong 32 cap >= tau01 + 4 doi chung -> gui_P0_1211/bo_nghe_naten/ (+ .zip), gui_P0_1211/KHOA_bo_nghe_naten.md
+set -euo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+nice -n 19 .venv/bin/python -u experts/P4/n1112/q09_naten/q09_naten.py bo_nghe --bo naten --emb experts/P4/cache/n1112_q09_naten/emb_en_0.npz experts/P4/cache/n1112_q09_naten/emb_en_1.npz experts/P4/cache/n1112_q09_naten/emb_en_2.npz experts/P4/cache/n1112_q09_naten/emb_en_3.npz \
+  --cap voxp:96707,voxp:96832 voxp:102931,voxp:28507 voxp:39721,voxp:96906 voxp:112748,voxp:96917 voxp:129256,voxp:96907 edacc:EDACC-C25-B,voxp:97230 \
+  --out gui_P0_1211/bo_nghe_naten --khoa gui_P0_1211/KHOA_bo_nghe_naten.md

@@ -1,0 +1,13 @@
+# ETA: 60
+# GPU: 0
+# don_bay_1118 (CPU): D1 (= cot 1 cua DBD, cot 0 giu; SINH SAU khi xem so vft4v) -> XAC NHAN tren 2 seed CHUA XEM (vft4vs1, vft4vs2), dau hoc lai tung seed,
+#   cung cong natvi dat truoc -> experts/P4/dem/N1118_DB_D1_XN.md + CONG_xn.json; them bang 3 seed (vft4v = dbD1 tu 9q_04, trung bit) -> N1118_DB_D1_3SEED.md (CONG_d1ba.json)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+RS="bash .tmp_v6/wf/run_serial.sh"; PY=".venv/bin/python -X utf8 -B -W ignore"; O=experts/P4/oof; DB=experts/P4/n1116/don_bay_1118/db.py; D=experts/P4/dem; CD=experts/P4/cache/n1118_don_bay
+$PY $DB hoc --s vft4vs1 vft4vs2 --dang D1 || exit 1
+for s in vft4vs1 vft4vs2; do $RS $PY -m v6.product.ghep_thu --name p4_dbD1_${s}_ns005 --col ghep=$O/dbD1_$s.pkl:0 --col xoa=$O/dbD1_$s.pkl:1 --f03 0.005 --freg 0.005 --fh 0.0025 || exit 1; done
+$RS $PY $DB cham --bound gt_p4_ge_fbgme3f3_vft4vs1_ns005 gt_p4_ge_fbgme3f3_vft4vs2_ns005 gt_p4_dbD1_vft4vs1_ns005 gt_p4_dbD1_vft4vs2_ns005 || exit 1
+A="FBGME3_FTBE3=gt_p4_ge_fbgme3f3_{s}_ns005 DBD1=gt_p4_dbD1_{s}_ns005"
+$PY $DB bang --s vft4vs1 vft4vs2 --arms $A --moi DBD1 --ref FBGME3_FTBE3 --tag xn --md $D/N1118_DB_D1_XN.md --tieu_de "N1118 don_bay_1118 — D1 xác nhận trên 2 seed chưa xem (vft4vs1, vft4vs2)" || exit 1
+$PY $DB bang --arms $A --moi DBD1 --ref FBGME3_FTBE3 --tag d1ba --md $D/N1118_DB_D1_3SEED.md --tieu_de "N1118 don_bay_1118 — D1 cả 3 seed (vft4v là seed đã xem: chỉ để báo)"

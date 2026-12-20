@@ -1,0 +1,12 @@
+# ETA: 60
+# GPU: 0
+# DEP: true
+# 10/12 CHAC2-TT (#569 A): bo thuc te, cot ghep en 0,2 % (A2X + A1R, nen vft4v) — nhu 9b_tt_94, boc tt_g2.py
+set -uo pipefail
+. experts/P4/n1205/i8du/mt.sh 9g_chac2_10_tt_eng2 || exit 1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+G=/data/work/longvnm/local/VoiceAudit_longvnm; L=$C/n1205_tt_du
+$PY $G/experts/P4/n1210/chac/tt_g2.py tt --a2x $PWD/$C/giai_ma_hoc_w6b2m3_vft4v_ns005.pkl --ten w6b2m3du_a2x_eng2 --md $PWD/$L/tt_w6b2m3du_a2x_eng2.md > $L/tt_du_a2x_eng2.log 2>&1 || { tail -5 $L/tt_du_a2x_eng2.log; exit 1; }
+grep "^a2x" $L/tt_du_a2x_eng2.log
+$PY $G/experts/P4/n1205/tt_du/du.py bang --cu_rows $L/tt_rows_w6b2m3du_a2x.json --cu_bat $L/bat_w6b2m3du_a2x.json --du_rows $L/tt_rows_w6b2m3du_a2x_eng2.json --du_bat $L/bat_w6b2m3du_a2x_eng2.json --nhan "A2X + A1R: hiện hành → cột ghép en 0,2 %" --md $L/BANG_a2x_eng2.md > $L/bang_a2x_eng2.log 2>&1 || { tail -5 $L/bang_a2x_eng2.log; exit 1; }
+mkdir -p $G/experts/P4/n1210/chac/out 2>/dev/null; cp $L/BANG_a2x_eng2.md $X/../../../n1210/chac/out/ 2>/dev/null || true

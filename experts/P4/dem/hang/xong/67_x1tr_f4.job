@@ -1,0 +1,6 @@
+# ETA: 25
+# GPU: 2900
+# X1TR (CONTEXT #295): dau X1 (xoa) + mau am tieng dot ngot TR, fold 4 (peak X1HN 2522 MiB)
+set -uo pipefail
+export HF_HOME=/data/work/longvnm/local/VoiceAudit_dl/.cache/hf HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+HN_D=experts/P4/cache/n1115_tr_x1 .venv/bin/python -X utf8 -B -W ignore experts/P4/n1113/x1_cao/x1c.py hoc --fold 4

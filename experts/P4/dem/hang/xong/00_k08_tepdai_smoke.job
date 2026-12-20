@@ -1,0 +1,11 @@
+# ETA: 5
+# GPU: 3500
+# k08_tepdai smoke: selftest + viec1 nhanh (vft4v) + chambo 2 tep fold 2 (ft2, ft4v) vao cache rieng + dac trung verify 1 tep tap hoc
+set -euo pipefail
+PY=.venv/bin/python; K=experts/P4/n1011/k08_tepdai; M=experts/P4/cache/n1011_k08_tepdai/oof
+export FT_MEM_FRAC=0.30
+$PY -X utf8 -m experts.P4.n1011.k08_tepdai.k08 selftest
+$PY -X utf8 -m experts.P4.n1011.k08_tepdai.k08 viec1 --quick
+for t in ft2 ft4v; do $PY -X utf8 $K/chambo_k08.py --tag $t --fold 2 --bo p4_hoc_tepdai_vi --out $M --max 2; done
+$PY -X utf8 -m experts.P4.n1011.k08_tepdai.k08 hoc --smoke
+echo SMOKE_XANH

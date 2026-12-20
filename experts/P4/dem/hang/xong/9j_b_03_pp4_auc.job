@@ -1,0 +1,10 @@
+# ETA: 30
+# GPU: 0
+# DEP: test -f experts/P4/dem/hang/xong/9j_b_01_pp4_s0.job && test -f experts/P4/dem/hang/xong/9j_b_02_pp8_pp4_s1.job
+# 11/12 GEM_B: PP4 AUC (cache da trich)
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd /data/work/longvnm/local/VoiceAudit_longvnm || exit 1
+G=".venv/bin/python -X utf8 -B -W ignore experts/P4/n1211/gem/b/gemb.py"
+export CUDA_VISIBLE_DEVICES=
+$G pp4 || exit 1
